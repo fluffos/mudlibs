@@ -2908,3 +2908,9 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** Across `9` XKX-family mudlibs (`20` files: `d/wudang/sheshenya.lpc`, `d/em/ddddd.lpc`, `d/emei/ddddd.lpc`), `do_push(string who)` (`add_action("do_push", "push")`) executes `victim = present(who, environment(me));` one line *before* `if (!who) return notify_fail("你想推什么？\n");`. Typing bare `push` (`who == 0`) throws `*Bad argument 1 to present() Expected: string or object Got: 0.` before reaching the `!who` guard.
 **Fix:** Move `if (!who) return notify_fail("你想推什么？\n");` ahead of `victim = present(who, environment(me));`.
 **Detection:** `scripts/lint.py --rule sheshenya-ddddd-do-push-before-guard`.
+
+### 7.444 XYJ `txy.lpc` `do_give()` / `rem()` / `steal()` calling `sscanf(str, ...)` without guarding `!str` (`13` files / `39` sites, `8` libs) {#7444-xyj-txy-bare-verb-null-arg}
+
+**Symptom:** Across `8` XYJ/SJSH-family mudlibs (`13` `txy.lpc` cloak files / `39` sites), `do_give(string str)`, `rem(string str)`, and `steal(string str)` immediately pass `str` to `sscanf(str, ...)` without checking `!str` (and `rem()` does not even check `sscanf(...) != 2`). Typing bare `give`, `rem`, or `steal` (`str == 0`) throws `*Bad argument 1 to sscanf Expected: string Got: 0.`.
+**Fix:** Guard `do_give()` and `steal()` with `if (!str || sscanf(str, ...))`, and guard `rem()` with `if (!str || sscanf(str, "%s from %s", ob, player) != 2) return 0;`.
+**Detection:** `scripts/lint.py --rule xyj-txy-bare-verb-null-arg`.

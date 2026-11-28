@@ -624,3 +624,5 @@ pristine + build-debug，port 40141。`scripts/play_login.py` 注册并执行 `l
 - **2026-11-28（KB 06 §7.432）**：修复 `/d/dntg/hell/wang.lpc` 中地府阎王 `do_kill(string arg)` 未判空 `arg` 即调用 `present(arg, environment(me))`，裸 `kill` 触发 `*Bad argument 1 to present()` 崩溃，补齐 `!arg ||` 判空保护，使裸指令回落标准指令。
 
 - **2026-11-28（KB 06 §7.441）**：修复 5 份宝物法宝 `baowu*.lpc`（含 `/quest/obj/baowu1.lpc` 等）`do_ji(string arg)` 未判空 `arg` 即调用 `sscanf(arg, ...)` 的裸 `ji` 崩溃，补齐 `!arg ||` 判空保护。
+
+- **2026-11-28（KB 06 §7.444）**：修复 `/d/calvin/armor/txy.lpc` 披风 `do_give()`/`rem()`/`steal()` 未判空 `str` 即调用 `sscanf(str, ...)` 的裸指令崩溃，补齐 `!str ||` 判空保护。
