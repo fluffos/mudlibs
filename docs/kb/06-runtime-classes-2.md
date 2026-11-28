@@ -2914,3 +2914,9 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** Across `8` XYJ/SJSH-family mudlibs (`13` `txy.lpc` cloak files / `39` sites), `do_give(string str)`, `rem(string str)`, and `steal(string str)` immediately pass `str` to `sscanf(str, ...)` without checking `!str` (and `rem()` does not even check `sscanf(...) != 2`). Typing bare `give`, `rem`, or `steal` (`str == 0`) throws `*Bad argument 1 to sscanf Expected: string Got: 0.`.
 **Fix:** Guard `do_give()` and `steal()` with `if (!str || sscanf(str, ...))`, and guard `rem()` with `if (!str || sscanf(str, "%s from %s", ob, player) != 2) return 0;`.
 **Detection:** `scripts/lint.py --rule xyj-txy-bare-verb-null-arg`.
+
+### 7.445 `mu-ren.lpc` / `tong-ren.lpc` `do_kill()` calling `present(arg, environment(me)) != me` without guarding `!arg` (`23` files, `7` libs) {#7445-muren-tongren-do-kill-null-arg}
+
+**Symptom:** Across `7` XKX-family mudlibs (`23` files: `d/{taihu,xueshan,wuguan}/npc/mu-ren.lpc` and `d/shaolin/**/npc/tong-ren.lpc`), `do_kill(string arg)` (`add_action("do_kill", "kill")`) runs `if (present(arg, environment(me)) != me) return 0;` without checking `!arg`. Typing bare `kill` (`arg == 0`) in those training rooms throws `*Bad argument 1 to present() Expected: string or object Got: 0.`.
+**Fix:** Change `if (present(arg, environment(me)) != me) return 0;` to `if (!arg || present(arg, environment(me)) != me) return 0;`.
+**Detection:** `scripts/lint.py --rule muren-tongren-do-kill-null-arg`.
