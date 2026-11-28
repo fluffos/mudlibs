@@ -2920,3 +2920,9 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** Across `7` XKX-family mudlibs (`23` files: `d/{taihu,xueshan,wuguan}/npc/mu-ren.lpc` and `d/shaolin/**/npc/tong-ren.lpc`), `do_kill(string arg)` (`add_action("do_kill", "kill")`) runs `if (present(arg, environment(me)) != me) return 0;` without checking `!arg`. Typing bare `kill` (`arg == 0`) in those training rooms throws `*Bad argument 1 to present() Expected: string or object Got: 0.`.
 **Fix:** Change `if (present(arg, environment(me)) != me) return 0;` to `if (!arg || present(arg, environment(me)) != me) return 0;`.
 **Detection:** `scripts/lint.py --rule muren-tongren-do-kill-null-arg`.
+
+### 7.446 `myst.lpc` `steal()` / `remove_wield()` calling `sscanf(str, ...)` without guarding `!str` (`9` files / `17` sites, `9` libs) {#7446-myst-steal-remove-wield-null-arg}
+
+**Symptom:** Across `9` Shujian/XJCQ-family mudlibs (`clone/misc/myst.lpc` and `d/gaibang/myst.lpc`, `17` sites), `steal(string str)` (`tou`) and `remove_wield(string str)` (`xie`) immediately run `if (sscanf(str, "%s from %s", ob, player) != 2) return 0;` without checking `!str`. Typing bare `tou` or `xie` (`str == 0`) throws `*Bad argument 1 to sscanf Expected: string Got: 0.`.
+**Fix:** Change `if (sscanf(str, ...))` to `if (!str || sscanf(str, ...))`.
+**Detection:** `scripts/lint.py --rule myst-steal-remove-wield-null-arg`.
