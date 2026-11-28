@@ -2896,3 +2896,9 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** Across `16` XYJ/SJSH-family mudlibs (`87` `baowu*.lpc` fabao files such as `d/obj/newitem/baoshi/baowu{1,3,4,5,6}.lpc`), `do_ji(string arg)` (`add_action("do_ji", "ji")`) runs `if (sscanf(arg, "%s on %s", item, ji_ob) != 2)` without checking `!arg`. Typing bare `ji` (`arg == 0`) while carrying the treasure throws `*Bad argument 1 to sscanf Expected: string Got: 0.`.
 **Fix:** Change `if (sscanf(arg, ...))` to `if (!arg || sscanf(arg, ...))`.
 **Detection:** `scripts/lint.py --rule xyj-baowu-do-ji-null-arg`.
+
+### 7.442 `quest/game/obj/*_card.lpc` `do_use(string arg)` calling `sscanf(arg, "%s for %s", ...)` without guarding `arg` (`70` files, `10` libs) {#7442-quest-game-card-do-use-null-arg}
+
+**Symptom:** Across `10` XYZX/JHFY/XKYX-family mudlibs (`70` files: `quest/game/obj/{average,back,get,go,luck,start,whammy}_card.lpc`), `do_use(string arg)` (`add_action("do_use", "use")`) runs `if (sscanf(arg, "%s for %s", item, target) == 2); else return notify_fail(...);` without checking `arg`. Typing bare `use` (`arg == 0`) throws `*Bad argument 1 to sscanf Expected: string Got: 0.`.
+**Fix:** Change `if (sscanf(arg, ...))` to `if (arg && sscanf(arg, ...))`.
+**Detection:** `scripts/lint.py --rule quest-game-card-do-use-null-arg`.
