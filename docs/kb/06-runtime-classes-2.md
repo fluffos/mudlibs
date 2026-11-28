@@ -2926,3 +2926,9 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** Across `9` Shujian/XJCQ-family mudlibs (`clone/misc/myst.lpc` and `d/gaibang/myst.lpc`, `17` sites), `steal(string str)` (`tou`) and `remove_wield(string str)` (`xie`) immediately run `if (sscanf(str, "%s from %s", ob, player) != 2) return 0;` without checking `!str`. Typing bare `tou` or `xie` (`str == 0`) throws `*Bad argument 1 to sscanf Expected: string Got: 0.`.
 **Fix:** Change `if (sscanf(str, ...))` to `if (!str || sscanf(str, ...))`.
 **Detection:** `scripts/lint.py --rule myst-steal-remove-wield-null-arg`.
+
+### 7.447 `rousi-suo.lpc` `do_fang(string arg)` calling `find_player(arg)` without guarding `arg` (`13` files, `7` libs) {#7447-rousi-suo-do-fang-null-arg}
+
+**Symptom:** Across `7` XKX-family mudlibs (`13` files: `d/xingxiu/obj/rousi-suo.lpc` and `d/xingxiu/rousi-suo.lpc`), `do_fang(string arg)` (`add_action("do_fang", "release")`) runs `target = find_player(arg);` without checking `arg`. Typing bare `release` (`arg == 0`) while holding a target throws `*Bad argument 1 to find_player() Expected: string Got: 0.` instead of returning `notify_fail("你想放谁？\n")`.
+**Fix:** Change `target = find_player(arg);` to `target = arg ? find_player(arg) : 0;`.
+**Detection:** `scripts/lint.py --rule rousi-suo-do-fang-null-arg`.
