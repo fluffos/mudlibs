@@ -517,3 +517,5 @@ pristine + build-debug，port 40036。`scripts/play_login.py` 注册并执行 `l
   2. `/d/songshan/main-06.lpc:14-20`：将嵌套 `/* ... /* sizeof() == 1 */ ... * /` 注释改用 `//` 行注释，解锁嵩山芦崖瀑布房间。
   3. `/cmds/std/teamkill.lpc:11`：移除未用局部变量 `*killer`。
 - 验证：`lpc_audit_removed_locals.py HEAD` `0 to look at`；`lpc_format_changed.py --apply` `0` 错误；`lpcc --batch` `4/4 PASS` 且 `0` 告警；`lpcc_eval.py` `--head` 对照工作树确认 `chblk`/`unchblk`/`main-06` 由 `0/3` 解锁为 `3/3`；`scripts/lint.py`（新增规则 #194 `xkyx-chblk-main06-blockers`）`--changed HEAD` 与 `--fast` 均零错误零告警；`play_boot.sh`+`play_stop.sh` 启动正常且 `ZERO_DRIVERS`。
+
+- **2026-11-28（KB 06 §7.442）**：修复大富翁卡片 7 份 `quest/game/obj/*_card.lpc`（含 `/d/wqa/obj/average_card.lpc` 等）`do_use(string arg)` 未判空 `arg` 即调用 `sscanf(arg, ...)` 的裸 `use` 崩溃，补齐 `arg &&` 判空保护。
