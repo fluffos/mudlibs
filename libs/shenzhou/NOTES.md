@@ -1625,3 +1625,5 @@ pristine + build-debug，归档端口 40066。`scripts/play_login.py` 注册并�
 - **2026-11-28（KB 06 §7.433）**：修复试剑山庄（`sjsz*`）18 份文件（24 处，含 `gamble_room.lpc` `do_bet()`、`control.lpc` `do_assign()`、`walkie-talkie.lpc` `do_set()`/`do_turn()`）未判空 `arg` 即调用 `sscanf(arg, ...)`，补齐 `!arg ||` 判空保护，防止裸 `bet`/`assign`/`init`/`turn` 触发 `*Bad argument 1 to sscanf` 崩溃。
 
 - **2026-11-28（KB 06 §7.435）**：修复 `/clone/drug/pldan.lpc`、`/clone/gongxian/pldan.lpc` 破立丹 `do_ebl(string argg)` 未判空 `argg` 即调用 `sscanf(argg, ...)` 的裸 `enter` 崩溃，在 `sscanf()` 前补齐 `if (!argg) return notify_fail(...);`。
+
+- **2026-11-28（KB 06 §7.443）**：修复舍身崖 `/d/emei/ddddd.lpc`、`/d/wudang/sheshenya.lpc` `do_push(string who)` 在 `if (!who)` 前误调 `present(who, environment(me))` 导致的裸 `push` 崩溃，将 `if (!who)` 提前至 `present()` 之前。
