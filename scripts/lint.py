@@ -252,7 +252,7 @@ RULES: list[RuleSpec] = [
     RuleSpec("vendor-do-buy-null-arg", "targeted", "KB 06 §7.421", "error", "vendor NPCs (`xiao-fan`/`wenqianer`/`xbtian`/`dashao`) `do_buy()` calling `sscanf(arg, \"%d %s %d from %s\", ...)` without guarding `!arg`"),
     RuleSpec("objmaker-do-mkobj-null-arg", "targeted", "KB 06 §7.422", "error", "`objmaker.lpc` `do_mkobj()` calling `sscanf(arg, \"%s\", file)` without guarding `!arg`"),
     RuleSpec("msgd-do-delmsg-null-arg", "targeted", "KB 06 §7.423", "error", "`msgd.lpc` `do_delmsg()` calling `sscanf(arg, \"%d\", i)` without guarding `!arg`"),
-    RuleSpec("qujing-food-drink-null-arg", "targeted", "KB 06 §7.424", "error", "XYJ `qujing` `doufu.lpc`/`dan.lpc`/`jing.lpc` `do_eat()`/`do_drink()` calling `present(arg, ...)` without guarding `arg`"),
+    RuleSpec("qujing-food-drink-null-arg", "targeted", "KB 06 §7.424", "error", "XYJ `qujing` `doufu.lpc`/`mianjin.lpc`/`dan.lpc`/`jing*.lpc` `do_eat()`/`do_drink()` calling `present(arg, ...)` without guarding `arg`"),
     RuleSpec("qujing-container-put-get-null-arg", "targeted", "KB 06 §7.425", "error", "XYJ `qujing` `elong.lpc`/`chantai.lpc`/`guizi.lpc`/`youguo.lpc` `do_put()`/`do_get()` calling `sscanf(arg, ...)` without guarding `!arg`"),
     RuleSpec("huan-dan-do-put-null-arg", "targeted", "KB 06 §7.426", "error", "`dahuan-dan.lpc`/`xiaohuan-dan.lpc` `do_put()` calling `present(arg1, this_player())` without guarding `arg1`"),
     RuleSpec("sender-qinping-do-huan-null-arg", "targeted", "KB 06 §7.427", "error", "`sender.lpc`/`qinping.lpc` `do_huan()` calling `present(arg, me)` without guarding `!arg`"),
@@ -2199,7 +2199,7 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             targeted_bins["objmaker_mk"].append(item)
         if "msgd" in bn and bn.endswith(".lpc"):
             targeted_bins["msgd_del"].append(item)
-        if rel.endswith(("/pansi/obj/doufu.lpc", "/baoxiang/obj/dan.lpc", "/wuji/obj/jing.lpc", "/wuji2/obj/jing.lpc")):
+        if rel.endswith(("/pansi/obj/doufu.lpc", "/pansi/obj/mianjin.lpc", "/baoxiang/obj/dan.lpc", "/wuji/obj/jing.lpc", "/wuji/obj/jing2.lpc", "/wuji2/obj/jing.lpc")):
             targeted_bins["qujing_fd"].append(item)
         if rel.endswith(("/biqiu/obj/elong.lpc", "/chechi/obj/chantai.lpc", "/chechi/obj/guizi.lpc", "/chechi/obj/youguo.lpc")):
             targeted_bins["qujing_pg"].append(item)

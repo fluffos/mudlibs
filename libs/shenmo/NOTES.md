@@ -1706,3 +1706,6 @@ pristine + build-debug（归档端口 `40067`，测试端口 `49067`）。`scrip
 - **2026-11-28（KB 06 §7.441）**：修复 16 份宝物法宝 `baowu*.lpc`（含 `/d/9ct/zb/baowu.lpc` 等）`do_ji(string arg)` 未判空 `arg` 即调用 `sscanf(arg, ...)` 的裸 `ji` 崩溃，补齐 `!arg ||` 判空保护。
 
 - **2026-11-28（KB 06 §7.444）**：修复 `/d/calvin/armor/txy.lpc`、`/sjsh/u/calvin/armor/txy.lpc`、`/sjsh/u/koker/obj/teshu/txy.lpc` 披风 `do_give()`/`rem()`/`steal()` 未判空 `str` 即调用 `sscanf(str, ...)` 的裸指令崩溃，补齐 `!str ||` 判空保护。
+
+### 2026-11-29 取经饮食道具 `jing2.lpc` 空参修复（§7.424）
+- 修复 `/d/qujing/wuji/obj/jing2.lpc` 中未判空直接调用 `object ob = present(arg, who);` 导致裸输饮食指令触发 `*Bad argument 1 to present()` 的运行期报错；改为 `object ob = arg ? present(arg, who) : 0;`。

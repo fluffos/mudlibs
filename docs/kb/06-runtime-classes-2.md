@@ -2789,10 +2789,10 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Fix:** Change `if (sscanf(arg, "%d", i) != 1)` to `if (!arg || sscanf(arg, "%d", i) != 1)`.
 **Detection:** `scripts/lint.py --rule msgd-do-delmsg-null-arg`.
 
-### 7.424 XYJ `qujing` food/drink items (`doufu`/`dan`/`jing`) `do_eat()`/`do_drink()` calling `present(arg, ...)` without guarding `arg` (`133` files, `40` libs) {#7424-qujing-food-drink-null-arg}
+### 7.424 XYJ `qujing` food/drink items (`doufu`/`mianjin`/`dan`/`jing*`) `do_eat()`/`do_drink()` calling `present(arg, ...)` without guarding `arg` (`141` files, `41` libs) {#7424-qujing-food-drink-null-arg}
 
-**Symptom:** Across `40` XYJ-family mudlibs (`133` files: `d/qujing/pansi/obj/doufu.lpc`, `d/xiyou/pansi/obj/doufu.lpc`, `d/qujing/baoxiang/obj/dan.lpc`, `d/qujing/wuji/obj/jing.lpc`, `d/qujing/wuji2/obj/jing.lpc`), `do_eat(string arg)` / `do_drink(string arg)` immediately runs `object ob = present(arg, who);` or `if (present(arg, me) != dan)`. Typing bare `eat` or `drink` (`arg == 0`) throws `*Bad argument 1 to present() Expected: string or object Got: 0.`.
-**Fix:** Guard with `object ob = arg ? present(arg, who) : 0;` (for `doufu.lpc`/`jing.lpc`) and `if (!arg || present(arg, me) != dan)` (for `dan.lpc`).
+**Symptom:** Across `41` XYJ-family mudlibs (`141` files: `d/qujing/pansi/obj/{doufu,mianjin}.lpc`, `d/xiyou/pansi/obj/doufu.lpc`, `d/qujing/baoxiang/obj/dan.lpc`, `d/qujing/wuji/obj/{jing,jing2}.lpc`, `d/qujing/wuji2/obj/jing.lpc`), `do_eat(string arg)` / `do_drink(string arg)` immediately runs `object ob = present(arg, who);` or `if (present(arg, me) != dan)`. Typing bare `eat` or `drink` (`arg == 0`) throws `*Bad argument 1 to present() Expected: string or object Got: 0.`.
+**Fix:** Guard with `object ob = arg ? present(arg, who) : 0;` (for `doufu.lpc`/`mianjin.lpc`/`jing*.lpc`) and `if (!arg || present(arg, me) != dan)` (for `dan.lpc`).
 **Detection:** `scripts/lint.py --rule qujing-food-drink-null-arg`.
 
 ### 7.425 XYJ `qujing` containers (`elong`/`chantai`/`guizi`/`youguo`) `do_put()`/`do_get()` calling `sscanf(arg, ...)` without guarding `!arg` (`150` files, `293` sites, `38` libs) {#7425-qujing-container-put-get-null-arg}
