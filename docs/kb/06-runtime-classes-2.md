@@ -2944,3 +2944,9 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** Across `9` Shujian-family mudlibs (`d/sld/npc/obj/yaowan.lpc`), `do_rong(string arg)` (`add_action("do_rong", "rong")`) runs `if (!objectp(rq = present(arg, me)) && !objectp(rq = present(arg, environment(me))))` without checking `!arg`. Typing bare `rong` (`arg == 0`) throws `*Bad argument 1 to present() Expected: string or object Got: 0.` instead of returning `notify_fail("你要把" + ob->query("name") + "溶于何处？\n")`.
 **Fix:** Change to `if (!arg || (!objectp(rq = present(arg, me)) && !objectp(rq = present(arg, environment(me)))))`.
 **Detection:** `scripts/lint.py --rule yaowan-do-rong-null-arg`.
+
+### 7.450 `clone/npc/shan.lpc` `do_sue(string arg)` calling `find_player(arg)` without guarding `!arg` (`7` files, `7` libs) {#7450-shan-do-sue-null-arg}
+
+**Symptom:** Across `7` XKX-family mudlibs (`clone/npc/shan.lpc`), `do_sue(string arg)` (`add_action("do_sue", "sue")`) runs `if (!(ob = find_player(arg)))` without checking `!arg`. Typing bare `sue` (`arg == 0`) throws `*Bad argument 1 to find_player() Expected: string Got: 0.`.
+**Fix:** Insert `if (!arg) return notify_fail("你要告谁？\n");` before `if (!(ob = find_player(arg)))`.
+**Detection:** `scripts/lint.py --rule shan-do-sue-null-arg`.
