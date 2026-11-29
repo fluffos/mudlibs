@@ -544,3 +544,8 @@ pristine + build-debug，port 40179。`scripts/play_login.py` 注册并执行 `l
 
 ### 2026-11-29 取经饮食道具 `mianjin.lpc` 空参修复（§7.424）
 - 修复 `/d/qujing/pansi/obj/mianjin.lpc` 中未判空直接调用 `object ob = present(arg, who);` 导致裸输饮食指令触发 `*Bad argument 1 to present()` 的运行期报错；改为 `object ob = arg ? present(arg, who) : 0;`。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 15）
+
+- 修复管理员指令编译缺陷：`cmds/adm/reg_mail.lpc` 补全 `inherit F_DBASE;`、在 `main()` 中声明 `err`/`passwd` 并补全函数闭合大括号，同时统一 `private string make_password()` 签名，`lpcc` 零告警。
+- 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `8` 室 `28` 步 `0` 报错，可达房间加载 `407/407`、对象 `274/274`、`0` 死出口，全指令加载由 `98/99` 升至 `99/99`，裸指令 `0` 报错。

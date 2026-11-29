@@ -600,3 +600,7 @@ pristine + build-debug，归档端口 40154。`scripts/play_login.py` 注册/连
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/gen/cpu.lpc`、`/cmds/gen/cpu2.lpc`、`/cmds/gen/cpu3.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 15）
+
+- 全套四项巡检全部通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `15` 室 `30` 步 `0` 报错，可达房间加载 `1347/1347`、对象 `627/627`、`0` 死出口，全指令加载 `108/108`，裸指令 `0` 报错。
