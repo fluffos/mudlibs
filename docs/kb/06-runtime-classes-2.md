@@ -2903,9 +2903,9 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Fix:** Change `if (sscanf(arg, ...))` to `if (arg && sscanf(arg, ...))`.
 **Detection:** `scripts/lint.py --rule quest-game-card-do-use-null-arg`.
 
-### 7.443 `sheshenya.lpc` / `ddddd.lpc` `do_push(string who)` calling `present(who, environment(me))` before `if (!who)` (`20` files, `9` libs) {#7443-sheshenya-ddddd-do-push-before-guard}
+### 7.443 `sheshenya.lpc` / `ddddd.lpc` / `duguang2.lpc` `do_push(string who)` calling `present(who, environment(me))` before `if (!who)` (`31` files, `10` libs) {#7443-sheshenya-ddddd-do-push-before-guard}
 
-**Symptom:** Across `9` XKX-family mudlibs (`20` files: `d/wudang/sheshenya.lpc`, `d/em/ddddd.lpc`, `d/emei/ddddd.lpc`), `do_push(string who)` (`add_action("do_push", "push")`) executes `victim = present(who, environment(me));` one line *before* `if (!who) return notify_fail("你想推什么？\n");`. Typing bare `push` (`who == 0`) throws `*Bad argument 1 to present() Expected: string or object Got: 0.` before reaching the `!who` guard.
+**Symptom:** Across `10` XKX-family mudlibs (`31` files: `d/wudang/sheshenya.lpc`, `d/em/ddddd.lpc`, `d/emei/ddddd.lpc`, `d/em/duguang2.lpc`, `d/emei/duguang2.lpc`), `do_push(string who)` (`add_action("do_push", "push")`) executes `victim = present(who, environment(me));` one line *before* `if (!who) return notify_fail("你想推什么？\n");`. Typing bare `push` (`who == 0`) throws `*Bad argument 1 to present() Expected: string or object Got: 0.` before reaching the `!who` guard.
 **Fix:** Move `if (!who) return notify_fail("你想推什么？\n");` ahead of `victim = present(who, environment(me));`.
 **Detection:** `scripts/lint.py --rule sheshenya-ddddd-do-push-before-guard`.
 
