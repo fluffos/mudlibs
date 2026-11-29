@@ -290,3 +290,9 @@ pristine + build-debug，port 40269。`scripts/play_login.py` 注册并执行 `l
 
 - `/adm/daemons/network/pingd.lpc`、`/adm/daemons/network/pingtcp.lpc` 中 `strip_callout(int num)` 原由 `static` 批量替换为 `nosave`，触发 FluffOS `Illegal to declare nosave function.` 编译告警并使内部函数公开暴露；核实全语料无跨对象调用后统一改回 `protected`。
 - 验证：`lpcc_eval.py` 编译加载与 `strip_callout(0)` 返回 `0` 且无 `Illegal to declare nosave` 告警；`scripts/lint.py --rule ping-strip-callout-nosave` 零告警。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 13）
+
+- **全链路注册/登录/存档/重登、漫游与指令集**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py --moves 30` 遍历开封 8 间房、0 异常；`lpc_load_census.py --cmds` 55/55 全部通过（0 警告）。
+- **修复**：
+  - `t/kaifeng/sinn.lpc`：`varargs static void` 改为 FluffOS 语法 `varargs protected void`。
+  - `t/kaifeng/npc/banker.lpc` 与 `t/ly/npc/jin.lpc`：移除本库未定义的 `inherit BANKER;`（钱庄房间本身已继承 `BANK`）。复测 `lpc_reach_census.py --load --dead` 75/75 房间、43/43 对象、0 死出口。

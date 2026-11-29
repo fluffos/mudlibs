@@ -1294,3 +1294,6 @@ pristine + build-debug，port 40088。`scripts/play_login.py` 注册。
 ## 跨库修复（2026-11-29 Readiness Pass Wave 7 联动）
 
 - `d/mingjiao/npc/mingjiao.h`：`greeting()` 在无帮派玩家经过时直接索引 `ob->query("party")["party_name"]` 触发 `*Value being indexed is zero.`，改为 `ob->query("party/party_name")` 并补齐 `!ob || !me` 判空保护。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 13）
+
+- **全链路注册/登录/存档、漫游与可达地图**：`play_survey.py` 登录 0 启动错、0 游玩错、`saved=2`；`play_walk_probe.py --moves 30` 遍历 12 间房、0 异常；`lpc_reach_census.py --load --dead` 32/32 房间、17/17 对象、0 死出口；`lpc_load_census.py --cmds` 121/124 通过（余下 3 个为缺失 `QUEST_OB` 或原档缺分号残稿 `examine.lpc`）。本轮未发现新增代码缺陷。
