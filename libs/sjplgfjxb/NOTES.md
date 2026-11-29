@@ -482,3 +482,7 @@ pristine + build-debug，归档端口 40134。`scripts/play_login.py` 注册并�
 - 验证：`lpc_format_changed.py` `19/19` `0` 重排；`lpcc --batch` 全批 `11` 馆 `19` 文件均由 `Undefined function set_max_items` 转为零错零告警 `PASS`；`lpcc_eval.py`（`mnhf`/`sjpl2`/`wqfy`/`zhonghua2` 代表）由 `--head` 报错转为 `PASS`；`scripts/lint.py`（新增规则 #122 `undefined-set-max-items`，共 122 条）`--changed HEAD` 与 `--fast` 零错零告警；`6` 馆代表 `play_boot.sh`+`play_stop.sh`（端口 `47721..47726`）全通过且 `ZERO_DRIVERS`。
 
 - **2026-11-28（KB 06 §7.434）**：修复 `/d/city/piggy.lpc` 中 `do_get(string arg)` 未判空 `arg` 即调用 `sscanf(arg, ...)` 的裸 `get` 崩溃，在 `sscanf()` 前补齐 `if (!arg) return 0;`。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 12）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py --moves 30` 遍历 15 间房、0 异常；`lpc_load_census.py --cmds` 87/87 全部通过（0 警告）。
+- **修复**：清理长安城 9 间可达房间内 10 处指向缺失巫师目录/区域的死出口（`qujiang`、`guanroad4`、`zhuque-n2` 2 处、`baihu-n1`、`caishiji`、`jiyuan`、`kaiyuan-men`、`yanping-men`、`shanpo`）；复测 `lpc_reach_census.py --dead` 0 死出口（118/118 房间、121/121 对象全部加载通过）。

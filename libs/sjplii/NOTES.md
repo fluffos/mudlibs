@@ -643,3 +643,7 @@ pristine + build-debug，归档端口 40153。`scripts/play_login.py` 注册并�
 - 修复 `d/city/obj/food/youhulu.lpc` 的 `do_drink()` 在未判断 `arg` 前直接调用 `present(arg, who)`，导致携油葫芦输入裸 `drink` 时抛出 `*Bad argument 1 to present()` 的问题：改为 `if (arg && me == present(arg, who) && ...)`，使无参调用安全回落至 `::do_drink(arg)`（`youhulu-do-drink-null-arg`）。
 
 - **2026-11-28（KB 06 §7.434）**：修复 `/d/city/piggy.lpc`、`/y/city/piggy.lpc` 中 `do_get(string arg)` 未判空 `arg` 即调用 `sscanf(arg, ...)` 的裸 `get` 崩溃，在 `sscanf()` 前补齐 `if (!arg) return 0;`。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 12）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py --moves 30` 遍历 15 间房、0 异常；`lpc_load_census.py --cmds` 95/96 通过（余下 `cmds/adm/locate.lpc` 为原档重复粘贴残稿）。
+- **修复**：清理 `d/hangzhou/liulin2.lpc` 与 `d/hangzhou/qsddao3.lpc` 两处死出口；复测 `lpc_reach_census.py --dead` 0 死出口（916/916 房间、596/596 对象全部加载通过）。

@@ -36,3 +36,6 @@
 
 - 经 `scripts/lpc_scan_cond_assign.py` 与 `scripts/lpc_fix_cond_assign.py --apply silberland` 全语料复扫修复本馆全部 `58` 份文件中的 `99` 处条件误写赋值（如 `if( id(str) || str="vom adler" )`、`if (sitz_status=1)`、`i=random(8); if(i=1)...`、`if (name = "Amazora" || ...)`、`if (queststats[playerstring, 1] = 1)` 等，全部改为 `==` 并保留原 CRLF/LF 行尾与 `KEEP`），并顺手将 `gilden/druidenzirkel/armour/d_amulett.lpc:718-719` 的 `[-n..]` 负切片改为 FluffOS `[<n..]`（KB 06 §7.209）。至此全语料 `lpc_scan_cond_assign.py` 清零（`0 hit(s)`）。
 - 验证：`lpc_format_changed.py --apply` `58` 文件零错误；`scripts/lpc_scan_cond_assign.py silberland` 确认 `0 hit(s)`；`scripts/lint.py` `--changed HEAD` 与 `--fast`（`198` 条规则）均零错误零告警；`check_ntfs_paths.py` 零问题；`play_boot.sh`+`play_stop.sh` 启动正常且 `ZERO_DRIVERS`。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 12）
+
+- **启动与登录**：0 启动错、0 游玩错；已在 `scripts/play_login.py` 补全德语 `Passwort` 密码提示识别以便自动化巡检德语 LDMud 移植库。本轮未发现新增代码缺陷。
