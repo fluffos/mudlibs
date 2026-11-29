@@ -531,3 +531,10 @@ pristine + build-debug，归档端口 40194。`scripts/play_login.py` 注册并�
 
 - 注释 `/d/goathill/npc/obj/dead_leech.lpc:16` 本馆 `F_FOOD` 未定义的 `// set("eat_func", (: eat_tonic :));`（保留原 LF 行尾）。
 - 验证：`lpc_format_changed.py --apply` `0` 错误；`lpcc --batch` 零错零告警 `PASS`；`lpcc_eval.py` 由 `--head` 编译失败转为 `PASS`；`scripts/lint.py`（规则 #169 `chidi-cheng-qiankundai-dead-leech`，共 `169` 条）`--changed HEAD` 与 `--fast` 零错零告警；`play_boot.sh`+`play_stop.sh`（端口 `48122`）通过且 `ZERO_DRIVERS`。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 10）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历 15 间房、0 异常；`lpc_load_census.py --cmds` 63/63 全部通过（0 警告）。
+- **修复**：
+  - `u/cloud/npc/chess_player.lpc`：`name(this_player())` 参数类型错误（`int` vs `object`），改为 `this_player()->name()` 与 `this_player()->query("id")`。
+  - `d/choyin/taolin.lpc`：`create()` 中无 `this_player()` 时直接调用 `this_player()->query("taolin_steps")` 崩溃，改为三目判空。复测 `lpc_reach_census.py --load --dead` 175/175 房间、86/86 对象、0 死出口。

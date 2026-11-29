@@ -896,3 +896,7 @@ pristine + build-debug，port 40115。`scripts/play_login.py` 注册并执行 `l
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/imm/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 10）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）；`lpc_reach_census.py --load --dead` 2075/2075 房间、802/802 对象、0 死出口。
+- **修复**：`cmds/arch/examine.lpc` 调用本库未定义的 `count_div(ob->query("balance"), 10000)` 导致编译失败，改为 `ob->query("balance") / 10000`；复测 `lpc_load_census.py --cmds` 161/161 全部通过（0 警告）。

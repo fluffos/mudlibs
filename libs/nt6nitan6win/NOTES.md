@@ -947,3 +947,7 @@ pristine + build-debug，port 40187。`scripts/play_login.py` 注册并执行 `l
 ## 跨库修复（2026-11-29 Readiness Pass Wave 9 联动）
 
 - `cmds/arch/mudstatus.lpc` 与 `cmds/imm/edemote.lpc`：将本库未定义的 `ansi(...)` 替换为 `trans_color(..., 3)` 并移除 `edemote.lpc` 中未定义的 `kill_repeat_ansi()` 包装，`lpcc` 零警告通过。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 10）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=3`、`relogin=in:0`）。
+- **实机漫游、可达地图与指令集**：`play_walk_probe.py --moves 30` 遍历 15 间房、0 异常；`lpc_reach_census.py --load --dead` 2677/2677 房间、959/959 对象全部加载通过；`lpc_load_census.py --cmds` 178/178 全部通过（0 警告）。本轮未发现新增代码缺陷。
