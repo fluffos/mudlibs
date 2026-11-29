@@ -546,3 +546,6 @@ pristine + build-debug，port 40146。`scripts/play_login.py` 注册并执行 `l
 
 - 移除 `/include/uid.h:3` 孤立 `#endif`；按书剑系其余 `7` 馆惯例注释 `/d/huanghe/npc/mafu.lpc:54` 的 `//#include "mafuyz.h"` 并从 `bxsj` 移植缺失的 `/d/huanghe/npc/mafulz.h`；为 `/quest/shenshu/npc/name.lpc` 补入 `#include <ansi.h>`（保留原 CRLF/LF 行尾）。
 - 验证：`lpc_format_changed.py` `2/2` `0` 重排；`lpcc --batch` 与 `lpcc_eval.py` 差分实测 `uid.h`/`mafu`/`name` 由 `--head` 报错转为零错零告警 `PASS`；`scripts/lint.py`（新增规则 #137 `sje-uid-mafu-shenshu-blockers`，共 137 条）`--changed HEAD` 与 `--fast` 零错零告警；`check_ntfs_paths.py` 零问题；`play_boot.sh`+`play_stop.sh`（端口 `47881`）通过且 `ZERO_DRIVERS`。
+
+### 2026-11-29 神龙岛丹药 `yaowan.lpc` `do_rong()` 裸指令空参修复（§7.449）
+- 修复 `/d/sld/npc/obj/yaowan.lpc` 中 `do_rong(string arg)` 未判空直接调用 `present(arg, me)` 导致裸输 `rong` 触发 `*Bad argument 1 to present()` 的运行期报错；改为 `if (!arg || (...))` 使其安全返回提示。

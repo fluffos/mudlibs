@@ -2938,3 +2938,9 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** Across `8` HY/YXCS/Chidi-family mudlibs (`63` files: `bow1.lpc`..`bow8.lpc`), `do_she(string arg)` (`add_action("do_she", "she")`) runs `if (sscanf(arg, "%s %d", what, n) == 2)` without checking `arg`. Typing bare `she` (`arg == 0`) while wielding a bow throws `*Bad argument 1 to sscanf Expected: string Got: 0.` instead of falling through to `notify_fail("不会射箭？找人家教教你吧！\n")`.
 **Fix:** Change `if (sscanf(arg, "%s %d", what, n) == 2)` to `if (arg && sscanf(arg, "%s %d", what, n) == 2)`.
 **Detection:** `scripts/lint.py --rule bow-do-she-null-arg`.
+
+### 7.449 `yaowan.lpc` `do_rong(string arg)` calling `present(arg, me)` without guarding `!arg` (`9` files, `9` libs) {#7449-yaowan-do-rong-null-arg}
+
+**Symptom:** Across `9` Shujian-family mudlibs (`d/sld/npc/obj/yaowan.lpc`), `do_rong(string arg)` (`add_action("do_rong", "rong")`) runs `if (!objectp(rq = present(arg, me)) && !objectp(rq = present(arg, environment(me))))` without checking `!arg`. Typing bare `rong` (`arg == 0`) throws `*Bad argument 1 to present() Expected: string or object Got: 0.` instead of returning `notify_fail("你要把" + ob->query("name") + "溶于何处？\n")`.
+**Fix:** Change to `if (!arg || (!objectp(rq = present(arg, me)) && !objectp(rq = present(arg, environment(me)))))`.
+**Detection:** `scripts/lint.py --rule yaowan-do-rong-null-arg`.
