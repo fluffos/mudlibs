@@ -840,3 +840,7 @@ pristine + build-debug，port 40098。`scripts/play_login.py` 注册。
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/wiz/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 11）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）；`lpc_reach_census.py --load --dead` 500/500 房间、278/278 对象、0 死出口；`lpc_load_census.py --cmds` 149/150 通过（余下巫师测试稿 `cmds/adm/aeddy1.lpc`）。
+- **修复**：实机漫游走入长安十字街头（`d/city/center.lpc`）时，`adm/simul_efun/object.lpc` 中 `unew()` 在 `new(str)` 返回 0 时未判空直接调用 `ob->query("unique")` 触发 `*Bad argument 1 to EFUN call_other()`；补齐 `if (!ob) return 0;` 保护，复测 `play_walk_probe.py --moves 30` 0 异常。

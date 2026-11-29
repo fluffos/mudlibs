@@ -41,3 +41,6 @@
   3. `/p/houses/common/obj/dartboard.lpc:475,500`：`&& (dblout1=1)` / `&& (dblout2=1)` → `==`。
   4. `/p/money/obj/designer/file.lpc:34,79`：`str = "money" || str = "design"` → `==`。
 - 验证：`lpc_format_changed.py --apply` `0` 重排；`scripts/lpc_scan_cond_assign.py` 确认 `osb` `0` 命中；`scripts/lint.py` `--changed HEAD` 与 `--fast`（`198` 条规则）均零错误零告警；`play_boot.sh`+`play_stop.sh` 启动正常且 `ZERO_DRIVERS`。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 11）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=1`、`relogin=in:0`）；`play_walk_probe.py --moves 30` 0 异常。本轮未发现新增代码缺陷。

@@ -1635,3 +1635,7 @@ pristine + build-debug，归档端口 40066。`scripts/play_login.py` 注册并�
 
 ### 2026-11-29 单正 `clone/npc/shan.lpc` `do_sue()` 裸指令空参修复（§7.450）
 - 修复 `/clone/npc/shan.lpc` 中 `do_sue(string arg)` 未判空直接调用 `find_player(arg)` 导致裸输 `sue` 触发 `*Bad argument 1 to find_player()` 的运行期报错；前置 `if (!arg) return notify_fail("你要告谁？\n");` 使其安全返回提示。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 11）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游、可达地图与指令集**：`play_walk_probe.py --moves 30` 遍历 13 间房、0 异常；`lpc_reach_census.py --load --dead` 175/175 房间、30/30 对象、0 死出口；`lpc_load_census.py --cmds` 150/151 通过（余下 `cmds/wiz/hell.lpc` 缺 `/u/huaishi/teamlist.h`）。本轮未发现新增代码缺陷。
