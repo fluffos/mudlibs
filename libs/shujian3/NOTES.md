@@ -537,3 +537,6 @@ pristine + build-debug，port 40200。`scripts/play_login.py` 走完 8 步注册
 - 修复 `clone/misc/msgd.lpc` 的 `do_delmsg()` 在未判空 `arg` 前直接执行 `sscanf(arg, "%d", i)`，导致输入裸 `delmsg` 时抛出 `*Bad argument 1 to sscanf` 的问题：改为 `if (!arg || sscanf(arg, "%d", i) != 1)`（`msgd-do-delmsg-null-arg`）。
 
 - **2026-11-28（KB 06 §7.446）**：修复 `/clone/misc/myst.lpc` `steal()`/`remove_wield()` 未判空 `str` 即调用 `sscanf(str, ...)` 的裸 `tou`/`xie` 崩溃，补齐 `!str ||` 判空保护。
+
+### 2026-11-29 神龙岛丹药 `yaowan.lpc` `do_rong()` 裸指令空参修复（§7.449）
+- 修复 `/d/sld/npc/obj/yaowan.lpc` 中 `do_rong(string arg)` 未判空直接调用 `present(arg, me)` 导致裸输 `rong` 触发 `*Bad argument 1 to present()` 的运行期报错；改为 `if (!arg || (...))` 使其安全返回提示。
