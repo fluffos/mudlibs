@@ -1167,3 +1167,6 @@ pristine + build-debug 实测发现，`config.h` 启用 `#define LOG_LOCAL_CHANS
 
 - 为 `daemon/verbs.lpc`、`secure/sefun/{get_cmds,get_verbs}.lpc`（含空数组初值）、`secure/cmds/admins/{liveupgrade,mudconfig}.lpc`、`secure/daemon/master.lpc`、`secure/obj/weirder.lpc`（与同文件已保护的 `loadrooms`/`loadweaps` 对齐）及 `www/cgi/chanlogs.lpc` 的 `get_dir()` 调用补全 `|| ({})` 兜底。
 - 验证：`lpcc_eval.py --at /open/zzeval.lpc` 无权限调用 `get_verbs()` 由 `--head` `*Bad argument 2 to foreach` 转为 `tree=0` `PASS`，`v=1 l=1 m=1 w=1 cg=1` `PASS`，`play_boot.sh` + `play_stop.sh`（port 47342）零错误，`scripts/lint.py` 零告警。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
+- 注册/重登/漫游零报错，`cmds/` 75/75 全加载通过。

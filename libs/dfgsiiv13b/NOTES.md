@@ -511,3 +511,6 @@ pristine + build-debug，归档端口 40144 / 临时端口 49722。
 
 - **已修**：`adm/obj/master.lpc` 的 `connect(int port)` 原 `switch (port)` 仅匹配 `case MUD_PORT:`（硬编码 `40144`）与 `case HTTP_PORT:`，缺少 `default:` 分支；在非默认端口（如 WASM `port=0` 或 `play_boot.sh` 临时端口 `49722`）下返回 `0` 并静默断开新连线。将 `case HTTP_PORT:` 置于前、`case MUD_PORT:` 与 `default:` 合并处理登录连接。
 - **复测**：`lpcc` 编译 `adm/obj/master.lpc` 0 警告；`scripts/mudclient.py` 在 `40144` 与 `49722` 均完整注册（种族 `human`）入小客栈执行 `look`/`score`/`quit`，驱动 stdout 与 `debug.log` 0 运行时错误。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
+- 可达性 31 房间 + 22 物件 + 66 指令全通过；修复 `/cmds/std/berserk.lpc` `do_berserk()` 未判空 `enemy` 数组导致 `foreach` 报错，并补充 `scripts/play_login.py` 繁体种族选择规则以通过自动登录/重登与漫游巡检。

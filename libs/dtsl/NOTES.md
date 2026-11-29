@@ -1416,3 +1416,6 @@ pristine + build-debug，port 40008。`scripts/play_login.py` 注册并执行 `l
 
 - 从同源书剑系 `bxsj` 引入缺失的 `12` 行 `/include/wanted.h`（定义 `is_wanted(object me)`，保留 CRLF 行尾），消除 `/d/zhiye/npc/biaotou.lpc`（龙门镖局总镖头）与 `/d/zhiye/npc/biaotou2.lpc`（虎威镖局周虎威）的 `Cannot #include wanted.h` / `Undefined function is_wanted` 编译阻断。
 - 验证：`lpcc --batch` 全批 `3` 馆 `6/6` `biaotou{,2}.lpc` 零错零告警 `PASS`；`lpcc_eval.py`（`dtsl` `2/2`）由 `--head` `FAIL` 转为干净 `PASS`；`scripts/lint.py`（新增规则 #163 `dtsl-missing-wanted-h`，共 `163` 条）`--changed HEAD` 与 `--fast` 零错零告警；全部 `3` 馆 `play_boot.sh`+`play_stop.sh`（端口 `48041..48043`）均通过且 `ZERO_DRIVERS`。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
+- 注册/重登/7 房间漫游零报错，可达性 234 房间 + 89 物件 + 119 指令全通过。
