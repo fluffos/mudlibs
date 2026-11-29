@@ -891,3 +891,8 @@ pristine + build-debug，port 40183。`scripts/play_login.py` 注册。
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/arch/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 6）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=3`、`relogin=in:0`）。
+- **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历古村 13 间房、0 异常；`lpc_load_census.py --cmds` 161/161 全部通过（0 警告）。
+- **修复**：`d/xinjiang/bazha2.lpc` 清理指向不存在房间 `__DIR__ "swind5"` 的死出口 `west`（6271/6271 房间、2781/2781 对象全部加载通过）。

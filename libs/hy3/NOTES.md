@@ -931,3 +931,10 @@ pristine + build-debug，port 40162。
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/adm/cpu2.lpc`、`/cmds/wiz/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 6）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历 13 间房、0 异常；`lpc_load_census.py --cmds` 153/153 全部通过（0 警告）。
+- **修复**：
+  - `d/bianliang/npc/dadao.lpc` 与 `d/city/gate/feizi/feizei.lpc`：`create()` 中在无 `this_player()` 时直接调用 `me->query(...)` 导致加载崩溃，补齐空值默认回退与 `if (me)` 保护。
+  - `d/huashan/sheshen.lpc`：清理指向缺失巫师房间的死出口 `up -> /u/xingyun/biwu/wudao1`。复测 `lpc_reach_census.py --load --dead` 1118/1118 房间、556/556 对象、0 死出口。
