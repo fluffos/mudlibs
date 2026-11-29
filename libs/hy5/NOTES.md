@@ -888,3 +888,6 @@ pristine + build-debug，port 40183。`scripts/play_login.py` 注册。
 - **2026-11-28（KB 06 §7.433）**：修复试剑山庄（`sjsz*`）11 份文件（15 处，含 `gamble_room.lpc` `do_bet()`、`control.lpc` `do_assign()`、`walkie-talkie.lpc` `do_set()`/`do_turn()`）未判空 `arg` 即调用 `sscanf(arg, ...)`，补齐 `!arg ||` 判空保护，防止裸 `bet`/`assign`/`init`/`turn` 触发 `*Bad argument 1 to sscanf` 崩溃。
 
 - **2026-11-28（KB 06 §7.434）**：修复 7 份 `piggy*.lpc` 拱猪房（含 `/d/city4/piggy.lpc` 等） 中 `do_get(string arg)` 未判空 `arg` 即调用 `sscanf(arg, ...)` 的裸 `get` 崩溃，在 `sscanf()` 前补齐 `if (!arg) return 0;`。
+
+### 2026-11-29 指令运行期崩溃批量修复（§7.452）
+- 修复 `/cmds/arch/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。

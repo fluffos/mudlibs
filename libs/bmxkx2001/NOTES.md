@@ -808,3 +808,6 @@ pristine + build-debug，归档端口 40039。`scripts/play_login.py` 注册并�
 
 ### 2026-11-29 单正 `clone/npc/shan.lpc` `do_sue()` 裸指令空参修复（§7.450）
 - 修复 `/clone/npc/shan.lpc` 中 `do_sue(string arg)` 未判空直接调用 `find_player(arg)` 导致裸输 `sue` 触发 `*Bad argument 1 to find_player()` 的运行期报错；前置 `if (!arg) return notify_fail("你要告谁？\n");` 使其安全返回提示。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
+- 注册/重登/漫游零报错，可达性 56 房间 + 22 物件全加载；修复 `/cmds/wiz/map2.lpc` 未定义 `TASK_D` 令 `cmds/` 100/100 全部编译通过，并修复 `cpu.lpc` `uptime()==0` 除零（§7.452）。

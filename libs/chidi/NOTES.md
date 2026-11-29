@@ -1335,3 +1335,6 @@ pristine + build-debug，port 40006。`scripts/play_login.py` 注册并执行 `l
 
 ### 2026-11-29 弓箭 `bow*.lpc` `do_she()` 裸指令空参修复（§7.448）
 - 修复 `/d/city/obj/bow1.lpc`、`/d/city/obj/bow2.lpc`、`/d/city/obj/bow3.lpc` 等 9 个文件 中 `do_she(string arg)` 未判空直接调用 `sscanf(arg, "%s %d", what, n)` 导致装备长弓后裸输 `she` 触发 `*Bad argument 1 to sscanf` 的运行期报错；改为 `if (arg && sscanf(arg, "%s %d", what, n) == 2)` 使其安全返回提示。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
+- 注册/重登/6 房间漫游零报错，可达性 5 房间 + 6 物件 + 114 指令全通过；修复 `/cmds/adm/ban.lpc` `sprintf` 5 占位符 4 参数崩溃（§7.452）、`/clone/misc/card.lpc` 缺分号/`obj3 += 100` 与 7 条警告、`/d/wuguan/npc/menwei.lpc` 未定义 `ARMOR_D`，并修复 `cpu.lpc` 除零。

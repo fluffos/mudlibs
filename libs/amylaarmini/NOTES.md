@@ -274,3 +274,6 @@ pristine + build-debug，port 40264。
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40264。`scripts/play_login.py` 注册/连线并验证入世界，驱动 stdout 与新增 `debug.log` 均 0 错误/警告。本轮无新编程缺陷。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
+- 全量编译 15/15 通过（0 警告、0 错误）；注册登录与漫游探针零报错。

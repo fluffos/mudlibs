@@ -2956,3 +2956,12 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** Across `7` XYJ/DTSL-family mudlibs (`std/bbsboard.lpc`, `14` sites), `do_makegroup(string arg)` (`mkgroup`) and `do_cpbboard(string arg)` (`cpbboard`) run `if (sscanf(arg, "%s %s", ...) != 2)` without checking `!arg`. Typing bare `mkgroup` or `cpbboard` (`arg == 0`) throws `*Bad argument 1 to sscanf Expected: string Got: 0.`.
 **Fix:** Change `if (sscanf(arg, ...))` to `if (!arg || sscanf(arg, ...))`.
 **Detection:** `scripts/lint.py --rule bbsboard-mkgroup-cpbboard-null-arg`.
+
+### 7.452 `cmds/` runtime crashes: `cpu.lpc` division by zero, `xupdate.lpc` `foreach(0)`, and `ban.lpc` `sprintf()` arity (`148` files, `102` libs) {#7452-cmds-cpu-xupdate-ban-runtime}
+
+**Symptom:** Discovered during the systematic all-libs Readiness Pass Wave 1 (`lpcc_bare.py`):
+1. `cpu.lpc` (`139` files across `100`+ libs) computes `fraction = x / uptime();`, throwing `*Division by zero` when `uptime() == 0` right after boot.
+2. `xupdate.lpc` (`6` files) runs `foreach(tmp in get_dir(file))` without checking `pointerp(get_dir(file))`, throwing `*Bad argument 2 to foreach Expected: array Got: 0.` on unreadable/missing directories.
+3. `ban.lpc` (`3` files) calls `sprintf("%s %s线上的%s(%s)企图禁止%s连线。\n", ctime(time()), query_ip_number(me), me->query("name"), me->query("id"))` with 5 `%s` specifiers and only 4 arguments, throwing `*(s)printf(): More arguments specified than passed. (arg: 4)`.
+**Fix:** Guard `cpu.lpc` with `fraction = uptime() ? x / uptime() : 0.0;`, guard `xupdate.lpc` with `if (pointerp(get_dir(file)))`, and pass `arg || ""` as the 5th argument in `ban.lpc`.
+**Detection:** `scripts/lint.py --rule cmds-cpu-xupdate-ban-runtime`.

@@ -623,3 +623,6 @@ pristine + build-debug，port 40161。`scripts/play_login.py` 注册并执行 `l
 ## 2026-11-27 物件编辑器 `do_mkobj()` 裸 `mkobj` 崩溃修复（KB 06 §7.422）
 
 - 修复 `clone/misc/objmaker.lpc` 的 `do_mkobj()` 在未判空 `arg` 前直接执行 `sscanf(arg, "%s", file)`，导致巫师输入裸 `mkobj` 时抛出 `*Bad argument 1 to sscanf` 的问题：改为 `if (!arg || sscanf(arg, "%s", file) != 1)`（与同文件 `do_rset`/`do_rrset` 一致，`objmaker-do-mkobj-null-arg`）。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
+- 注册/重登/漫游零报错，可达性 173 房间 + 85 物件 + 54 指令全通过；修复长安 NPC `/d/changan/npc/fushan.lpc` 缺失 `inherit NPC;`、`init()` 未闭合及 `do_kill()` 语法/未声明变量错误，并修复 `/cmds/hufa/cpu.lpc` 除零（§7.452）。
