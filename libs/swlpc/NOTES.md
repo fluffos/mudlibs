@@ -27,3 +27,6 @@
 - **`lpcc` 编译**：8 个活跃 FluffOS 文件全部 `PASS`，0 warning / 0 error；提交后 `scripts/lpc_warnings.py swlpc`（跳过保留的 SWLPC 原件目录）零诊断。
 - **原生驱动实测（临时拷贝 `/home/sunyc/.cache/lpc-scratch/swlpc-live`，端口 `40497`）**：注册 `testera` → Common Sleeping Quarters → `read sign` / `look at clock` / `:waves warmly.` → east (`Noisy room`) → west → down (`Don't be here!`) → up → west (`The Void`) → east → `score` / `quit` 存档 → 冷重连密码验证通过；`log/debug.log`、`catch`、`runtime`、`compile` 均为空。
 - **WASM 实测**：`node scripts/wasm_client.js /home/sunyc/src/fluffos/build-wasm/src libs/swlpc` 注册 `testerw` → 展示 `RO/banner` 与 `mudlibs.fluffos.info` 戳记 → `read sign` → east → west → `score` → `quit` 全流程通过。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 13）
+
+- **全链路注册/登录/存档/重登与漫游**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=1`、`relogin=in:0`）；`play_walk_probe.py --moves 30` 遍历 4 间房、0 异常。本轮未发现新增代码缺陷。

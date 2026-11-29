@@ -655,3 +655,6 @@ pristine + build-debug，port 40171。`scripts/play_login.py` 注册并执行 `l
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/wiz/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 13）
+
+- **全链路注册/登录/存档、漫游与指令集**：`play_survey.py` 注册登录 0 启动错、0 游玩错、`saved=2`；`play_walk_probe.py --moves 30` 遍历 11 间房、0 异常；`lpc_reach_census.py --load --dead` 414/414 房间、261/261 对象、0 死出口；`lpc_load_census.py --cmds` 127/127 全部通过（0 警告）。本轮未发现新增代码缺陷。

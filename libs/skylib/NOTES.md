@@ -926,3 +926,6 @@ pristine + build-debug，归档端口 40222。`scripts/play_login.py`（port 492
 ## 运行期目录补全（2026-11-15，KB 06 §7.384）
 
 `scripts/wasm_keep_dirs.txt` 补齐 `banish`、`players`、`save/board`、`secure/log`。`lpcc_eval.py` `/save/board/zztest` 修前 FAIL → 修后 `ZZRES=1` PASS；`play_boot.sh` 重启 clean。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 13）
+
+- **全链路登录、漫游与指令集**：`play_survey.py` 通过（`in`、启动 0 错、游玩 0 错）；`play_walk_probe.py --moves 30` 0 异常；`lpc_load_census.py --cmds` 113/113 全部通过（0 警告）。本轮未发现新增代码缺陷。
