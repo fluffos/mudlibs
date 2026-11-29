@@ -925,3 +925,6 @@ pristine + build-debug，port 40162。
 - **2026-11-28（KB 06 §7.437）**：修复 `/d/tudimiao/npc/renzhi.lpc` 人质 `do_steal(string arg)` 未判空 `arg` 即调用 `sscanf(arg, ...)` 的裸 `steal` 崩溃，在 `sscanf()` 前补齐 `if (!arg) return 0;`。
 
 - **2026-11-28（KB 06 §7.442）**：修复大富翁卡片 7 份 `quest/game/obj/*_card.lpc`（含 `/quest/game/obj/average_card.lpc` 等）`do_use(string arg)` 未判空 `arg` 即调用 `sscanf(arg, ...)` 的裸 `use` 崩溃，补齐 `arg &&` 判空保护。
+
+### 2026-11-29 弓箭 `bow*.lpc` `do_she()` 裸指令空参修复（§7.448）
+- 修复 `/quest/zhuzao/weapon/bow/bow1.lpc`、`/quest/zhuzao/weapon/bow/bow2.lpc`、`/quest/zhuzao/weapon/bow/bow3.lpc` 等 10 个文件 中 `do_she(string arg)` 未判空直接调用 `sscanf(arg, "%s %d", what, n)` 导致装备长弓后裸输 `she` 触发 `*Bad argument 1 to sscanf` 的运行期报错；改为 `if (arg && sscanf(arg, "%s %d", what, n) == 2)` 使其安全返回提示。
