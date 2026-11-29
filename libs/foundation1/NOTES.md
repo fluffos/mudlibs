@@ -640,3 +640,6 @@ pristine + build-debug，归档端口 40248。`scripts/play_login.py` 注册/连
 ## 运行期安全日志目录补全（2026-11-15，KB 06 §7.384）
 
 `scripts/wasm_keep_dirs.txt` 补齐 `log/etc`、`log/secure`、`log/secure/watch`。`lpcc_eval.py` `/log/secure/watch/zztest` 修前 FAIL → 修后 `ZZRES=1` PASS；`play_boot.sh` clean。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 3）
+- 注册/重登/漫游零报错，`cmds/` 61/61 全加载通过。

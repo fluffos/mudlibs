@@ -517,3 +517,6 @@ pristine + build-debug，归档端口 40272。`scripts/play_login.py` 注册/连
 
 - 为 `cmds/lord/tmstats.lpc`、`cmds/player/who.lpc` 与 `obj/handlers/inherit/player_council.lpc` 中可能缺失/无权的 `get_dir()` 调用补入 `|| ({})` 空数组兜底。
 - 验证：`lpcc_eval.py --at /global/zzeval.lpc` 加载三对象均 `PASS`（`u=1 t=1 c=1`），`scripts/lint.py` 零告警。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 3）
+- 注册/重登/漫游零报错，`cmds/` 156/156 全加载通过。

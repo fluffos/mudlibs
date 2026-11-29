@@ -28,14 +28,14 @@ RULES = [
     (r"(?is)\bpick TOWN\b.*Town:\s*$", "pick haven"),                                                         # havenmud: "pick TOWN - pick a particular town for yourself ... Town:"
     (r"(?is)choose a race[^\n]*:\s*\n[^\n]*\bhuman\b[^\n]*$", "human"),                                         # nirvlp312: "Choose a race for your character, you may select: human elf dwarf custom <race>"
     (r"(?i)throw (the )?other copy|take over (this|the) copy|already (logged|playing|connected)|reconnect|重复|另一个连线|取代|赶出去", "y"),
-    (r"(?i)(re-?type|again|confirm|verify|repeat|once more).{0,40}(password|passwd|pass)|(password|passwd).{0,40}(again|confirm|verify)|再输入一次|再输一次|再次核对|核对密码|再核对一次|确认密码|重新输入密码|(^|\n)\s*again(\s+to\s+verify)?\s*:\s*$", "{lastpw}"),
+    (r"(?i)(re-?type|again|confirm|verify|repeat|once more).{0,40}(password|passwd|passkey|pass)|(password|passwd|passkey).{0,40}(again|confirm|verify)|再输入一次|再输一次|再次核对|核对密码|再核对一次|确认密码|重新输入密码|(^|\n)\s*again(\s+to\s+verify)?\s*:\s*$", "{lastpw}"),
     (r"(?i)^again to confirm\s*[:：]?\s*$", "{pw}"),                                                                         # lima, swmud, spacemud: "Password:" then "Again to confirm:"
     (r"(?i)(普通密码|normal password|not be the same|must be different|different from)[^\n]{0,80}[:：]\s*$", "{pw2}"),     # tybxjh: "管理密码和普通密码不能相同": the second password is another one
     (r"(?:不能|不可|不得|不要)(?:和|与|跟|同)[^\n]{0,15}(?:一样|相同|一致)[^\n]{0,30}[:：]\s*$", "{pw2}"),       # dtxywzxzb: "您的登陆密码不能和管理密码一样，请重设您的密码："
     (r"选择\s*[\[\(（]?\d+[\]\)）]?\s*则(?:接受|完成|确认|结束)", "{accept_num}"),       # sjsh family: "请选择你想重新设置哪一项天赋的取值[0-3]，选择[9]则接受当前的设置："
     (r"(?:身份标识|身份识别码|身份识别)[^\n]{0,30}[:：]\s*$", "{pw}"),                                    # wuhanzhan, longyunmeng, ylfyxa3 ...: "请重设您的身份标识："
     (r"(?im)^[^\n]*(电子邮件|電子郵件|邮箱|信箱|邮件地址|郵件地址|邮件位址|郵件位址|e-?mail)[^\n]*[:：]\s*$", "{email}"),                                   # pkuxkx: "您的电子邮件地址（……以便在密码丢失或忘记时确认你的身份）："
-    (r"(?i)password|passwd|密码|口令", "{pw}"),
+    (r"(?i)password|passwd|passkey|密码|口令", "{pw}"),
     (r"(?i)(QQ号|QQ number|qq号码)", "12345678"),                                   # aoxiangtianji: "您的QQ号码："
     (r"(?i)(e-?mail|email|电子邮件|電子郵件|邮箱|信箱|邮件地址|郵件地址)", "{email}"),
     (r"(?im)^[^\n]*(gbk|big5)[^\n]*utf-?8[^\n]*[:：]\s*$|^[^\n]*utf-?8[^\n]*(gbk|big5)[^\n]*[:：]\s*$", "utf-8"),            # the xkx family's encoding menu: "Select 国标码 GBK or 国际码 utf-8 (GBK/utf-8):"
@@ -140,7 +140,7 @@ MENU_DONE = re.compile(r"(?i)(?:^|\s)\[?(\d+)\]?\s*[-.):]\s*(?:done|finish|finis
 LOADING = re.compile(r"\d{3} - (?:载入|載入) |(?:载入|載入)中")
 PATIENCE = re.compile(r"(?i)(may|will) pause|please wait|wait \d+ seconds|请稍候|请等待|一会儿|terms and conditions CAREFULLY|载入中|載入中|\d{3} - (?:载入|載入) ")      # Discworld: the licence screen is a timed pause before its y/n
 GAME = re.compile(r"(?i)(exit|obvious|you are|you see|north|south|east|west|here|room|出口|这里|你|inventory|hp|health)")
-NOT_GAME = re.compile(r"(?i)(password|passwd|name\s*:|login|密码|\(y/n\)|e-?mail|gender|press (?:enter|return|any)|\[return\]|\(return\)|return (?:to|key)|英文名字|名字\s*[:：]|代号|道号|帐号|账号|用户名)")
+NOT_GAME = re.compile(r"(?i)(password|passwd|passkey|name\s*:|login|密码|\(y/n\)|e-?mail|gender|press (?:enter|return|any)|\[return\]|\(return\)|return (?:to|key)|英文名字|名字\s*[:：]|代号|道号|帐号|账号|用户名)")
 
 
 CN_NUM = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
