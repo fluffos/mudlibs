@@ -673,3 +673,6 @@ pristine + build-debug / release 驱动（归档端口 `40185`，测试端口 `4
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/imm/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 10）
+
+- **可达地图与指令集**：0 启动错、0 游玩错；`play_walk_probe.py --moves 30` 0 异常；`lpc_reach_census.py --load --dead` 1085/1085 房间、430/430 对象全部加载通过（`d/jyszhuang/zhanchang/exit` 为有效虚拟迷宫）；`lpc_load_census.py --cmds` 132/132 全部通过（0 警告）。本轮未发现新增代码缺陷。
