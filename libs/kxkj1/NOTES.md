@@ -1031,3 +1031,8 @@ pristine + build-debug，port 40063。`scripts/play_login.py` 注册并执行 `l
 
 - 修复 `/open/poison/obj/esword.lpc` 第 `28` 行 `HIW"□NOR+...` 等多处 `NOR` 前缺失闭合引号导致的编译失败（保留原 CRLF，补齐引号后恢复为可加载的 `"□W□M□□□B"`）。
 - 验证：`lpc_format_changed.py --apply` 确认全批 `20` 份文件零重排且保留原行尾；`lpcc_eval.py` 实测 `20/20` 目标全数干净加载 `PASS`（`haiyang2`/`hy5`/`sje`/`shenzhou`/`tianxiawuxue`/`shenmo`/`kxkj` 等均由 `--head` 编译报错转为 `ok=1`）；`scripts/lint.py`（新增规则 #100 `unclosed-color-nor-quote`，`KB 04 §6.43`）通过 `8/8` `HEAD` 正例、`3/3` 反例、`--all --jobs 8` 与 `--fast` 均 `0` 错误 `0` 告警；`check_ntfs_paths.py` 零问题；`9` 馆代表（`haiyang2`/`hy5`/`hhsj`/`kxkj`/`shenmo`/`shenzhou`/`sje`/`tianxiawuxue`/`wxddym`，端口 `47512..47520`）通过 `play_boot.sh`+`play_stop.sh` 且 `ZERO_DRIVERS`。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 8）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历 10 间房、0 异常；`lpc_load_census.py --cmds` 64/64 全部通过（0 警告）。
+- **加固**：与 `kxkj` 同源，`std/bboard.lpc` `setup()` 将 `restore();` 包装为 `catch(restore());`（KB 06 §7.255），防止损坏的留言板存档导致房间无法加载。
