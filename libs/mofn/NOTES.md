@@ -24,3 +24,6 @@
 ## nroff 缓存目录：`create_nroff` 先 mkdir（2026-11-10，KB 06 §7.358 同形）
 
 `help` 把 nroff 缓存 `save_object` 到 `/doc/helpnr/`（及 creatornr/mannr）；目录缺时抛错。`create_nroff()` 在保存前 `mkdir` 父目录；keep dirs 已补。同修于 skylib 深度测试。
+## 跨库修复（2026-11-29 Readiness Pass Wave 6 联动）
+
+- `cmds/creator/lpcinfo.lpc`：将 FluffOS 已移除的 `lpc_info()` 替换为 `mud_status(0)`，`lpcc` 零警告通过。

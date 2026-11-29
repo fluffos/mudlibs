@@ -684,3 +684,7 @@ pristine + build-debug，port 40128。`scripts/play_login.py` 注册并执行 `l
 
 ### 2026-11-29 神龙岛丹药 `yaowan.lpc` `do_rong()` 裸指令空参修复（§7.449）
 - 修复 `/d/sld/npc/obj/yaowan.lpc` 中 `do_rong(string arg)` 未判空直接调用 `present(arg, me)` 导致裸输 `rong` 触发 `*Bad argument 1 to present()` 的运行期报错；改为 `if (!arg || (...))` 使其安全返回提示。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 6）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **修复**：`cmds/adm/map.lpc` 调用了 FluffOS 已移除的 MudOS efun `lpc_info()` 导致编译失败，替换为 `mud_status(0)`（并联动清扫 `jinyongwenzi`/`mofn`）；复测 `lpc_load_census.py --cmds` 109/109 全部通过（0 警告）。

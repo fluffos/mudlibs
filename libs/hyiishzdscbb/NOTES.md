@@ -484,3 +484,8 @@ pristine + build-debug，port 40147。`scripts/play_login.py` 注册。
 - **2026-11-28（KB 06 §7.434）**：修复 7 份 `piggy*.lpc` 拱猪房（含 `/d/city4/piggy.lpc` 等） 中 `do_get(string arg)` 未判空 `arg` 即调用 `sscanf(arg, ...)` 的裸 `get` 崩溃，在 `sscanf()` 前补齐 `if (!arg) return 0;`。
 
 - **2026-11-28（KB 06 §7.436）**：修复 `/d/hangzhou/npc/hongniang.lpc` 红娘 `do_unmarry(string arg)` 未判空 `arg` 即调用 `present(arg, environment(me))` 的裸 `unmarry` 崩溃，补齐 `!arg ||` 判空保护。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 6）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **指令集加载**：`lpc_load_census.py --cmds` 95/95 全部通过（0 警告）。
+- **修复**：`d/city/bite.lpc` 清理指向缺失巫师房间的死出口 `south -> /u/java/room/house`；复测 `lpc_reach_census.py --dead` 0 死出口（1247/1247 房间、589/589 对象加载通过）。
