@@ -361,3 +361,7 @@ pristine + build-debug，归档端口 40195。`scripts/play_login.py` 注册/连
 
 - 扫描 `qhxajh`（`410` 份可编译文件零告警）并全库排查，修复 `/system/std/char/worknpc.lpc:63` 的 `work[busy_msg]` 漏引号为 `work["busy_msg"]`（保留原 CRLF 行尾），解锁打工 NPC 基类。
 - 验证：`lpc_format_changed.py --apply` `0` 重排；`lpcc --batch` `PASS` 且 `0` 告警；`lpcc_eval.py` `--head` 对照工作树确认由 `FAIL` 解锁为 `PASS`；`scripts/lint.py`（新增规则 #197 `worknpc-busy-msg-cistoms-global-h`）`--changed HEAD` 与 `--fast` 均零错误零告警；`play_boot.sh`+`play_stop.sh` 启动正常且 `ZERO_DRIVERS`。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 11）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=3`、`relogin=in:0`）。
+- **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历南阳城 13 间房、0 异常；`lpc_load_census.py --cmds` 75/77 通过（余下 `changebody`/`localcmds` 依赖档案缺失的 `WIZ_OB`/`Action.h`）。本轮未发现新增代码缺陷。

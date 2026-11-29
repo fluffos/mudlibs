@@ -278,3 +278,6 @@ pristine + build-debug（归档端口 40196，临时测试端口 49741）。`scr
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/wiz/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 11）
+
+- **启动、漫游与指令集**：0 启动错、0 游玩错、`saved=3`；`play_walk_probe.py --moves 30` 遍历 11 间房、0 异常；`lpc_load_census.py --cmds` 101/102 通过（余下 `cmds/wiz/codesay.lpc` 调用未定义 `ed_start`）。本轮未发现新增代码缺陷。
