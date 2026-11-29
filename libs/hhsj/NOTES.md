@@ -1325,3 +1325,9 @@ pristine + build-debug（归档端口 `40106`，测试端口 `49106`）。`scrip
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/imm/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 5）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=3`、`relogin=in:0`）。
+- **修复**：
+  - `cmds/arch/mudstatus.lpc` 与 `cmds/imm/edemote.lpc`：将本库未定义的 `ansi(...)` 替换为本库 `trans_color(..., 3)`，并移除 `edemote.lpc` 中未定义的 `kill_repeat_ansi()` 包装，复测 `lpc_load_census.py --cmds` 195/195 全部通过（0 警告）。
+  - `u/redl/houdian.lpc`：清理指向不存在房间 `__DIR__ "prison"` 的死出口 `west`；复测 `lpc_reach_census.py --dead` 2412/2412 房间、948/948 对象、0 死出口。
