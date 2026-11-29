@@ -6,9 +6,9 @@ void greeting(object me, object ob)
 
 {
 
-	if ( environment(ob) != environment(me) ) return;
+	if (!ob || !me || environment(ob) != environment(me)) return;
 
-	if ( ob->query("party")["party_name"] == HIG "明教" NOR )
+	if ( ob->query("party/party_name") == HIG "明教" NOR )
 
 	{
 

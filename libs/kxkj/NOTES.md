@@ -1296,3 +1296,7 @@ pristine + build-debug，port 40047。`scripts/play_login.py` 注册并执行 `l
 ## 2026-11-27 定时广播 `msgd.lpc` `do_delmsg()` 裸 `delmsg` 崩溃修复（KB 06 §7.423）
 
 - 修复 `adm/daemons/msgd.lpc` 的 `do_delmsg()` 在未判空 `arg` 前直接执行 `sscanf(arg, "%d", i)`，导致输入裸 `delmsg` 时抛出 `*Bad argument 1 to sscanf` 的问题：改为 `if (!arg || sscanf(arg, "%d", i) != 1)`（`msgd-do-delmsg-null-arg`）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 7）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=1`、`relogin=in:0`）；`lpc_load_census.py --cmds` 94/94 全部通过（0 警告）。
+- **修复**：实机漫游从狂想空间入口处向南进入意见发表处（`obj/board/fsstr_b.lpc`）时，损坏的留言板存档触发 `*restore_object(): Illegal mapping format while restoring dbase.` 导致整间房无法进入（KB 06 §7.255）；在 `std/bboard.lpc` `setup()` 中以 `catch(restore());` 保护留言板读档，复测 `play_walk_probe.py --moves 30` 0 异常。

@@ -1150,3 +1150,7 @@ pristine + build-debug，port 40083。`scripts/play_login.py` 注册并执行 `l
 ## 跨库修复（2026-11-29 Readiness Pass Wave 6 联动）
 
 - `cmds/adm/map.lpc`：与 `jh2006` 相同，将 FluffOS 已移除的 `lpc_info()` 替换为 `mud_status(0)`，`lpcc` 零警告通过。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 7）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **可达地图与指令集**：`lpc_reach_census.py --load --dead` 30/30 房间、11/11 对象、0 死出口；`lpc_load_census.py --cmds` 109/109 全部通过（0 警告）。本轮未发现新增代码缺陷。
