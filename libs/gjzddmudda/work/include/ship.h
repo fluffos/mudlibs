@@ -16,7 +16,7 @@ int do_save_ship(object ob)
 	str = "// file : " + file + "\n";
 	str += "// save ship by "+ this_player(1)->query("id")+" @DA, "+ctime(time())+"\n";
 
-	str += "#include "ansi.h"\ninherit SHIP;\n\nvoid create()\n{\n";
+	str += "#include <ansi.h>\ninherit SHIP;\n\nvoid create()\n{\n";
 	str += sprintf("\tset(\"short\", %O);\n", kill_all_bug(dbase["short"]) );
 	str += sprintf("\tset_name( %O, %O );\n", kill_all_bug(dbase["short"]), text_item_id(dbase["id"]) );
 

@@ -35,3 +35,6 @@
 
 - 法师公会三楼（`room/city/mage/bfloor3.lpc`）克隆载入的 `/room/city/obj/phy.lpc` 在 `init()` 中绑定了 `add_action("enter", "enter")` 与 `add_action("leave", "leave")`，但该物件及其继承的 `ROOM` 均未实现 `enter`/`leave`（原作者未完成的传送机制），触发即报 `*Function for verb 'enter'/'leave' not found.`；移除这两行无效 `add_action` 绑定。
 - 验证：`lpcc` 编译与 `lpcc_eval.py` 载入通过，`lpc_scan_callout_targets.py --lib heaven7 --kind add_action` 剩余 `0`，`lpc_format_changed.py` 与 `scripts/lint.py --files` 零告警，`play_boot.sh` + `play_stop.sh`（端口 `47398`）启动正常。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 5）
+
+- **全链路登录与实机漫游**：在 `scripts/play_login.py` 补全 `What race do you wish to be?` 英文种族选择识别后，`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错），`play_walk_probe.py --moves 30` 遍历城镇 8 间房、0 异常。本轮未发现新增代码缺陷。

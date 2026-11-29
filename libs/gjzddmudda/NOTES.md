@@ -542,3 +542,10 @@ pristine + build-debug，port 40122。`scripts/play_login.py` 注册。
 
 - 清理 `/open/sky/42.lpc:12` 中 BIG5 `0x5C` 残留闭合引号转义 `"马厩\"`，消除第 `13`/`30` 行语法报错与字串未闭合（保留原混合行尾）。
 - 验证：`lpc_format_changed.py --apply` `17` 文件零重排（保留各文件原 CRLF/LF 行尾）；`lpcc_eval.py` 验证 `17/17` 文件均由 `--head` 编译报错（`Illegal character` / `End of file in string` / `syntax error`，其中 `es1_win` 与 `esI` 经 `--at /d/eastland/zzeval.lpc` 验证）转为 `PASS` 正常加载；`scripts/lint.py`（新增规则 #88 `big5-backslash-quote`）通过 `17/17` `HEAD` 正例、工作树与 `2` 份模板/转义反例单测，全库 `--all`、`--files` 与 `--fast` 均 `0` 错误 `0` 告警；`6/6` 馆实机 `play_boot.sh`+`play_stop.sh`（端口 `47565..47570`）全部正常且 `ZERO_DRIVERS`。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 5）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=3`、`relogin=in:0`）。
+- **实机漫游与可达地图**：`play_walk_probe.py --moves 30` 遍历葫芦城 13 间房、0 异常；`lpc_reach_census.py --load --dead` 26/26 房间、5/5 对象、0 死出口。
+- **修复**：`include/ship.h` 第 19 行 `"#include "ansi.h"
+..."` 漏写尖括号导致 `cmds/adm/put_ship.lpc` 编译报语法错，改为 `"#include <ansi.h>
+..."`；复测 `lpc_load_census.py --cmds` 60/60 全部通过（0 警告）。

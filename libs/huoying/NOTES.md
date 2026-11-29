@@ -818,3 +818,7 @@ PID.
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40059。**补齐 `adm/obj/master.lpc` `connect(int port)` `default:` 分支（KB 03 §5.3）**：原 `switch (port)` 仅匹配 `MUD_PORT`（40059）与 `HTTP_PORT`，导致非常规测试端口与 WASM（`port=0`）连线失败。将 `case HTTP_PORT:` 前置并合并 `case MUD_PORT:` 与 `default:`（保持原 CRLF 换行）。验证：`lpc_format_changed.py` 0 改动、`lpcc --batch libs/huoying/config.fluffos adm/obj/master.lpc` PASS（0 警告），`play_boot.sh`（port 49059）+ `play_login.py` 与 `wasm_client.js`（`port=0`）均顺利连线并 0 错误/警告。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 5）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游、可达地图与指令集**：`play_walk_probe.py --moves 30` 遍历巫师神殿 6 间房、0 异常；`lpc_reach_census.py --load --dead` 6/6 房间、5/5 对象、0 死出口；`lpc_load_census.py --cmds` 68/68 全部通过（0 警告）。本轮未发现新增代码缺陷。

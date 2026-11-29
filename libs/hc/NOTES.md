@@ -847,3 +847,10 @@ pristine + build-debug，port 40107。`scripts/play_login.py` 注册并执行 `l
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/gen/cpu.lpc`、`/cmds/gen/cpu2.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 5）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游**：`play_walk_probe.py --moves 30` 遍历 13 间房、0 异常。
+- **修复**：
+  - `cmds/adm/hbless.lpc`：将不存在的 `get_object()` 改为 `find_player()`，并补全文件末尾 `show_flower()` 漏写的引号、分号与右花括号，复测 `lpc_load_census.py --cmds` 137/139 通过（余下 `smip.lpc`/`tclass.lpc` 为原档残稿/C++ 语法测试文件）。
+  - 清理 6 间可达房间内 7 处指向缺失巫师目录/房间的死出口（`d/city/wumiao.lpc` `up`/`south`、`d/city/zuixianlou2.lpc` `east`、`d/city/biaoju.lpc` `south`、`d/city/chatroom2.lpc` `west`、`d/wugongzhen/fu-datang.lpc` `west`、`d/taishan/fengchan.lpc` `up`）；复测 `lpc_reach_census.py --dead` 531/531 房间、287/287 对象、0 死出口。
