@@ -271,7 +271,7 @@ RULES: list[RuleSpec] = [
     RuleSpec("zombie-do-drive-null-arg", "targeted", "KB 06 §7.440", "error", "`clone/npc/zombie.lpc` `do_drive(string str)` calling `find_player(str)` without guarding `!str`"),
     RuleSpec("xyj-baowu-do-ji-null-arg", "targeted", "KB 06 §7.441", "error", "XYJ `baowu*.lpc` `do_ji(string arg)` calling `sscanf(arg, ...)` without guarding `!arg`"),
     RuleSpec("quest-game-card-do-use-null-arg", "targeted", "KB 06 §7.442", "error", "`quest/game/obj/*_card.lpc` `do_use(string arg)` calling `sscanf(arg, ...)` without guarding `arg`"),
-    RuleSpec("sheshenya-ddddd-do-push-before-guard", "targeted", "KB 06 §7.443", "error", "`sheshenya.lpc`/`ddddd.lpc` `do_push(string who)` calling `present(who, environment(me))` before `if (!who)`"),
+    RuleSpec("sheshenya-ddddd-do-push-before-guard", "targeted", "KB 06 §7.443", "error", "`sheshenya.lpc`/`ddddd.lpc`/`duguang2.lpc` `do_push(string who)` calling `present(who, environment(me))` before `if (!who)`"),
     RuleSpec("xyj-txy-bare-verb-null-arg", "targeted", "KB 06 §7.444", "error", "XYJ `txy.lpc` `do_give()`/`rem()`/`steal()` calling `sscanf(str, ...)` without guarding `!str`"),
     RuleSpec("muren-tongren-do-kill-null-arg", "targeted", "KB 06 §7.445", "error", "`mu-ren.lpc`/`tong-ren.lpc` `do_kill()` calling `present(arg, environment(me)) != me` without guarding `!arg`"),
     RuleSpec("myst-steal-remove-wield-null-arg", "targeted", "KB 06 §7.446", "error", "`myst.lpc` `steal()`/`remove_wield()` calling `sscanf(str, ...)` without guarding `!str`"),
@@ -2235,7 +2235,7 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             targeted_bins["xyj_baowu"].append(item)
         if bn.endswith("_card.lpc"):
             targeted_bins["game_card"].append(item)
-        if bn in ("sheshenya.lpc", "ddddd.lpc"):
+        if bn in ("sheshenya.lpc", "ddddd.lpc", "duguang2.lpc"):
             targeted_bins["sheshenya_push"].append(item)
         if bn == "txy.lpc":
             targeted_bins["xyj_txy"].append(item)
