@@ -2932,3 +2932,9 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** Across `7` XKX-family mudlibs (`13` files: `d/xingxiu/obj/rousi-suo.lpc` and `d/xingxiu/rousi-suo.lpc`), `do_fang(string arg)` (`add_action("do_fang", "release")`) runs `target = find_player(arg);` without checking `arg`. Typing bare `release` (`arg == 0`) while holding a target throws `*Bad argument 1 to find_player() Expected: string Got: 0.` instead of returning `notify_fail("你想放谁？\n")`.
 **Fix:** Change `target = find_player(arg);` to `target = arg ? find_player(arg) : 0;`.
 **Detection:** `scripts/lint.py --rule rousi-suo-do-fang-null-arg`.
+
+### 7.448 `bow*.lpc` `do_she(string arg)` calling `sscanf(arg, ...)` without guarding `arg` (`63` files, `8` libs) {#7448-bow-do-she-null-arg}
+
+**Symptom:** Across `8` HY/YXCS/Chidi-family mudlibs (`63` files: `bow1.lpc`..`bow8.lpc`), `do_she(string arg)` (`add_action("do_she", "she")`) runs `if (sscanf(arg, "%s %d", what, n) == 2)` without checking `arg`. Typing bare `she` (`arg == 0`) while wielding a bow throws `*Bad argument 1 to sscanf Expected: string Got: 0.` instead of falling through to `notify_fail("不会射箭？找人家教教你吧！\n")`.
+**Fix:** Change `if (sscanf(arg, "%s %d", what, n) == 2)` to `if (arg && sscanf(arg, "%s %d", what, n) == 2)`.
+**Detection:** `scripts/lint.py --rule bow-do-she-null-arg`.
