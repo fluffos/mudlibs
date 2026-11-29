@@ -1326,3 +1326,6 @@ pristine + build-debug，port 40087。`scripts/play_login.py` 注册并执行 `l
 ## 2026-11-27 油葫芦 `do_drink()` 裸指令崩溃修复（KB 06 §7.418）
 
 - 修复 `d/obj/food/youhulu.lpc` 的 `do_drink()` 在未判断 `arg` 前直接调用 `present(arg, who)`，导致携油葫芦输入裸 `drink` 时抛出 `*Bad argument 1 to present()` 的问题：改为 `if (arg && me == present(arg, who) && ...)`，使无参调用安全回落至 `::do_drink(arg)`（`youhulu-do-drink-null-arg`）。
+## 跨库修复（2026-11-29 Readiness Pass Wave 4 联动）
+
+- `cmds/arch/callouts.lpc`（KB 06 §7.287）：与 `fys` 相同的 `sprintf("%-30O %-20s %5d %O\n", info[i][0], info[i][1], info[i][2])` 4 占位符 / 3 实参运行期崩溃，改为 3 列格式，`lpcc` 零警告且 `lpcc_bare.py` 验证通过。

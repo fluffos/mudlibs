@@ -643,3 +643,6 @@ pristine + build-debug，归档端口 40248。`scripts/play_login.py` 注册/连
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 3）
 - 注册/重登/漫游零报错，`cmds/` 61/61 全加载通过。
+## 跨库修复（2026-11-29 Readiness Pass Wave 4 联动）
+
+- `cmds/adm/_callouts.lpc`（KB 06 §7.287）：FluffOS `call_out_info()` 每项返回 3 元组，原代码 `if(sizeof(element) != 4)` 跳过所有 callout 并直接读 `element[3]`，改为 `sizeof(element) < 3` 及安全三目读取；`lpcc` 零警告通过。

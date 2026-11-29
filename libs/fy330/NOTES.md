@@ -304,3 +304,8 @@ pristine + build-debug，port 40199。`scripts/play_login.py` 注册。
 - `/d/fy/npc/gangster2.lpc` 第 48–55 行 `init()` 使用 `for (i = sizeof(ob) - 1; i >= 0; i--)` 却未声明 `int i;`，导致编译失败（`Undefined variable 'i'` / `Illegal lvalue`）；同时第 24 行 `chat_msg` 保留未实现的 `(: goaway :),`（同 §7.355，姊妹馆已注释）。
 - 在 `init()` 补全 `int i;` 并注释掉无效 `(: goaway :),` 指针（保留原 CRLF 行尾）。
 - 验证：`--head` `lpcc_eval.py` 编译失败，修复后载入通过（`name="山西劫匪" eq=3 chat=({ })`）；`lpc_format_changed.py --apply` 零重排；`scripts/lint.py` 新增 `undeclared-for-i-loop` 规则（共 `80` 条规则）通过全库与 `--fast` 零错误零告警；`play_boot.sh`+`play_stop.sh` 启停正常且无残留驱动。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 4）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游**：`play_walk_probe.py --moves 30` 从沉香镇中心遍历 9 间房、0 异常。
+- **可达地图与指令集**：`lpc_reach_census.py --load --dead` 458/458 房间、334/334 对象、0 死出口；`lpc_load_census.py --cmds` 78/78 全部通过（0 警告）。本轮未发现新增代码缺陷。

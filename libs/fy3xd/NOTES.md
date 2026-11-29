@@ -723,3 +723,8 @@ pristine + build-debug，port 40089。`scripts/play_login.py` 注册。
 
 - 扩展 `scripts/lpc_fix_perform_weapon.py` 扫描 `daemon/class/`（同步修补 `! (ob = me->query_temp("weapon"))` 已检判定以消除误报），为本馆 `18` 个未判空直接解引用 `me->query_temp("weapon")` 的绝招补全 `if (!objectp(...)) return notify_fail(...)` 保护。
 - 验证：全 `18` 文件 `HEAD` 与工作树差分 `lpcc` 载入零回归（全批 52 馆 1,368 文件 `PASS=1367 FAIL=1` 与 `HEAD` 一致，`regressions=0`），代表馆 `dtxywzxzb` `huohun` 与 `xbtxiii` `lastattack` 徒手实测由 `--head` `*Bad argument 1 to EFUN call_other()` 转为 `err=0`，`lpc_format_changed.py` 与 `scripts/lint.py --files` 均零错误零告警。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 4）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游**：`play_walk_probe.py --moves 30` 从沉香镇中心遍历 9 间房、0 异常。
+- **可达地图与指令集**：`lpc_reach_census.py --load --dead` 308/308 房间、234/234 对象、0 死出口；`lpc_load_census.py --cmds` 82/82 全部通过（0 警告）。本轮未发现新增代码缺陷。

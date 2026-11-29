@@ -790,3 +790,8 @@ pristine + build-debug，port 40091。`scripts/play_login.py` 注册。
 
 ### 2026-11-29 `daemon.lpc` 加载期 `geteuid(0)` 修复
 - 修复 `/cmds/wiz/daemon.lpc` `create()` 中 `seteuid(geteuid(this_player(1)))` 在无玩家上下文加载时触发 `*Bad argument 1 to geteuid()` 的错误，改为 `seteuid(getuid())`。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 4）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游**：`play_walk_probe.py --moves 30` 从沉香镇中心遍历 8 间房、0 异常。
+- **可达地图与指令集**：`lpc_reach_census.py --load --dead` 199/199 房间、129/129 对象、0 死出口；`lpc_load_census.py --cmds` 82/82 全部通过（0 警告）。本轮未发现新增代码缺陷。
