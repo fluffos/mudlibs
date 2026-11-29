@@ -673,3 +673,10 @@ pristine + build-debug，port 40164。`scripts/play_login.py` 注册并执行 `l
 ## 2026-11-27 油葫芦 `do_drink()` 裸指令崩溃修复（KB 06 §7.418）
 
 - 修复 `d/obj/food/youhulu.lpc` 的 `do_drink()` 在未判断 `arg` 前直接调用 `present(arg, who)`，导致携油葫芦输入裸 `drink` 时抛出 `*Bad argument 1 to present()` 的问题：改为 `if (arg && me == present(arg, who) && ...)`，使无参调用安全回落至 `::do_drink(arg)`（`youhulu-do-drink-null-arg`）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 4）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游**：`play_walk_probe.py --moves 30` 从中州英豪酒楼遍历 9 间房、0 异常；`lpc_load_census.py --cmds` 102/102 全部通过。
+- **修复**：
+  - `u/lxh/dufang.lpc`：清理指向不存在文件 `__DIR__ "chunxilu3"` 的死出口 `east`（复测 `lpc_reach_census.py --load --dead` 0 死出口、100% 加载通过）。
+  - `cmds/arch/callouts.lpc`（KB 06 §7.287）：`sprintf("%-30O %-20s %5d %O\n", info[i][0], info[i][1], info[i][2])` 少传第 4 参数导致运行期报 `More arguments specified than passed`，改为 3 列格式并复测 `lpcc_bare.py` 通过；`play_boot.sh`/`play_stop.sh` 洁净启停。
