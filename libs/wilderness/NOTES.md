@@ -1141,3 +1141,6 @@ pristine + build-debug（`fluffos-wilderness` 驱动，归档端口 `40251`，�
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/wiz/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 14）
+
+- **驱动配置核对**：本库使用专用 Lima 驱动配置（`~/src/fluffos-lima/build-debug/src/driver`），标准驱动跳过属预期；本轮未发现新增代码缺陷。

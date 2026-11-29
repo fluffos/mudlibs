@@ -48,3 +48,6 @@ pristine + build-debug，归档端口 40392。`scripts/play_login.py` 注册/连
 
 - 扫描 `tmi3`（`40` 份可编译文件），移除 `/cmds/file/more.lpc:64` `next_line()` 中未用局部变量 `k`（保留原 LF 行尾与 `KEEP`），本馆除临时求值文件 `/tmp/tmp_eval_file.lpc` 外活跃编译告警清零。
 - 验证：`lpc_audit_removed_locals.py HEAD` `0 to look at`；`lpc_format_changed.py --apply` `0` 重排；`scripts/lpc_warnings.py tmi3` 确认仅余 `/tmp/tmp_eval_file.lpc`；`lpcc_eval.py` `--head` 对照工作树正常加载 `PASS`；`scripts/lint.py` `--changed HEAD` 与 `--fast`（`197` 条规则）均零错误零告警；`play_boot.sh`+`play_stop.sh` 启动正常且 `ZERO_DRIVERS`。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 14）
+
+- **全链路注册/登录/存档/重登与漫游**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=1`、`relogin=in:0`）；`play_walk_probe.py --moves 30` 0 异常。本轮未发现新增代码缺陷。
