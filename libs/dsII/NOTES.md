@@ -946,3 +946,6 @@ pristine + build-debug，归档端口 40228。`scripts/play_login.py`（port 492
 
 - 为 `daemon/verbs.lpc`（含缺失/无权 `DIR_SECURE_VERBS` 及 `*.lpc`）、`secure/sefun/get_cmds.lpc` 与 `secure/sefun/get_verbs.lpc` 补全 `|| ({})` 兜底并初始化空返回数组 `cmds`/`verbs = ({})`。
 - 验证：`lpcc_eval.py --at /open/zzeval.lpc` `v=1 c=1 vb=0` `PASS`，`play_boot.sh` + `play_stop.sh`（port 47340）零错误，`scripts/lint.py` 零告警。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
+- 注册/重登/漫游零报错，`cmds/` 46/46 全加载通过。

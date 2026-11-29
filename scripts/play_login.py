@@ -55,7 +55,7 @@ RULES = [
     (r"(?i)(terminal|term type|screen|colou?r|ansi|vt100|client)\b.{0,50}[:?]\s*$", "{term}"),
     (r"例如(?:输入|輸入)?[:：]\s*\d+(?:\s+\d+){2,}[\s\S]*[:：]\s*$", "{example_nums}"),                 # dtsl / dtsl2 / dtslmud: "请输入您想要的属性，四项之和必须等于八十点 ... 例如：20 20 20 20"; shzs: "例如输入: 15 10 10 6 17 2"
     (r"(?:属性|屬性|attributes?)\s*\[[^\]\n]*(?:显示说明|顯示說明|help)[^\]\n]*\]\s*[:：]\s*$", "h"),                   # shzs: "请决定您的人物属性 [输入 ?或 h 显示说明]:" -- the help text holds the example the rule above uses
-    (r"(用英文|in english)[^\n]{0,20}[\)）:：]\s*[:：]?\s*$|请选择您的种族|请(?:您)?选择[你您]的职业", "{human_or_first}"),            # es1 / es1_win: "请选择您的种族(用英文):" over `人类(human)  精灵(elf) ...`
+    (r"(用英文|in english)[^\n]{0,20}[\)）:：]\s*[:：]?\s*$|请选择您的种族|请(?:您)?选择[你您]的职业|您的选择\(用 '\? <种族名>'|没有这种种族", "{human_or_first}"),            # es1 / es1_win / dfgsiiv13b: race/class list over `人类(human) ...`
     (r"你的选择[:：]\s*$|选择.{0,10}(种族|职业|门派)[^\n]{0,20}[:：]\s*$", "{first_of_list}"),            # a list of `name(name)  5 点业力` lines
     (r"(?i)(race|species)\b.{0,60}[:?]\s*$", "{first_of_race}"),
     (r"(?i)(class|profession|guild|vocation)\b.{0,60}[:?]\s*$", "{first_of_class}"),

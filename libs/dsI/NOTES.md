@@ -992,3 +992,6 @@ pristine + build-debug（归档端口 `40225`，测试端口 `49225`）。`scrip
 
 - 为 `daemon/verbs.lpc` 中 `DIR_VERBS` 及子目录 `*.lpc` 的 `get_dir()` 补全 `|| ({})` 空数组兜底。
 - 验证：`lpcc_eval.py --at /open/zzeval.lpc` 加载 `/daemon/verbs` `PASS`（`v=1`），`play_boot.sh` + `play_stop.sh`（port 47339）零错误，`scripts/lint.py` 零告警。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
+- 注册/重登/漫游零报错；修复 `/cmds/creators/mraces.lpc` 缺失 `<preset_npc_races.h>`（改用 `load_object(RACES_D)->GetRaces()`），`cmds/` 达到 36/36 全加载。
