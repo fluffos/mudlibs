@@ -619,3 +619,9 @@ pristine + build-debug，port 40176。`scripts/play_login.py` 注册并执行 `l
 ## 跨库修复（2026-11-29 Readiness Pass Wave 7 联动）
 
 - `d/mingjiao/npc/mingjiao.h`：`greeting()` 在无帮派玩家经过时直接索引 `ob->query("party")["party_name"]` 触发 `*Value being indexed is zero.`，改为 `ob->query("party/party_name")` 并补齐 `!ob || !me` 判空保护。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 8）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）；`lpc_load_census.py --cmds` 80/80 全部通过（0 警告）。
+- **修复**：
+  - `d/city/chatroom.lpc`（鹿鼎大侃台）：移除两处导致实机漫游崩溃的缺失巫师房间出口 `west -> /u/mouse/shaizi-room` 与 `northeast -> /u/mouse/qi/qiyuan1`；复测 `play_walk_probe.py --moves 30` 0 异常。
+  - `d/tls/damen.lpc` 与 `d/xuedao/nroad5.lpc`：清理两处死出口；复测 `lpc_reach_census.py --dead` 0 死出口（687/687 房间、325/325 对象全部加载通过）。

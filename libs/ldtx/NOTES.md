@@ -837,3 +837,9 @@ pristine + build-debug，port 40105。`scripts/play_login.py` 注册并执行 `l
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/arch/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 8）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）；`lpc_load_census.py --cmds` 80/80 全部通过（0 警告）。
+- **修复**：
+  - `d/city/chatroom.lpc`（鹿鼎大侃台）：实机漫游向 `west` / `northeast` 移动时触发 `*call_other() couldn't find object '/u/mouse/shaizi-room'` 与 `'/u/mouse/qi/qiyuan1'` 运行期崩溃，移除两处缺失巫师房间出口；复测 `play_walk_probe.py --moves 30` 0 异常。
+  - `d/tls/damen.lpc`（`north -> /d/dali/hongsheng`）与 `d/xuedao/nroad5.lpc`（`westup -> /d/npc/m_weapon/lianchuishi`）：清理两处死出口；复测 `lpc_reach_census.py --dead` 0 死出口（621/621 房间、312/312 对象全部加载通过）。

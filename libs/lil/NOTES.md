@@ -341,3 +341,6 @@ pristine + build-debug，归档端口 40226。`scripts/play_login.py` 连线进�
 
 - `recurse()` 第 8/10/15 行对 `get_dir(dir + "*.lpc")`、`get_dir(dir + "*", -1)` 与 `get_dir(dir + "fail/*.lpc")` 直接迭代或传入 `filter()`，若目录不存在或无权读取将抛出类型错误；已全部补全 `|| ({})` 兜底。
 - 验证：`lpcc_eval.py` 调用 `recurse("/nosuch/")` `ZZT lil t=1 err=0` `PASS`，`play_boot.sh` + `play_stop.sh`（port 47346）零错误，`scripts/lint.py` 零告警。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 8）
+
+- **启动与基础交互**：`play_survey.py --relogin` 洁净启动、0 启动错、0 游玩错（`lil` 为极简示范库，无内建 `look` 指令，输入后返回标准 `What?\n> ` 提示符）。本轮未发现新增代码缺陷。
