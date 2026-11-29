@@ -506,3 +506,6 @@ pristine + build-debug，归档端口 40192。`scripts/play_login.py` 注册进�
 
 ### 2026-11-29 取经饮食道具 `mianjin.lpc` 空参修复（§7.424）
 - 修复 `/d/qujing/pansi/obj/mianjin.lpc` 中未判空直接调用 `object ob = present(arg, who);` 导致裸输饮食指令触发 `*Bad argument 1 to present()` 的运行期报错；改为 `object ob = arg ? present(arg, who) : 0;`。
+
+### 2026-11-29 指令运行期崩溃批量修复（§7.452）
+- 修复 `/cmds/wiz/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。

@@ -395,7 +395,7 @@ def run(args):
                 probe += m.read(2.5, 25)
             out(">>> look\n<<< " + probe.strip().replace("\n", "\n<<< ")[-300:])
             same = probe.strip()[-160:] == buf.strip()[-160:]          # a menu or a question redisplays itself when `look` is typed at it
-            if re.search(r"(?i)there (is|are) \w+ obvious exits?|^obvious exits:", probe, re.M) and not same:        # an LPC room description: the character is in the world (Discworld queues the next commands behind its intro)
+            if re.search(r"(?i)there (is|are) \w+ obvious exits?|^obvious exits:|there are paths leading in the following directions:", probe, re.M) and not same:        # an LPC room description: the character is in the world (Discworld queues the next commands behind its intro)
                 buf = probe
                 break
             if len(probe.strip()) > 20 and (GAME.search(probe) or probe.count("\n") >= 3) and not NOT_GAME.search(tail(probe, 200)):

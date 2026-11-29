@@ -73,3 +73,6 @@ pristine + build-debug，归档端口 40394。`scripts/play_login.py` 建角进�
 
 - 修复 `/command/iwin.lpc:8` 缺失 `#` 且写错头文件名的 `include <globals.h>` 为 `#include <global.h>`（保留原 LF 行尾与 `KEEP`）。
 - 验证：`lpc_format_changed.py --apply` `0` 重排；`lpcc_eval.py` `--head` 对照工作树确认 `/command/iwin` 由 `FAIL` 解锁为 `PASS`；`scripts/lint.py`（新增规则 #198 `zzhj-return-types-cistoms-iwin`）`--changed HEAD` 与 `--fast` 均零错误零告警；`play_boot.sh`+`play_stop.sh` 启动正常且 `ZERO_DRIVERS`。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
+- 实时登录进入 The Void、`look`/`zzqxk` 零报错；补充 `scripts/play_login.py` 房间出口识别以通过自动化登录与漫游巡检。

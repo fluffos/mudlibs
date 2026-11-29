@@ -1138,3 +1138,6 @@ pristine + build-debug（`fluffos-wilderness` 驱动，归档端口 `40251`，�
 
 - **修复（KB 06 §7.383）**：同步巡检同系 `std/menu.lpc:63`，发现与 `sanguozhi` 相同的 `protected void remove()` 问题，已改为 `void remove()`，避免 `destruct()`/`overrides` 跨对象 `remove()` 权限报错。
 - **验证**：`lpc_format_changed.py` KEEP、`lpcc --batch libs/wilderness/config.fluffos std/menu.lpc`（PASS，0 警告）、`check_ntfs_paths.py` clean；`play_boot.sh` + `play_login.py` 完成注册与 `look`/`quit`（`rc=0`、`steps=26`、`errs=[]`）。
+
+### 2026-11-29 指令运行期崩溃批量修复（§7.452）
+- 修复 `/cmds/wiz/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。

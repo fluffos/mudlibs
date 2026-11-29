@@ -1217,3 +1217,6 @@ pristine + build-debug，port 40004。`scripts/play_login.py` 注册并执行 `l
 
 ### 2026-11-29 神龙岛丹药 `yaowan.lpc` `do_rong()` 裸指令空参修复（§7.449）
 - 修复 `/d/sld/npc/obj/yaowan.lpc` 中 `do_rong(string arg)` 未判空直接调用 `present(arg, me)` 导致裸输 `rong` 触发 `*Bad argument 1 to present()` 的运行期报错；改为 `if (!arg || (...))` 使其安全返回提示。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
+- 注册/重登/漫游零报错，可达性 915 房间 + 436 物件 + 202 指令全通过；修复 `/cmds/app/update.lpc` 裸输 `update` 且无 `cwf` 时 `sscanf(0, ...)` 崩溃与 `cpu.lpc` 除零（§7.452）。

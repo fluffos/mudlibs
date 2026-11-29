@@ -644,3 +644,6 @@ pristine + build-debug，port 40261。
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40261。`scripts/play_login.py` 注册/连线并验证入世界与 `look`/`score`/`i`/`quit`，驱动 stdout 与 `log/` 均 0 错误/警告。本轮无新编程缺陷。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
+- 注册、存档、重登与漫游探针零报错，核心编译零警告。

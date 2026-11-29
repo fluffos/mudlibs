@@ -1322,3 +1322,6 @@ pristine + build-debug，port 40065。`scripts/play_login.py` 注册并执行 `l
 - 修复 `d/player/xth/obj/xiangl.lpc`、`d/player/xth/obj/xianglu.lpc` 的 `do_name()` 在 `if (!target || target == " ")` 之前先执行 `ob = find_player(target);`，导致输入裸 `kaichu` 时抛出 `*Bad argument 1 to find_player()` 的问题：将 `if (!target ...)` 判空提前至 `find_player(target)` 之前（`xianglu-do-name-find-player-before-guard`）。
 
 - **2026-11-28（KB 06 §7.440）**：修复 `/clone/npc/zombie.lpc` 僵尸 `do_drive(string str)` 未判空 `str` 即调用 `find_player(str)` 的裸 `drive` 崩溃，补齐 `if (!str) return notify_fail(...);`。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
+- 可达性 912 房间 + 413 物件 + 185 指令全通过，注册/重登/11 房间漫游零报错；修复 `cpu.lpc` `uptime()==0` 除零（§7.452）。
