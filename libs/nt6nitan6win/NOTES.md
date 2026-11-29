@@ -944,3 +944,6 @@ pristine + build-debug，port 40187。`scripts/play_login.py` 注册并执行 `l
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/imm/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 跨库修复（2026-11-29 Readiness Pass Wave 9 联动）
+
+- `cmds/arch/mudstatus.lpc` 与 `cmds/imm/edemote.lpc`：将本库未定义的 `ansi(...)` 替换为 `trans_color(..., 3)` 并移除 `edemote.lpc` 中未定义的 `kill_repeat_ansi()` 包装，`lpcc` 零警告通过。

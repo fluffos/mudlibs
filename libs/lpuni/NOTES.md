@@ -467,3 +467,7 @@ The timer or prompt named a function one letter off the one the file defines (`i
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40224。`scripts/play_login.py` 注册/连线并验证入世界，驱动 stdout 与新增 `debug.log` 均 0 错误/警告。本轮无新编程缺陷。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 9）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=7`、`relogin=in:0`）。
+- **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历 6 间房、0 异常；`lpc_load_census.py --cmds` 33/33 全部通过（0 警告）。本轮未发现新增代码缺陷。

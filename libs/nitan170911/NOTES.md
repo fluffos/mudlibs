@@ -1518,3 +1518,7 @@ pristine + build-debug，port 40018。注册 + `reg` + `look`/`score`/`i`/`quit`
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/imm/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 9）
+
+- **启动与可达地图**：0 启动错、0 游玩错、`saved=3`；`lpc_reach_census.py --load --dead` 2198/2198 房间、895/895 对象、0 死出口。
+- **修复**：`cmds/arch/mudstatus.lpc` 与 `cmds/imm/edemote.lpc` 将未定义的 `ansi(...)` 替换为本库 `trans_color(..., 3)` 并移除未定义的 `kill_repeat_ansi()` 包装（同步跨库清扫 `nitan6`/`nt6`/`nt6nitan6win`/`xfbhh` 共 5 馆 10 文件）；复测 `lpc_load_census.py --cmds` 191/191 全部通过（0 警告）。
