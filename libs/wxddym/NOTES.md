@@ -1150,3 +1150,8 @@ pristine + build-debug（归档端口 40189，临时测试端口 49519）。`scr
 
 ### 2026-11-29 弓箭 `bow*.lpc` `do_she()` 裸指令空参修复（§7.448）
 - 修复 `/quest/zhuzao/weapon/bow/bow1.lpc`、`/quest/zhuzao/weapon/bow/bow2.lpc`、`/quest/zhuzao/weapon/bow/bow3.lpc` 等 7 个文件 中 `do_she(string arg)` 未判空直接调用 `sscanf(arg, "%s %d", what, n)` 导致装备长弓后裸输 `she` 触发 `*Bad argument 1 to sscanf` 的运行期报错；改为 `if (arg && sscanf(arg, "%s %d", what, n) == 2)` 使其安全返回提示。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 15）
+
+- 修复死出口：`d/reborn/jitan5.lpc`（嵩山祭坛）将指向不存在 `/d/kunlun/kunlun3` 的 `north` 出口还原为 Nitan 同系标准出口 `down -> /d/songshan/fengchantai`（与 `fengchantai.lpc` 上行入口配对），解锁连通区域使可达房间由 `1019` 升至 `1872`，`lpcc` 零告警。
+- 复验通过：本馆使用 `ZJKEY` 协议（由网页 ZJ 适配器对接，KB 01 §1.7）；可达房间加载 `1872/1872`、对象 `779/779`、`0` 死出口，全指令加载 `95/95`，裸指令 `0` 报错。

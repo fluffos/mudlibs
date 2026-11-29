@@ -108,3 +108,8 @@
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/adm/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 15）
+
+- 修复死出口：`d/shaolin/yidao2.lpc` 移除指向未随库打包路径 `/data/hell/shui` 的 `west` 出口，`lpcc` 零告警。
+- 复验通过：本馆使用 ZJ/JSON 协议（实机漫游 `2` 室 `12` 步 `0` 报错）；可达房间加载 `1261/1261`、对象 `459/459`、`0` 死出口，全指令加载 `139/139`，裸指令 `0` 报错。

@@ -715,3 +715,8 @@ pristine + build-debug（归档端口 40124，临时测试端口 49518）。`scr
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/std/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 15）
+
+- 修复死出口：`d/miti/hole3.lpc` 移除指向不存在房间 `/d/miti/jianlu` 的 `northwest` 出口，`lpcc` 零告警。
+- 复验通过：`play_survey` 登录 `in/0err`（重登因需大小写混合密码规则未自动匹配），实机漫游 `10` 室 `30` 步 `0` 报错，可达房间加载 `396/396`、对象 `316/316`、`0` 死出口，全指令加载 `166/166`，裸指令 `0` 报错。

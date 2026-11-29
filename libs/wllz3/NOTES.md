@@ -219,3 +219,7 @@ pristine + build-debug，归档端口 40322。`scripts/play_login.py` 注册并�
 
 - 将 `/d/baituo/npc/obj/bowl.lpc:8` 的 `set_name("海口大碗", "bowl");` 改为 `set_name("海口大碗", ({ "bowl" }));`（保留原 LF 行尾），消除 `Bad type for argument 2 of set_name ( string * vs string )` 编译阻断。
 - 验证：`lpc_format_changed.py` `0` 重排；`lpcc --batch` 与 `lpcc_eval.py` 由 `--head` `FAIL` 转为零错零告警 `PASS`；`scripts/lint.py`（新增规则 #165 `hell-zero-diag-blockers`，共 `165` 条）`--changed HEAD` 与 `--fast` 零错零告警；`play_boot.sh`+`play_stop.sh wllz3`（端口 `48072`）通过且 `ZERO_DRIVERS`。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 15）
+
+- 全套四项巡检全部通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `18` 室 `30` 步 `0` 报错，可达房间加载 `1436/1436`、对象 `713/713`（`shulin`/`xshulin`/`songlin` 为有效 `vrm_server` 虚拟迷宫），全指令加载 `88/88`，裸指令 `0` 报错。
