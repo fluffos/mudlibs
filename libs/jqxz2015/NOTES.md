@@ -1027,3 +1027,7 @@ pristine + build-debug，port 40086。`scripts/play_login.py` 注册。
 ## 2026-11-27 物件编辑器 `do_mkobj()` 裸 `mkobj` 崩溃修复（KB 06 §7.422）
 
 - 修复 `clone/misc/objmaker.lpc` 的 `do_mkobj()` 在未判空 `arg` 前直接执行 `sscanf(arg, "%s", file)`，导致巫师输入裸 `mkobj` 时抛出 `*Bad argument 1 to sscanf` 的问题：改为 `if (!arg || sscanf(arg, "%s", file) != 1)`（与同文件 `do_rset`/`do_rrset` 一致，`objmaker-do-mkobj-null-arg`）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 7）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）；`lpc_reach_census.py --load --dead` 373/373 房间、182/182 对象、0 死出口；`lpc_load_census.py --cmds` 78/78 全部通过。
+- **修复**：实机漫游经过扬州中央广场（`d/mingjiao/npc/changyuchun.lpc`）时，其 `#include "mingjiao.h"` 中 `greeting()` 在玩家无 `party` 映射时直接执行 `ob->query("party")["party_name"]` 触发 `*Value being indexed is zero.` 运行期崩溃；改为 `ob->query("party/party_name")` 并补齐 `!ob || !me` 判空保护（同步跨库清扫全库 15 馆同源 `mingjiao.h`），复测 `play_walk_probe.py --moves 30` 0 异常。

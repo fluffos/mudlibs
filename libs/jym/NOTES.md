@@ -833,3 +833,9 @@ pristine + build-debug，归档端口 40184。`scripts/play_login.py` 注册并�
 
 ### 2026-11-29 单正 `clone/npc/shan.lpc` `do_sue()` 裸指令空参修复（§7.450）
 - 修复 `/clone/npc/shan.lpc` 中 `do_sue(string arg)` 未判空直接调用 `find_player(arg)` 导致裸输 `sue` 触发 `*Bad argument 1 to find_player()` 的运行期报错；前置 `if (!arg) return notify_fail("你要告谁？\n");` 使其安全返回提示。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 7）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=1`、`relogin=in:0`）。
+- **修复**：
+  - `cmds/adm/restored.lpc`：补齐缺失宏 `#define DUMP_DIR "/dump/"` 与 `#define TEMP_DIR "/temp/"`，复测 `lpc_load_census.py --cmds` 137/137 全部通过（0 警告）。
+  - `d/beijing/tianqiao.lpc`：清理指向不存在房间 `__DIR__ "zhubaodian"` 的死出口 `northeast`，复测 `lpc_reach_census.py --dead` 56/56 房间、25/25 对象、0 死出口。

@@ -1329,3 +1329,6 @@ pristine + build-debug，port 40087。`scripts/play_login.py` 注册并执行 `l
 ## 跨库修复（2026-11-29 Readiness Pass Wave 4 联动）
 
 - `cmds/arch/callouts.lpc`（KB 06 §7.287）：与 `fys` 相同的 `sprintf("%-30O %-20s %5d %O\n", info[i][0], info[i][1], info[i][2])` 4 占位符 / 3 实参运行期崩溃，改为 3 列格式，`lpcc` 零警告且 `lpcc_bare.py` 验证通过。
+## 跨库修复（2026-11-29 Readiness Pass Wave 7 联动）
+
+- `d/mingjiao/npc/mingjiao.h`：`greeting()` 在无帮派玩家经过时直接索引 `ob->query("party")["party_name"]` 触发 `*Value being indexed is zero.`，改为 `ob->query("party/party_name")` 并补齐 `!ob || !me` 判空保护。

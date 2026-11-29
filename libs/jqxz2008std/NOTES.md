@@ -1218,3 +1218,8 @@ pristine + build-debug，port 40084。`scripts/play_login.py` 注册。
 ## 2026-11-27 物件编辑器 `do_mkobj()` 裸 `mkobj` 崩溃修复（KB 06 §7.422）
 
 - 修复 `clone/misc/objmaker.lpc` 的 `do_mkobj()` 在未判空 `arg` 前直接执行 `sscanf(arg, "%s", file)`，导致巫师输入裸 `mkobj` 时抛出 `*Bad argument 1 to sscanf` 的问题：改为 `if (!arg || sscanf(arg, "%s", file) != 1)`（与同文件 `do_rset`/`do_rrset` 一致，`objmaker-do-mkobj-null-arg`）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 7）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游、可达地图与指令集**：`play_walk_probe.py --moves 30` 遍历 13 间房、0 异常；`lpc_reach_census.py --load --dead` 337/337 房间、169/169 对象、0 死出口；`lpc_load_census.py --cmds` 78/78 全部通过（0 警告）。
+- **联动修复**：`d/mingjiao/npc/mingjiao.h` `greeting()` 将未判空的 `ob->query("party")["party_name"]` 改为 `ob->query("party/party_name")` 并补齐 `!ob || !me` 保护。
