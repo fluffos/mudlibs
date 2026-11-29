@@ -45,3 +45,6 @@
 
 - 修复 `/std/rfc/monster_setup.h:13` 中 `ADD_LOCAL_CALL(fun,arg)` 误写 `file_name(this_object()+"\b"+fun",arg)` 导致缺少 `)` 与引号不闭合的问题，并同步将同文件 `12`/`13`/`14`/`27` 行的 K&R `"fun"` 宏参数字符串化改写为 FluffOS `#fun`（KB 06 §7.352），保留原 LF 行尾。
 - 验证：`lpc_format_changed.py --apply` 13/13 头文件（含再次复验 `monster_setup.h`）零重排；`lpcc_eval.py` 验证通过（`wxddym` `/adm/daemons/skillsd1` 加载正常、`xkxc98sj`/`xkxz2` `F_ITEMMAKE` 由 `--head` 语法错误转为 `"/feature/itemmake.lpc"`、`kxkj`/`kxkj1`/`kxkjii2` `PANTS`、`fengyun434`/`fysjmb`/`xsfyssjb` `ansi4.h`、`wuhanzhan` `ansi1.h`、`silberland` `PMMASTER` 及 `nanny` `monster_setup.h` 宏加载均通过）；`scripts/lint.py`（新增规则 #86 `unclosed-define-string`）`13/13` `HEAD` 正例与工作树/`silberland/work/sys/terminal.h` 反例单测通过，全库 `--all`、`13` 头文件 `--files` 与 `--fast` 均 `0` 错误 `0` 告警；`13/13` 馆 `play_boot.sh`+`play_stop.sh`（端口 `47531..47543`）全部正常且 `ZERO_DRIVERS`。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 9）
+
+- **全链路登录与实机漫游**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错）；`play_walk_probe.py --moves 30` 遍历村庄与荒野 11 间房、0 异常。本轮未发现新增代码缺陷。

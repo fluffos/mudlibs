@@ -504,3 +504,7 @@ pristine + build-debug，归档端口 40223。`scripts/play_login.py` 注册/连
 
 - `sefun/sefun.lpc` 中的 `cat()` 在缺失文件、目录或无权读取时 `read_file()` 返回 `0`，直接传入 `write()` / `message()` 后在 `receive_message()` 触发 `*Bad argument 1 to receive()`（`--head` 探针已复现确认）；已通过 `scripts/lpc_fix_cat_unchecked.py --apply` 补全 `|| ""` 保护。
 - 验证：`lpcc_eval.py` 缺失文件/目录 `cat()` 探针加载通过（`ZZT e1=0 e2=0`，无非字符串送入 `receive_message()`），`scripts/lpc_fix_cat_unchecked.py` 幂等复扫剩余 0。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 9）
+
+- **全链路登录与实机漫游**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错）；`play_walk_probe.py --moves 30` 遍历 Cabeiri 9 间房、0 异常。
+- **可达地图与指令集**：`lpc_reach_census.py --load --dead` 9/9 房间、0 死出口；`lpc_load_census.py --cmds` 38/38 全部通过（0 警告）。本轮未发现新增代码缺陷。

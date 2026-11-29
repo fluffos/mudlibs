@@ -944,3 +944,7 @@ pristine + build-debug，port 40100。`scripts/play_login.py` 注册并执行 `l
 - **2026-11-28（KB 06 §7.434）**：修复 `/d/city4/piggy.lpc` 中 `do_get(string arg)` 未判空 `arg` 即调用 `sscanf(arg, ...)` 的裸 `get` 崩溃，在 `sscanf()` 前补齐 `if (!arg) return 0;`。
 
 - **2026-11-28（KB 06 §7.436）**：修复 `/d/hangzhou/npc/hongniang.lpc` 红娘 `do_unmarry(string arg)` 未判空 `arg` 即调用 `present(arg, environment(me))` 的裸 `unmarry` 崩溃，补齐 `!arg ||` 判空保护。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 9）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历 14 间房、0 异常；`lpc_load_census.py --cmds` 89/90 通过（余下 `cmds/arch/finger2.lpc` 引用档案缺失的 `/u/sunpoet/include/fingerd.h`）。本轮未发现新增代码缺陷。

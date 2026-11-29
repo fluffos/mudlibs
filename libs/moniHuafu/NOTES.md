@@ -723,3 +723,8 @@ chatroom：`tell_object("ob", …)`→`tell_object(ob, …)`。
 ## toptend 缺目录：enter_world 写排行榜抛错（2026-11-10，KB 05 §7.11）
 
 `adm/daemons/toptend.lpc` 的 `topten_save` 对 `/data/topten` 或 `/topten` 做 overwrite `write_file`，目录 gitignore 未入档；新人 `enter_world` 触发时抛 *Wrong permissions … No such file or directory*，master 刷「臭虫」WARNING。`scripts/lpc_fix_topten_dir.py`：补 `create()`（`seteuid(ROOT_UID); mkdir(...)`）+ `assure_file(f_name)`，并写入 `wasm_keep_dirs`。xfbhh 抽检：无 keep 目录冷启动后登录写出 rich/exp/…，无 debug.log。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 9）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游与指令集**：`play_walk_probe.py --moves 30` 0 异常；`lpc_load_census.py --cmds` 97/97 全部通过（0 警告）；89/89 房间、82/82 对象全部加载通过。
+- **修复**：`d/huafu/hgate.lpc` 清理指向不存在房间 `__DIR__ "xxiang"` 的死出口 `south`（`hgardenm/entry` 为有效 `vrm_server` 虚拟迷宫入口，予以保留）。
