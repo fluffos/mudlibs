@@ -44,3 +44,6 @@
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug（归档端口 40395，临时测试端口 49731）。`scripts/mudclient.py` 走 Passkey 注册流程进入 `The Void` 并执行 `look`/`quit`（`Goodbye.`），驱动 stdout 与 `debug.log` 均 0 错误/警告。本轮无新编程缺陷。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 3）
+- 在 `scripts/play_login.py` 补充 `passkey` 密码提示识别，完成自动注册与登录验证。

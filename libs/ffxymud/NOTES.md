@@ -591,3 +591,6 @@ pristine + build-debug，port 40142。客户端版本握手（`shikongyouxia3.0`
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/wiz/cpu.lpc`、`/cmds/wiz/cpu2.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 3）
+- 修复重大登录阻断：`/adm/daemons/logind.lpc` `get_id()` 原先强制要求客户端先发送已失效站点 `sbso.cn` 的魔术串 `"shikongyouxia3.0"` 否则直接断线，改为兼容旧魔术串并直接放行标准英文名登录；修复 `/inherit/room/room.lpc` `reset()` 多物件循环缺少 `reset_eval_cost()` 导致 `/d/liangong/liangong` 与 `liangong2`（各 100 个木人）超限失败，可达性恢复 986/986 房间 + 347 物件；修复 `/cmds/adm/expellup.lpc` `userp(ob)` 未先赋值 `ob` 的空对象崩溃。

@@ -951,3 +951,6 @@ pristine + build-debug，归档端口 40009。`scripts/play_login.py`（port 490
 
 - 修复 `/d/eastland/liang_shan/monster/temp2.lpc`（`@DIET1` 错写闭合 `DIET` 及 `void ask_{skill,diet,trouble}()` 返回 `1` 改为 `int`）、`/d/erosmia/ekravia/object/chain_fw.lpc`（`@CLONG` 错写闭合 `LONG` 及第 `65` 行 `nnotify_fail` -> `notify_fail`）与 `/d/island/samurai/obj/armor.lpc`（`@AAA` 缺失行首 `AAA` 结束标记），保留原 CRLF 行尾。
 - 验证：`lpc_format_changed.py --apply` 确认全批 `34` 份文件零重排且保留原行尾；`lpcc_eval.py` 实测 `34/34` 目标（`es1_win` 3、`esI` 2、`njhhdxdes2hx`、`yhyxcs`、`yxxcii` 及 `23` 馆 `26` 份 `outlet.lpc`）全部由 `--head` `End of file in text block`/`*No program` 转为干净加载 `PASS`（`ok=1`）；`scripts/lint.py`（新增规则 #101 `unclosed-heredoc`，`KB 04 §6.44`）通过 `8/8` `HEAD` 正例、`3/3` 反例、`--all --jobs 8` 与 `--fast` 均 `0` 错误 `0` 告警；`check_ntfs_paths.py` 零问题；`10` 馆代表（`es1_win`/`esI`/`hhsj`/`nitan6`/`njhhdxdes2hx`/`nt1`/`shenmo`/`wxddym`/`yhyxcs`/`yxxcii`，端口 `47521..47530`）通过 `play_boot.sh`+`play_stop.sh` 且 `ZERO_DRIVERS`。
+
+### 深度功能测试（2026-11-29 Readiness Pass Wave 3）
+- 注册/重登/漫游零报错；修复 `/cmds/adm/_opcprof.lpc` 未启用 `opcprof()` 时的编译错误（补 `#ifdef __OPCPROF__`），`cmds/` 达到 77/77 全加载。
