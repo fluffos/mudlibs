@@ -2950,3 +2950,9 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** Across `7` XKX-family mudlibs (`clone/npc/shan.lpc`), `do_sue(string arg)` (`add_action("do_sue", "sue")`) runs `if (!(ob = find_player(arg)))` without checking `!arg`. Typing bare `sue` (`arg == 0`) throws `*Bad argument 1 to find_player() Expected: string Got: 0.`.
 **Fix:** Insert `if (!arg) return notify_fail("你要告谁？\n");` before `if (!(ob = find_player(arg)))`.
 **Detection:** `scripts/lint.py --rule shan-do-sue-null-arg`.
+
+### 7.451 `std/bbsboard.lpc` `do_makegroup()` / `do_cpbboard()` calling `sscanf(arg, ...)` without guarding `!arg` (`7` files / `14` sites, `7` libs) {#7451-bbsboard-mkgroup-cpbboard-null-arg}
+
+**Symptom:** Across `7` XYJ/DTSL-family mudlibs (`std/bbsboard.lpc`, `14` sites), `do_makegroup(string arg)` (`mkgroup`) and `do_cpbboard(string arg)` (`cpbboard`) run `if (sscanf(arg, "%s %s", ...) != 2)` without checking `!arg`. Typing bare `mkgroup` or `cpbboard` (`arg == 0`) throws `*Bad argument 1 to sscanf Expected: string Got: 0.`.
+**Fix:** Change `if (sscanf(arg, ...))` to `if (!arg || sscanf(arg, ...))`.
+**Detection:** `scripts/lint.py --rule bbsboard-mkgroup-cpbboard-null-arg`.
