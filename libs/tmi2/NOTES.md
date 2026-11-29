@@ -799,3 +799,7 @@ pristine + build-debug，port 40220。`scripts/play_login.py` 注册。
 ## 新闻归档与驱动日志目录补全（2026-11-15，KB 06 §7.384）
 
 `scripts/wasm_keep_dirs.txt` 补齐 `data/adm/daemons/news/archives` 与 `log/driver`（`data/mail/mbox` 已有 `mail_package.lpc` 的 `mkdirs()` 按需建目录）。`lpcc_eval.py` `/data/adm/daemons/news/archives/zztest` 修前 FAIL → 修后 `ZZRES=1` PASS；`play_boot.sh` clean。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 14）
+
+- **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
+- **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历 18 间房、0 异常；`lpc_load_census.py --cmds` 80/80 全部通过（0 警告）。本轮未发现新增代码缺陷。

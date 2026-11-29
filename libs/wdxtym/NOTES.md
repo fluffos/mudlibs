@@ -790,3 +790,6 @@ pristine + build-debug（归档端口 40188，临时测试端口 49513）。`scr
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/adm/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 14）
+
+- **可达地图与指令集**：指间协议客户端（`ZJKEY` 握手，网页端走 ZJ 适配器）；`lpc_reach_census.py --load --dead` 1547/1547 房间、548/548 对象、0 死出口；`lpc_load_census.py --cmds` 125/125 全部通过（0 警告）。本轮未发现新增代码缺陷。

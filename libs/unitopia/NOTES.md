@@ -35,3 +35,6 @@
   - `gast` 访客登录 → 阅读告示牌 → 进入北塔返回 → `status` / `ende`。
   - 注册 `testera` → 走遍 Rathaustreppe（`lies tafel`）→ Foyer（`lies wegweiser`）→ Spielerratsraeume → Gilden 1–5 → Reinkarnation（`lies platte`）→ Forum → Nische → `status` / `ende` → 冷重连密码验证通过；日志零报错。
 - **WASM 实测**：`node scripts/wasm_client.js /home/sunyc/src/fluffos/build-wasm/src libs/unitopia` 注册 `testerw` 并浏览 WELCOME 与大厅走廊、退出通过。
+## 深度功能测试（2026-11-29 Readiness Pass Wave 14）
+
+- **全链路登录与漫游**：`play_survey.py` 通过（`in`、启动 0 错、游玩 0 错，德语 LDMud 移植库）；`play_walk_probe.py --moves 30` 0 异常。本轮未发现新增代码缺陷。
