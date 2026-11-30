@@ -493,3 +493,7 @@ pristine + build-debug，port 40147。`scripts/play_login.py` 注册。
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 4）
 
 - 同步修复 `cmds/skill/conjure.lpc` 丢失 `} else {` 及在 `!target` 检查前解引用 `target->query("age")` 导致的崩溃（与 `fqyy2` 同源），`lpcc` 编译 `0` 警告。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
+
+- 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）；`feature/damage.lpc` `environment(this_object())->query("pingan")` 空环境保护（规则 `#241` / KB 06 §7.459）。

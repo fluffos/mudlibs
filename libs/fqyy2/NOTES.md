@@ -663,3 +663,7 @@ pristine + build-debug，port 40197（补 `log/mud` 后）。`scripts/play_login
   2. `cmds/skill/conjure.lpc` 在 `sscanf(arg, "%s on %s", spl, trg) == 2` 块中丢失 `} else {` 且在 `!target` 检查前解引用 `target->query("age")`；已补齐 `} else {` 并调整顺序（并同步修复 `hy`/`hy2000`/`hy2002`/`hyiishzdscbb`/`shiji`/`sj`/`xbtxiii`/`yxxcii` 共 9 馆）。
   - 复测 `bangnick`/`conjure` `0` 错误。
 - `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
+
+- 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）；`feature/damage.lpc` `environment(this_object())->query("pingan")` 空环境保护（规则 `#241` / KB 06 §7.459）。

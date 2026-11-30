@@ -1297,3 +1297,7 @@ pristine + build-debug，port 40088。`scripts/play_login.py` 注册。
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 13）
 
 - **全链路注册/登录/存档、漫游与可达地图**：`play_survey.py` 登录 0 启动错、0 游玩错、`saved=2`；`play_walk_probe.py --moves 30` 遍历 12 间房、0 异常；`lpc_reach_census.py --load --dead` 32/32 房间、17/17 对象、0 死出口；`lpc_load_census.py --cmds` 121/124 通过（余下 3 个为缺失 `QUEST_OB` 或原档缺分号残稿 `examine.lpc`）。本轮未发现新增代码缺陷。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
+
+- 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。

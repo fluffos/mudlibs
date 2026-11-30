@@ -854,3 +854,8 @@ pristine + build-debug，port 40107。`scripts/play_login.py` 注册并执行 `l
 - **修复**：
   - `cmds/adm/hbless.lpc`：将不存在的 `get_object()` 改为 `find_player()`，并补全文件末尾 `show_flower()` 漏写的引号、分号与右花括号，复测 `lpc_load_census.py --cmds` 137/139 通过（余下 `smip.lpc`/`tclass.lpc` 为原档残稿/C++ 语法测试文件）。
   - 清理 6 间可达房间内 7 处指向缺失巫师目录/房间的死出口（`d/city/wumiao.lpc` `up`/`south`、`d/city/zuixianlou2.lpc` `east`、`d/city/biaoju.lpc` `south`、`d/city/chatroom2.lpc` `west`、`d/wugongzhen/fu-datang.lpc` `west`、`d/taishan/fengchan.lpc` `up`）；复测 `lpc_reach_census.py --dead` 531/531 房间、287/287 对象、0 死出口。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 5：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`226` 条玩家指令扫测发现 `cmds/usr/whotest.lpc` 语法损坏（`unexpected L_FOR`）；已从同库干净的 `cmds/usr/who.lpc` 恢复（并同步清扫全库剩余 `jhfy3`/`xhcii`/`xyzx` 3 馆），同时为 `adm/daemons/{questd*,taskd*}.lpc` `dyn_quest_list()` 补齐空对象保护，复测 `whotest` `0` 错误。
+- `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。

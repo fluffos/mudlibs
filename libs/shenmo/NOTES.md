@@ -1717,3 +1717,7 @@ pristine + build-debug（归档端口 `40067`，测试端口 `49067`）。`scrip
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历 12 间房、0 异常；`lpc_load_census.py --cmds` 219/220 通过（余下备份稿 `cmds/wiz/update.new`）。
 - **修复**：`d/kaifeng/yuwang1.lpc` 清理指向档案缺失区域的死出口 `west -> /d/tianpeng/road1`（`d/migong/zhanchang/entry` 为有效虚拟迷宫入口；477/477 房间、330/330 对象全部加载通过）。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
+
+- 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。

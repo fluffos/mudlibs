@@ -1331,3 +1331,8 @@ pristine + build-debug（归档端口 `40106`，测试端口 `49106`）。`scrip
 - **修复**：
   - `cmds/arch/mudstatus.lpc` 与 `cmds/imm/edemote.lpc`：将本库未定义的 `ansi(...)` 替换为本库 `trans_color(..., 3)`，并移除 `edemote.lpc` 中未定义的 `kill_repeat_ansi()` 包装，复测 `lpc_load_census.py --cmds` 195/195 全部通过（0 警告）。
   - `u/redl/houdian.lpc`：清理指向不存在房间 `__DIR__ "prison"` 的死出口 `west`；复测 `lpc_reach_census.py --dead` 2412/2412 房间、948/948 对象、0 死出口。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 5：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`320` 条玩家指令实机扫测，`0` 控制台运行错误。
+- `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。

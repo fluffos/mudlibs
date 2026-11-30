@@ -2995,3 +2995,15 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** Caught live during Pass 2 Wave 2 (`dtsl` / `dtslmud` `bid me`): `cmds/std/bid.lpc` spawns `obj = new(SELLOR); obj->move(MARKETPLACE);` and immediately returns `notify_fail("拍卖师现在刚来，但没有在拍卖。\n");` (`0`). Because the auctioneer's carried items define actions, FluffOS rejects returning `0` from a verb that moved an object with `*Illegal to move or destruct an object ... defining actions from a verb function ... which returns zero.` (KB 06 §7.339).
 **Fix:** Replace `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n");` with `write("拍卖师现在刚来，但没有在拍卖。\n"); return 1;`.
 **Detection:** `scripts/lint.py --rule bid-move-notify-fail`.
+
+### 7.458 `adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` dereferencing `owner->query` / `item->query` without guarding `load_object()` (`38` libs, `44` files) {#7458-dyn-quest-list-null-guard}
+
+**Symptom:** In FengYun / ES2-family mudlibs (`fyzfqyy` and 37 sibling libs), `dyn_quest_list()` loads each row's `owner_name` and `file_name` via `load_object()` and immediately calls `owner->query("name")` and `item->query("name")` without checking `objectp()`. A single missing or unloadable NPC/item in `dynamic_quest` crashes the entire `task` command with `*Bad argument 1 to EFUN call_other()`.
+**Fix:** Add `if (!objectp(owner) || !objectp(item)) continue;` right after the `load_object()` calls.
+**Detection:** `scripts/lint.py --rule dyn-quest-list-null-guard`.
+
+### 7.459 `feature/damage.lpc` calling `environment(this_object())->query("pingan")` without guarding `environment(this_object())` (`8` libs) {#7459-damage-pingan-env-null-guard}
+
+**Symptom:** In HaiYang-lineage mudlibs (`hy`, `hy2000`, `hy2002`, `hy5`, `hyiishzdscbb`, `hymud`, `haiyang2`, `fqyy2`), `feature/damage.lpc` `heal_up()` / damage handlers call `environment(this_object())->query("pingan")` without checking `environment(this_object())`. Master blueprint NPCs (such as `/clone/npc/shang-shan` and `/clone/npc/fa-e` in `hy`) have `environment() == 0`, spamming `*Bad argument 1 to EFUN call_other()` on every heart beat.
+**Fix:** Guard every active call with `environment(this_object()) && environment(this_object())->query("pingan")`.
+**Detection:** `scripts/lint.py --rule damage-pingan-env-null-guard`.

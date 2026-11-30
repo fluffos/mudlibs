@@ -1163,3 +1163,7 @@ pristine + build-debug（归档端口 40189，临时测试端口 49519）。`scr
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 3）
 
 - 同步修复 `cmds/usr/show.lpc` 的 `do_show_eye()` 中 `if (!ob)` / `if (!objectp(ob))` 缺少 `return;` 导致的空对象 `call_other` 崩溃（与 `dtxyzjb/cmds/usr/show.lpc` 同源），`lpcc` 编译 `0` 警告。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
+
+- 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。

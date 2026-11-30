@@ -549,3 +549,8 @@ pristine + build-debug，port 40122。`scripts/play_login.py` 注册。
 - **修复**：`include/ship.h` 第 19 行 `"#include "ansi.h"
 ..."` 漏写尖括号导致 `cmds/adm/put_ship.lpc` 编译报语法错，改为 `"#include <ansi.h>
 ..."`；复测 `lpc_load_census.py --cmds` 60/60 全部通过（0 警告）。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 5：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`100` 条玩家指令扫测发现两处编译崩溃：`cmds/npc/meditate.lpc` 第 35 行缺少右括号 `)`，以及 `cmds/usr/mount.lpc` 第 14 行使用未定义变量 `ob`；均已修复，`lpcc` 编译 `0` 警告，实机复测 `meditate`/`mount` `0` 错误。
+- `play_sweep_many.py --probe combat`：`3` 个目标实机战斗探针，`0` 错误。

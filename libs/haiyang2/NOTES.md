@@ -1835,3 +1835,8 @@ pristine + build-debug，port 40057。`scripts/play_login.py` 注册。
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **指令集加载**：`lpc_load_census.py --cmds` 143/143 全部通过（0 失败、0 警告）。
 - **修复**：`d/xinjiang/bazha2.lpc` 清理指向不存在房间 `__DIR__ "swind5"` 的死出口 `west`；复测 `lpc_reach_census.py --dead` 3998/3998 房间、1648/1648 对象、0 死出口。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 5：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`194` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误；并同步为 `adm/daemons/questd.lpc` `dyn_quest_list()` 与 `feature/damage.lpc` `environment(this_object())->query("pingan")` 补齐空对象保护（规则 `#240`/`#241`）。
+- `play_sweep_many.py --probe combat`：`4` 个目标实机战斗探针，`0` 错误。

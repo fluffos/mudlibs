@@ -626,3 +626,7 @@ pristine + build-debug，port 40143。`scripts/play_login.py` 注册并执行 `l
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **实机漫游、可达地图与指令集**：`play_walk_probe.py --moves 30` 遍历 14 间房、0 异常；`lpc_reach_census.py --load --dead` 418/418 房间、205/205 对象、0 死出口；`lpc_load_census.py --cmds` 185/185 全部通过（0 警告）。本轮未发现新增代码缺陷。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
+
+- 同步修复：从同库干净的 `cmds/usr/who.lpc` 恢复损坏的 `cmds/usr/whotest.lpc`。
