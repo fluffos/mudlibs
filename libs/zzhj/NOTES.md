@@ -623,3 +623,8 @@ pristine + build-debug，归档端口 40099。`scripts/play_login.py` 注册进�
   2. `/daemon/skill/battle_tactics.lpc:6`：`string type()` 改为 `mixed type()`（对齐同目录 `pilot_ss.lpc`）。
   3. `/daemon/skill/pilot_ss.lpc:23`：`string learn_failed()` 中 `return notify_fail("...");` 改为直接 `return "...";`（对齐调用方 `/cmds/std/study.lpc:42` 的 `write(...)`）。
 - 验证：`lpc_format_changed.py --apply` `0` 重排；`lpcc --batch` `3/3 PASS` 且 `0` 告警；`lpcc_eval.py` `--head` 对照工作树确认 `3/3` 由 `FAIL` 解锁为 `PASS`；`scripts/lint.py`（新增规则 #198 `zzhj-return-types-cistoms-iwin`）`--changed HEAD` 与 `--fast` 均零错误零告警；`play_boot.sh`+`play_stop.sh` 启动正常且 `ZERO_DRIVERS`。
+
+## 深度功能测试（2026-11-30 Readiness Pass Wave 23）
+
+- 修复管理员指令加载崩溃：`cmds/arch/daemon.lpc` `create()` 将 `seteuid(geteuid(this_player(1)))` 改为 `seteuid(getuid())`，避免无 `this_player(1)` 时报 `*Bad argument 1 to geteuid()`，`lpcc` 零告警。
+- 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，可达房间加载 `6/6`、对象 `3/3`、`0` 死出口，全指令加载由 `64/65` 升至 `65/65`，裸指令 `0` 报错。

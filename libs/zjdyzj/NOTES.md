@@ -1070,3 +1070,7 @@ pristine + build-debug（归档端口 `40074`，测试端口 `49074`）。
 ## 2026-11-28 牌桌 `clone/game/pai.lpc` `do_press()` 裸 `press` 崩溃修复（KB 06 §7.430）
 
 - 修复 `clone/game/pai.lpc` 的 `do_press()` 在未判空 `arg` 前直接执行 `sscanf(arg, "%s %d", id, n)`，导致牌局中输入裸 `press` 时抛出 `*Bad argument 1 to sscanf` 的问题：改为 `if (!arg || sscanf(arg, "%s %d", id, n) != 2)`（`game-pai-do-press-null-arg`）。
+
+## 深度功能测试（2026-11-30 Readiness Pass Wave 23）
+
+- 全套四项巡检通过：本馆使用指间 MUD（ZJ）协议（由网页 ZJ 适配器对接，KB 01 §1.7）；可达房间加载 `494/494`、对象 `218/218`、`0` 死出口，全指令加载 `92/92`，裸指令 `0` 报错。
