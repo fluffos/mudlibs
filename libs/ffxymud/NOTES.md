@@ -594,3 +594,8 @@ pristine + build-debug，port 40142。客户端版本握手（`shikongyouxia3.0`
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 3）
 - 修复重大登录阻断：`/adm/daemons/logind.lpc` `get_id()` 原先强制要求客户端先发送已失效站点 `sbso.cn` 的魔术串 `"shikongyouxia3.0"` 否则直接断线，改为兼容旧魔术串并直接放行标准英文名登录；修复 `/inherit/room/room.lpc` `reset()` 多物件循环缺少 `reset_eval_cost()` 导致 `/d/liangong/liangong` 与 `liangong2`（各 100 个木人）超限失败，可达性恢复 986/986 房间 + 347 物件；修复 `/cmds/adm/expellup.lpc` `userp(ob)` 未先赋值 `ob` 的空对象崩溃。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 3：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`157` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
+- `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。

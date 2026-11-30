@@ -547,3 +547,7 @@ pristine + build-debug，port 40200。`scripts/play_login.py` 走完 8 步注册
 
 - **启动与指令集**：0 启动错、0 游玩错、`saved=2`（指间协议客户端，网页端走 ZJ 适配器）；`lpc_load_census.py --cmds` 206/206 全部通过（0 警告）。
 - **修复**：`d/wizard/wizard_room.lpc` 清理指向不存在房间 `__DIR__ "newsroom"` 的死出口 `south`；复测 `lpc_reach_census.py --dead` 0 死出口（717/717 房间、333/333 对象全部加载通过）。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 3）
+
+- 同步修复 `cmds/usr/eye.lpc` 的 `do_show_eye()` 中 `if (!ob)` / `if (!objectp(ob))` 缺少 `return;` 导致的空对象 `call_other` 崩溃（与 `dtxyzjb/cmds/usr/show.lpc` 同源），`lpcc` 编译 `0` 警告。

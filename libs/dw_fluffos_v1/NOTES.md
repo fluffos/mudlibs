@@ -580,3 +580,8 @@ pristine + build-debug，归档端口 40271。`scripts/play_login.py` 注册/连
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 3）
 - 注册/重登/漫游零报错，`cmds/` 156/156 全加载通过。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 3：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`205` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
+- `play_sweep_many.py --probe combat`：`0` 错误。

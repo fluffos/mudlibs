@@ -646,3 +646,8 @@ pristine + build-debug，归档端口 40248。`scripts/play_login.py` 注册/连
 ## 跨库修复（2026-11-29 Readiness Pass Wave 4 联动）
 
 - `cmds/adm/_callouts.lpc`（KB 06 §7.287）：FluffOS `call_out_info()` 每项返回 3 元组，原代码 `if(sizeof(element) != 4)` 跳过所有 callout 并直接读 `element[3]`，改为 `sizeof(element) < 3` 及安全三目读取；`lpcc` 零警告通过。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 3：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`66` 条指令扫测发现 `law`（`cmds/ambassador/_law.lpc`）直接调用本库未附带的 Nightmare 遗留路径 `COUNCIL_CHAMBER`（`/domains/standard/council`），触发未捕获运行错误；已加 `file_size()` 存在性检查并优雅提示，复测 `law` `0` 错误。
+- `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。
