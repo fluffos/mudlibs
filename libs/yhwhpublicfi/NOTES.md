@@ -668,3 +668,7 @@ pristine + build-debug，归档端口 40132。`scripts/play_login.py` 注册/连
 ## 2026-11-28 牌桌 `clone/game/pai.lpc` `do_press()` 裸 `press` 崩溃修复（KB 06 §7.430）
 
 - 修复 `clone/game/pai.lpc` 的 `do_press()` 在未判空 `arg` 前直接执行 `sscanf(arg, "%s %d", id, n)`，导致牌局中输入裸 `press` 时抛出 `*Bad argument 1 to sscanf` 的问题：改为 `if (!arg || sscanf(arg, "%s %d", id, n) != 2)`（`game-pai-do-press-null-arg`）。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 21）
+
+- 全套四项巡检全部通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，可达房间加载 `2244/2244`、对象 `756/756`、`0` 死出口，全指令加载 `113/113`，裸指令 `0` 报错。
