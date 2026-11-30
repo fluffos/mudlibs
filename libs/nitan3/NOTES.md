@@ -662,3 +662,7 @@ pristine + build-debug，port 40217。
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **实机漫游、可达地图与指令集**：`play_walk_probe.py --moves 30` 遍历 13 间房、0 异常；`lpc_reach_census.py --load --dead` 2067/2067 房间、797/797 对象、0 死出口；`lpc_load_census.py --cmds` 163/163 全部通过（0 警告）。本轮未发现新增代码缺陷。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
+
+- 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。

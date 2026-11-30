@@ -1226,3 +1226,7 @@ pristine + build-debug（归档端口 `40062`，测试端口 `49062`）。`scrip
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 21）
 
 - 全套四项巡检全部通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `15` 室 `30` 步 `0` 报错，可达房间加载 `1069/1069`、对象 `501/501`、`0` 死出口，全指令加载 `117/117`，裸指令 `0` 报错。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
+
+- 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。

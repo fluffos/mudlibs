@@ -737,3 +737,7 @@ pristine + build-debug，归档端口 40166。`scripts/play_login.py` 注册进�
 ## 跨馆实机巡检联动修复（2026-11-30 Pass 2 Wave 2）
 
 - 修复 `cmds/*/bid*.lpc` 动词崩溃：`obj->move(MARKETPLACE)` 后直接 `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n")`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.457），改为 `write(...); return 1;`。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
+
+- 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。

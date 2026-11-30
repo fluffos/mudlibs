@@ -977,3 +977,7 @@ pristine + build-debug，归档端口 40190。`scripts/play_login.py`（port 491
 - 修复可达房间加载崩溃：`adm/daemons/equipmentd.lpc` `create_dynamic()` 在 `TEMPLATE_D->create_object()` 返回 `0` 时未判空即调用 `set(..., ob)`/`ob->set_color()`，导致 `/u/redl/cangku.lpc` 加载报 `*Bad argument 1 to EFUN call_other()`；补齐 `if (objectp(ob))` 防护并同步清扫 `nt6`/`nt6nitan6win`/`wxddym` 同源缺口。
 - 修复死出口：`u/redl/houdian.lpc` 移除指向不存在房间 `/u/redl/prison` 的 `west` 出口，`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，可达房间加载由 `2414/2415` 升至 `2415/2415`、对象 `949/949`、`0` 死出口，全指令加载 `196/196`，裸指令 `0` 报错。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
+
+- 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。

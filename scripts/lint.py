@@ -288,6 +288,7 @@ RULES: list[RuleSpec] = [
     RuleSpec("bid-move-notify-fail", "targeted", "KB 06 §7.457", "error", "`cmds/*/bid*.lpc` moving `paimaishi` then returning `notify_fail(...)` = `0` (`*Illegal to move or destruct an object ... which returns zero`)"),
     RuleSpec("dyn-quest-list-null-guard", "targeted", "KB 06 §7.458", "error", "`adm/daemons/*{quest,task}*.lpc` `dyn_quest_list()` dereferencing `owner->query` / `item->query` after `load_object()` without `if (!objectp(owner) || !objectp(item)) continue;`"),
     RuleSpec("damage-pingan-env-null-guard", "targeted", "KB 06 §7.459", "error", "`feature/damage.lpc` calling `environment(this_object())->query(\"pingan\")` without guarding `environment(this_object())`"),
+    RuleSpec("wizlist-stat-index-oob", "targeted", "KB 06 §7.460", "error", "`cmds/*/wizlist*.lpc` indexing `stat(..., -1)[1]` without checking `sizeof()` (`*Array index out of bounds` when a wizard lacks a `.o` file)"),
     RuleSpec("whole-file-duplicate", "file", "KB 04 §6.32", "warn", "Whole .lpc/.h file pasted twice (identical halves modulo whitespace)"),
     RuleSpec("throwing-combined-diamond", "file", "KB 04 §6.31", "error", "inherit THROWING + COMBINED_ITEM when THROWING already inherits COMBINED_ITEM"),
     RuleSpec("default-switch-only", "file", "KB 04 §6.30", "warn", "switch (...) { default: ... } with zero case labels"),
@@ -1890,7 +1891,7 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
                         col.add("sefun-read-file-arity", rp, "sefun::read_file() drops start_line/number_of_lines or lacks varargs")
 
     targeted_bins: dict[str, list[tuple[str, str, str]]] = {
-        k: [] for k in ("more", "toptend", "logind", "wabaod", "post", "menu", "books", "blockade", "command", "rankd", "ping", "warcraft", "mrdizi", "say", "cmdco", "sanshen", "skill_co", "rtcfg", "ver_cfg", "band", "embed_cand", "team", "animal2", "btsnake", "miscdir_cand", "semote", "rpadm", "fingerd", "guomai", "pharmacy", "xo_qboot", "qujing", "xyj_eof", "demogorgon", "dodge_party", "hy_migong_skill", "set_max_items", "xkx_blockers", "mishi_cctx", "qhlist_chidi", "sjsh_inc", "dtsl_blk", "mhxy_bagua", "xkx_rx", "sjsh_fhl", "sj_chan", "nt_baixing", "nt_chkskill", "nt_paimai", "xyj_yulan", "vrm_sched", "sje_blk", "pku_sw", "task1_hit", "rjl_blk", "weapon_feat", "sz_blk", "buliao_h", "cjp_tanzhu", "hs_doc", "m_bian", "ls_wmkj", "objmaker_zh", "fqyy_blk", "hy_dq", "jj_wx", "spekilled", "shquan", "fy_nt", "jhfy_crh", "competed", "qobj_ii", "fy2_ebc", "tx_bh", "xyj_xv", "zhao_cls", "tang_iac", "biaotou_w", "lcj_inc", "hell_zd", "sj3_dl", "jym_blk", "mhxy_yla", "chidi_cqd", "xkm_xj", "whz_sr", "hy3_pqj", "ldtx_tjm", "syxjl_dlj", "jhfy2_gb", "gumu_dc", "xkxc_blk", "wmkj_dt", "txwx_kx", "xjcq_sk", "tybx_qn", "xkxc_sp", "wlhd_sm", "bitao_fl", "sjsh_xyj03", "mmid_qh", "xyj42_hwz", "sjsh_tff", "sjsh_th", "music_w", "xlqy_lqf", "xlqy_cfg", "yyqy_hsy", "xkyx_cm", "xyxy_xs", "yxsj_tg", "wnpc_cg", "zzhj_ci", "bboard_doc", "youhulu_drink", "wyy_lingwu", "patrol_kill", "vendor_buy", "objmaker_mk", "msgd_del", "qujing_fd", "qujing_pg", "huan_dan", "sender_huan", "xianglu_name", "kf_ground2", "game_pai", "xyj_ts", "xyj_dntg_wl", "sjsz_arena", "piggy_get", "pldan_ebl", "hongniang_unmarry", "renzhi_steal", "changan_bx", "penglai_hua", "zombie_drive", "xyj_baowu", "game_card", "sheshenya_push", "xyj_txy", "muren_kill", "myst_steal", "rousi_fang", "bow_she", "yaowan_rong", "shan_sue", "bbsboard_mkcp", "cmds_cxb", "trash_npc", "equipmentd", "bid_cmd", "dyn_quest_d", "damage_feat")
+        k: [] for k in ("more", "toptend", "logind", "wabaod", "post", "menu", "books", "blockade", "command", "rankd", "ping", "warcraft", "mrdizi", "say", "cmdco", "sanshen", "skill_co", "rtcfg", "ver_cfg", "band", "embed_cand", "team", "animal2", "btsnake", "miscdir_cand", "semote", "rpadm", "fingerd", "guomai", "pharmacy", "xo_qboot", "qujing", "xyj_eof", "demogorgon", "dodge_party", "hy_migong_skill", "set_max_items", "xkx_blockers", "mishi_cctx", "qhlist_chidi", "sjsh_inc", "dtsl_blk", "mhxy_bagua", "xkx_rx", "sjsh_fhl", "sj_chan", "nt_baixing", "nt_chkskill", "nt_paimai", "xyj_yulan", "vrm_sched", "sje_blk", "pku_sw", "task1_hit", "rjl_blk", "weapon_feat", "sz_blk", "buliao_h", "cjp_tanzhu", "hs_doc", "m_bian", "ls_wmkj", "objmaker_zh", "fqyy_blk", "hy_dq", "jj_wx", "spekilled", "shquan", "fy_nt", "jhfy_crh", "competed", "qobj_ii", "fy2_ebc", "tx_bh", "xyj_xv", "zhao_cls", "tang_iac", "biaotou_w", "lcj_inc", "hell_zd", "sj3_dl", "jym_blk", "mhxy_yla", "chidi_cqd", "xkm_xj", "whz_sr", "hy3_pqj", "ldtx_tjm", "syxjl_dlj", "jhfy2_gb", "gumu_dc", "xkxc_blk", "wmkj_dt", "txwx_kx", "xjcq_sk", "tybx_qn", "xkxc_sp", "wlhd_sm", "bitao_fl", "sjsh_xyj03", "mmid_qh", "xyj42_hwz", "sjsh_tff", "sjsh_th", "music_w", "xlqy_lqf", "xlqy_cfg", "yyqy_hsy", "xkyx_cm", "xyxy_xs", "yxsj_tg", "wnpc_cg", "zzhj_ci", "bboard_doc", "youhulu_drink", "wyy_lingwu", "patrol_kill", "vendor_buy", "objmaker_mk", "msgd_del", "qujing_fd", "qujing_pg", "huan_dan", "sender_huan", "xianglu_name", "kf_ground2", "game_pai", "xyj_ts", "xyj_dntg_wl", "sjsz_arena", "piggy_get", "pldan_ebl", "hongniang_unmarry", "renzhi_steal", "changan_bx", "penglai_hua", "zombie_drive", "xyj_baowu", "game_card", "sheshenya_push", "xyj_txy", "muren_kill", "myst_steal", "rousi_fang", "bow_she", "yaowan_rong", "shan_sue", "bbsboard_mkcp", "cmds_cxb", "trash_npc", "equipmentd", "bid_cmd", "dyn_quest_d", "damage_feat", "wizlist_cmd")
     }
     slug_set = set(slugs)
     has_embed = {s: os.path.isfile(f"{REPO}/libs/{s}/work/inherit/item/embed.h") for s in slugs}
@@ -2275,6 +2276,8 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             targeted_bins["dyn_quest_d"].append(item)
         if rel == "/feature/damage.lpc":
             targeted_bins["damage_feat"].append(item)
+        if rel.startswith("/cmds/") and bn.startswith("wizlist") and bn.endswith(".lpc"):
+            targeted_bins["wizlist_cmd"].append(item)
         if rel == "/d/city/npc/paimaishi.lpc":
             targeted_bins["nt_paimai"].append(item)
         if rel in ("/d/kaifeng/npc/yulan.lpc", "/d/dntg/yunlou/npc/lj.lpc"):
@@ -3915,6 +3918,15 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
                 if b'environment(this_object())->query("pingan")' in ln and b"environment(this_object()) &&" not in ln:
                     col.add("damage-pingan-env-null-guard", p, "`feature/damage.lpc` calls `environment(this_object())->query(\"pingan\")` without guarding `environment(this_object())`")
                     break
+
+    if col.wants("wizlist-stat-index-oob"):
+        ws_rx = re.compile(rb'stat\([^;]*__SAVE_EXTENSION__[^;]*\)\s*\[1\]')
+        for slug, p, _ in targeted_bins["wizlist_cmd"]:
+            if metas.get(slug, {}).get("hosting") == "submodule-patch":
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if ws_rx.search(b):
+                col.add("wizlist-stat-index-oob", p, "`wizlist*.lpc` indexes `stat(..., -1)[1]` without checking `sizeof()`")
 
     if col.wants("say-delete-busy"):
         for _, p, _ in targeted_bins["say"]:

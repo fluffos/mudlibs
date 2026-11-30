@@ -1665,3 +1665,7 @@ pristine + build-debug，port 40019。`scripts/play_login.py` 注册并执行 `l
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=3`、`relogin=in:0`）。
 - **实机漫游、可达地图与指令集**：`play_walk_probe.py --moves 30` 遍历 15 间房、0 异常；`lpc_reach_census.py --load --dead` 2677/2677 房间、959/959 对象全部加载通过（`d/migong/zhanchang/entry` 为有效虚拟迷宫入口）；`lpc_load_census.py --cmds` 178/178 全部通过（0 警告，含 Wave 9 联动修复的 `mudstatus`/`edemote`）。本轮未发现新增代码缺陷。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
+
+- 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。
