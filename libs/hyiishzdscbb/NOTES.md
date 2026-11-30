@@ -489,3 +489,7 @@ pristine + build-debug，port 40147。`scripts/play_login.py` 注册。
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **指令集加载**：`lpc_load_census.py --cmds` 95/95 全部通过（0 警告）。
 - **修复**：`d/city/bite.lpc` 清理指向缺失巫师房间的死出口 `south -> /u/java/room/house`；复测 `lpc_reach_census.py --dead` 0 死出口（1247/1247 房间、589/589 对象加载通过）。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 4）
+
+- 同步修复 `cmds/skill/conjure.lpc` 丢失 `} else {` 及在 `!target` 检查前解引用 `target->query("age")` 导致的崩溃（与 `fqyy2` 同源），`lpcc` 编译 `0` 警告。

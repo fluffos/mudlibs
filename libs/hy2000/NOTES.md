@@ -563,3 +563,7 @@ pristine + build-debug，port 40174。`scripts/play_login.py` 注册。
 ## 跨馆巡检联动修复（2026-11-30 Readiness Pass Wave 22）
 
 - 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trash*.lpc` 在 `init()` 中同步调用 `command("get ...")` 触发 `*An object was moved at call of init()`，改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 4）
+
+- 同步修复 `cmds/skill/conjure.lpc` 丢失 `} else {` 及在 `!target` 检查前解引用 `target->query("age")` 导致的崩溃（与 `fqyy2` 同源），`lpcc` 编译 `0` 警告。

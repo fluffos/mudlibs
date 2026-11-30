@@ -595,3 +595,8 @@ pristine + build-debug，归档端口 40221。`scripts/play_login.py` 注册/连
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **指令集加载**：`lpc_load_census.py --cmds` 全量 31/31 通过（0 失败、0 警告）。
 - **修复**：`cmds/creator/callouts.lpc`（KB 06 §7.287）——FluffOS `call_out_info()` 每项返回 3 元组，原代码 `if( sizeof(coi[i]) != 4 )` 导致所有 callout 均被当作异常跳过，改为 `sizeof(coi[i]) < 3`；`lpcc` 零警告通过。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 4：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`33` 条玩家指令实机扫测，`0` 控制台/运行错误（`magic` 返回缺失对象的提示文本而非崩溃）。
+- `play_sweep_many.py --probe combat`：`0` 错误。
