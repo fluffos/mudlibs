@@ -971,3 +971,9 @@ pristine + build-debug，归档端口 40190。`scripts/play_login.py`（port 491
 ## 跨库修复（2026-11-29 Readiness Pass Wave 9 联动）
 
 - `cmds/arch/mudstatus.lpc` 与 `cmds/imm/edemote.lpc`：将本库未定义的 `ansi(...)` 替换为 `trans_color(..., 3)` 并移除 `edemote.lpc` 中未定义的 `kill_repeat_ansi()` 包装，`lpcc` 零警告通过。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 16）
+
+- 修复可达房间加载崩溃：`adm/daemons/equipmentd.lpc` `create_dynamic()` 在 `TEMPLATE_D->create_object()` 返回 `0` 时未判空即调用 `set(..., ob)`/`ob->set_color()`，导致 `/u/redl/cangku.lpc` 加载报 `*Bad argument 1 to EFUN call_other()`；补齐 `if (objectp(ob))` 防护并同步清扫 `nt6`/`nt6nitan6win`/`wxddym` 同源缺口。
+- 修复死出口：`u/redl/houdian.lpc` 移除指向不存在房间 `/u/redl/prison` 的 `west` 出口，`lpcc` 零告警。
+- 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，可达房间加载由 `2414/2415` 升至 `2415/2415`、对象 `949/949`、`0` 死出口，全指令加载 `196/196`，裸指令 `0` 报错。

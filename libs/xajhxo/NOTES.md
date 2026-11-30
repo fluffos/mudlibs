@@ -1098,3 +1098,8 @@ pristine + build-debug（归档端口 `40069`，测试端口 `49069`）。`scrip
 
 - 全库排查同源编译阻断，修复 `/system/std/char/worknpc.lpc:63` 的 `work[busy_msg]` 漏引号为 `work["busy_msg"]`（保留原 CRLF 行尾），解锁打工 NPC 基类。
 - 验证：`lpc_format_changed.py --apply` `0` 重排；`lpcc --batch` `PASS` 且 `0` 告警；`lpcc_eval.py` `--head` 对照工作树确认由 `FAIL` 解锁为 `PASS`；`scripts/lint.py`（新增规则 #197 `worknpc-busy-msg-cistoms-global-h`）`--changed HEAD` 与 `--fast` 均零错误零告警；`play_boot.sh`+`play_stop.sh` 启动正常且 `ZERO_DRIVERS`。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 16）
+
+- 修复管理员指令编译缺陷：`cmds/arch/changebody.lpc` 将未定义宏 `WIZ_OB` 改为库内实存路径 `"/clone/user/wizard"`，`lpcc` 零告警。
+- 复验通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `17` 室 `30` 步 `0` 报错，全指令加载由 `94/95` 升至 `95/95`，裸指令 `0` 报错。

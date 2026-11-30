@@ -105,7 +105,7 @@ PRIORITY = [
     (r"0008\s*$", "男性║1║路客", "prio_hhsj_char"),                                                                          # hhsj family: `0008` = a new account, the next line is `gender║img║Chinese name`
     (r"(?is)palabra resuena en tu conciencia: ['\"“]nacer['\"”]", "nacer", "prio_nacer"),                              # ninetears: the first word of the Spanish birth
     (r"(?is)enter your current character's name.*your choice:\s*$", "{name}", "prio_dwname"),                              # Discworld: the menu after N (new) was used up, or --existing
-    (r"(?s)(还没有登录过|没有这个玩家|不存在)[^\n]*请(用|使用)\s*[`'\"“]?new.*[:：；;]\s*$", "{newword}", "prio_new_cn"),                  # xo, xajh2: "这个id还没有登录过，请用new来起用这个id.\n您的英文名字；"
+    (r"(?s)(还没有登录过|没有这个玩家|不存在|没有注册)[^\n]*(?:请(?:用|使用)|通过输入)\s*[`'\"“]?new.*[:：；;]\s*$", "{newword}", "prio_new_cn"),                  # xo, xajh2, xajhzcjh: "这个id还没有登录过，请用new来起用这个id" / "没有注册！你可以通过输入 new 来注册"
     (r"(?is)(?:新玩家|new players?)[^\n]{0,12}(?:键入|输入|请键|type|enter)\s*[`'\"“]?new(?![a-z])[^\n]*$", "new", "prio_new_kb"),                 # xixingzhanji: "您的英文名字：（新玩家请键入New注册）"
     (r"(?is)1[.)、]\s*(?:登录|登入|login).*2[.)、]\s*(?:注册|註冊|register|new).*[:：]\s*$", "{reg_or_login}", "prio_reg_menu"),     # xxsj: "1. 登录  2. 注册  请输入选项 (1/2):"
     (r"(?s)(?:这种名字会造成|不合适的名字|名字.{0,6}(?:不当|不雅|不可用|不能使用)).*(?:中文名字|姓名|名字)[^\n]*[:：]\s*$", "路客", "prio_cname2"),             # yxxcii: its banned-name list holds `测试`

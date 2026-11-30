@@ -1439,3 +1439,8 @@ pristine + build-debug（归档端口 40070，临时测试端口 49521）。`scr
 - 修复 `adm/daemons/msgd.lpc` 的 `do_delmsg()` 在未判空 `arg` 前直接执行 `sscanf(arg, "%d", i)`，导致输入裸 `delmsg` 时抛出 `*Bad argument 1 to sscanf` 的问题：改为 `if (!arg || sscanf(arg, "%d", i) != 1)`（`msgd-do-delmsg-null-arg`）。
 
 - **2026-11-28（KB 06 §7.440）**：修复 `/clone/npc/zombie.lpc` 僵尸 `do_drive(string str)` 未判空 `str` 即调用 `find_player(str)` 的裸 `drive` 崩溃，补齐 `if (!str) return notify_fail(...);`。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 16）
+
+- 打通登录封锁：`adm/daemons/logind.lpc` `get_version()` 原强制校验失效域名 `www.jyev.com` 的 TOMUD 客户端版本号 `"2060"`，拒绝全部网页与普通 telnet 玩家；现改为收到 `2060` 时保持原 TOMUD 流程，其余输入直接进入 `get_id()` 账号流程，并在 `scripts/play_login.py` 补全 `没有注册！你可以通过输入 new 来注册` 识别，`lpcc` 零告警。
+- 复验通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `11` 室 `30` 步 `0` 报错，可达房间加载 `63/63`、对象 `49/49`、`0` 死出口，裸指令 `0` 报错。
