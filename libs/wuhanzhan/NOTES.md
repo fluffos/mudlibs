@@ -1294,3 +1294,7 @@ pristine + build-debug，port 40052。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 15）
 
 - 全套四项巡检通过：`play_survey` 登录 `in/0err`（注册区分管理密码与登陆密码双密码规则），实机漫游 `10` 室 `30` 步 `0` 报错，可达房间加载 `482/482`、对象 `300/300`、`0` 死出口，全指令加载 `148/148`，裸指令 `0` 报错。
+
+## 跨馆巡检联动修复（2026-11-30 Readiness Pass Wave 22）
+
+- 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trash*.lpc` 在 `init()` 中同步调用 `command("get ...")` 触发 `*An object was moved at call of init()`，改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理。

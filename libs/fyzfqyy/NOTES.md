@@ -580,3 +580,7 @@ pristine + build-debug，归档端口 40133。`scripts/play_login.py` 注册/连
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **指令集加载**：`lpc_load_census.py --cmds` 113/113 全部通过（0 失败、0 警告）；世外桃源新生出生房间漫游 0 异常。本轮未发现新增代码缺陷。
+
+## 跨馆巡检联动修复（2026-11-30 Readiness Pass Wave 22）
+
+- 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trash*.lpc` 在 `init()` 中同步调用 `command("get ...")` 触发 `*An object was moved at call of init()`，改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理。

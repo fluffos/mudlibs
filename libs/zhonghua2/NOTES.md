@@ -1313,3 +1313,8 @@ pristine + build-debug，归档端口 40028。`scripts/play_login.py` 注册进�
 - **2026-11-28（KB 06 §7.435）**：修复 `/clone/drug/pldan.lpc` 破立丹 `do_ebl(string argg)` 未判空 `argg` 即调用 `sscanf(argg, ...)` 的裸 `enter` 崩溃，在 `sscanf()` 前补齐 `if (!argg) return notify_fail(...);`。
 
 - **2026-11-28（KB 06 §7.447）**：修复柔丝索 `/d/xingxiu/obj/rousi-suo.lpc` `do_fang(string arg)` 未判空 `arg` 即调用 `find_player(arg)` 的裸 `release` 崩溃，改为 `target = arg ? find_player(arg) : 0;`。
+
+## 深度功能测试（2026-11-30 Readiness Pass Wave 22）
+
+- 清理 `10` 处死出口（`d/hangzhou/yuquan`、`d/xiangyang/{eastgate1,westgate1,westgate2}`、`quest/quest_jun/{eastgate1,guandao_1}`、`d/tianlongsi/{wujingge,wuchangge}`、`d/qingcheng/{sandaoshi,zushidian}`），`lpcc` 零告警。
+- 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `6` 室 `18` 步 `0` 报错，可达房间加载 `1330/1330`、对象 `592/592`、`0` 死出口，全指令加载 `128/128`，裸指令 `0` 报错。

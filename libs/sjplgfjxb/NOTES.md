@@ -486,3 +486,7 @@ pristine + build-debug，归档端口 40134。`scripts/play_login.py` 注册并�
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py --moves 30` 遍历 15 间房、0 异常；`lpc_load_census.py --cmds` 87/87 全部通过（0 警告）。
 - **修复**：清理长安城 9 间可达房间内 10 处指向缺失巫师目录/区域的死出口（`qujiang`、`guanroad4`、`zhuque-n2` 2 处、`baihu-n1`、`caishiji`、`jiyuan`、`kaiyuan-men`、`yanping-men`、`shanpo`）；复测 `lpc_reach_census.py --dead` 0 死出口（118/118 房间、121/121 对象全部加载通过）。
+
+## 跨馆巡检联动修复（2026-11-30 Readiness Pass Wave 22）
+
+- 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trash*.lpc` 在 `init()` 中同步调用 `command("get ...")` 触发 `*An object was moved at call of init()`，改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理。

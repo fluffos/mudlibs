@@ -647,3 +647,7 @@ pristine + build-debug，归档端口 40153。`scripts/play_login.py` 注册并�
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py --moves 30` 遍历 15 间房、0 异常；`lpc_load_census.py --cmds` 95/96 通过（余下 `cmds/adm/locate.lpc` 为原档重复粘贴残稿）。
 - **修复**：清理 `d/hangzhou/liulin2.lpc` 与 `d/hangzhou/qsddao3.lpc` 两处死出口；复测 `lpc_reach_census.py --dead` 0 死出口（916/916 房间、596/596 对象全部加载通过）。
+
+## 跨馆巡检联动修复（2026-11-30 Readiness Pass Wave 22）
+
+- 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trash*.lpc` 在 `init()` 中同步调用 `command("get ...")` 触发 `*An object was moved at call of init()`，改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理。

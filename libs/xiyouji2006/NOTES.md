@@ -1220,3 +1220,7 @@ pristine + build-debug（归档端口 40077，临时测试端口 49526）。`scr
 
 - 打通登录封锁：`adm/daemons/logind.lpc` `get_id()` 原强制校验失效域名 `http://akailee.myrice.com/` 的 TOMUD 客户端版本号 `"2060"`，拒绝全部网页与普通 telnet 玩家；现改为收到 `2060` 时保持原 TOMUD 流程，其余输入直接进入 `get_id1()` 账号流程，并同步清扫全库其余 `6` 个同源被锁馆（`xyj2006n`/`xyj2006zzzhx`/`xysylmhb`/`xyzx3`/`xyzxiiylzymh`/`yzxiiizylfy`），`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `6` 室 `20` 步 `0` 报错，可达房间加载 `376/376`、对象 `226/226`、`0` 死出口，全指令加载 `116/116`，裸指令 `0` 报错。
+
+## 跨馆巡检联动修复（2026-11-30 Readiness Pass Wave 22）
+
+- 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trash*.lpc` 在 `init()` 中同步调用 `command("get ...")` 触发 `*An object was moved at call of init()`，改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理。
