@@ -2965,3 +2965,27 @@ delete_temp("quest/jinshe2/step2", 1, who);
 3. `ban.lpc` (`3` files) calls `sprintf("%s %s线上的%s(%s)企图禁止%s连线。\n", ctime(time()), query_ip_number(me), me->query("name"), me->query("id"))` with 5 `%s` specifiers and only 4 arguments, throwing `*(s)printf(): More arguments specified than passed. (arg: 4)`.
 **Fix:** Guard `cpu.lpc` with `fraction = uptime() ? x / uptime() : 0.0;`, guard `xupdate.lpc` with `if (pointerp(get_dir(file)))`, and pass `arg || ""` as the 5th argument in `ban.lpc`.
 **Detection:** `scripts/lint.py --rule cmds-cpu-xupdate-ban-runtime`.
+
+### 7.453 `obj/npc/trash*.lpc` calling `command("get ...")` synchronously inside `init()` (`59` files, `33` libs) {#7453-trashcan-init-sync-get}
+
+**Symptom:** Wandering trash-collector NPCs (`obj/npc/{trashcan,trashcan2,trashman}.lpc`) loop over `all_inventory(environment(this_object()))` and call `command("get " + inv[i]->query("id"));` directly inside `void init()`. When a player enters a room containing both the NPC and a pickable item (caught live in `yszz` Wave 22), FluffOS aborts with `*An object was moved at call of init()`.
+**Fix:** Defer the cleanup to the next tick via `void init() { remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0); }` and move the body into `void do_clean_trash()`.
+**Detection:** `scripts/lint.py --rule trashcan-init-sync-get`.
+
+### 7.454 `adm/daemons/logind.lpc` dead-domain TOMUD `"2060"` client gate (`8` libs) {#7454-tomud-dead-domain-login-gate}
+
+**Symptom:** Eight mudlibs (`xajhzcjh`, `xiyouji2006`, `xyj2006n`, `xyj2006zzzhx`, `xysylmhb`, `xyzx3`, `xyzxiiylzymh`, `yzxiiizylfy`) had `get_version()` / `get_id()` in `adm/daemons/logind.lpc` reject and `destruct(ob)` every connection whose first line was not the TOMUD client's `"2060"` handshake, directing players to dead download domains (`www.jyev.com`, `http://akailee.myrice.com/`) and blocking all web/telnet play.
+**Fix:** Preserve `"2060"` TOMUD compatibility (`if (arg == "2060") { input_to("get_id1", ...); return; }`) and pass all other input straight to `get_id()` / `get_id1()`.
+**Detection:** `scripts/lint.py --rule tomud-dead-domain-login-gate`.
+
+### 7.455 Nitan `adm/daemons/equipmentd.lpc` `create_dynamic()` dereferencing `TEMPLATE_D->create_object()` without `objectp(ob)` (`4` libs) {#7455-nitan-equipmentd-create-object-null-guard}
+
+**Symptom:** In Nitan-family mudlibs (`xfbhh`, `nt6`, `nt6nitan6win`, `wxddym`), `equipmentd.lpc` `create_dynamic()` called `ob = TEMPLATE_D->create_object(filename, obj_type, temp_status);` and immediately ran `set("quality_level", qlvl, ob);` / `ob->set_color(color);` without checking `if (objectp(ob))`. Whenever `create_object()` returned `0`, rooms calling `create_dynamic()` (e.g., `xfbhh /u/redl/cangku.lpc`) crashed with `*Bad argument 1 to EFUN call_other()`.
+**Fix:** Wrap the post-creation property/color calls in `if (objectp(ob)) { ... }`.
+**Detection:** `scripts/lint.py --rule nitan-equipmentd-create-object-null-guard`.
+
+### 7.456 `feature/command.lpc` declaring `private nomask int command_hook()` (`yhlib`) {#7456-command-hook-private}
+
+**Symptom:** `feature/command.lpc` declared `private nomask int command_hook(string arg)` instead of `protected`. Because `command()` dispatches `add_action("command_hook", "", 1)` with `ORIGIN_EFUN`, every NPC `command()` call failed with `apply() with insufficient permission: function: command_hook`.
+**Fix:** Change `private nomask int command_hook(string arg)` to `protected nomask int command_hook(string arg)`.
+**Detection:** `scripts/lint.py --rule command-hook-private`.
