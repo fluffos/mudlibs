@@ -859,3 +859,7 @@ pristine + build-debug，port 40107。`scripts/play_login.py` 注册并执行 `l
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`226` 条玩家指令扫测发现 `cmds/usr/whotest.lpc` 语法损坏（`unexpected L_FOR`）；已从同库干净的 `cmds/usr/who.lpc` 恢复（并同步清扫全库剩余 `jhfy3`/`xhcii`/`xyzx` 3 馆），同时为 `adm/daemons/{questd*,taskd*}.lpc` `dyn_quest_list()` 补齐空对象保护，复测 `whotest` `0` 错误。
 - `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
+
+- 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。

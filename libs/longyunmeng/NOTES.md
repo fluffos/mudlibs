@@ -1389,3 +1389,11 @@ pristine + build-debug（归档端口 `40094`，测试端口 `49094`）。`scrip
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=4`、`relogin=in:0`）。
 - **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历 11 间房、0 异常；`lpc_load_census.py --cmds` 107/108 通过（唯一未加载为 MudOS `.b` 二进制遗留工具 `cmds/wiz/load_file.lpc`）。
 - **修复**：`d/automap/1012.lpc` 清理指向不存在房间 `__DIR__ "1013"` 的死出口 `northwest`；复测 `lpc_reach_census.py --dead` 0 死出口（1831/1831 房间、383/383 对象全部加载通过）。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 8：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`242` 条玩家指令扫测发现两处真实崩溃：
+  1. `cmds/usr/wizlist.lpc` 直接索引 `stat(..., -1)[1]`，当巫师存档 `.o` 不存在时 `stat()` 返回空数组触发 `*Array index out of bounds.`；已改为经 `stat_mtime()` 安全取值（并跨馆同步修复 `23` 馆 `24` 个 `wizlist*.lpc`，新增 `lint.py` 规则 `#242 wizlist-stat-index-oob` / KB 06 §7.460）。
+  2. `cmds/usr/quitfyup.lpc` 第 89 行调用 FluffOS 未提供的 `remove_input_to(me)`（同库 `quit.lpc` 已注释）；已注释该行（并同步修复 `xyzxyl201412`）。
+  - 实机复测 `wizlist`/`quitfyup` `0` 错误。
+- `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。

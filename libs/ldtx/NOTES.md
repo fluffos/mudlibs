@@ -843,3 +843,8 @@ pristine + build-debug，port 40105。`scripts/play_login.py` 注册并执行 `l
 - **修复**：
   - `d/city/chatroom.lpc`（鹿鼎大侃台）：实机漫游向 `west` / `northeast` 移动时触发 `*call_other() couldn't find object '/u/mouse/shaizi-room'` 与 `'/u/mouse/qi/qiyuan1'` 运行期崩溃，移除两处缺失巫师房间出口；复测 `play_walk_probe.py --moves 30` 0 异常。
   - `d/tls/damen.lpc`（`north -> /d/dali/hongsheng`）与 `d/xuedao/nroad5.lpc`（`westup -> /d/npc/m_weapon/lianchuishi`）：清理两处死出口；复测 `lpc_reach_census.py --dead` 0 死出口（621/621 房间、312/312 对象全部加载通过）。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 8：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`188` 条玩家指令扫测发现 `bang`（`cmds/usr/bang.lpc` 第 29 行）调用了本库未定义的 `BR_D->touch_file()` 导致编译失败；已内联本地 `touch_file()`（`assure_file()` + `write_file()`），`lpcc` 编译 `0` 警告，实机复测 `bang` `0` 错误。
+- `play_sweep_many.py --probe combat`：`5` 个目标实机战斗探针，`0` 错误。

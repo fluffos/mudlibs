@@ -3007,3 +3007,9 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** In HaiYang-lineage mudlibs (`hy`, `hy2000`, `hy2002`, `hy5`, `hyiishzdscbb`, `hymud`, `haiyang2`, `fqyy2`), `feature/damage.lpc` `heal_up()` / damage handlers call `environment(this_object())->query("pingan")` without checking `environment(this_object())`. Master blueprint NPCs (such as `/clone/npc/shang-shan` and `/clone/npc/fa-e` in `hy`) have `environment() == 0`, spamming `*Bad argument 1 to EFUN call_other()` on every heart beat.
 **Fix:** Guard every active call with `environment(this_object()) && environment(this_object())->query("pingan")`.
 **Detection:** `scripts/lint.py --rule damage-pingan-env-null-guard`.
+
+### 7.460 `cmds/*/wizlist*.lpc` indexing `stat(..., -1)[1]` without `sizeof()` (`23` libs, `24` files) {#7460-wizlist-stat-index-oob}
+
+**Symptom:** In `longyunmeng` and 22 sibling mudlibs, `wizlist*.lpc` computes a wizard's last-login delta via `stat(sprintf("%slogin%s%s%s", DATA_DIR, "/" + list[i][0..0] + "/", list[i], __SAVE_EXTENSION__), -1)[1]`. Because `stat()` returns `({})` for a missing save file, any wizard listed in `adm/etc/wizlist` without a `.o` file crashes `wizlist` with `*Array index out of bounds.`.
+**Fix:** Route through a helper `private varargs int stat_mtime(string f, int flag) { mixed *st = stat(f, flag); return sizeof(st) >= 2 ? st[1] : 0; }`.
+**Detection:** `scripts/lint.py --rule wizlist-stat-index-oob`.

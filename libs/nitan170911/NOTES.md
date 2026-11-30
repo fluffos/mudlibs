@@ -1522,3 +1522,7 @@ pristine + build-debug，port 40018。注册 + `reg` + `look`/`score`/`i`/`quit`
 
 - **启动与可达地图**：0 启动错、0 游玩错、`saved=3`；`lpc_reach_census.py --load --dead` 2198/2198 房间、895/895 对象、0 死出口。
 - **修复**：`cmds/arch/mudstatus.lpc` 与 `cmds/imm/edemote.lpc` 将未定义的 `ansi(...)` 替换为本库 `trans_color(..., 3)` 并移除未定义的 `kill_repeat_ansi()` 包装（同步跨库清扫 `nitan6`/`nt6`/`nt6nitan6win`/`xfbhh` 共 5 馆 10 文件）；复测 `lpc_load_census.py --cmds` 191/191 全部通过（0 警告）。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
+
+- 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。

@@ -604,3 +604,7 @@ pristine + build-debug，归档端口 40154。`scripts/play_login.py` 注册/连
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 15）
 
 - 全套四项巡检全部通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `15` 室 `30` 步 `0` 报错，可达房间加载 `1347/1347`、对象 `627/627`、`0` 死出口，全指令加载 `108/108`，裸指令 `0` 报错。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
+
+- 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。
