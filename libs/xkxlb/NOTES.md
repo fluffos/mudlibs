@@ -456,3 +456,8 @@ pristine + build-debug，port 40202。`scripts/play_login.py` 注册并执行 `l
 ## 跨库修复（2026-11-29 Readiness Pass Wave 7 联动）
 
 - `d/mingjiao/npc/mingjiao.h`：`greeting()` 在无帮派玩家经过时直接索引 `ob->query("party")["party_name"]` 触发 `*Value being indexed is zero.`，改为 `ob->query("party/party_name")` 并补齐 `!ob || !me` 判空保护。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 18）
+
+- 修复死出口：`d/heimuya/dating4.lpc` 移除指向不存在房间 `/d/heimuya/tian1` 的 `southup` 出口，`lpcc` 零告警。
+- 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `13` 室 `30` 步 `0` 报错，可达房间加载 `284/284`、对象 `143/143`、`0` 死出口，全指令加载 `75/75`，裸指令 `0` 报错。

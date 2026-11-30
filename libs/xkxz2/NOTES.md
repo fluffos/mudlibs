@@ -1202,3 +1202,8 @@ pristine + build-debug，归档端口 40035。`scripts/play_login.py` 注册进�
 ## 2026-11-27 王语嫣 `lingwu()` 裸 `ask` 崩溃修复（KB 06 §7.419）
 
 - 修复 `d/mr/npc/wyy.lpc` 的 `lingwu()` 在未判空 `arg` 前直接执行 `sscanf(arg, "%s about %s", name, arg)`，导致玩家输入裸 `ask` 时抛出 `*Bad argument 1 to sscanf` 的问题：改为 `if (!arg || !sscanf(arg, "%s about %s", name, arg)) return 0;`（`wyy-lingwu-null-arg`）。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 18）
+
+- 修复巫师指令编译缺陷：`cmds/wiz/qload.lpc` 与 `cmds/wiz/ulist.lpc` 补齐 `main(object me, ...)` 参数，`lpcc` 零告警（`cmds/wiz/compile.lpc` 依赖已移除的 `generate_source()`）。
+- 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，可达房间加载 `241/241`、对象 `102/102`、`0` 死出口，全指令加载由 `107/110` 升至 `109/110`，裸指令 `0` 报错。
