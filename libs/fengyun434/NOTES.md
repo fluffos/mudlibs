@@ -729,3 +729,8 @@ pristine + build-debug，port 40011。`scripts/play_login.py` 注册并执行 `l
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 3）
 - 注册/重登零报错，10 房间漫游与 `cmds/` 93/93 全加载通过。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 3：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`121` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
+- `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。

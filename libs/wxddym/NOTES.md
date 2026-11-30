@@ -1159,3 +1159,7 @@ pristine + build-debug（归档端口 40189，临时测试端口 49519）。`scr
 ## 跨馆巡检联动修复（2026-11-29 Readiness Pass Wave 16）
 
 - 同步修复 `adm/daemons/equipmentd.lpc` `create_dynamic()`：`TEMPLATE_D->create_object()` 返回 `0` 时补齐 `if (objectp(ob))` 防护，避免 `ob->set_color()` 空对象调用崩溃，`lpcc` 零告警。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 3）
+
+- 同步修复 `cmds/usr/show.lpc` 的 `do_show_eye()` 中 `if (!ob)` / `if (!objectp(ob))` 缺少 `return;` 导致的空对象 `call_other` 崩溃（与 `dtxyzjb/cmds/usr/show.lpc` 同源），`lpcc` 编译 `0` 警告。

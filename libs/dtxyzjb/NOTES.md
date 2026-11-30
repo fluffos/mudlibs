@@ -571,3 +571,8 @@ pristine + build-debug，port 40267。`scripts/play_login.py` 注册并执行 `l
 ## 跨馆实机巡检联动修复（2026-11-30 Pass 2 Wave 2）
 
 - 修复 `cmds/*/bid*.lpc` 动词崩溃：`obj->move(MARKETPLACE)` 后直接 `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n")`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.457），改为 `write(...); return 1;`。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 3：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`214` 条玩家指令扫测发现 `show` 在 `cmds/usr/show.lpc` 的 `do_show_eye()` 中 `if (!ob)` 与 `if (!objectp(ob))` 打印提示后缺少 `return;`，导致后续 `ob->query("id")` 报 `Bad argument 1 to EFUN call_other()`；已补齐 `return;`（并同步修复同源库 `shujian3/cmds/usr/eye.lpc` 与 `wxddym/cmds/usr/show.lpc`），复测 `show` `0` 错误。
+- `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。

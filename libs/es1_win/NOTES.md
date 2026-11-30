@@ -954,3 +954,8 @@ pristine + build-debug，归档端口 40009。`scripts/play_login.py`（port 490
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 3）
 - 注册/重登/漫游零报错；修复 `/cmds/adm/_opcprof.lpc` 未启用 `opcprof()` 时的编译错误（补 `#ifdef __OPCPROF__`），`cmds/` 达到 77/77 全加载。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 3：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`188` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
+- `play_sweep_many.py --probe combat`：`7` 个目标实机战斗探针，`0` 错误。

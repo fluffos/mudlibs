@@ -976,3 +976,8 @@ pristine + build-debug，归档端口 40010。`scripts/mudplay.py`（port 49010�
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 3）
 - 注册/重登/漫游零报错；修复 `/cmds/adm/_opcprof.lpc` 未启用 `opcprof()` 时的编译错误（补 `#ifdef __OPCPROF__`），`cmds/` 达到 77/77 全加载。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 3：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`192` 条玩家指令扫测发现 `bug`/`describe`/`idea` 在 `std/living/edit.lpc` 写入 `/tmp/...` 时报 `Wrong permissions for opening file /tmp/... for append. "No such file or directory"`——因 `esI` 的空运行目录（`tmp`、`tmp/log`、`log` 等）未登记在 `scripts/wasm_keep_dirs.txt`，纯净树与 WASM 包缺失 `/tmp`；已运行 `scripts/gen_keep_dirs.py --merge esI` 补齐 `5` 个目录，复测 `bug`/`describe`/`idea` 均正常进入/退出编辑器，`0` 错误。
+- `play_sweep_many.py --probe combat`：`7` 个目标实机战斗探针，`0` 错误。
