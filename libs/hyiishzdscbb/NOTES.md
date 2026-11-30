@@ -497,3 +497,8 @@ pristine + build-debug，port 40147。`scripts/play_login.py` 注册。
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
 
 - 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）；`feature/damage.lpc` `environment(this_object())->query("pingan")` 空环境保护（规则 `#241` / KB 06 §7.459）。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 6：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`174` 条玩家指令扫测发现遗留在 `cmds/std/questd.lpc` 的守护进程副本（无 `main()`）在玩家输入 `questd` 加载时执行 `init_dynamic_quest(1)` 移动物件，触发 `*Illegal to move or destruct an object ... which returns zero.`；已注释该副本 `create()` 中的 `init_dynamic_quest(1)`（并同步修复 `fqyy2`/`hy`/`hy2000`/`hy2002` 共 5 馆），复测 `questd` `0` 错误。
+- `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。

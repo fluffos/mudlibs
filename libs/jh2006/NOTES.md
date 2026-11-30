@@ -692,3 +692,8 @@ pristine + build-debug，port 40128。`scripts/play_login.py` 注册并执行 `l
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
 
 - 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 6：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`260` 条玩家指令扫测发现 `stlook`（`cmds/std/stlook.lpc`）第 98–347 行被误加 `/* ... */` 块注释吞掉了 `look_item()`/`look_living()`/`look_room_item()` 等函数定义，导致 `stlook <参数>` 报 `*Undefined function called: look_room_item`；已移除该多余块注释，`lpcc` 编译 `0` 警告，实机复测 `stlook` `0` 错误。
+- `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。

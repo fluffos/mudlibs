@@ -1195,3 +1195,8 @@ pristine + build-debug，port 40053。`scripts/play_login.py` 注册并执行 `l
 ## 实机指令与战斗巡检（2026-11-30 Pass 2 Wave 1）
 
 - 修复玩家指令语法损坏：`cmds/usr/whotest.lpc` 第 147 行原在 `sprintf()` 参数中误粘贴了 `for (i = 0; i < sizeof(muds); i++)` 且 `help()` 尾部粘连了半段 `main()` 逻辑，实机执行 `whotest` 报语法错误；以本馆洁净可用的 `cmds/usr/who.lpc` 恢复 `whotest.lpc`，`lpcc` 零告警。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 6：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`184` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
+- `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。
