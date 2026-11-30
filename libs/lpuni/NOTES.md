@@ -471,3 +471,8 @@ pristine + build-debug，归档端口 40224。`scripts/play_login.py` 注册/连
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=7`、`relogin=in:0`）。
 - **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历 6 间房、0 异常；`lpc_load_census.py --cmds` 33/33 全部通过（0 警告）。本轮未发现新增代码缺陷。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 9：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`52` 条玩家指令扫测发现 `reply`（`cmds/std/reply.lpc` 第 22 行）在无人发过 `tell` 时 `who` 为 `0`，直接 `sscanf(who, "%s@%s", ...)` 报错；已加 `if (!stringp(who) || !sizeof(who))` 保护，`lpcc` 编译 `0` 警告，实机复测 `reply` `0` 错误。
+- `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。

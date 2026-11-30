@@ -789,3 +789,7 @@ pristine + build-debug，port 40097。`scripts/play_login.py` 注册并执行 `l
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **实机漫游、可达地图与指令集**：`play_walk_probe.py --moves 30` 遍历 11 间房、0 异常；`lpc_reach_census.py --load --dead` 445/445 房间、286/286 对象、0 死出口；`lpc_load_census.py --cmds` 222/222 全部通过（0 警告）。本轮未发现新增代码缺陷。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 9）
+
+- 同步修复 `cmds/*/chkemote.lpc` 未对 `point["target"]` 判空即调用 `replace_string()` 导致的运行时崩溃（规则 `#243` / KB 06 §7.461）。

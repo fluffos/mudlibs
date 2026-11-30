@@ -400,3 +400,7 @@ pristine + build-debug，归档端口 40131。`scripts/play_login.py` 注册进�
 
 - 修复驿站房间编译缺陷：`d/{bianliang/blyizhan,shaolin/ssyizhan,huayang/hyyizhan,xiangyang/xyyizhan}.lpc` 将 `#include YIZHAN` + `inherit ROOM;` 改为 `inherit YIZHAN;`；移除 `5` 处死出口，`lpcc` 零告警。
 - 复验通过：`play_survey` 登录 `in/0err`，实机漫游 `0` 报错，可达房间加载由 `420/423` 升至 `421/421`、对象 `121/121`、`0` 死出口，全指令加载 `75/75`，裸指令 `0` 报错。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 9）
+
+- 同步修复 `cmds/*/chkemote.lpc` 未对 `point["target"]` 判空即调用 `replace_string()` 导致的运行时崩溃（规则 `#243` / KB 06 §7.461）。

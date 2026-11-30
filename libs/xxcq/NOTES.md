@@ -510,3 +510,7 @@ pristine + build-debug，归档端口 40135。`scripts/play_login.py` 注册进�
 - 修复驿站房间编译缺陷：`d/bianliang/blyizhan.lpc`、`d/shaolin/ssyizhan.lpc`、`d/huayang/hyyizhan.lpc`、`d/xiangyang/xyyizhan.lpc` 原误写 `#include YIZHAN` + `inherit ROOM;` 导致无法加载，统一改为 `inherit YIZHAN;`。
 - 清理 `26` 处指向缺失房间的死出口（20 个房间），`lpcc` 零告警。
 - 复验通过：`play_survey` 登录 `in/0err`，实机漫游 `0` 报错，可达房间加载由 `315/317` 升至 `339/339`、对象 `89/89`、`0` 死出口，全指令加载 `72/72`，裸指令 `0` 报错。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 9）
+
+- 同步修复 `cmds/*/chkemote.lpc` 未对 `point["target"]` 判空即调用 `replace_string()` 导致的运行时崩溃（规则 `#243` / KB 06 §7.461）。

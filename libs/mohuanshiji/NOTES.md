@@ -1293,3 +1293,8 @@ pristine + build-debug，port 40092。`scripts/play_login.py` 注册。
 ## 跨馆实机巡检联动修复（2026-11-30 Pass 2 Wave 2）
 
 - 修复 `cmds/*/bid*.lpc` 动词崩溃：`obj->move(MARKETPLACE)` 后直接 `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n")`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.457），改为 `write(...); return 1;`。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 9：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`164` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
+- `play_sweep_many.py --probe combat`：`4` 个目标实机战斗探针，`0` 错误。

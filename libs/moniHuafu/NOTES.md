@@ -736,3 +736,8 @@ chatroom：`tell_object("ob", …)`→`tell_object(ob, …)`。
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
 
 - 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 9：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`116` 条玩家指令扫测发现 `chkemote me` 在 `cmds/usr/chkemote.lpc` 第 89 行直接对空 `point["target"]` 调用 `replace_string()` 报错；已加 `if (!stringp(str)) str = "\n";`（并跨馆同步修复 `16` 馆，新增 `lint.py` 规则 `#243 chkemote-target-null-guard` / KB 06 §7.461），实机复测 `chkemote` `0` 错误。
+- `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。
