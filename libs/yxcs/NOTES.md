@@ -1554,3 +1554,7 @@ pristine + build-debug，归档端口 40056。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-11-30 Readiness Pass Wave 22）
 
 - 全套四项巡检全部通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `8` 室 `22` 步 `0` 报错，可达房间加载 `5/5`、对象 `6/6`、`0` 死出口，全指令加载 `103/103`，裸指令 `0` 报错。
+
+## 跨馆实机巡检联动修复（2026-11-30 Pass 2 Wave 2）
+
+- 修复 `cmds/*/bid*.lpc` 动词崩溃：`obj->move(MARKETPLACE)` 后直接 `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n")`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.457），改为 `write(...); return 1;`。

@@ -782,3 +782,7 @@ pristine + build-debug，port 40015。`scripts/play_login.py` 注册并执行 `l
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
 - 注册/存档/5 房间漫游零报错，可达性 244 房间 + 91 物件全通过；修复 `/cmds/wiz/cs.lpc` `string CSI` 与 `<ansi.h>` 宏定义冲突，`cmds/` 达到 119/119 全加载。
+
+## 实机指令与战斗巡检（2026-11-30 Pass 2 Wave 2）
+
+- 修复实机指令崩溃：`cmds/usr/info.lpc` 在 `obj = present(arg, me)` 未判空即调用 `obj->query("name")` 报 `*Bad argument 1 to EFUN call_other()`，补齐 `if (!objectp(obj)) return notify_fail("你身上没有这样东西。\n");`；同步修复 `cmds/std/bid.lpc` `obj->move()` 后 `return notify_fail()` 返回 0 崩溃，`lpcc` 零告警。

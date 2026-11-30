@@ -1224,3 +1224,7 @@ pristine + build-debug（归档端口 40077，临时测试端口 49526）。`scr
 ## 跨馆巡检联动修复（2026-11-30 Readiness Pass Wave 22）
 
 - 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trash*.lpc` 在 `init()` 中同步调用 `command("get ...")` 触发 `*An object was moved at call of init()`，改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理。
+
+## 跨馆实机巡检联动修复（2026-11-30 Pass 2 Wave 2）
+
+- 修复 `cmds/*/bid*.lpc` 动词崩溃：`obj->move(MARKETPLACE)` 后直接 `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n")`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.457），改为 `write(...); return 1;`。

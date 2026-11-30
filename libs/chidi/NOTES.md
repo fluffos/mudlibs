@@ -1338,3 +1338,7 @@ pristine + build-debug，port 40006。`scripts/play_login.py` 注册并执行 `l
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
 - 注册/重登/6 房间漫游零报错，可达性 5 房间 + 6 物件 + 114 指令全通过；修复 `/cmds/adm/ban.lpc` `sprintf` 5 占位符 4 参数崩溃（§7.452）、`/clone/misc/card.lpc` 缺分号/`obj3 += 100` 与 7 条警告、`/d/wuguan/npc/menwei.lpc` 未定义 `ARMOR_D`，并修复 `cpu.lpc` 除零。
+
+## 跨馆实机巡检联动修复（2026-11-30 Pass 2 Wave 2）
+
+- 修复 `cmds/*/bid*.lpc` 动词崩溃：`obj->move(MARKETPLACE)` 后直接 `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n")`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.457），改为 `write(...); return 1;`。
