@@ -667,3 +667,7 @@ pristine + build-debug，port 40197（补 `log/mud` 后）。`scripts/play_login
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
 
 - 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）；`feature/damage.lpc` `environment(this_object())->query("pingan")` 空环境保护（规则 `#241` / KB 06 §7.459）。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 6）
+
+- 同步注释遗留在 `cmds/std/questd.lpc` 中的 `init_dynamic_quest(1)`，避免玩家输入 `questd` 时在无 `main()` 的动词加载阶段移动物件崩溃（与 `hyiishzdscbb` 同源）。

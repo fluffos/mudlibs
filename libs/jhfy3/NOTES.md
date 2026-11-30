@@ -630,3 +630,8 @@ pristine + build-debug，port 40143。`scripts/play_login.py` 注册并执行 `l
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
 
 - 同步修复：从同库干净的 `cmds/usr/who.lpc` 恢复损坏的 `cmds/usr/whotest.lpc`。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 6：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`204` 条玩家指令实机扫测，`0` 控制台运行错误。
+- `play_sweep_many.py --probe combat`：`6` 个目标实机战斗探针，`0` 错误。

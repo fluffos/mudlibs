@@ -736,3 +736,7 @@ pristine + build-debug，port 40182。`scripts/play_login.py` 注册。
   2. `cmds/std/questd.lpc` 在 `create()` 中未对 `read_file("/quest/dynamic_location")` 判空即 `explode()`；已加 `if (!stringp(file)) return;` 保护（并同步为 `adm/daemons/questd.lpc` `dyn_quest_list()` 补齐空对象保护）。
   - 实机复测 `hp`/`look`/`questd` `0` 错误。
 - `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 6）
+
+- 同步注释遗留在 `cmds/std/questd.lpc` 中的 `init_dynamic_quest(1)`，避免玩家输入 `questd` 时在无 `main()` 的动词加载阶段移动物件崩溃（与 `hyiishzdscbb` 同源）。
