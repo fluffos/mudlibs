@@ -281,6 +281,10 @@ RULES: list[RuleSpec] = [
     RuleSpec("shan-do-sue-null-arg", "targeted", "KB 06 §7.450", "error", "`clone/npc/shan.lpc` `do_sue(string arg)` calling `find_player(arg)` without guarding `!arg`"),
     RuleSpec("bbsboard-mkgroup-cpbboard-null-arg", "targeted", "KB 06 §7.451", "error", "`std/bbsboard.lpc` `do_makegroup()`/`do_cpbboard()` calling `sscanf(arg, ...)` without guarding `!arg`"),
     RuleSpec("cmds-cpu-xupdate-ban-runtime", "targeted", "KB 06 §7.452", "error", "`cmds/` `cpu.lpc` unguarded `x / uptime()`, `xupdate.lpc` unguarded `foreach(tmp in get_dir(file))`, and `ban.lpc` 5-`%s`/4-arg `sprintf()`"),
+    RuleSpec("trashcan-init-sync-get", "targeted", "KB 06 §7.453", "error", "`obj/npc/trash*.lpc` calling `command(\"get ...\")` synchronously inside `init()` (`*An object was moved at call of init()`)"),
+    RuleSpec("tomud-dead-domain-login-gate", "targeted", "KB 06 §7.454", "error", "`adm/daemons/logind.lpc` rejecting web/telnet players with dead-domain TOMUD `\"2060\"` client check (`www.jyev.com` / `akailee.myrice.com`)"),
+    RuleSpec("nitan-equipmentd-create-object-null-guard", "targeted", "KB 06 §7.455", "error", "Nitan `adm/daemons/equipmentd.lpc` `create_dynamic()` dereferencing `TEMPLATE_D->create_object()` without `objectp(ob)`"),
+    RuleSpec("command-hook-private", "targeted", "KB 06 §7.456", "error", "`feature/command.lpc` declaring `private nomask int command_hook()` (`apply() with insufficient permission`)"),
     RuleSpec("whole-file-duplicate", "file", "KB 04 §6.32", "warn", "Whole .lpc/.h file pasted twice (identical halves modulo whitespace)"),
     RuleSpec("throwing-combined-diamond", "file", "KB 04 §6.31", "error", "inherit THROWING + COMBINED_ITEM when THROWING already inherits COMBINED_ITEM"),
     RuleSpec("default-switch-only", "file", "KB 04 §6.30", "warn", "switch (...) { default: ... } with zero case labels"),
@@ -1883,7 +1887,7 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
                         col.add("sefun-read-file-arity", rp, "sefun::read_file() drops start_line/number_of_lines or lacks varargs")
 
     targeted_bins: dict[str, list[tuple[str, str, str]]] = {
-        k: [] for k in ("more", "toptend", "logind", "wabaod", "post", "menu", "books", "blockade", "command", "rankd", "ping", "warcraft", "mrdizi", "say", "cmdco", "sanshen", "skill_co", "rtcfg", "ver_cfg", "band", "embed_cand", "team", "animal2", "btsnake", "miscdir_cand", "semote", "rpadm", "fingerd", "guomai", "pharmacy", "xo_qboot", "qujing", "xyj_eof", "demogorgon", "dodge_party", "hy_migong_skill", "set_max_items", "xkx_blockers", "mishi_cctx", "qhlist_chidi", "sjsh_inc", "dtsl_blk", "mhxy_bagua", "xkx_rx", "sjsh_fhl", "sj_chan", "nt_baixing", "nt_chkskill", "nt_paimai", "xyj_yulan", "vrm_sched", "sje_blk", "pku_sw", "task1_hit", "rjl_blk", "weapon_feat", "sz_blk", "buliao_h", "cjp_tanzhu", "hs_doc", "m_bian", "ls_wmkj", "objmaker_zh", "fqyy_blk", "hy_dq", "jj_wx", "spekilled", "shquan", "fy_nt", "jhfy_crh", "competed", "qobj_ii", "fy2_ebc", "tx_bh", "xyj_xv", "zhao_cls", "tang_iac", "biaotou_w", "lcj_inc", "hell_zd", "sj3_dl", "jym_blk", "mhxy_yla", "chidi_cqd", "xkm_xj", "whz_sr", "hy3_pqj", "ldtx_tjm", "syxjl_dlj", "jhfy2_gb", "gumu_dc", "xkxc_blk", "wmkj_dt", "txwx_kx", "xjcq_sk", "tybx_qn", "xkxc_sp", "wlhd_sm", "bitao_fl", "sjsh_xyj03", "mmid_qh", "xyj42_hwz", "sjsh_tff", "sjsh_th", "music_w", "xlqy_lqf", "xlqy_cfg", "yyqy_hsy", "xkyx_cm", "xyxy_xs", "yxsj_tg", "wnpc_cg", "zzhj_ci", "bboard_doc", "youhulu_drink", "wyy_lingwu", "patrol_kill", "vendor_buy", "objmaker_mk", "msgd_del", "qujing_fd", "qujing_pg", "huan_dan", "sender_huan", "xianglu_name", "kf_ground2", "game_pai", "xyj_ts", "xyj_dntg_wl", "sjsz_arena", "piggy_get", "pldan_ebl", "hongniang_unmarry", "renzhi_steal", "changan_bx", "penglai_hua", "zombie_drive", "xyj_baowu", "game_card", "sheshenya_push", "xyj_txy", "muren_kill", "myst_steal", "rousi_fang", "bow_she", "yaowan_rong", "shan_sue", "bbsboard_mkcp", "cmds_cxb")
+        k: [] for k in ("more", "toptend", "logind", "wabaod", "post", "menu", "books", "blockade", "command", "rankd", "ping", "warcraft", "mrdizi", "say", "cmdco", "sanshen", "skill_co", "rtcfg", "ver_cfg", "band", "embed_cand", "team", "animal2", "btsnake", "miscdir_cand", "semote", "rpadm", "fingerd", "guomai", "pharmacy", "xo_qboot", "qujing", "xyj_eof", "demogorgon", "dodge_party", "hy_migong_skill", "set_max_items", "xkx_blockers", "mishi_cctx", "qhlist_chidi", "sjsh_inc", "dtsl_blk", "mhxy_bagua", "xkx_rx", "sjsh_fhl", "sj_chan", "nt_baixing", "nt_chkskill", "nt_paimai", "xyj_yulan", "vrm_sched", "sje_blk", "pku_sw", "task1_hit", "rjl_blk", "weapon_feat", "sz_blk", "buliao_h", "cjp_tanzhu", "hs_doc", "m_bian", "ls_wmkj", "objmaker_zh", "fqyy_blk", "hy_dq", "jj_wx", "spekilled", "shquan", "fy_nt", "jhfy_crh", "competed", "qobj_ii", "fy2_ebc", "tx_bh", "xyj_xv", "zhao_cls", "tang_iac", "biaotou_w", "lcj_inc", "hell_zd", "sj3_dl", "jym_blk", "mhxy_yla", "chidi_cqd", "xkm_xj", "whz_sr", "hy3_pqj", "ldtx_tjm", "syxjl_dlj", "jhfy2_gb", "gumu_dc", "xkxc_blk", "wmkj_dt", "txwx_kx", "xjcq_sk", "tybx_qn", "xkxc_sp", "wlhd_sm", "bitao_fl", "sjsh_xyj03", "mmid_qh", "xyj42_hwz", "sjsh_tff", "sjsh_th", "music_w", "xlqy_lqf", "xlqy_cfg", "yyqy_hsy", "xkyx_cm", "xyxy_xs", "yxsj_tg", "wnpc_cg", "zzhj_ci", "bboard_doc", "youhulu_drink", "wyy_lingwu", "patrol_kill", "vendor_buy", "objmaker_mk", "msgd_del", "qujing_fd", "qujing_pg", "huan_dan", "sender_huan", "xianglu_name", "kf_ground2", "game_pai", "xyj_ts", "xyj_dntg_wl", "sjsz_arena", "piggy_get", "pldan_ebl", "hongniang_unmarry", "renzhi_steal", "changan_bx", "penglai_hua", "zombie_drive", "xyj_baowu", "game_card", "sheshenya_push", "xyj_txy", "muren_kill", "myst_steal", "rousi_fang", "bow_she", "yaowan_rong", "shan_sue", "bbsboard_mkcp", "cmds_cxb", "trash_npc", "equipmentd")
     }
     slug_set = set(slugs)
     has_embed = {s: os.path.isfile(f"{REPO}/libs/{s}/work/inherit/item/embed.h") for s in slugs}
@@ -2258,6 +2262,10 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             targeted_bins["bbsboard_mkcp"].append(item)
         if rel.startswith("/cmds/") and bn in ("cpu.lpc", "xupdate.lpc", "ban.lpc"):
             targeted_bins["cmds_cxb"].append(item)
+        if rel.startswith("/obj/npc/") and bn.lower().startswith("trash") and bn.endswith(".lpc"):
+            targeted_bins["trash_npc"].append(item)
+        if rel == "/adm/daemons/equipmentd.lpc":
+            targeted_bins["equipmentd"].append(item)
         if rel == "/d/city/npc/paimaishi.lpc":
             targeted_bins["nt_paimai"].append(item)
         if rel in ("/d/kaifeng/npc/yulan.lpc", "/d/dntg/yunlou/npc/lj.lpc"):
@@ -3820,6 +3828,46 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
                 col.add("cmds-cpu-xupdate-ban-runtime", p, "`xupdate.lpc` passes unguarded `get_dir(file)` to `foreach`")
             elif bn_f == "ban.lpc" and ban_rx.search(b):
                 col.add("cmds-cpu-xupdate-ban-runtime", p, "`ban.lpc` `sprintf()` has 5 `%s` specifiers but only 4 arguments")
+
+    if col.wants("trashcan-init-sync-get"):
+        trash_rx = re.compile(rb'void\s+init\s*\(\s*\)\s*\{[\s\S]{0,600}?command\s*\(\s*"get "')
+        for slug, p, _ in targeted_bins["trash_npc"]:
+            if metas.get(slug, {}).get("hosting") == "submodule-patch":
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if b'call_out("do_clean_trash"' not in b and trash_rx.search(b):
+                col.add("trashcan-init-sync-get", p, "`trash*.lpc` calls `command(\"get ...\")` synchronously inside `init()`")
+
+    if col.wants("tomud-dead-domain-login-gate"):
+        tomud_rx = re.compile(
+            rb'(?:private|protected)\s+void\s+(?:get_id|get_version)\s*\([^)]*\)\s*\{[\s\S]{0,350}?(?:www\.jyev\.com|akailee\.myrice\.com)[\s\S]{0,150}?destruct\s*\(\s*ob\s*\)\s*;'
+        )
+        for slug, p, _ in targeted_bins["logind"]:
+            if metas.get(slug, {}).get("hosting") == "submodule-patch":
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if tomud_rx.search(b):
+                col.add("tomud-dead-domain-login-gate", p, "`logind.lpc` rejects non-TOMUD players with dead-domain client check")
+
+    if col.wants("nitan-equipmentd-create-object-null-guard"):
+        eq_rx = re.compile(
+            rb'ob\s*=\s*TEMPLATE_D->create_object\s*\(\s*filename\s*,\s*obj_type\s*,\s*temp_status\s*\)\s*;\r?\n[ \t]*(?:ob->)?set\s*\(\s*"quality_level"'
+        )
+        for slug, p, _ in targeted_bins["equipmentd"]:
+            if metas.get(slug, {}).get("hosting") == "submodule-patch":
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if eq_rx.search(b):
+                col.add("nitan-equipmentd-create-object-null-guard", p, "`equipmentd.lpc` dereferences `TEMPLATE_D->create_object()` without `objectp(ob)`")
+
+    if col.wants("command-hook-private"):
+        ch_rx = re.compile(rb'(?m)^[ \t]*private\s+nomask\s+int\s+command_hook\s*\(')
+        for slug, p, _ in targeted_bins["command"]:
+            if metas.get(slug, {}).get("hosting") == "submodule-patch":
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if ch_rx.search(b):
+                col.add("command-hook-private", p, "`feature/command.lpc` declares `private nomask int command_hook()` instead of `protected`")
 
     if col.wants("say-delete-busy"):
         for _, p, _ in targeted_bins["say"]:
