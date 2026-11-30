@@ -726,3 +726,7 @@ pristine + build-debug（归档端口 40169，临时测试端口 49662）。`scr
 ## 跨馆巡检联动修复（2026-11-29 Readiness Pass Wave 17）
 
 - 打通登录封锁：`adm/daemons/logind.lpc` `get_id()` 原强制校验失效域名 `http://akailee.myrice.com/` 的 TOMUD 客户端版本号 `"2060"` 并断开连接；现改为收到 `2060` 走原 TOMUD 流程、其余输入直接进入 `get_id1()`，经 `lpcc` 零告警与 `play_survey --relogin` 实机复验登录/存盘/重登全部 `in/0err/relogin:in:0`。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 20）
+
+- 全套四项巡检全部通过（接续 Wave 17 解封 TOMUD 登录门禁）：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `2` 室 `2` 步 `0` 报错，可达房间加载 `563/563`、对象 `234/234`、`0` 死出口，全指令加载 `117/117`，裸指令 `0` 报错。
