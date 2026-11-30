@@ -591,3 +591,8 @@ pristine + build-debug，归档端口 40175。`scripts/play_login.py` 注册/连
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/gen/cpu.lpc`、`/cmds/gen/cpu2.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 21）
+
+- 修复死出口：`d/automap/1012.lpc` 移除指向不存在房间 `/d/automap/1013` 的 `northwest` 出口，`lpcc` 零告警（`cmds/wiz/load_file.lpc` 依赖库内未打包的 `/feature/skill_ob`）。
+- 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `15` 室 `30` 步 `0` 报错，可达房间加载 `1819/1819`、对象 `384/384`、`0` 死出口，全指令加载 `107/108`，裸指令 `0` 报错。
