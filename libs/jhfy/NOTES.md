@@ -1191,3 +1191,7 @@ pristine + build-debug，port 40053。`scripts/play_login.py` 注册并执行 `l
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **实机漫游、可达地图与指令集**：`play_walk_probe.py --moves 30` 遍历 12 间房、0 异常；`lpc_reach_census.py --load --dead` 559/559 房间、235/235 对象、0 死出口；`lpc_load_census.py --cmds` 77/77 全部通过（0 警告）。本轮未发现新增代码缺陷。
+
+## 实机指令与战斗巡检（2026-11-30 Pass 2 Wave 1）
+
+- 修复玩家指令语法损坏：`cmds/usr/whotest.lpc` 第 147 行原在 `sprintf()` 参数中误粘贴了 `for (i = 0; i < sizeof(muds); i++)` 且 `help()` 尾部粘连了半段 `main()` 逻辑，实机执行 `whotest` 报语法错误；以本馆洁净可用的 `cmds/usr/who.lpc` 恢复 `whotest.lpc`，`lpcc` 零告警。

@@ -880,3 +880,7 @@ pristine + build-debug，归档端口 40040。`scripts/play_login.py` 注册进�
 
 - 修复死出口：`d/wizard/snow_room.lpc` 移除指向不存在巫师目录 `/u/lisa/workroom` 的 `down` 出口，`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `10` 室 `30` 步 `0` 报错，可达房间加载 `1218/1218`、对象 `503/503`、`0` 死出口，全指令加载 `141/141`，裸指令 `0` 报错。
+
+## 实机指令与战斗巡检（2026-11-30 Pass 2 Wave 1）
+
+- 修复玩家指令语法损坏：`cmds/usr/whotest.lpc` 第 147 行原在 `sprintf()` 参数中误粘贴了 `for (i = 0; i < sizeof(muds); i++)` 且 `help()` 尾部粘连了半段 `main()` 逻辑，实机执行 `whotest` 报语法错误；以本馆洁净可用的 `cmds/usr/who.lpc` 恢复 `whotest.lpc`，`lpcc` 零告警。
