@@ -1799,3 +1799,8 @@ pristine + build-debug，归档端口 40064。`scripts/play_login.py` 注册进�
 
 ### 2026-11-29 单正 `clone/npc/shan.lpc` `do_sue()` 裸指令空参修复（§7.450）
 - 修复 `/clone/npc/shan.lpc` 中 `do_sue(string arg)` 未判空直接调用 `find_player(arg)` 导致裸输 `sue` 触发 `*Bad argument 1 to find_player()` 的运行期报错；前置 `if (!arg) return notify_fail("你要告谁？\n");` 使其安全返回提示。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 19）
+
+- 修复巫师指令编译缺陷：`cmds/wiz/me.lpc` 将未定义宏 `inherit F_VI;` 改为库内实存路径 `inherit "/feature/vi";`，`lpcc` 零告警。
+- 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，可达房间加载 `175/175`、对象 `31/31`、`0` 死出口，全指令加载由 `134/135` 升至 `135/135`，裸指令 `0` 报错。
