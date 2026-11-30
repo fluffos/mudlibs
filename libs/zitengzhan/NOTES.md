@@ -1033,3 +1033,8 @@ pristine + build-debug，port 40071。`scripts/play_login.py` 注册并执行 `l
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/adm/cpu.lpc`、`/cmds/arch/cpu.lpc`、`/cmds/wiz/cpu1.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+
+## 深度功能测试（2026-11-30 Readiness Pass Wave 22）
+
+- 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trashman.lpc` 将 `init()` 内同步 `command("get ...")` 改为 `call_out("do_clean_trash", 0)` 延迟执行，`lpcc` 零告警。
+- 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `11` 室 `30` 步 `0` 报错，可达房间加载 `466/466`、对象 `271/271`、`0` 死出口，全指令加载 `176/176`，裸指令 `0` 报错。

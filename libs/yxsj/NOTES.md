@@ -330,3 +330,8 @@ pristine + build-debug，port 40167。`scripts/play_login.py` 注册并执行 `l
   1. `/d/school/npc/TASM.lpc:37`：`name(who)` 改为 `who->name()`（消除 `Bad type for argument 1 of name ( int vs object )`）。
   2. `/daemon/skill/godattack.lpc:1`：顶部补齐 `#include <ansi.h>` 与 `inherit SSERVER;`（消除 `Undefined function offensive_target` 与 `CYN`/`NOR` 语法错）。
 - 验证：`lpc_format_changed.py --apply` `0` 重排；`lpcc --batch` `2/2 PASS` 且 `0` 告警；`lpcc_eval.py` `--head` 对照工作树确认 `2/2` 由 `FAIL` 解锁为 `PASS`；`scripts/lint.py`（新增规则 #196 `yxsj-tasm-godattack-blockers`）`--changed HEAD` 与 `--fast` 均零错误零告警；`play_boot.sh`+`play_stop.sh` 启动正常且 `ZERO_DRIVERS`。
+
+## 深度功能测试（2026-11-30 Readiness Pass Wave 22）
+
+- 修复可达房间加载崩溃：`u/d/daniel/workroom.lpc` 注释掉指向不存在留言板 `u/g/guo/guo_b.lpc` 的 `call_other()`（KB 06 §7.357），`lpcc` 零告警。
+- 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `7` 室 `27` 步 `0` 报错，可达房间加载由 `88/89` 升至 `89/89`、对象 `24/24`、`0` 死出口，全指令加载 `65/65`，裸指令 `0` 报错。

@@ -720,3 +720,7 @@ pristine + build-debug（归档端口 40124，临时测试端口 49518）。`scr
 
 - 修复死出口：`d/miti/hole3.lpc` 移除指向不存在房间 `/d/miti/jianlu` 的 `northwest` 出口，`lpcc` 零告警。
 - 复验通过：`play_survey` 登录 `in/0err`（重登因需大小写混合密码规则未自动匹配），实机漫游 `10` 室 `30` 步 `0` 报错，可达房间加载 `396/396`、对象 `316/316`、`0` 死出口，全指令加载 `166/166`，裸指令 `0` 报错。
+
+## 跨馆巡检联动修复（2026-11-30 Readiness Pass Wave 22）
+
+- 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trash*.lpc` 在 `init()` 中同步调用 `command("get ...")` 触发 `*An object was moved at call of init()`，改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理。

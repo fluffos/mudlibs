@@ -764,3 +764,7 @@ pristine + build-debug，归档端口 40148。`scripts/play_login.py` 注册进�
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/gen/cpu.lpc`、`/cmds/gen/cpu2.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+
+## 深度功能测试（2026-11-30 Readiness Pass Wave 22）
+
+- 全套四项巡检通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `8` 室 `29` 步 `0` 报错，可达房间加载 `745/745`、对象 `367/367`、`0` 死出口，全指令加载 `104/105`（`cmds/adm/shoudong.lpc` 为顶层裸语句草稿），裸指令 `0` 报错。

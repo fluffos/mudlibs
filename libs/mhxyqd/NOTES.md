@@ -1281,3 +1281,7 @@ pristine + build-debug，port 40050。`scripts/play_login.py` 注册并执行 `l
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历 11 间房、0 异常；`lpc_load_census.py --cmds` 236/236 全部通过（0 警告）。
 - **修复**：`d/city/chatroom.lpc` 清理指向缺失巫师房间的死出口 `east -> /u/gua/damen`；复测 `lpc_reach_census.py --dead` 0 死出口（644/644 房间、346/346 对象全部加载通过）。
+
+## 跨馆巡检联动修复（2026-11-30 Readiness Pass Wave 22）
+
+- 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trash*.lpc` 在 `init()` 中同步调用 `command("get ...")` 触发 `*An object was moved at call of init()`，改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理。

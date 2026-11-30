@@ -509,3 +509,9 @@ pristine + build-debug，归档端口 40192。`scripts/play_login.py` 注册进�
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/wiz/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+
+## 深度功能测试（2026-11-30 Readiness Pass Wave 22）
+
+- 修复实机漫游 `init()` 移动崩溃：`obj/npc/{trashcan,trashcan2,trashman}.lpc` 在 `init()` 中同步执行 `command("get ...")` 触发 `*An object was moved at call of init()`；改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理，并联动清扫全库 `33` 馆 `59` 处同源垃圾桶 NPC 文件。
+- 修复死出口：`d/moon/yunu3.lpc` 移除指向不存在房间 `/d/changan/fengxue/fxtd` 的 `west` 出口，`lpcc` 零告警。
+- 复验通过：`play_survey` 登录 `in/0err`，实机漫游 `0` 报错，可达房间加载 `387/387`、对象 `189/189`、`0` 死出口，全指令加载 `98/98`，裸指令 `0` 报错。

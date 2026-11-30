@@ -390,3 +390,7 @@ pristine + build-debug，归档端口 40136。`scripts/play_login.py` 注册进�
 - **2026-11-28（KB 06 §7.434）**：修复 `/d/city4/piggy.lpc` 中 `do_get(string arg)` 未判空 `arg` 即调用 `sscanf(arg, ...)` 的裸 `get` 崩溃，在 `sscanf()` 前补齐 `if (!arg) return 0;`。
 
 - **2026-11-28（KB 06 §7.436）**：修复 `/d/hangzhou/npc/hongniang.lpc` 红娘 `do_unmarry(string arg)` 未判空 `arg` 即调用 `present(arg, environment(me))` 的裸 `unmarry` 崩溃，补齐 `!arg ||` 判空保护。
+
+## 深度功能测试（2026-11-30 Readiness Pass Wave 22）
+
+- 全套四项巡检全部通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `9` 室 `30` 步 `0` 报错，可达房间加载 `1167/1167`、对象 `496/496`、`0` 死出口，全指令加载 `89/89`，裸指令 `0` 报错。
