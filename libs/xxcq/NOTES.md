@@ -504,3 +504,9 @@ pristine + build-debug，归档端口 40135。`scripts/play_login.py` 注册进�
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/hufa/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 19）
+
+- 修复驿站房间编译缺陷：`d/bianliang/blyizhan.lpc`、`d/shaolin/ssyizhan.lpc`、`d/huayang/hyyizhan.lpc`、`d/xiangyang/xyyizhan.lpc` 原误写 `#include YIZHAN` + `inherit ROOM;` 导致无法加载，统一改为 `inherit YIZHAN;`。
+- 清理 `26` 处指向缺失房间的死出口（20 个房间），`lpcc` 零告警。
+- 复验通过：`play_survey` 登录 `in/0err`，实机漫游 `0` 报错，可达房间加载由 `315/317` 升至 `339/339`、对象 `89/89`、`0` 死出口，全指令加载 `72/72`，裸指令 `0` 报错。

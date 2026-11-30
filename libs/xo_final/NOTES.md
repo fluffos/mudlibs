@@ -716,3 +716,7 @@ pristine + build-debug（归档端口 40024，临时测试端口 49650）。`scr
 
 - 修复 `/system/std/char/special_quest.lpc:162` 注释行误吞 `if (random(class_score) < 50)` 导致的 `unexpected L_ELSE`（×3）（保留原 LF 行尾）。
 - 验证：`lpc_format_changed.py` 零错误、`file` 确认纯 LF；`lpcc_eval.py` 实测 `/system/std/char/special_quest` 由 `--head` 编译报错转为干净加载 `PASS`；`scripts/lint.py`（规则 #115 `xo-special-quest-setreboot`）与 `play_boot.sh`+`play_stop.sh`（端口 `47643`）均通过且 `ZERO_DRIVERS`。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 19）
+
+- 全套四项巡检通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，全指令加载 `60/60`，裸指令 `0` 报错。

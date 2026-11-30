@@ -357,3 +357,8 @@ xkx 系的房间在 `setup()` 之后写 `"/clone/board/gaibang_r"->foo();` 来�
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/hufa/cpu.lpc`、`/cmds/arch/xrm.lpc`、`/cmds/arch/xupdate.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 19）
+
+- 修复驿站房间编译缺陷：`d/{bianliang/blyizhan,shaolin/ssyizhan,huayang/hyyizhan,xiangyang/xyyizhan}.lpc` 将 `#include YIZHAN` + `inherit ROOM;` 改为 `inherit YIZHAN;`；移除 `4` 处死出口，`lpcc` 零告警。
+- 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，可达房间加载由 `365/368` 升至 `368/368`、对象 `111/111`、`0` 死出口，全指令加载 `75/75`，裸指令 `0` 报错。
