@@ -1038,3 +1038,7 @@ pristine + build-debug，port 40071。`scripts/play_login.py` 注册并执行 `l
 
 - 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trashman.lpc` 将 `init()` 内同步 `command("get ...")` 改为 `call_out("do_clean_trash", 0)` 延迟执行，`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `11` 室 `30` 步 `0` 报错，可达房间加载 `466/466`、对象 `271/271`、`0` 死出口，全指令加载 `176/176`，裸指令 `0` 报错。
+
+## 跨馆实机巡检联动修复（2026-11-30 Pass 2 Wave 2）
+
+- 修复 `cmds/*/bid*.lpc` 动词崩溃：`obj->move(MARKETPLACE)` 后直接 `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n")`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.457），改为 `write(...); return 1;`。

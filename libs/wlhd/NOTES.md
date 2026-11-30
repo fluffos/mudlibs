@@ -841,3 +841,7 @@ pristine + build-debug，归档端口 40121。`scripts/play_login.py` 注册并�
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **实机漫游、可达地图与指令集**：`play_walk_probe.py --moves 30` 遍历嘉兴/泉州 12 间房、0 异常；`lpc_reach_census.py --load --dead` 580/580 房间、271/271 对象、0 死出口；`lpc_load_census.py --cmds` 109/110 通过（余下原档未完成测试稿 `cmds/adm/shoudong.lpc`）。本轮未发现新增代码缺陷。
+
+## 跨馆实机巡检联动修复（2026-11-30 Pass 2 Wave 2）
+
+- 修复 `cmds/*/bid*.lpc` 动词崩溃：`obj->move(MARKETPLACE)` 后直接 `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n")`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.457），改为 `write(...); return 1;`。

@@ -1030,3 +1030,7 @@ pristine + build-debug，port 40043。`scripts/play_login.py` 注册并执行 `l
 ## 跨馆巡检联动修复（2026-11-30 Readiness Pass Wave 22）
 
 - 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trash*.lpc` 在 `init()` 中同步调用 `command("get ...")` 触发 `*An object was moved at call of init()`，改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理。
+
+## 实机指令与战斗巡检（2026-11-30 Pass 2 Wave 2）
+
+- 修复实机指令崩溃：`cmds/usr/prompt.lpc` 第 36 行调用了本馆 `F_MESSAGE` 未定义的 `get_prompt(str)` 导致 `prompt` 编译加载失败，改为直接使用已着色字串 `str`；同步修复 `cmds/std/bid.lpc` `obj->move()` 后 `return notify_fail()` 返回 0 崩溃，`lpcc` 零告警。

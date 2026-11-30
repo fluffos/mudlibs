@@ -1540,3 +1540,7 @@ pristine + build-debug，归档端口 40045。`scripts/play_login.py` 注册并�
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py --moves 30` 0 异常；`lpc_load_census.py --cmds` 176/176 全部通过（0 警告）。
 - **修复**：`d/fengxue/obj/{hei-ke,tai-e,han-po,zhan-lu}.lpc` 在 `create()` 中未判空直接调用 `this_player(1)->query("id")`，导致 `d/city/npc/hhm.lpc` 穿戴装备时触发 `*Bad argument 1 to EFUN call_other()`；4 件装备均补齐 `if (this_player(1))` 保护，复测 `lpc_reach_census.py --load --dead` 945/945 房间、425/425 对象、0 死出口。
+
+## 跨馆实机巡检联动修复（2026-11-30 Pass 2 Wave 2）
+
+- 修复 `cmds/*/bid*.lpc` 动词崩溃：`obj->move(MARKETPLACE)` 后直接 `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n")`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.457），改为 `write(...); return 1;`。

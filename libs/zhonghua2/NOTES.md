@@ -1318,3 +1318,7 @@ pristine + build-debug，归档端口 40028。`scripts/play_login.py` 注册进�
 
 - 清理 `10` 处死出口（`d/hangzhou/yuquan`、`d/xiangyang/{eastgate1,westgate1,westgate2}`、`quest/quest_jun/{eastgate1,guandao_1}`、`d/tianlongsi/{wujingge,wuchangge}`、`d/qingcheng/{sandaoshi,zushidian}`），`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `6` 室 `18` 步 `0` 报错，可达房间加载 `1330/1330`、对象 `592/592`、`0` 死出口，全指令加载 `128/128`，裸指令 `0` 报错。
+
+## 跨馆实机巡检联动修复（2026-11-30 Pass 2 Wave 2）
+
+- 修复 `cmds/*/bid*.lpc` 动词崩溃：`obj->move(MARKETPLACE)` 后直接 `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n")`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.457），改为 `write(...); return 1;`。

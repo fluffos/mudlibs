@@ -2989,3 +2989,9 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** `feature/command.lpc` declared `private nomask int command_hook(string arg)` instead of `protected`. Because `command()` dispatches `add_action("command_hook", "", 1)` with `ORIGIN_EFUN`, every NPC `command()` call failed with `apply() with insufficient permission: function: command_hook`.
 **Fix:** Change `private nomask int command_hook(string arg)` to `protected nomask int command_hook(string arg)`.
 **Detection:** `scripts/lint.py --rule command-hook-private`.
+
+### 7.457 `cmds/*/bid*.lpc` moving `paimaishi` then returning `notify_fail(...)` (`29` files, `23` libs) {#7457-bid-move-notify-fail}
+
+**Symptom:** Caught live during Pass 2 Wave 2 (`dtsl` / `dtslmud` `bid me`): `cmds/std/bid.lpc` spawns `obj = new(SELLOR); obj->move(MARKETPLACE);` and immediately returns `notify_fail("拍卖师现在刚来，但没有在拍卖。\n");` (`0`). Because the auctioneer's carried items define actions, FluffOS rejects returning `0` from a verb that moved an object with `*Illegal to move or destruct an object ... defining actions from a verb function ... which returns zero.` (KB 06 §7.339).
+**Fix:** Replace `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n");` with `write("拍卖师现在刚来，但没有在拍卖。\n"); return 1;`.
+**Detection:** `scripts/lint.py --rule bid-move-notify-fail`.

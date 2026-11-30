@@ -1419,3 +1419,7 @@ pristine + build-debug，port 40008。`scripts/play_login.py` 注册并执行 `l
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
 - 注册/重登/7 房间漫游零报错，可达性 234 房间 + 89 物件 + 119 指令全通过。
+
+## 实机指令与战斗巡检（2026-11-30 Pass 2 Wave 2）
+
+- 修复实机 `bid` 动词崩溃：`cmds/std/bid.lpc` 在 `obj->move(MARKETPLACE)` 后直接 `return notify_fail(...)`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.339 / §7.457）；改为 `write(...); return 1;` 并联动清扫全库 `23` 馆 `29` 个 `bid*.lpc`（新增 lint `bid-move-notify-fail` 共 `239` 条规则），`lpcc` 零告警。
