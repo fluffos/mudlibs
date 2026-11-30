@@ -1300,3 +1300,8 @@ pristine + build-debug，port 40047。`scripts/play_login.py` 注册并执行 `l
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=1`、`relogin=in:0`）；`lpc_load_census.py --cmds` 94/94 全部通过（0 警告）。
 - **修复**：实机漫游从狂想空间入口处向南进入意见发表处（`obj/board/fsstr_b.lpc`）时，损坏的留言板存档触发 `*restore_object(): Illegal mapping format while restoring dbase.` 导致整间房无法进入（KB 06 §7.255）；在 `std/bboard.lpc` `setup()` 中以 `catch(restore());` 保护留言板读档，复测 `play_walk_probe.py --moves 30` 0 异常。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 7：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`188` 条玩家指令扫测发现 `alias`（`cmds/std/alias.lpc`）在新角色 `me->query_all_alias()` 返回 `0` 时直接索引 `alias[arg]` 报 `*Value being indexed is zero.`；已补齐 `if (!mapp(alias)) alias = ([]);`（并同步修复 `kxkj1`/`kxkjii2`），实机复测 `alias` `0` 错误。
+- `play_sweep_many.py --probe combat`：`11` 个目标实机战斗探针，`0` 错误。
