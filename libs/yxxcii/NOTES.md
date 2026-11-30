@@ -394,3 +394,7 @@ pristine + build-debug，归档端口 40136。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-11-30 Readiness Pass Wave 22）
 
 - 全套四项巡检全部通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `9` 室 `30` 步 `0` 报错，可达房间加载 `1167/1167`、对象 `496/496`、`0` 死出口，全指令加载 `89/89`，裸指令 `0` 报错。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 4）
+
+- 同步修复 `cmds/skill/conjure.lpc` 丢失 `} else {` 及在 `!target` 检查前解引用 `target->query("age")` 导致的崩溃（与 `fqyy2` 同源），`lpcc` 编译 `0` 警告。

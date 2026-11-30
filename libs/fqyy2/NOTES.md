@@ -655,3 +655,11 @@ pristine + build-debug，port 40197（补 `log/mud` 后）。`scripts/play_login
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **可达地图与对象**：`lpc_reach_census.py --load --dead` 起点 `/d/welcome/welcome` 1/1 房间、1/1 对象、0 死出口。
 - **修复**：`cmds/wiz/setbang.lpc` 第 5 行 `include < ansi.h >` 漏写 `#` 导致编译语法错误，补正为 `#include <ansi.h>`；复测 `lpc_load_census.py --cmds` 170/170 全部通过（0 失败、0 警告），`play_boot.sh`/`play_stop.sh` 洁净启停。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 4：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`225` 条玩家指令扫测发现两处真实崩溃：
+  1. `cmds/usr/bangnick.lpc` 在 `main()` 开头直接对字符串/空参数 `arg` 调用 `arg->query("bangzong")` / `arg->query("bangpai")`；已改为在 `-title` 分支查找到目标对象 `ob` 后再查询（并同步修复 `wmkj`/`yxcs`）。
+  2. `cmds/skill/conjure.lpc` 在 `sscanf(arg, "%s on %s", spl, trg) == 2` 块中丢失 `} else {` 且在 `!target` 检查前解引用 `target->query("age")`；已补齐 `} else {` 并调整顺序（并同步修复 `hy`/`hy2000`/`hy2002`/`hyiishzdscbb`/`shiji`/`sj`/`xbtxiii`/`yxxcii` 共 9 馆）。
+  - 复测 `bangnick`/`conjure` `0` 错误。
+- `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。
