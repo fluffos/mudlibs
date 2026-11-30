@@ -1031,3 +1031,8 @@ pristine + build-debug，port 40086。`scripts/play_login.py` 注册。
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）；`lpc_reach_census.py --load --dead` 373/373 房间、182/182 对象、0 死出口；`lpc_load_census.py --cmds` 78/78 全部通过。
 - **修复**：实机漫游经过扬州中央广场（`d/mingjiao/npc/changyuchun.lpc`）时，其 `#include "mingjiao.h"` 中 `greeting()` 在玩家无 `party` 映射时直接执行 `ob->query("party")["party_name"]` 触发 `*Value being indexed is zero.` 运行期崩溃；改为 `ob->query("party/party_name")` 并补齐 `!ob || !me` 判空保护（同步跨库清扫全库 15 馆同源 `mingjiao.h`），复测 `play_walk_probe.py --moves 30` 0 异常。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 7：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`104` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
+- `play_sweep_many.py --probe combat`：`3` 个目标实机战斗探针，`0` 错误。

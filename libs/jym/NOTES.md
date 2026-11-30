@@ -839,3 +839,11 @@ pristine + build-debug，归档端口 40184。`scripts/play_login.py` 注册并�
 - **修复**：
   - `cmds/adm/restored.lpc`：补齐缺失宏 `#define DUMP_DIR "/dump/"` 与 `#define TEMP_DIR "/temp/"`，复测 `lpc_load_census.py --cmds` 137/137 全部通过（0 警告）。
   - `d/beijing/tianqiao.lpc`：清理指向不存在房间 `__DIR__ "zhubaodian"` 的死出口 `northeast`，复测 `lpc_reach_census.py --dead` 56/56 房间、25/25 对象、0 死出口。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 7：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`149` 条玩家指令扫测发现两处真实崩溃：
+  1. `cmds/usr/xt.lpc`（以及同库 `cmds/wiz/xt.lpc`、`cmds/arch/xintiao.lpc` 与同源库 `xkm/cmds/usr/xt.lpc`）在非巫师带参调用时未赋值 `ob`，导致 `query_heart_beat(0)` 崩溃；已补齐 `else return notify_fail(...)`。
+  2. `cmds/std/yunyong.lpc` `#include` 缺失的 `/tmp/mpfight/war_include/war_temp.h`；已内联 `#define TRICK_D(x)` 使其编译通过并在计谋文件不存在时优雅提示。
+  - 实机复测 `xt`/`yunyong` `0` 错误。
+- `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。

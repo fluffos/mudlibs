@@ -617,3 +617,7 @@ pristine + build-debug，归档端口 40191。`scripts/play_login.py` 注册进�
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
 
 - 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 7）
+
+- 同步修复 `cmds/usr/xt.lpc` 非巫师带参调用时 `ob == 0` 导致 `query_heart_beat(0)` 崩溃（与 `jym` 同源），`lpcc` 编译 `0` 警告。
