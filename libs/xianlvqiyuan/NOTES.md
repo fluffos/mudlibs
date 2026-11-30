@@ -999,3 +999,8 @@ pristine + build-debug，port 40032。`scripts/play_login.py` 注册并执行 `l
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/wiz/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 16）
+
+- 修复巫师指令编译缺陷：`cmds/wiz/me.lpc` 将未定义宏 `inherit F_VI;` 改为库内实存路径 `inherit "/feature/vi";`，`lpcc` 零告警。
+- 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `11` 室 `30` 步 `0` 报错，可达房间加载 `284/284`、对象 `176/176`、`0` 死出口，全指令加载由 `156/157` 升至 `157/157`，裸指令 `0` 报错。

@@ -1155,3 +1155,7 @@ pristine + build-debug（归档端口 40189，临时测试端口 49519）。`scr
 
 - 修复死出口：`d/reborn/jitan5.lpc`（嵩山祭坛）将指向不存在 `/d/kunlun/kunlun3` 的 `north` 出口还原为 Nitan 同系标准出口 `down -> /d/songshan/fengchantai`（与 `fengchantai.lpc` 上行入口配对），解锁连通区域使可达房间由 `1019` 升至 `1872`，`lpcc` 零告警。
 - 复验通过：本馆使用 `ZJKEY` 协议（由网页 ZJ 适配器对接，KB 01 §1.7）；可达房间加载 `1872/1872`、对象 `779/779`、`0` 死出口，全指令加载 `95/95`，裸指令 `0` 报错。
+
+## 跨馆巡检联动修复（2026-11-29 Readiness Pass Wave 16）
+
+- 同步修复 `adm/daemons/equipmentd.lpc` `create_dynamic()`：`TEMPLATE_D->create_object()` 返回 `0` 时补齐 `if (objectp(ob))` 防护，避免 `ob->set_color()` 空对象调用崩溃，`lpcc` 零告警。

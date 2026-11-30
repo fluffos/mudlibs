@@ -825,3 +825,7 @@ pristine + build-debug，归档端口 40037。`scripts/play_login.py` 注册并�
 - **2026-11-28（KB 06 §7.437）**：修复 `/d/city/task2/renzhi.lpc`、`/open/task2/renzhi.lpc` 人质 `do_steal(string arg)` 未判空 `arg` 即调用 `sscanf(arg, ...)` 的裸 `steal` 崩溃，在 `sscanf()` 前补齐 `if (!arg) return 0;`。
 
 - **2026-11-28（KB 06 §7.443）**：修复舍身崖 `/d/wudang/sheshenya.lpc` `do_push(string who)` 在 `if (!who)` 前误调 `present(who, environment(me))` 导致的裸 `push` 崩溃，将 `if (!who)` 提前至 `present()` 之前。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 16）
+
+- 全套四项巡检全部通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `3` 室 `5` 步 `0` 报错，可达房间加载 `1590/1590`、对象 `588/588`、`0` 死出口，全指令加载 `142/142`，裸指令 `0` 报错。
