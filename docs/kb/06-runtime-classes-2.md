@@ -3013,3 +3013,9 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** In `longyunmeng` and 22 sibling mudlibs, `wizlist*.lpc` computes a wizard's last-login delta via `stat(sprintf("%slogin%s%s%s", DATA_DIR, "/" + list[i][0..0] + "/", list[i], __SAVE_EXTENSION__), -1)[1]`. Because `stat()` returns `({})` for a missing save file, any wizard listed in `adm/etc/wizlist` without a `.o` file crashes `wizlist` with `*Array index out of bounds.`.
 **Fix:** Route through a helper `private varargs int stat_mtime(string f, int flag) { mixed *st = stat(f, flag); return sizeof(st) >= 2 ? st[1] : 0; }`.
 **Detection:** `scripts/lint.py --rule wizlist-stat-index-oob`.
+
+### 7.461 `cmds/*/chkemote.lpc` passing `point["target"]` directly to `replace_string()` (`16` libs) {#7461-chkemote-target-null-guard}
+
+**Symptom:** In `moniHuafu`, `mnhf`, and 14 sibling mudlibs, `chkemote.lpc` reads `str = point["target"];` and immediately calls `replace_string(str, "$n", "你")`. When a player inspects an emote that has no `"target"` field (e.g., `chkemote me`), `str` is `0` and FluffOS throws `*Bad argument 1 to replace_string() Expected: string Got: 0.`.
+**Fix:** Add `if (!stringp(str)) str = "\n";` right after `str = point["target"];`.
+**Detection:** `scripts/lint.py --rule chkemote-target-null-guard`.

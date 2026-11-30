@@ -1515,3 +1515,8 @@ pristine + build-debug，port 40016。`scripts/play_login.py` 注册并执行 `l
 ## 跨馆巡检联动修复（2026-11-30 Readiness Pass Wave 22）
 
 - 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trash*.lpc` 在 `init()` 中同步调用 `command("get ...")` 触发 `*An object was moved at call of init()`，改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 9：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`185` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
+- `play_sweep_many.py --probe combat`：`5` 个目标实机战斗探针，`0` 错误。

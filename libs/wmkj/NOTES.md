@@ -1396,3 +1396,7 @@ pristine + build-debug，归档端口 40049。`scripts/play_login.py` 注册并�
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 4）
 
 - 同步修复 `cmds/usr/bangnick.lpc` 在 `main()` 开头直接对 `arg` 调用 `arg->query(...)` 导致的运行时崩溃（与 `fqyy2` 同源），`lpcc` 编译 `0` 警告。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 9）
+
+- 同步修复 `cmds/*/chkemote.lpc` 未对 `point["target"]` 判空即调用 `replace_string()` 导致的运行时崩溃（规则 `#243` / KB 06 §7.461）。

@@ -1570,3 +1570,7 @@ pristine + build-debug，归档端口 40056。`scripts/play_login.py` 注册进�
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
 
 - 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 9）
+
+- 同步修复 `cmds/*/chkemote.lpc` 未对 `point["target"]` 判空即调用 `replace_string()` 导致的运行时崩溃（规则 `#243` / KB 06 §7.461）。

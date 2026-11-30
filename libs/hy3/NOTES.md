@@ -947,3 +947,7 @@ pristine + build-debug，port 40162。
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`201` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
 - `play_sweep_many.py --probe combat`：`3` 个目标实机战斗探针，`0` 错误。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 9）
+
+- 同步修复 `cmds/*/chkemote.lpc` 未对 `point["target"]` 判空即调用 `replace_string()` 导致的运行时崩溃（规则 `#243` / KB 06 §7.461）。

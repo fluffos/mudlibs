@@ -619,3 +619,7 @@ pristine + build-debug，port 40201。`scripts/play_login.py` 注册并执行 `l
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 4）
 
 - 同步修复 `cmds/std/conjure.lpc` 在 `!target` 检查前解引用 `target->query("age")` 导致的空对象崩溃（与 `fqyy2` 同源），`lpcc` 编译 `0` 警告。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 9）
+
+- 同步修复 `cmds/*/chkemote.lpc` 未对 `point["target"]` 判空即调用 `replace_string()` 导致的运行时崩溃（规则 `#243` / KB 06 §7.461）。

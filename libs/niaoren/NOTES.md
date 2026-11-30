@@ -948,3 +948,8 @@ pristine + build-debug，port 40100。`scripts/play_login.py` 注册并执行 `l
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历 14 间房、0 异常；`lpc_load_census.py --cmds` 89/90 通过（余下 `cmds/arch/finger2.lpc` 引用档案缺失的 `/u/sunpoet/include/fingerd.h`）。本轮未发现新增代码缺陷。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 9：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`125` 条玩家指令实机扫测，`0` 控制台运行错误。
+- `play_sweep_many.py --probe combat`：`3` 个目标实机战斗探针，`0` 错误。
