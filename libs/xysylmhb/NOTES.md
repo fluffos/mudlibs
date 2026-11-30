@@ -722,3 +722,7 @@ pristine + build-debug（归档端口 40169，临时测试端口 49662）。`scr
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/wiz/cpu.lpc`、`/cmds/wiz/cpu2.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+
+## 跨馆巡检联动修复（2026-11-29 Readiness Pass Wave 17）
+
+- 打通登录封锁：`adm/daemons/logind.lpc` `get_id()` 原强制校验失效域名 `http://akailee.myrice.com/` 的 TOMUD 客户端版本号 `"2060"` 并断开连接；现改为收到 `2060` 走原 TOMUD 流程、其余输入直接进入 `get_id1()`，经 `lpcc` 零告警与 `play_survey --relogin` 实机复验登录/存盘/重登全部 `in/0err/relogin:in:0`。

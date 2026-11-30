@@ -1024,3 +1024,8 @@ pristine + build-debug，port 40080。`scripts/play_login.py` 注册并执行 `l
 
 ### 2026-11-29 指令运行期崩溃批量修复（§7.452）
 - 修复 `/cmds/arch/cpu.lpc` 中的运行期报错（`cpu.lpc` `uptime()==0` 除零 / `xupdate.lpc` `foreach(0)` / `ban.lpc` `sprintf` 参数缺失）。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 17）
+
+- 修复巫师指令编译缺陷：`cmds/wiz/block.lpc` 将未定义调用 `callouts(obj->query_temp("reply"))` 修正为 `obj->delete_temp("reply")`，`lpcc` 零告警（`cmds/adm/restore.lpc` 依赖库内未启用的 `backupd.bak`）。
+- 复验通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `11` 室 `30` 步 `0` 报错，可达房间加载 `294/294`、对象 `190/190`、`0` 死出口，全指令加载由 `111/113` 升至 `112/113`，裸指令 `0` 报错。

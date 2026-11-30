@@ -1171,3 +1171,8 @@ pristine + build-debug，归档端口 40075。`scripts/play_login.py` 注册并�
 - 修复 `d/city/npc/sender.lpc` 的 `do_huan()` 在未判空 `arg` 前直接调用 `present(arg, me)`，导致玩家输入裸 `huan` 时抛出 `*Bad argument 1 to present()` 的问题：改为 `if (!arg || !objectp(ob = present(arg, me)))`（`sender-qinping-do-huan-null-arg`）。
 
 - **2026-11-28（KB 06 §7.441）**：修复 5 份宝物法宝 `baowu*.lpc`（含 `/obj/combine/obj/baowu1.lpc` 等）`do_ji(string arg)` 未判空 `arg` 即调用 `sscanf(arg, ...)` 的裸 `ji` 崩溃，补齐 `!arg ||` 判空保护。
+
+## 深度功能测试（2026-11-29 Readiness Pass Wave 17）
+
+- 修复出生点实机漫游崩溃：从南城客栈执行 `up` 进入 `/d/wiz/entrance.lpc` 时，该房注释掉了 `table` 对象但 `reset()` 仍直接调用 `all_inventory(present("table", this_object()))` 触发 `*Bad argument 1 to all_inventory()`；在 `d/wiz/entrance.lpc` 补齐 `if (!objectp(table)) return;` 并在 `cmds/std/go.lpc` `limit_exits` 分支补齐 `objectp(dest_ob)` 防护，`lpcc` 零告警。
+- 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `5` 室 `17` 步（含 `up` 进二楼雅座）`0` 报错，全指令加载 `135/135`，裸指令 `0` 报错。
