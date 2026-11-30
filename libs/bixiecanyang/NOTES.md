@@ -1325,3 +1325,7 @@ pristine + build-debug，port 40065。`scripts/play_login.py` 注册并执行 `l
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
 - 可达性 912 房间 + 413 物件 + 185 指令全通过，注册/重登/11 房间漫游零报错；修复 `cpu.lpc` `uptime()==0` 除零（§7.452）。
+
+## 实机指令与战斗巡检（2026-11-30 Pass 2 Wave 1）
+
+- 修复玩家指令语法损坏：`cmds/usr/whotest.lpc` 第 147 行原在 `sprintf()` 参数中误粘贴了 `for (i = 0; i < sizeof(muds); i++)` 且 `help()` 尾部粘连了半段 `main()` 逻辑，实机执行 `whotest` 报语法错误；以本馆洁净可用的 `cmds/usr/who.lpc` 恢复 `whotest.lpc`，`lpcc` 零告警。
