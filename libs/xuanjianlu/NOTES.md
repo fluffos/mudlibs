@@ -1804,3 +1804,7 @@ pristine + build-debug，归档端口 40064。`scripts/play_login.py` 注册进�
 
 - 修复巫师指令编译缺陷：`cmds/wiz/me.lpc` 将未定义宏 `inherit F_VI;` 改为库内实存路径 `inherit "/feature/vi";`，`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，可达房间加载 `175/175`、对象 `31/31`、`0` 死出口，全指令加载由 `134/135` 升至 `135/135`，裸指令 `0` 报错。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
+
+- 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。

@@ -642,3 +642,7 @@ pristine + build-debug（归档端口 40120，临时测试端口 49652）。`scr
 
 - 修复死出口：`d/village/eexit.lpc` 移除指向不存在房间 `/d/huashan/path1` 的 `east` 出口，`lpcc` 零告警。
 - 复验通过：`play_survey` 登录 `in/0err`（重登因大小写混合密码规则未自动匹配），实机漫游 `10` 室 `30` 步 `0` 报错，可达房间加载 `681/681`、对象 `549/549`、`0` 死出口，全指令加载 `161/161`，裸指令 `0` 报错。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
+
+- 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。

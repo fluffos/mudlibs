@@ -584,3 +584,8 @@ pristine + build-debug，归档端口 40133。`scripts/play_login.py` 注册/连
 ## 跨馆巡检联动修复（2026-11-30 Readiness Pass Wave 22）
 
 - 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trash*.lpc` 在 `init()` 中同步调用 `command("get ...")` 触发 `*An object was moved at call of init()`，改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 5：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`151` 条玩家指令扫测发现 `task` 在 `adm/daemons/questd.lpc` `dyn_quest_list()` 中未检查 `load_object()` 返回值即调用 `owner->query("name")`/`item->query("name")`；已加 `if (!objectp(owner) || !objectp(item)) continue;` 保护（并跨馆同步修复 `38` 馆 `44` 个守护进程文件，新增 `lint.py` 规则 `#240 dyn-quest-list-null-guard` / KB 06 §7.458），复测 `task` `0` 错误。
+- `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。

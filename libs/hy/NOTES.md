@@ -728,3 +728,11 @@ pristine + build-debug，port 40182。`scripts/play_login.py` 注册。
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 4）
 
 - 同步修复 `cmds/skill/conjure.lpc` 丢失 `} else {` 及在 `!target` 检查前解引用 `target->query("age")` 导致的崩溃（与 `fqyy2` 同源），`lpcc` 编译 `0` 警告。
+
+### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 5：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`168` 条玩家指令扫测发现两处真实崩溃：
+  1. `feature/damage.lpc` `heal_up()`（第 101/165/265 行）直接调用 `environment(this_object())->query("pingan")` 未判空，导致无环境蓝图 NPC（`/clone/npc/shang-shan`、`/clone/npc/fa-e`）每次心跳刷屏报错（单轮扫测触发 260 次）；已补齐 `environment(this_object()) &&`（并跨馆同步修复 `8` 馆，新增 `lint.py` 规则 `#241 damage-pingan-env-null-guard` / KB 06 §7.459）。
+  2. `cmds/std/questd.lpc` 在 `create()` 中未对 `read_file("/quest/dynamic_location")` 判空即 `explode()`；已加 `if (!stringp(file)) return;` 保护（并同步为 `adm/daemons/questd.lpc` `dyn_quest_list()` 补齐空对象保护）。
+  - 实机复测 `hp`/`look`/`questd` `0` 错误。
+- `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。

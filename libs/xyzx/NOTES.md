@@ -610,3 +610,7 @@ pristine + build-debug，归档端口 40180。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 20）
 
 - 全套四项巡检全部通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `13` 室 `30` 步 `0` 报错，可达房间加载 `418/418`、对象 `205/205`、`0` 死出口，全指令加载 `185/185`，裸指令 `0` 报错。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
+
+- 同步修复：从同库干净的 `cmds/usr/who.lpc` 恢复损坏的 `cmds/usr/whotest.lpc`。

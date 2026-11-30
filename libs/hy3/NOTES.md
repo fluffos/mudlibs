@@ -938,3 +938,7 @@ pristine + build-debug，port 40162。
 - **修复**：
   - `d/bianliang/npc/dadao.lpc` 与 `d/city/gate/feizi/feizei.lpc`：`create()` 中在无 `this_player()` 时直接调用 `me->query(...)` 导致加载崩溃，补齐空值默认回退与 `if (me)` 保护。
   - `d/huashan/sheshen.lpc`：清理指向缺失巫师房间的死出口 `up -> /u/xingyun/biwu/wudao1`。复测 `lpc_reach_census.py --load --dead` 1118/1118 房间、556/556 对象、0 死出口。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
+
+- 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。

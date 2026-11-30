@@ -730,3 +730,7 @@ pristine + build-debug（归档端口 40169，临时测试端口 49662）。`scr
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 20）
 
 - 全套四项巡检全部通过（接续 Wave 17 解封 TOMUD 登录门禁）：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `2` 室 `2` 步 `0` 报错，可达房间加载 `563/563`、对象 `234/234`、`0` 死出口，全指令加载 `117/117`，裸指令 `0` 报错。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
+
+- 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。

@@ -688,3 +688,7 @@ pristine + build-debug，port 40128。`scripts/play_login.py` 注册并执行 `l
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **修复**：`cmds/adm/map.lpc` 调用了 FluffOS 已移除的 MudOS efun `lpc_info()` 导致编译失败，替换为 `mud_status(0)`（并联动清扫 `jinyongwenzi`/`mofn`）；复测 `lpc_load_census.py --cmds` 109/109 全部通过（0 警告）。
+
+### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
+
+- 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。
