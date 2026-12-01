@@ -606,3 +606,7 @@ pristine + build-debug，port 40038。`scripts/play_login.py` 注册并执行 `l
 
 - 修复管理员指令与死出口：`cmds/arch/reboot.lpc` 移除不存在的 `#include <obj.h>` 及缺失 `NPC_DEMOGORGON` 改用 `shutdown(0);`；`d/heimuya/dating4.lpc` 移除指向不存在房间 `/d/heimuya/tian1` 的 `southup` 出口，`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `13` 室 `30` 步 `0` 报错，可达房间加载 `292/292`、对象 `145/145`、`0` 死出口，全指令加载由 `86/87` 升至 `87/87`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 16 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：103 个指令与实机战斗均 0 运行时错误。

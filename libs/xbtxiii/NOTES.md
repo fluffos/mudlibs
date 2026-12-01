@@ -623,3 +623,7 @@ pristine + build-debug，port 40201。`scripts/play_login.py` 注册并执行 `l
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 9）
 
 - 同步修复 `cmds/*/chkemote.lpc` 未对 `point["target"]` 判空即调用 `replace_string()` 导致的运行时崩溃（规则 `#243` / KB 06 §7.461）。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 16 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：144 个指令与实机战斗均 0 运行时错误。

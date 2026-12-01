@@ -1004,3 +1004,7 @@ pristine + build-debug，port 40032。`scripts/play_login.py` 注册并执行 `l
 
 - 修复巫师指令编译缺陷：`cmds/wiz/me.lpc` 将未定义宏 `inherit F_VI;` 改为库内实存路径 `inherit "/feature/vi";`，`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `11` 室 `30` 步 `0` 报错，可达房间加载 `284/284`、对象 `176/176`、`0` 死出口，全指令加载由 `156/157` 升至 `157/157`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 16 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：156 个指令与实机战斗均 0 运行时错误。
