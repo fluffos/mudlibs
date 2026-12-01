@@ -8,6 +8,7 @@
 // 存放帮派文件的目录，要求所有用户可以r/w，所以要修改securityd.c
 // 中的valid_write函数或trusted_write数组，增加该目录
 #define GROUP_DIR	"/data/group/"
+#define GROUP_D		"/adm/daemons/groupd"
 
 // 帮派中的级别的个数
 #define GROUP_TYPE_NUM		( sizeof( group_type ) )

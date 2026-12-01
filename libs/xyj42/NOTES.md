@@ -373,3 +373,7 @@ pristine + build-debug，port 40203。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 20）
 
 - 全套四项巡检全部通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `9` 室 `30` 步 `0` 报错，可达房间加载 `175/175`、对象 `91/91`、`0` 死出口，全指令加载 `71/71`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 20 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `backup` 在 `feature/backup.lpc:9` 调用 `save_object(file + ".oo")` 触发 `*Denied write permission in save_object().`（因 FluffOS 传给 `valid_write()` 的路径带 `.o` 后缀即 `.oo.o`，而 `adm/daemons/securityd.lpc` 仅放行 `.oo`）。已补放行 `.oo.o`（同步总清扫全库 21 馆并新增永久 lint 规则 `#244 securityd-backup-oo-ext` / `KB 06 §7.462`），`lpcc` 编译 0 警告且实机复测 `backup` 0 错误。

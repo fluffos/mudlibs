@@ -603,3 +603,7 @@ pristine + build-debug（归档端口 40159，临时测试端口 49661）。`scr
 ## 跨馆实机巡检联动修复（2026-11-30 Pass 2 Wave 2）
 
 - 修复 `cmds/*/bid*.lpc` 动词崩溃：`obj->move(MARKETPLACE)` 后直接 `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n")`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.457），改为 `write(...); return 1;`。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 20 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`179v/0err`）与实机战斗（`6t/0err`）均 0 运行时错误。

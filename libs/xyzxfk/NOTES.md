@@ -884,3 +884,7 @@ pristine + build-debug，归档端口 40040。`scripts/play_login.py` 注册进�
 ## 实机指令与战斗巡检（2026-11-30 Pass 2 Wave 1）
 
 - 修复玩家指令语法损坏：`cmds/usr/whotest.lpc` 第 147 行原在 `sprintf()` 参数中误粘贴了 `for (i = 0; i < sizeof(muds); i++)` 且 `help()` 尾部粘连了半段 `main()` 逻辑，实机执行 `whotest` 报语法错误；以本馆洁净可用的 `cmds/usr/who.lpc` 恢复 `whotest.lpc`，`lpcc` 零告警。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 20 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现全部 64 条报错均来自 16 个帮派指令缺少 `GROUP_D` 宏与 `adm/daemons/groupd.lpc`。已从同作者（`tiantian`）同源馆 `xkm` 补入 `adm/daemons/groupd.lpc`，在 `include/group.h` 补定义 `GROUP_D`，同步修复 `cmds/{group,std,usr}/gresign.lpc` 顺序并补齐 `securityd.lpc` `.oo.o` 权限；`lpcc` 编译 0 警告且实机复测全部 17 个 `g*` 帮派指令（68 条输入）0 错误。
