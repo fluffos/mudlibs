@@ -560,3 +560,8 @@ pristine + build-debug，port 40146。`scripts/play_login.py` 注册并执行 `l
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
 
 - 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。
+
+### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 12：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`283` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
+- `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。
