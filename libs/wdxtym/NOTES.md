@@ -797,3 +797,7 @@ pristine + build-debug（归档端口 40188，临时测试端口 49513）。`scr
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 14 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：本馆为指间 ZJKEY 协议适配馆，无实机运行时错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 2 Wave 15）
+
+- 同步 `wxlm` 修复：`cmds/std/emote.lpc` 硬编码 `i = 50; while(i--)` 越界索引 `EMOTE_D->query_all_emote()`，已改为按 `sizeof(emotes)` 封顶并加 `arrayp()` 守护，`lpcc` 编译 0 警告。
