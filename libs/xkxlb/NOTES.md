@@ -461,3 +461,7 @@ pristine + build-debug，port 40202。`scripts/play_login.py` 注册并执行 `l
 
 - 修复死出口：`d/heimuya/dating4.lpc` 移除指向不存在房间 `/d/heimuya/tian1` 的 `southup` 出口，`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `13` 室 `30` 步 `0` 报错，可达房间加载 `284/284`、对象 `143/143`、`0` 死出口，全指令加载 `75/75`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 18 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`102v/0err`）与实机战斗（`3t/0err`）均 0 运行时错误。

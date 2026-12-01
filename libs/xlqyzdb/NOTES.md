@@ -961,3 +961,7 @@ pristine + build-debug，归档端口 40033。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 18）
 
 - 全套四项巡检全部通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `11` 室 `30` 步 `0` 报错，可达房间加载 `491/491`、对象 `320/320`（`/d/migong/zhanchang/entry` 为有效 `vrm_server` 虚拟迷宫），全指令加载 `171/171`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 18 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`150v/0err`）与实机战斗（`4t/0err`）均 0 运行时错误。

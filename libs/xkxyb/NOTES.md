@@ -474,3 +474,7 @@ pristine + build-debug，port 40152。`scripts/play_login.py` 注册并执行 `l
 
 - 修复巫师指令语法缺陷：`cmds/imm/edemote.lpc` 第 39 行 `wiz_level("(immortal)"` 缺少闭合右括号导致整文件编译失败，补全 `)`，`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `14` 室 `30` 步 `0` 报错，全指令加载由 `59/60` 升至 `60/60`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 18 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`154v/0err`）与实机战斗（`3t/0err`）均 0 运行时错误。
