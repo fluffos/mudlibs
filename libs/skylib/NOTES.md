@@ -929,3 +929,11 @@ pristine + build-debug，归档端口 40222。`scripts/play_login.py`（port 492
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 13）
 
 - **全链路登录、漫游与指令集**：`play_survey.py` 通过（`in`、启动 0 错、游玩 0 错）；`play_walk_probe.py --moves 30` 0 异常；`lpc_load_census.py --cmds` 113/113 全部通过（0 警告）。本轮未发现新增代码缺陷。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 13 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 3 个实机指令崩溃，已全部定位并修复：
+  1. `cmds/player/judge.lpc`：`get_dir(dir + "*.lpc")` 在目录不存在时返回 `0`，已加 `|| ({ })` 守护；
+  2. `handlers/who.lpc`：`domains`/`projects` 未初始化默认空数组，已初始化为 `DOMAIN_H->query_domains() || ({ })` 与 `({ })`；
+  3. `secure/handlers/project.lpc` 将 `query_project()` 改为 `varargs`，并修复 `handlers/deity_handler.lpc:48` `get_dir(DEITY_SAVE_DIR+"*.o") - ({"contemplating.o"})` 在空目录时对 `0` 做数组减法导致 `DEITY_H` 加载失败、拖垮 `finger` 指令的问题（加 `|| ({ })` 守护）。
+- 以上 4 个文件 `lpcc` 编译均 0 警告，实机复测 `judge`/`who`/`finger` 全部 0 错误。

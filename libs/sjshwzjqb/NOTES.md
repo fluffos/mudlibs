@@ -848,3 +848,7 @@ pristine + build-debug，port 40173。`scripts/play_login.py` 注册并执行 `l
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **实机漫游、可达地图与指令集**：`play_walk_probe.py --moves 30` 遍历 12 间房、0 异常；`lpc_reach_census.py --load --dead` 400/400 房间、242/242 对象、0 死出口；`lpc_load_census.py --cmds` 179/180 通过（余下备份稿 `cmds/wiz/update.new`）。本轮未发现新增代码缺陷。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 13 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测与 `sjshwzb` 同源发现 `cmds/std/lifeheal.lpc` 对字符串参数直接 `target->...` 崩溃。已改为 `int main(object me, string arg)` + `present(arg, environment(me))`，`lpcc` 编译 0 警告。
