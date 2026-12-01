@@ -734,3 +734,8 @@ pristine + build-debug，port 40151。`scripts/play_login.py` 注册并执行 `l
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
 
 - 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。
+
+### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 10：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`222` 条玩家指令扫测发现 `fee`（`cmds/usr/fee.lpc`）缺少 `DB_STR`/`UNREG_IDLE` 宏定义导致编译失败；已补齐 `#ifndef` 保护的宏定义，`lpcc` 编译 `0` 警告，实机复测 `fee` `0` 错误。
+- `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。

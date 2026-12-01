@@ -538,3 +538,8 @@ pristine + build-debug，归档端口 40194。`scripts/play_login.py` 注册并�
 - **修复**：
   - `u/cloud/npc/chess_player.lpc`：`name(this_player())` 参数类型错误（`int` vs `object`），改为 `this_player()->name()` 与 `this_player()->query("id")`。
   - `d/choyin/taolin.lpc`：`create()` 中无 `this_player()` 时直接调用 `this_player()->query("taolin_steps")` 崩溃，改为三目判空。复测 `lpc_reach_census.py --load --dead` 175/175 房间、86/86 对象、0 死出口。
+
+### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 10：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`84` 条玩家指令扫测发现 `hp <不存在目标>` 在 `cmds/usr/hp.lpc` 第 18 行未检查 `objectp(ob)` 即调用 `ob->query("winner")` 报 `Bad argument 1 to EFUN call_other()`；已补齐 `objectp(ob) &&`，`lpcc` 编译 `0` 警告，实机复测 `hp` `0` 错误。
+- `play_sweep_many.py --probe combat`：`6` 个目标实机战斗探针，`0` 错误。
