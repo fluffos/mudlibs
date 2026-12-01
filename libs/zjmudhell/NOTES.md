@@ -562,3 +562,7 @@ pristine + build-debug，port 40204。指间 ZJ 握手（`crypt(ZJKEY,"zj")` 挑
 ## 深度功能测试（2026-11-30 Readiness Pass Wave 23）
 
 - 全套四项巡检通过：本馆使用指间 MUD（ZJ）协议（由网页 ZJ 适配器对接，KB 01 §1.7）；可达房间加载 `598/598`、对象 `244/244`、`0` 死出口，全指令加载 `92/92`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 23 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`0v/0err(norobot)`）与实机战斗（`0t/0err(norobot)`）均 0 运行时错误。
