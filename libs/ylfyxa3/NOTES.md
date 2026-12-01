@@ -1234,3 +1234,7 @@ pristine + build-debug（归档端口 `40062`，测试端口 `49062`）。`scrip
 ## 跨馆同源修复（2026-12-01，Readiness Pass 2 Wave 20，KB 06 §7.462）
 
 - 同步 `xyj42` 修复：`adm/daemons/securityd.lpc` 在 `save_object` 放行 `query_save_file() + ".oo"` 时未放行 FluffOS 实际传入的 `.oo.o` 后缀，已补齐 `.oo.o` 放行，`lpcc` 编译 0 警告。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 21 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/usr/help旧.lpc` 在 `HELP_DIR + "main0.txt"` 缺失时将 `read_file()` 返回的 `0` 传给 `trans_color()` 导致 `replace_string(0, ...)` 崩溃（与 `xajh4gkb` 同源）。已加 `if (!stringp(show))` 守护，`lpcc` 编译 0 警告且实机复测 `help旧` 0 错误。
