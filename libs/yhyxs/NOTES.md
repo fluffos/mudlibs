@@ -1172,3 +1172,7 @@ pristine + build-debug，port 40061。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 21）
 
 - 全套四项巡检全部通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，可达房间加载 `1615/1615`、对象 `532/532`、`0` 死出口，全指令加载 `115/115`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 21 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/adm/dump.lpc` 缺少巫师权限校验且无参调用 `dumpallobj()` 触发 `*Invalid path '//OBJ_DUMP' for writing.`。已补 `if (!wizardp(me))` 守护并改写为 `dumpallobj("/log/OBJ_DUMP")`，`lpcc` 编译 0 警告。
