@@ -113,3 +113,7 @@
 
 - 修复死出口：`d/shaolin/yidao2.lpc` 移除指向未随库打包路径 `/data/hell/shui` 的 `west` 出口，`lpcc` 零告警。
 - 复验通过：本馆使用 ZJ/JSON 协议（实机漫游 `2` 室 `12` 步 `0` 报错）；可达房间加载 `1261/1261`、对象 `459/459`、`0` 死出口，全指令加载 `139/139`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 15 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/std/emote.lpc:36-39` 硬编码 `i = 50; while(i--)` 索引 `EMOTE_D->query_all_emote()`，当表情数不足 50 时触发 `*Array index out of bounds.`。已改为按 `sizeof(emotes)` 封顶并加 `arrayp()` 守护（同步修复同源馆 `wdxtym`），`lpcc` 编译 0 警告且实机复测 `emote` 0 错误。

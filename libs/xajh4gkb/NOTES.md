@@ -608,3 +608,7 @@ pristine + build-debug，归档端口 40154。`scripts/play_login.py` 注册/连
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
 
 - 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 15 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/usr/help旧.lpc:13-14` 在 `HELP_DIR + "main0.txt"` 缺失时将 `read_file()` 返回的 `0` 传给 `trans_color()` 导致 `replace_string(0, ...)` 崩溃。已加 `if (!stringp(show))` 守护（同时守护 `select()`），`lpcc` 编译 0 警告且实机复测 `help旧` 0 错误。

@@ -1282,3 +1282,10 @@ pristine + build-debug（归档端口 40068，临时测试端口 49520）。`scr
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 15）
 
 - 全套四项巡检通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `12` 室 `30` 步 `0` 报错，全指令加载 `58/58`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 15 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 2 个实机崩溃：
+  1. `cmds/comm/pker.lpc:16` 在无 `/log/pks` 且无参数时调用 `present(0, me)` 崩溃，已补 `if (!arg)` 与 `file_size(file) <= 0` 守护；
+  2. `cmds/verb/zao.lpc:52` 未检查 `load_object(__DIR__ "zaoman")` 返回 `0` 便调用 `ob->query(arg)`，已加 `if (!objectp(ob))` 守护。
+- 两个文件 `lpcc` 编译均 0 警告，实机复测 `pker`/`zao` 全部 0 错误。
