@@ -335,3 +335,7 @@ pristine + build-debug，port 40167。`scripts/play_login.py` 注册并执行 `l
 
 - 修复可达房间加载崩溃：`u/d/daniel/workroom.lpc` 注释掉指向不存在留言板 `u/g/guo/guo_b.lpc` 的 `call_other()`（KB 06 §7.357），`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `7` 室 `27` 步 `0` 报错，可达房间加载由 `88/89` 升至 `89/89`、对象 `24/24`、`0` 死出口，全指令加载 `65/65`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 22 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`84v/0err`）与实机战斗（`3t/0err`）均 0 运行时错误。

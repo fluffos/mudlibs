@@ -1459,3 +1459,7 @@ pristine + build-debug，归档端口 40048。`scripts/play_login.py` 注册进�
 
 - 修复巫师指令编译缺陷：`cmds/wiz/me.lpc` 将未定义宏 `inherit F_VI;` 改为库内实存路径 `inherit "/feature/vi";`，`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `11` 室 `30` 步 `0` 报错，可达房间加载 `1/1`、`0` 死出口，全指令加载由 `110/111` 升至 `111/111`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 22 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `bid1` 加载 `d/wiz/npc/paimaishi.lpc:240-241` 因 PUA 乱码截断字符串（`的所有权\n+chinese_number(m)`）导致编译失败。已还原为 `的所有权，第"+chinese_number(m)+"次"` 并清理未使用局部变量 `id`，`lpcc` 编译 0 警告且实机复测 `bid1` 0 错误。

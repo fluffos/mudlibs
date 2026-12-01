@@ -1042,3 +1042,7 @@ pristine + build-debug，port 40071。`scripts/play_login.py` 注册并执行 `l
 ## 跨馆实机巡检联动修复（2026-11-30 Pass 2 Wave 2）
 
 - 修复 `cmds/*/bid*.lpc` 动词崩溃：`obj->move(MARKETPLACE)` 后直接 `return notify_fail("拍卖师现在刚来，但没有在拍卖。\n")`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.457），改为 `write(...); return 1;`。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 22 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/std/dispmaster.lpc:17-18` 在 `new("/u/nanf/npc/pmaster.lpc")` 返回 `0` 时直接调用 `pmob->restore()` 崩溃。已补 `if (!objectp(pmob))` 守护，`lpcc` 编译 0 警告且实机复测 `dispmaster` 0 错误。
