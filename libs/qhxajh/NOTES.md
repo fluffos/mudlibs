@@ -365,3 +365,8 @@ pristine + build-debug，归档端口 40195。`scripts/play_login.py` 注册/连
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=3`、`relogin=in:0`）。
 - **实机漫游与指令集**：`play_walk_probe.py --moves 30` 遍历南阳城 13 间房、0 异常；`lpc_load_census.py --cmds` 75/77 通过（余下 `changebody`/`localcmds` 依赖档案缺失的 `WIZ_OB`/`Action.h`）。本轮未发现新增代码缺陷。
+
+### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 11：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe combat` 实机战斗探针捕获玩家阵亡崩溃：`include/login.h` 第 12 行 `DEATH_ROOM` 指向本库未附带的 `/d/place/death/yellow1`，玩家战死时报错 `*call_other() couldn't find object '/d/place/death/yellow1'`；已改为本库出生点 `/d/nanyang/beimen`，复测实机战斗至死亡复活 `0` 错误。
+- `play_sweep_many.py --probe sweep --shapes quick`：`115` 条玩家指令扫测发现 `disable <参数>` 在 `cmds/comm/disable.lpc` 中于检查技能存在前调用 `SKILL_D(skill)->is_knowledge()` 报 `call_other(0)`；已调整顺序并加 `file_size()` 检查，复测 `disable` `0` 错误。

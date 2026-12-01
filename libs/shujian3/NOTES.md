@@ -551,3 +551,7 @@ pristine + build-debug，port 40200。`scripts/play_login.py` 走完 8 步注册
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 3）
 
 - 同步修复 `cmds/usr/eye.lpc` 的 `do_show_eye()` 中 `if (!ob)` / `if (!objectp(ob))` 缺少 `return;` 导致的空对象 `call_other` 崩溃（与 `dtxyzjb/cmds/usr/show.lpc` 同源），`lpcc` 编译 `0` 警告。
+
+### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 11：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 实机扫测均 `0` 控制台/屏幕运行错误（ZJKEY 登录协议适配库）。

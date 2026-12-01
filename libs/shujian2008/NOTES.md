@@ -845,3 +845,8 @@ pristine + build-debug，port 40029。`scripts/play_login.py` 注册并执行 `l
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **实机漫游、可达地图与指令集**：`play_walk_probe.py --moves 30` 0 异常；`lpc_reach_census.py --load --dead` 914/914 房间、436/436 对象、0 死出口；`lpc_load_census.py --cmds` 202/202 全部通过（0 警告）。本轮未发现新增代码缺陷。
+
+### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 11：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`376` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
+- `play_sweep_many.py --probe combat`：`3` 个目标实机战斗探针，`0` 错误。

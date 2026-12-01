@@ -1721,3 +1721,12 @@ pristine + build-debug（归档端口 `40067`，测试端口 `49067`）。`scrip
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
 
 - 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。
+
+### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 11：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`215` 条玩家指令扫测修复 3 个玩家指令：
+  1. `cmds/std/lifeheal.lpc` 直接对字符串参数 `target` 调用 `target->is_fighting()`；已改为 `present(arg, environment(me))` 解析目标对象。
+  2. `cmds/std/score5.lpc` 缺失 `#include <ansi.h>` 与 `TIME_D`；已补齐 `#include <ansi.h>` 并改用同库 `CHINESE_D->chinese_date(...)`（清理未用局部变量，`0` 警告）。
+  3. `cmds/usr/ability.lpc` + `feature/ability.lpc` 混用 Nitan 二参 `query()`/`addn()` 且将 `get_ability_info()`/`check_ability()`/`improve_ability()` 整段注释；已修复为标准 `ob->query()`/`me->add()` 并取消注释。
+  - 实机复测 `ability`/`lifeheal`/`score5` 均 `0` 错误。
+- `play_sweep_many.py --probe combat`：`4` 个目标实机战斗探针，`0` 错误。

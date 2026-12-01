@@ -844,3 +844,8 @@ pristine + build-debug，port 40098。`scripts/play_login.py` 注册。
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）；`lpc_reach_census.py --load --dead` 500/500 房间、278/278 对象、0 死出口；`lpc_load_census.py --cmds` 149/150 通过（余下巫师测试稿 `cmds/adm/aeddy1.lpc`）。
 - **修复**：实机漫游走入长安十字街头（`d/city/center.lpc`）时，`adm/simul_efun/object.lpc` 中 `unew()` 在 `new(str)` 返回 0 时未判空直接调用 `ob->query("unique")` 触发 `*Bad argument 1 to EFUN call_other()`；补齐 `if (!ob) return 0;` 保护，复测 `play_walk_probe.py --moves 30` 0 异常。
+
+### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 11：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`184` 条玩家指令扫测发现 `score3` 调用本库缺失的 `XYJTIME_D`（`/adm/daemons/xyjtimed.lpc`）崩溃；已从同源兄弟库 `sjshv2578bb` 引入 `adm/daemons/xyjtimed.lpc`（`lpcc` `0` 警告），实机复测 `score3` `0` 错误。
+- `play_sweep_many.py --probe combat`：`4` 个目标实机战斗探针，`0` 错误。
