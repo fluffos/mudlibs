@@ -515,3 +515,7 @@ pristine + build-debug，归档端口 40192。`scripts/play_login.py` 注册进�
 - 修复实机漫游 `init()` 移动崩溃：`obj/npc/{trashcan,trashcan2,trashman}.lpc` 在 `init()` 中同步执行 `command("get ...")` 触发 `*An object was moved at call of init()`；改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理，并联动清扫全库 `33` 馆 `59` 处同源垃圾桶 NPC 文件。
 - 修复死出口：`d/moon/yunu3.lpc` 移除指向不存在房间 `/d/changan/fengxue/fxtd` 的 `west` 出口，`lpcc` 零告警。
 - 复验通过：`play_survey` 登录 `in/0err`，实机漫游 `0` 报错，可达房间加载 `387/387`、对象 `189/189`、`0` 死出口，全指令加载 `98/98`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 22 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`146v/0err`）与实机战斗（`3t/0err`）均 0 运行时错误。
