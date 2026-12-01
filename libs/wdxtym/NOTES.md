@@ -793,3 +793,7 @@ pristine + build-debug（归档端口 40188，临时测试端口 49513）。`scr
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 14）
 
 - **可达地图与指令集**：指间协议客户端（`ZJKEY` 握手，网页端走 ZJ 适配器）；`lpc_reach_census.py --load --dead` 1547/1547 房间、548/548 对象、0 死出口；`lpc_load_census.py --cmds` 125/125 全部通过（0 警告）。本轮未发现新增代码缺陷。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 14 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：本馆为指间 ZJKEY 协议适配馆，无实机运行时错误。

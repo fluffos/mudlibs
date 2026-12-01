@@ -1144,3 +1144,7 @@ pristine + build-debug（`fluffos-wilderness` 驱动，归档端口 `40251`，�
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 14）
 
 - **驱动配置核对**：本库使用专用 Lima 驱动配置（`~/src/fluffos-lima/build-debug/src/driver`），标准驱动跳过属预期；本轮未发现新增代码缺陷。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 14 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：本馆为 Lima 驱动架构（需专用 `PLAY_DRIVER`），已登记 Pass 2 巡检。
