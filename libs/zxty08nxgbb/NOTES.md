@@ -646,3 +646,7 @@ pristine + build-debug，归档端口 40193。`scripts/play_login.py` 注册进�
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
 
 - 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 2 Wave 14）
+
+- 同步 `tybxjh` 修复：`cmds/usr/shop.lpc` 引用未定义且未随库附带的 `SHOP_D`，已补齐 `#ifndef SHOP_D` 并加 `file_size()` 守护，`lpcc` 编译 0 警告。
