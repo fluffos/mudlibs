@@ -676,3 +676,8 @@ pristine + build-debug / release 驱动（归档端口 `40185`，测试端口 `4
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 10）
 
 - **可达地图与指令集**：0 启动错、0 游玩错；`play_walk_probe.py --moves 30` 0 异常；`lpc_reach_census.py --load --dead` 1085/1085 房间、430/430 对象全部加载通过（`d/jyszhuang/zhanchang/exit` 为有效虚拟迷宫）；`lpc_load_census.py --cmds` 132/132 全部通过（0 警告）。本轮未发现新增代码缺陷。
+
+### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 10：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`200` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
+- `play_sweep_many.py --probe combat`：`0` 错误。

@@ -1096,3 +1096,8 @@ pristine + build-debug（归档端口 `40054`，测试端口 `49054`）。`scrip
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
 
 - 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。
+
+### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 10：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`227` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
+- `play_sweep_many.py --probe combat`：`4` 个目标实机战斗探针，`0` 错误。
