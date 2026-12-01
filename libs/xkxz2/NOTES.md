@@ -1207,3 +1207,7 @@ pristine + build-debug，归档端口 40035。`scripts/play_login.py` 注册进�
 
 - 修复巫师指令编译缺陷：`cmds/wiz/qload.lpc` 与 `cmds/wiz/ulist.lpc` 补齐 `main(object me, ...)` 参数，`lpcc` 零告警（`cmds/wiz/compile.lpc` 依赖已移除的 `generate_source()`）。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，可达房间加载 `241/241`、对象 `102/102`、`0` 死出口，全指令加载由 `107/110` 升至 `109/110`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 18 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`174v/0err`）与实机战斗（`3t/0err`）均 0 运行时错误。

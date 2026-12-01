@@ -639,3 +639,7 @@ pristine + build-debug，归档端口 40126。`scripts/play_login.py` 注册进�
 
 - 修复巫师指令编译缺陷：`cmds/wiz/qload.lpc`（`int main()` -> `int main(object me)`）与 `cmds/wiz/ulist.lpc`（`int main(string str)` -> `int main(object me, string str)`）补齐 `SECURITY_D->valid_grant(me, ...)` 所需的 `me` 参数，`lpcc` 零告警（`cmds/wiz/compile.lpc` 使用已移除的 MudOS LPC-to-C `generate_source()`）。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，可达房间加载 `342/342`、对象 `174/174`、`0` 死出口，全指令加载由 `107/110` 升至 `109/110`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 18 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`175v/0err`）与实机战斗（`3t/0err`）均 0 运行时错误。
