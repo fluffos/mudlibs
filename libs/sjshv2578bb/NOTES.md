@@ -647,3 +647,7 @@ pristine + build-debug，归档端口 40125。`scripts/play_login.py` 注册/连
 
 - **全链路注册/登录/存档/重登**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=2`、`relogin=in:0`）。
 - **实机漫游、可达地图与指令集**：`play_walk_probe.py --moves 30` 遍历 11 间房、0 异常；`lpc_reach_census.py --load --dead` 468/468 房间、253/253 对象、0 死出口；`lpc_load_census.py --cmds` 146/146 全部通过（0 警告）。本轮未发现新增代码缺陷。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 13 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机指令与战斗均 0 运行时错误。

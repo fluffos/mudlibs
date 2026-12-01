@@ -296,3 +296,7 @@ pristine + build-debug，port 40269。`scripts/play_login.py` 注册并执行 `l
 - **修复**：
   - `t/kaifeng/sinn.lpc`：`varargs static void` 改为 FluffOS 语法 `varargs protected void`。
   - `t/kaifeng/npc/banker.lpc` 与 `t/ly/npc/jin.lpc`：移除本库未定义的 `inherit BANKER;`（钱庄房间本身已继承 `BANK`）。复测 `lpc_reach_census.py --load --dead` 75/75 房间、43/43 对象、0 死出口。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 13 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机指令与战斗均 0 运行时错误。

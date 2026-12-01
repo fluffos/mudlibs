@@ -38,3 +38,7 @@
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 13）
 
 - **全链路注册/登录/存档/重登与漫游**：`play_survey.py --relogin` 通过（`in`、启动 0 错、游玩 0 错、`saved=1`、`relogin=in:0`）；`play_walk_probe.py --moves 30` 0 异常。本轮未发现新增代码缺陷。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 13 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：无实机运行时错误。
