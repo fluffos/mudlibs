@@ -590,3 +590,7 @@ pristine + build-debug，归档端口 40117。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 17）
 
 - 全套四项巡检全部通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `16` 室 `30` 步 `0` 报错，可达房间加载 `1462/1462`、对象 `523/523`、`0` 死出口，全指令加载 `143/143`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 17 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：154 个指令与实机战斗均 0 运行时错误。

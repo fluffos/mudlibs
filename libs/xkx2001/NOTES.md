@@ -1252,3 +1252,7 @@ pristine + build-debug，归档端口 40021。`scripts/play_login.py` 注册进�
 
 - 修复巫师指令与 `5` 处死出口：`cmds/wiz/map2.lpc` 移除未定义宏 `TASK_D->get_regions(...)` 调用；`d/beijing/{tianqiao,chongwendajie,changanjie_w,changanjie_e}.lpc` 移除 `5` 处死出口，`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，可达房间加载 `57/57`、对象 `23/23`、`0` 死出口，全指令加载由 `99/100` 升至 `100/100`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 17 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：128 个指令与实机战斗均 0 运行时错误。
