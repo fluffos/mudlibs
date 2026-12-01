@@ -3019,3 +3019,10 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Symptom:** In `moniHuafu`, `mnhf`, and 14 sibling mudlibs, `chkemote.lpc` reads `str = point["target"];` and immediately calls `replace_string(str, "$n", "你")`. When a player inspects an emote that has no `"target"` field (e.g., `chkemote me`), `str` is `0` and FluffOS throws `*Bad argument 1 to replace_string() Expected: string Got: 0.`.
 **Fix:** Add `if (!stringp(str)) str = "\n";` right after `str = point["target"];`.
 **Detection:** `scripts/lint.py --rule chkemote-target-null-guard`.
+
+### 7.462 `securityd.lpc` allowing `query_save_file() + ".oo"` without `".oo.o"` (`backup` denied)
+
+**Symptom:** Running `backup` raises `*Denied write permission in save_object().` in `feature/backup.lpc` (`save_object(file + ".oo")`).
+**Cause:** FluffOS appends `__SAVE_EXTENSION__` (`".o"`) before calling `valid_write()`, so `save_object(file + ".oo")` checks `.../id.oo.o`, while `adm/daemons/securityd.lpc` only whitelisted `query_save_file() + ".oo"` (same root cause as §7.309).
+**Fix:** Allow both `query_save_file() + ".oo"` and `query_save_file() + ".oo.o"` in `valid_write()`'s `save_object` branch (swept across 21 active vendored libs).
+**Detection:** `scripts/lint.py --rule securityd-backup-oo-ext`.

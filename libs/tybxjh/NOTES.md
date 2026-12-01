@@ -808,3 +808,7 @@ pristine + build-debug，归档端口 40158。`scripts/play_login.py` 注册并�
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 14 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/usr/shop.lpc` 引用了在 `include/globals.h` 中被注释且未随库附带的 `SHOP_D`（`Undefined variable 'SHOP_D'`）。已补齐 `#ifndef SHOP_D` 宏并加 `file_size()` 守护（同步修复同源馆 `zxty08nxgbb`），`lpcc` 编译 0 警告且实机复测 `shop` 0 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 2 Wave 20，KB 06 §7.462）
+
+- 同步 `xyj42` 修复：`adm/daemons/securityd.lpc` 在 `save_object` 放行 `query_save_file() + ".oo"` 时未放行 FluffOS 实际传入的 `.oo.o` 后缀，已补齐 `.oo.o` 放行，`lpcc` 编译 0 警告。

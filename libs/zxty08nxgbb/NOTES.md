@@ -650,3 +650,7 @@ pristine + build-debug，归档端口 40193。`scripts/play_login.py` 注册进�
 ## 跨馆同源修复（2026-12-01，Readiness Pass 2 Wave 14）
 
 - 同步 `tybxjh` 修复：`cmds/usr/shop.lpc` 引用未定义且未随库附带的 `SHOP_D`，已补齐 `#ifndef SHOP_D` 并加 `file_size()` 守护，`lpcc` 编译 0 警告。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 2 Wave 20，KB 06 §7.462）
+
+- 同步 `xyj42` 修复：`adm/daemons/securityd.lpc` 在 `save_object` 放行 `query_save_file() + ".oo"` 时未放行 FluffOS 实际传入的 `.oo.o` 后缀，已补齐 `.oo.o` 放行，`lpcc` 编译 0 警告。
