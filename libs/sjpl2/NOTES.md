@@ -1026,3 +1026,8 @@ pristine + build-debug，归档端口 40031。`scripts/play_login.py` 注册并�
 ## 跨馆巡检联动修复（2026-11-30 Readiness Pass Wave 22）
 
 - 修复垃圾桶 NPC `init()` 移动崩溃：`obj/npc/trash*.lpc` 在 `init()` 中同步调用 `command("get ...")` 触发 `*An object was moved at call of init()`，改为 `remove_call_out("do_clean_trash"); call_out("do_clean_trash", 0);` 延迟清理。
+
+### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 12：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`210` 条玩家指令扫测发现 `sexarray <参数>` 在 `cmds/std/sexarray.lpc` 中误将 `main()` 声明为 `int main(object me, object target)`，直接对字符串参数调用 `target->is_character()` 报错；已改为 `string arg` + `present()` 解析目标，`lpcc` 编译 `0` 警告，实机复测 `sexarray` `0` 错误。
+- `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。

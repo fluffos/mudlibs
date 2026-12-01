@@ -39,3 +39,7 @@
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 12）
 
 - **启动与登录**：0 启动错、0 游玩错；已在 `scripts/play_login.py` 补全德语 `Passwort` 密码提示识别以便自动化巡检德语 LDMud 移植库。本轮未发现新增代码缺陷。
+
+### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 12：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 实机扫测均 `0` 控制台/屏幕运行错误。
