@@ -628,3 +628,7 @@ pristine + build-debug，归档端口 40099。`scripts/play_login.py` 注册进�
 
 - 修复管理员指令加载崩溃：`cmds/arch/daemon.lpc` `create()` 将 `seteuid(geteuid(this_player(1)))` 改为 `seteuid(getuid())`，避免无 `this_player(1)` 时报 `*Bad argument 1 to geteuid()`，`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `0` 报错，可达房间加载 `6/6`、对象 `3/3`、`0` 死出口，全指令加载由 `64/65` 升至 `65/65`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 23 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`82v/0err`）与实机战斗（`4t/0err`）均 0 运行时错误。
