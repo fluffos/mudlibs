@@ -1029,3 +1029,7 @@ pristine + build-debug，port 40080。`scripts/play_login.py` 注册并执行 `l
 
 - 修复巫师指令编译缺陷：`cmds/wiz/block.lpc` 将未定义调用 `callouts(obj->query_temp("reply"))` 修正为 `obj->delete_temp("reply")`，`lpcc` 零告警（`cmds/adm/restore.lpc` 依赖库内未启用的 `backupd.bak`）。
 - 复验通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `11` 室 `30` 步 `0` 报错，可达房间加载 `294/294`、对象 `190/190`、`0` 死出口，全指令加载由 `111/113` 升至 `112/113`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 17 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：130 个指令与实机战斗均 0 运行时错误。

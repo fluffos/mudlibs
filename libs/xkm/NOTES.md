@@ -621,3 +621,10 @@ pristine + build-debug，归档端口 40191。`scripts/play_login.py` 注册进�
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 7）
 
 - 同步修复 `cmds/usr/xt.lpc` 非巫师带参调用时 `ob == 0` 导致 `query_heart_beat(0)` 崩溃（与 `jym` 同源），`lpcc` 编译 `0` 警告。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 17 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 2 个实机崩溃：
+  1. `cmds/group/gresign.lpc:12-14` 在检查 `if (!me->query("group"))` 前先调用 `GROUP_D->query_home(me)` 触发 `*group daemons error.`，已调整顺序先判帮派；
+  2. `cmds/std/yunyong.lpc:5` 包含未随库附带的 `/tmp/mpfight/war_include/war_temp.h`，已内联 `#define TRICK_D(x)`。
+- 两个文件 `lpcc` 编译均 0 警告，实机复测 `gresign`/`yunyong` 全部 0 错误。

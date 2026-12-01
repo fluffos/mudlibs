@@ -1176,3 +1176,11 @@ pristine + build-debug，归档端口 40075。`scripts/play_login.py` 注册并�
 
 - 修复出生点实机漫游崩溃：从南城客栈执行 `up` 进入 `/d/wiz/entrance.lpc` 时，该房注释掉了 `table` 对象但 `reset()` 仍直接调用 `all_inventory(present("table", this_object()))` 触发 `*Bad argument 1 to all_inventory()`；在 `d/wiz/entrance.lpc` 补齐 `if (!objectp(table)) return;` 并在 `cmds/std/go.lpc` `limit_exits` 分支补齐 `objectp(dest_ob)` 防护，`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `5` 室 `17` 步（含 `up` 进二楼雅座）`0` 报错，全指令加载 `135/135`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 17 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 3 个实机崩溃：
+  1. `cmds/usr/alias.lpc:53` 在玩家无 alias 时 `me->query_all_alias()` 返回 `0`，后续 `alias[arg]` 触发 `*Value being indexed is zero.`，已补 `if (!mapp(alias)) alias = ([]);`；
+  2. `cmds/usr/maps.lpc:34` 在玩家无地图记录时对 `0` 调用 `keys()`，已补 `if (!mapp(me->query("maps")))` 守护；
+  3. `cmds/usr/quests.lpc:6` 包含缺失的 `/d/kaifeng/npc/colors.h`，已从直系同源馆 `xyj20032` 补入 `d/kaifeng/npc/colors.h`。
+- 3 个指令 `lpcc` 编译均 0 警告，实机复测 `alias`/`maps`/`quests` 全部 0 错误。

@@ -1260,3 +1260,7 @@ pristine + build-debug，port 40034。`scripts/play_login.py` 注册。
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
 
 - 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 17 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/std/mylian.lpc:13` 调用 `(__DIR__ "enable")->main()` 但 `enable.lpc` 位于 `/cmds/skill/enable`，已改为 `("/cmds/skill/enable")->main()`，`lpcc` 编译 0 警告且实机复测 `mylian` 0 错误。
