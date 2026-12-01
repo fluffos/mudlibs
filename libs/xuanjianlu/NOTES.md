@@ -1808,3 +1808,7 @@ pristine + build-debug，归档端口 40064。`scripts/play_login.py` 注册进�
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
 
 - 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 19 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`146v/0err(timeout)`）与实机战斗（`1t/0err`）均 0 运行时错误。

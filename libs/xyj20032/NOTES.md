@@ -647,3 +647,7 @@ pristine + build-debug，归档端口 40119。`scripts/play_login.py` 注册/连
 
 - 修复实机漫游编码崩溃：`d/sea/npc/beast1.lpc` 全文存在转码损坏（`set("race", "Ұ")`），导致漫游经过长安中心时触发 `*Chard: undefined race Ұ.`；从同源洁净版本 `xyj2000` 恢复该文件完整 UTF-8 源码（保持 CRLF），`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `11` 室 `30` 步 `0` 报错，可达房间加载 `469/469`、对象 `254/254`、`0` 死出口，全指令加载 `148/148`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 19 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`191v/0err(timeout)`）与实机战斗（`6t/0err`）均 0 运行时错误。

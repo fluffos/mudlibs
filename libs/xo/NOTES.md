@@ -979,3 +979,7 @@ pristine + build-debug，归档端口 40023。`scripts/play_login.py`（port 490
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 19）
 
 - 全套四项巡检通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `16` 室 `30` 步 `0` 报错，全指令加载 `83/83`，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 19 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`152v/0err`）与实机战斗（`1t/0err`）均 0 运行时错误。
