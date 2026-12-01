@@ -9,7 +9,7 @@
 
 #define WIZLIST				"/secure/etc/wizlist"
 
-#define DEATH_ROOM			"/d/place/death/yellow1"
+#define DEATH_ROOM			"/d/nanyang/beimen"
 
 // This is how much users can 'enter' the mud actually. Maintained
 // by LOGIN_D. The max number of connections can be built between

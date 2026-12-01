@@ -281,3 +281,8 @@ pristine + build-debug（归档端口 40196，临时测试端口 49741）。`scr
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 11）
 
 - **启动、漫游与指令集**：0 启动错、0 游玩错、`saved=3`；`play_walk_probe.py --moves 30` 遍历 11 间房、0 异常；`lpc_load_census.py --cmds` 101/102 通过（余下 `cmds/wiz/codesay.lpc` 调用未定义 `ed_start`）。本轮未发现新增代码缺陷。
+
+### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 11：全指令实时压测 + 实机战斗探针）
+
+- `play_sweep_many.py --probe sweep --shapes quick`：`164` 条玩家指令实机扫测，`0` 控制台运行错误。
+- `play_sweep_many.py --probe combat`：`3` 个目标实机战斗探针，`0` 错误。
