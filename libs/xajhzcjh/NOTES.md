@@ -1444,3 +1444,7 @@ pristine + build-debug（归档端口 40070，临时测试端口 49521）。`scr
 
 - 打通登录封锁：`adm/daemons/logind.lpc` `get_version()` 原强制校验失效域名 `www.jyev.com` 的 TOMUD 客户端版本号 `"2060"`，拒绝全部网页与普通 telnet 玩家；现改为收到 `2060` 时保持原 TOMUD 流程，其余输入直接进入 `get_id()` 账号流程，并在 `scripts/play_login.py` 补全 `没有注册！你可以通过输入 new 来注册` 识别，`lpcc` 零告警。
 - 复验通过：`play_survey --relogin` 新建角色登录/存盘/重登 `in/0err/relogin:in:0`，实机漫游 `11` 室 `30` 步 `0` 报错，可达房间加载 `63/63`、对象 `49/49`、`0` 死出口，裸指令 `0` 报错。
+
+## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 16 实机全指令与战斗巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：96 个指令与实机战斗均 0 运行时错误。
