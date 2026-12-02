@@ -1564,3 +1564,7 @@ pristine + build-debug，归档端口 40045。`scripts/play_login.py` 注册并�
 ### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 跨馆巫师/拍卖指令总清扫）
 
 - 同步修复 `cmds/std/bid.lpc` 的 `clone_object(MARKETPLACE)` -> `load_object(MARKETPLACE)` 并将移动后的 `notify_fail()` 改为 `write(...); return 1;`（KB 06 §7.467 / Rule #249 `bid-clone-marketplace`）。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 3 跨馆孪生修复）
+
+- 同步修复 `cmds/adm/bag.lpc` 在 `me->disable_player(msg);` 后缺少 `return 1;` 导致返回 `0` 触发 `Illegal to move or destruct an object ... defining actions` 的问题（`lpcc` 编译通过）。

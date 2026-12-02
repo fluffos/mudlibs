@@ -578,3 +578,7 @@ pristine + build-debug，归档端口 40114。`scripts/play_login.py` 注册/连
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`179` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
 - `play_sweep_many.py --probe combat`：`3` 个目标实机战斗探针，`0` 错误。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 3 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`267v/0err(timeout)`）：clean。
