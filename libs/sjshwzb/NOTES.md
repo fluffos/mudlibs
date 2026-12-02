@@ -872,3 +872,7 @@ pristine + build-debug，port 40113。`scripts/play_login.py` 注册并执行 `l
 
 - 同步修复 `cmds/*/jinggao.lpc` 对 `find_player(target)` 返回 `0` 未做 `if (!obj)` 保护的问题（KB 06 §7.463 / 扩展后的 Rule #245 `alarm-find-player-null-guard`）。
 - 同步修复 `cmds/adm/auth.lpc` 在 `securityd.lpc` 未实现 `query_security()` 时对 `0` 调用 `keys()` 报错的问题（KB 06 §7.472 / Rule #254 `auth-query-security-null-guard`）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 10 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`315v/0err(timeout)`）：clean。

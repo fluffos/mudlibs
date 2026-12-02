@@ -3103,3 +3103,10 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Cause:** `file = read_file(arg);` returns `0` when the file does not exist or cannot be read, and `cpall.lpc` passes `0` straight to `explode(file, "\n")`.
 **Fix:** Guard `if (!stringp(file)) return notify_fail("无法读取文件。\n");` before `explode()` (swept across 11 active vendored FY/SJPL libs).
 **Detection:** `scripts/lint.py --rule cpall-read-file-null-guard`.
+
+### 7.474 `clone/misc/area.lpc` calling `restore()` before `seteuid(getuid())`
+
+**Symptom:** Running `dipan` raises a `restore_object` permission error inside `/clone/misc/area.lpc` `create()` -> `restore()`.
+**Cause:** `clone/misc/area.lpc` calls `restore()` on line 6 before `seteuid(getuid())` on line 14, and even when `new("/clone/misc/area")` is called with no `area` argument.
+**Fix:** Move `seteuid(getuid());` to the start of `create()` and guard `if (!stringp(query("area")) || !restore())` (swept across 9 active vendored libs).
+**Detection:** `scripts/lint.py --rule area-restore-before-seteuid`.
