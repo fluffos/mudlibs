@@ -3110,3 +3110,10 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Cause:** `clone/misc/area.lpc` calls `restore()` on line 6 before `seteuid(getuid())` on line 14, and even when `new("/clone/misc/area")` is called with no `area` argument.
 **Fix:** Move `seteuid(getuid());` to the start of `create()` and guard `if (!stringp(query("area")) || !restore())` (swept across 9 active vendored libs).
 **Detection:** `scripts/lint.py --rule area-restore-before-seteuid`.
+
+### 7.475 `cmds/*/clone.lpc` returning `notify_fail()` right after `destruct(obj)`
+
+**Symptom:** Running `clone` on an unmovable object (or one whose `create()` equips action-defining items) raises `*Illegal to move or destruct an object (...) defining actions from a verb function(clone) in object(...) which returns zero.`
+**Cause:** Classic ES2 `clone.lpc` ends with `destruct(obj); return notify_fail("无法复制不能移动的物件(" + file + ")。\n");`, returning `0` after destructing an object that defined actions (KB 06 §7.339).
+**Fix:** Replace `return notify_fail(...);` right after `destruct(obj);` with `write(...); return 1;` (swept across 192 active vendored libs / 253 files).
+**Detection:** `scripts/lint.py --rule clone-destruct-notify-fail`.

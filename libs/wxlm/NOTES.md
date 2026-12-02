@@ -117,3 +117,8 @@
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 15 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/std/emote.lpc:36-39` 硬编码 `i = 50; while(i--)` 索引 `EMOTE_D->query_all_emote()`，当表情数不足 50 时触发 `*Array index out of bounds.`。已改为按 `sizeof(emotes)` 封顶并加 `arrayp()` 守护（同步修复同源馆 `wdxtym`），`lpcc` 编译 0 警告且实机复测 `emote` 0 错误。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`0v/0err(norobot)`）：clean (norobot) + clone.lpc。
+- 同步修复 `cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。

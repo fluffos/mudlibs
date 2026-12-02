@@ -1684,3 +1684,7 @@ pristine + build-debug，port 40019。`scripts/play_login.py` 注册并执行 `l
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`451v/4err->0(timeout)`）：adopted adm/daemons/abilityd.lpc (+nt6/nt6nitan6win), fixed ability.lpc & allemail.lpc。
 - 同步修复 `cmds/arch/allemail.lpc` 在 `examine_player(arg)` 返回 `0` 时直接调用 `filter_color(r)` 报错的问题（增加 `if (stringp(r))` 保护，KB 06 §7.470 / Rule #252 `allemail-filter-color-null-guard`）。
 - 从同系 `nitan170911` 补齐 `adm/daemons/abilityd.lpc`，修复 `cmds/usr/ability.lpc` 的 `#ifndef F_ABILITY` 与继承路径并清理未使用局部变量警告（`lpcc` 零警告通过）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
+
+- 同步修复 `cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。

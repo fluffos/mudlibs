@@ -1111,3 +1111,8 @@ pristine + build-debug（归档端口 `40069`，测试端口 `49069`）。`scrip
 ## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
 
 - 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`167v/0err`）：clean + clone.lpc。
+- 同步修复 `cmds/app/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。

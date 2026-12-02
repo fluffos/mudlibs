@@ -1314,3 +1314,8 @@ pristine + build-debug，port 40052。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 5 跨馆 `c`/`cpp`/`cp_old` 总清扫）
 
 - 同步修复 `cmds/wiz/cpp.lpc` 缺失 `file_size(src) < 0` 检查导致 `cp(src, dst)` 抛出 `lstat failed` 的问题（KB 06 §7.465 / 扩展后的 Rule #247 `cp-missing-src-file-size-guard`）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`279v/1err->0(timeout)`）：fixed cmds/adm/abcde.lpc missing securd guard + clone.lpc。
+- 同步修复 `cmds/arch/clone.lpc`、`cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。

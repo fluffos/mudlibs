@@ -670,3 +670,7 @@ pristine + build-debug，归档端口 40193。`scripts/play_login.py` 注册进�
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 10 跨馆 `area.lpc` 修复）
 
 - 同步修复 `clone/misc/area.lpc` 在 `seteuid(getuid())` 之前调用 `restore()`（且未检查 `stringp(query("area"))`）导致 `dipan` 报错的问题（KB 06 §7.474 / Rule #256 `area-restore-before-seteuid`）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
+
+- 同步修复 `cmds/app/clone.lpc`、`cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。

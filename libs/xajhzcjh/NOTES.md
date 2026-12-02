@@ -1448,3 +1448,7 @@ pristine + build-debug（归档端口 40070，临时测试端口 49521）。`scr
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 16 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：96 个指令与实机战斗均 0 运行时错误。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`96v/0err`）：clean + clone.lpc。
