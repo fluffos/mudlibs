@@ -3075,3 +3075,10 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Cause:** XYJ-lineage `cmds/imm/aband.lpc` invokes `SKILL_D(arg)->valid_enable()` directly on user input without verifying that the skill file exists.
 **Fix:** Guard `if (file_size(SKILL_D(arg) + ".lpc") < 0) return notify_fail("你并没有学过这项技能。\n");` before `SKILL_D(arg)->valid_enable()` (swept across 20 active vendored XYJ libs).
 **Detection:** `scripts/lint.py --rule aband-skill-file-size-guard`.
+
+### 7.470 Nitan `cmds/arch/allemail.lpc` passing `0` from `examine_player()` to `filter_color()`
+
+**Symptom:** Running `allemail <unknown_id>` as a wizard raises `*Bad argument 1 to replace_string() Expected: string Got: 0.` inside `filter_color(r)`.
+**Cause:** `examine_player(arg)` returns `0` when the player does not exist, and `allemail.lpc` unconditionally calls `log_file("nosave/email", filter_color(r));`.
+**Fix:** Guard `if (stringp(r)) log_file("nosave/email", filter_color(r));` (swept across 8 active vendored Nitan libs).
+**Detection:** `scripts/lint.py --rule allemail-filter-color-null-guard`.

@@ -1105,3 +1105,8 @@ pristine + build-debug（归档端口 `40054`，测试端口 `49054`）。`scrip
 ## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
 
 - 同步 Pass 3 巫师指令总清扫：`cmds/*/alarm.lpc` 补 `if (!obj)` 守护（KB 06 §7.463 / Rule #245）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 7 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`385v/3err->0(norobot)`）：fixed cmds/arch/allemail.lpc filter_color(r) guard。
+- 同步修复 `cmds/arch/allemail.lpc` 在 `examine_player(arg)` 返回 `0` 时直接调用 `filter_color(r)` 报错的问题（增加 `if (stringp(r))` 保护，KB 06 §7.470 / Rule #252 `allemail-filter-color-null-guard`）。

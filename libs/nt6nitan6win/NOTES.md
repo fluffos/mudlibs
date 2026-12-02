@@ -968,3 +968,7 @@ pristine + build-debug，port 40187。`scripts/play_login.py` 注册并执行 `l
 ## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
 
 - 同步 Pass 3 巫师指令总清扫：`cmds/*/alarm.lpc` 补 `if (!obj)` 守护（KB 06 §7.463 / Rule #245）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 7 跨馆 Nitan 同步修复）
+
+- 从同系 `nitan170911` 补齐 `adm/daemons/abilityd.lpc`，修复 `cmds/usr/ability.lpc` 的 `#ifndef F_ABILITY` 与继承路径并清理未使用局部变量警告（`lpcc` 零警告通过）。
