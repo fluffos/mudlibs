@@ -972,3 +972,7 @@ pristine + build-debug，port 40187。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 7 跨馆 Nitan 同步修复）
 
 - 从同系 `nitan170911` 补齐 `adm/daemons/abilityd.lpc`，修复 `cmds/usr/ability.lpc` 的 `#ifndef F_ABILITY` 与继承路径并清理未使用局部变量警告（`lpcc` 零警告通过）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 8 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`0v/0err(norobot)`）：clean (norobot)。

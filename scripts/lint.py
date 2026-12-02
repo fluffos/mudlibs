@@ -299,6 +299,7 @@ RULES: list[RuleSpec] = [
     RuleSpec("dbxframe-missing-me-param", "targeted", "KB 06 §7.468", "error", "ES2 `cmds/*/dbxframe.lpc` declaring `int main(string str)` instead of `int main(object me, string str)` (crashing `sscanf(me, ...)`)"),
     RuleSpec("aband-skill-file-size-guard", "targeted", "KB 06 §7.469", "error", "XYJ `cmds/*/aband.lpc` calling `SKILL_D(arg)->valid_enable()` without checking `file_size(SKILL_D(arg) + \".lpc\") < 0`"),
     RuleSpec("allemail-filter-color-null-guard", "targeted", "KB 06 §7.470", "error", "Nitan `cmds/*/allemail.lpc` passing unguarded `examine_player(arg)` result `r` to `filter_color(r)` (`Bad argument 1 to replace_string()`)"),
+    RuleSpec("securityd-valid-read-user-objectp", "targeted", "KB 06 §7.471", "error", "Nitan `adm/daemons/securityd.lpc` `valid_read()` calling `base_name(user)` without `objectp(user)` (crashing `auth` when `user` is a string)"),
     RuleSpec("whole-file-duplicate", "file", "KB 04 §6.32", "warn", "Whole .lpc/.h file pasted twice (identical halves modulo whitespace)"),
     RuleSpec("throwing-combined-diamond", "file", "KB 04 §6.31", "error", "inherit THROWING + COMBINED_ITEM when THROWING already inherits COMBINED_ITEM"),
     RuleSpec("default-switch-only", "file", "KB 04 §6.30", "warn", "switch (...) { default: ... } with zero case labels"),
@@ -4048,6 +4049,15 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             b = open(f"{REPO}/{p}", "rb").read()
             if b"stringp(r)" not in b and ae_rx.search(b):
                 col.add("allemail-filter-color-null-guard", p, "`allemail.lpc` passes unguarded `examine_player(arg)` result `r` to `filter_color(r)`")
+
+    if col.wants("securityd-valid-read-user-objectp"):
+        svu_rx = re.compile(rb'if\s*\(\s*(?:sscanf\s*\(\s*base_name\s*\(\s*user\s*\)\s*,\s*"/feature/%\*s"\s*\)|base_name\s*\(\s*user\s*\)\s*==\s*"/kungfu/condition/junquest_song")')
+        for slug, p, _ in targeted_bins["securityd_oo"]:
+            if metas.get(slug, {}).get("hosting") in ("submodule-patch", "fluffos-upstream"):
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if svu_rx.search(b):
+                col.add("securityd-valid-read-user-objectp", p, "`securityd.lpc` `valid_read()` calls `base_name(user)` without `objectp(user)`")
 
     if col.wants("say-delete-busy"):
         for _, p, _ in targeted_bins["say"]:
