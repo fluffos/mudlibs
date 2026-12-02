@@ -660,3 +660,7 @@ pristine + build-debug，归档端口 40153。`scripts/play_login.py` 注册并�
 ## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
 
 - 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 5 跨馆 `c`/`cpp`/`cp_old` 总清扫）
+
+- 同步修复 `cmds/appr/bak/cp.lpc`、`cmds/appr/bak/cp_old.lpc`、`cmds/wiz/bak/cp.lpc`、`cmds/wiz/bak/cp_old.lpc` 缺失 `file_size(src) < 0` 检查导致 `cp(src, dst)` 抛出 `lstat failed` 的问题（KB 06 §7.465 / 扩展后的 Rule #247 `cp-missing-src-file-size-guard`）。

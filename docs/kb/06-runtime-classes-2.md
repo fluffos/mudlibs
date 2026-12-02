@@ -3045,7 +3045,7 @@ delete_temp("quest/jinshe2/step2", 1, who);
 
 **Symptom:** Running `cp <nonexistent_file> <dst>` as a wizard raises `*/path: lstat failed` instead of returning `0`.
 **Cause:** FluffOS's `cp()` efun raises a runtime error when `src` does not exist, whereas legacy ES2/XKX `cp.lpc` expected `if (cp(src, dst))` to simply return `0`.
-**Fix:** Guard `if (file_size(src) < 0) return notify_fail("没有这个档案。\n");` before `if (cp(src, dst))` (swept across 103 active vendored libs / 116 files).
+**Fix:** Guard `if (file_size(src) < 0) return notify_fail("没有这个档案。\n");` before `if (cp(src, dst))` (swept across 103 active vendored libs / 116 `cp.lpc` files + 20 libs / 26 `c.lpc`/`cpp.lpc`/`cp_old.lpc` alias files).
 **Detection:** `scripts/lint.py --rule cp-missing-src-file-size-guard`.
 
 ### 7.466 `cmds/*/mv.lpc` calling `rename(src, dst)` without checking `file_size(src)`
