@@ -918,3 +918,7 @@ pristine + build-debug，归档端口 40003。`scripts/play_login.py`（port 490
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/arch/clone.lpc`、`cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 12 跨馆孪生修复）
+
+- 同步修复 `cmds/adm/profile.lpc` 在缺少 `/adm/daemons/profiled.lpc` 时直接调用 `PROFILE_D->make_profile()` 报错的问题（增加 `file_size(PROFILE_D + ".lpc") < 0` 保护，`lpcc` 编译通过）。
