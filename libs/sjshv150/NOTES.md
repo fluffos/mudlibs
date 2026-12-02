@@ -667,3 +667,7 @@ pristine + build-debug，port 40171。`scripts/play_login.py` 注册并执行 `l
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 对本馆进行实机巡检。
 - 实机战斗巡检捕获后台定时任务崩溃：`adm/daemons/cron.lpc:108` 每小时 15/45 分调用未随库附带的 `"/d/quest/baoshi/baoshid.lpc"->choose_baoshi()`，导致 `*call_other() couldn't find object '/d/quest/baoshi/baoshid.lpc'`。已加 `if (file_size("/d/quest/baoshi/baoshid.lpc") > 0)` 守护，`lpcc` 编译 0 警告。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 9 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`0v/0err(norobot)`）：clean (norobot)。

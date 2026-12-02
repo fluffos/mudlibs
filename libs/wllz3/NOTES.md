@@ -227,3 +227,7 @@ pristine + build-debug，归档端口 40322。`scripts/play_login.py` 注册并�
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 15 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：157 个指令与实机战斗均 0 运行时错误。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 9 跨馆 `cpall`/`jinggao`/`auth` 总清扫）
+
+- 同步修复 `cmds/adm/auth.lpc` 在 `securityd.lpc` 未实现 `query_security()` 时对 `0` 调用 `keys()` 报错的问题（KB 06 §7.472 / Rule #254 `auth-query-security-null-guard`）。

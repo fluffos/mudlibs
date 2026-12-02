@@ -300,6 +300,8 @@ RULES: list[RuleSpec] = [
     RuleSpec("aband-skill-file-size-guard", "targeted", "KB 06 §7.469", "error", "XYJ `cmds/*/aband.lpc` calling `SKILL_D(arg)->valid_enable()` without checking `file_size(SKILL_D(arg) + \".lpc\") < 0`"),
     RuleSpec("allemail-filter-color-null-guard", "targeted", "KB 06 §7.470", "error", "Nitan `cmds/*/allemail.lpc` passing unguarded `examine_player(arg)` result `r` to `filter_color(r)` (`Bad argument 1 to replace_string()`)"),
     RuleSpec("securityd-valid-read-user-objectp", "targeted", "KB 06 §7.471", "error", "Nitan `adm/daemons/securityd.lpc` `valid_read()` calling `base_name(user)` without `objectp(user)` (crashing `auth` when `user` is a string)"),
+    RuleSpec("auth-query-security-null-guard", "targeted", "KB 06 §7.472", "error", "`cmds/adm/auth.lpc` calling `SECURITY_D->query_security(\"default_trusted_read\")` without `if (!mapp(dtr))` in libs whose `securityd.lpc` lacks `query_security`"),
+    RuleSpec("cpall-read-file-null-guard", "targeted", "KB 06 §7.473", "error", "`cmds/*/cpall.lpc` calling `explode(read_file(arg), \"\\n\")` without checking `stringp(file)`"),
     RuleSpec("whole-file-duplicate", "file", "KB 04 §6.32", "warn", "Whole .lpc/.h file pasted twice (identical halves modulo whitespace)"),
     RuleSpec("throwing-combined-diamond", "file", "KB 04 §6.31", "error", "inherit THROWING + COMBINED_ITEM when THROWING already inherits COMBINED_ITEM"),
     RuleSpec("default-switch-only", "file", "KB 04 §6.30", "warn", "switch (...) { default: ... } with zero case labels"),
@@ -1902,7 +1904,7 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
                         col.add("sefun-read-file-arity", rp, "sefun::read_file() drops start_line/number_of_lines or lacks varargs")
 
     targeted_bins: dict[str, list[tuple[str, str, str]]] = {
-        k: [] for k in ("more", "toptend", "logind", "wabaod", "post", "menu", "books", "blockade", "command", "rankd", "ping", "warcraft", "mrdizi", "say", "cmdco", "sanshen", "skill_co", "rtcfg", "ver_cfg", "band", "embed_cand", "team", "animal2", "btsnake", "miscdir_cand", "semote", "rpadm", "fingerd", "guomai", "pharmacy", "xo_qboot", "qujing", "xyj_eof", "demogorgon", "dodge_party", "hy_migong_skill", "set_max_items", "xkx_blockers", "mishi_cctx", "qhlist_chidi", "sjsh_inc", "dtsl_blk", "mhxy_bagua", "xkx_rx", "sjsh_fhl", "sj_chan", "nt_baixing", "nt_chkskill", "nt_paimai", "xyj_yulan", "vrm_sched", "sje_blk", "pku_sw", "task1_hit", "rjl_blk", "weapon_feat", "sz_blk", "buliao_h", "cjp_tanzhu", "hs_doc", "m_bian", "ls_wmkj", "objmaker_zh", "fqyy_blk", "hy_dq", "jj_wx", "spekilled", "shquan", "fy_nt", "jhfy_crh", "competed", "qobj_ii", "fy2_ebc", "tx_bh", "xyj_xv", "zhao_cls", "tang_iac", "biaotou_w", "lcj_inc", "hell_zd", "sj3_dl", "jym_blk", "mhxy_yla", "chidi_cqd", "xkm_xj", "whz_sr", "hy3_pqj", "ldtx_tjm", "syxjl_dlj", "jhfy2_gb", "gumu_dc", "xkxc_blk", "wmkj_dt", "txwx_kx", "xjcq_sk", "tybx_qn", "xkxc_sp", "wlhd_sm", "bitao_fl", "sjsh_xyj03", "mmid_qh", "xyj42_hwz", "sjsh_tff", "sjsh_th", "music_w", "xlqy_lqf", "xlqy_cfg", "yyqy_hsy", "xkyx_cm", "xyxy_xs", "yxsj_tg", "wnpc_cg", "zzhj_ci", "bboard_doc", "youhulu_drink", "wyy_lingwu", "patrol_kill", "vendor_buy", "objmaker_mk", "msgd_del", "qujing_fd", "qujing_pg", "huan_dan", "sender_huan", "xianglu_name", "kf_ground2", "game_pai", "xyj_ts", "xyj_dntg_wl", "sjsz_arena", "piggy_get", "pldan_ebl", "hongniang_unmarry", "renzhi_steal", "changan_bx", "penglai_hua", "zombie_drive", "xyj_baowu", "game_card", "sheshenya_push", "xyj_txy", "muren_kill", "myst_steal", "rousi_fang", "bow_she", "yaowan_rong", "shan_sue", "bbsboard_mkcp", "cmds_cxb", "trash_npc", "equipmentd", "bid_cmd", "dyn_quest_d", "damage_feat", "wizlist_cmd", "chkemote_cmd", "securityd_oo", "alarm_cmd", "award_cmd", "cp_cmd", "mv_cmd", "dbxframe_cmd", "aband_cmd", "allemail_cmd")
+        k: [] for k in ("more", "toptend", "logind", "wabaod", "post", "menu", "books", "blockade", "command", "rankd", "ping", "warcraft", "mrdizi", "say", "cmdco", "sanshen", "skill_co", "rtcfg", "ver_cfg", "band", "embed_cand", "team", "animal2", "btsnake", "miscdir_cand", "semote", "rpadm", "fingerd", "guomai", "pharmacy", "xo_qboot", "qujing", "xyj_eof", "demogorgon", "dodge_party", "hy_migong_skill", "set_max_items", "xkx_blockers", "mishi_cctx", "qhlist_chidi", "sjsh_inc", "dtsl_blk", "mhxy_bagua", "xkx_rx", "sjsh_fhl", "sj_chan", "nt_baixing", "nt_chkskill", "nt_paimai", "xyj_yulan", "vrm_sched", "sje_blk", "pku_sw", "task1_hit", "rjl_blk", "weapon_feat", "sz_blk", "buliao_h", "cjp_tanzhu", "hs_doc", "m_bian", "ls_wmkj", "objmaker_zh", "fqyy_blk", "hy_dq", "jj_wx", "spekilled", "shquan", "fy_nt", "jhfy_crh", "competed", "qobj_ii", "fy2_ebc", "tx_bh", "xyj_xv", "zhao_cls", "tang_iac", "biaotou_w", "lcj_inc", "hell_zd", "sj3_dl", "jym_blk", "mhxy_yla", "chidi_cqd", "xkm_xj", "whz_sr", "hy3_pqj", "ldtx_tjm", "syxjl_dlj", "jhfy2_gb", "gumu_dc", "xkxc_blk", "wmkj_dt", "txwx_kx", "xjcq_sk", "tybx_qn", "xkxc_sp", "wlhd_sm", "bitao_fl", "sjsh_xyj03", "mmid_qh", "xyj42_hwz", "sjsh_tff", "sjsh_th", "music_w", "xlqy_lqf", "xlqy_cfg", "yyqy_hsy", "xkyx_cm", "xyxy_xs", "yxsj_tg", "wnpc_cg", "zzhj_ci", "bboard_doc", "youhulu_drink", "wyy_lingwu", "patrol_kill", "vendor_buy", "objmaker_mk", "msgd_del", "qujing_fd", "qujing_pg", "huan_dan", "sender_huan", "xianglu_name", "kf_ground2", "game_pai", "xyj_ts", "xyj_dntg_wl", "sjsz_arena", "piggy_get", "pldan_ebl", "hongniang_unmarry", "renzhi_steal", "changan_bx", "penglai_hua", "zombie_drive", "xyj_baowu", "game_card", "sheshenya_push", "xyj_txy", "muren_kill", "myst_steal", "rousi_fang", "bow_she", "yaowan_rong", "shan_sue", "bbsboard_mkcp", "cmds_cxb", "trash_npc", "equipmentd", "bid_cmd", "dyn_quest_d", "damage_feat", "wizlist_cmd", "chkemote_cmd", "securityd_oo", "alarm_cmd", "award_cmd", "cp_cmd", "mv_cmd", "dbxframe_cmd", "aband_cmd", "allemail_cmd", "auth_cmd", "cpall_cmd")
     }
     slug_set = set(slugs)
     has_embed = {s: os.path.isfile(f"{REPO}/libs/{s}/work/inherit/item/embed.h") for s in slugs}
@@ -2293,7 +2295,7 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             targeted_bins["chkemote_cmd"].append(item)
         if rel == "/adm/daemons/securityd.lpc":
             targeted_bins["securityd_oo"].append(item)
-        if rel.startswith("/cmds/") and bn == "alarm.lpc":
+        if rel.startswith("/cmds/") and bn in ("alarm.lpc", "jinggao.lpc"):
             targeted_bins["alarm_cmd"].append(item)
         if rel.startswith("/cmds/") and bn == "award.lpc":
             targeted_bins["award_cmd"].append(item)
@@ -2307,6 +2309,10 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             targeted_bins["aband_cmd"].append(item)
         if rel.startswith("/cmds/") and bn == "allemail.lpc":
             targeted_bins["allemail_cmd"].append(item)
+        if rel.startswith("/cmds/") and bn == "auth.lpc":
+            targeted_bins["auth_cmd"].append(item)
+        if rel.startswith("/cmds/") and bn == "cpall.lpc":
+            targeted_bins["cpall_cmd"].append(item)
         if rel == "/d/city/npc/paimaishi.lpc":
             targeted_bins["nt_paimai"].append(item)
         if rel in ("/d/kaifeng/npc/yulan.lpc", "/d/dntg/yunlou/npc/lj.lpc"):
@@ -4058,6 +4064,25 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             b = open(f"{REPO}/{p}", "rb").read()
             if svu_rx.search(b):
                 col.add("securityd-valid-read-user-objectp", p, "`securityd.lpc` `valid_read()` calls `base_name(user)` without `objectp(user)`")
+
+    if col.wants("auth-query-security-null-guard"):
+        for slug, p, _ in targeted_bins["auth_cmd"]:
+            if metas.get(slug, {}).get("hosting") in ("submodule-patch", "fluffos-upstream"):
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if b'query_security("default_trusted_read")' in b and b"if (!mapp(dtr))" not in b:
+                sec = f"{REPO}/libs/{slug}/work/adm/daemons/securityd.lpc"
+                if not os.path.isfile(sec) or b"query_security" not in open(sec, "rb").read():
+                    col.add("auth-query-security-null-guard", p, "`auth.lpc` calls `SECURITY_D->query_security()` without `if (!mapp(dtr))` when `securityd.lpc` lacks `query_security`")
+
+    if col.wants("cpall-read-file-null-guard"):
+        cpall_rx = re.compile(rb'file\s*=\s*read_file\s*\(\s*arg\s*\)\s*;\s*(?:\r?\n)[ \t]*tmp\s*=\s*explode\s*\(\s*file\s*,')
+        for slug, p, _ in targeted_bins["cpall_cmd"]:
+            if metas.get(slug, {}).get("hosting") in ("submodule-patch", "fluffos-upstream"):
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if b"if (!file)" not in b and b"if (!stringp(file))" not in b and cpall_rx.search(b):
+                col.add("cpall-read-file-null-guard", p, "`cpall.lpc` calls `explode(read_file(arg), ...)` without checking `stringp(file)`")
 
     if col.wants("say-delete-busy"):
         for _, p, _ in targeted_bins["say"]:
