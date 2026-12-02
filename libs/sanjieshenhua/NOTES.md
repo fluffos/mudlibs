@@ -849,3 +849,7 @@ pristine + build-debug，port 40098。`scripts/play_login.py` 注册。
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`184` 条玩家指令扫测发现 `score3` 调用本库缺失的 `XYJTIME_D`（`/adm/daemons/xyjtimed.lpc`）崩溃；已从同源兄弟库 `sjshv2578bb` 引入 `adm/daemons/xyjtimed.lpc`（`lpcc` `0` 警告），实机复测 `score3` `0` 错误。
 - `play_sweep_many.py --probe combat`：`4` 个目标实机战斗探针，`0` 错误。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 8 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`321v/8err->0(norobot)`）：fixed aeddy1.lpc & aeddytime.lpc (live-verified 0 findings)。

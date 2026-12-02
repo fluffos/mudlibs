@@ -3082,3 +3082,10 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Cause:** `examine_player(arg)` returns `0` when the player does not exist, and `allemail.lpc` unconditionally calls `log_file("nosave/email", filter_color(r));`.
 **Fix:** Guard `if (stringp(r)) log_file("nosave/email", filter_color(r));` (swept across 8 active vendored Nitan libs).
 **Detection:** `scripts/lint.py --rule allemail-filter-color-null-guard`.
+
+### 7.471 Nitan `adm/daemons/securityd.lpc` `valid_read()` calling `base_name(user)` without `objectp(user)`
+
+**Symptom:** Running `auth <user> <dir>` as a wizard raises `*Bad argument 1 to file_name() Expected: object Got: "<user>".` inside `securityd.lpc` `valid_read()`.
+**Cause:** `auth.lpc` passes a username string as `user` to `SECURITY_D->valid_read(dir, usr, "ls")`, and `valid_read()` calls `base_name(user)` on `"/feature/%*s"` and `"/kungfu/condition/junquest_song"` before checking `objectp(user)`.
+**Fix:** Guard both checks with `objectp(user) && ...` (swept across 6 active vendored Nitan libs).
+**Detection:** `scripts/lint.py --rule securityd-valid-read-user-objectp`.

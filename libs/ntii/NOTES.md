@@ -747,3 +747,8 @@ pristine + build-debug，port 40151。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 7 跨馆 Nitan 同步修复）
 
 - 同步修复 `cmds/arch/allemail.lpc` 在 `examine_player(arg)` 返回 `0` 时直接调用 `filter_color(r)` 报错的问题（增加 `if (stringp(r))` 保护，KB 06 §7.470 / Rule #252 `allemail-filter-color-null-guard`）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 8 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`378v/1err->0(norobot)`）：fixed securityd.lpc valid_read objectp(user) guard。
+- 同步修复 `adm/daemons/securityd.lpc` `valid_read()` 对 `user` 调用 `base_name(user)` 前缺失 `objectp(user)` 检查导致 `auth <user> <dir>` 报错的问题（KB 06 §7.471 / Rule #253 `securityd-valid-read-user-objectp`）。
