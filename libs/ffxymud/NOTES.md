@@ -603,3 +603,7 @@ pristine + build-debug，port 40142。客户端版本握手（`shikongyouxia3.0`
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 5）
 
 - 同步修复：`adm/daemons/{questd,taskd}.lpc` `dyn_quest_list()` `load_object()` 空对象保护（规则 `#240` / KB 06 §7.458）。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

@@ -739,3 +739,7 @@ pristine + build-debug，port 40151。`scripts/play_login.py` 注册并执行 `l
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`222` 条玩家指令扫测发现 `fee`（`cmds/usr/fee.lpc`）缺少 `DB_STR`/`UNREG_IDLE` 宏定义导致编译失败；已补齐 `#ifndef` 保护的宏定义，`lpcc` 编译 `0` 警告，实机复测 `fee` `0` 错误。
 - `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/alarm.lpc` 补 `if (!obj)` 守护（KB 06 §7.463 / Rule #245）。

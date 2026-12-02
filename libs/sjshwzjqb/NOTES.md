@@ -852,3 +852,7 @@ pristine + build-debug，port 40173。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 13 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测与 `sjshwzb` 同源发现 `cmds/std/lifeheal.lpc` 对字符串参数直接 `target->...` 崩溃。已改为 `int main(object me, string arg)` + `present(arg, environment(me))`，`lpcc` 编译 0 警告。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

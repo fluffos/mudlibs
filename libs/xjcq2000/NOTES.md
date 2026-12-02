@@ -1264,3 +1264,7 @@ pristine + build-debug，port 40034。`scripts/play_login.py` 注册。
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 17 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/std/mylian.lpc:13` 调用 `(__DIR__ "enable")->main()` 但 `enable.lpc` 位于 `/cmds/skill/enable`，已改为 `("/cmds/skill/enable")->main()`，`lpcc` 编译 0 警告且实机复测 `mylian` 0 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

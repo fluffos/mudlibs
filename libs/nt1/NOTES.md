@@ -681,3 +681,7 @@ pristine + build-debug / release 驱动（归档端口 `40185`，测试端口 `4
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`200` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
 - `play_sweep_many.py --probe combat`：`0` 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/alarm.lpc` 补 `if (!obj)` 守护（KB 06 §7.463 / Rule #245）。

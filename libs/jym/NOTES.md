@@ -847,3 +847,7 @@ pristine + build-debug，归档端口 40184。`scripts/play_login.py` 注册并�
   2. `cmds/std/yunyong.lpc` `#include` 缺失的 `/tmp/mpfight/war_include/war_temp.h`；已内联 `#define TRICK_D(x)` 使其编译通过并在计谋文件不存在时优雅提示。
   - 实机复测 `xt`/`yunyong` `0` 错误。
 - `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/award.lpc` 补 `return notify_fail(...)`（KB 06 §7.464 / Rule #246）。

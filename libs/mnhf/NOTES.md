@@ -338,3 +338,7 @@ pristine + build-debug，port 40156。`scripts/play_login.py` 注册。
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`116` 条玩家指令扫测发现 `chkemote me` 在 `cmds/usr/chkemote.lpc` 第 89 行直接对空 `point["target"]` 调用 `replace_string()` 报错；已加 `if (!stringp(str)) str = "\n";`（并跨馆同步修复 `16` 馆，新增 `lint.py` 规则 `#243 chkemote-target-null-guard` / KB 06 §7.461），实机复测 `chkemote` `0` 错误。
 - `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/alarm.lpc` 补 `if (!obj)` 守护（KB 06 §7.463 / Rule #245）；`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

@@ -1225,3 +1225,7 @@ pristine + build-debug（归档端口 `40027`，测试端口 `49027`）。`scrip
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
 - 注册/重登/16 房间漫游零报错，可达性 30 房间 + 20 物件全通过；修复 `/cmds/arch/reboot.lpc` 缺失 `<obj.h>`（改定义 `NPC_DEMOGORGON` 为 `/d/hell/npc/demogorgon`）、`/cmds/wiz/daemon.lpc` `create()` 中 `seteuid(geteuid(this_player(1)))` 空对象崩溃与 `/cmds/wiz/info.lpc` 未定义 `lpc_info()`，`cmds/` 达到 56/56 全加载。
+
+## 深度功能测试（2026-12-01，Readiness Pass 3 Wave 1 预设巫师全指令巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --wiz --shapes quick` 以预设管理员账号巡检（`122v/1err->0`）：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

@@ -1840,3 +1840,7 @@ pristine + build-debug，port 40057。`scripts/play_login.py` 注册。
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`194` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误；并同步为 `adm/daemons/questd.lpc` `dyn_quest_list()` 与 `feature/damage.lpc` `environment(this_object())->query("pingan")` 补齐空对象保护（规则 `#240`/`#241`）。
 - `play_sweep_many.py --probe combat`：`4` 个目标实机战斗探针，`0` 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/alarm.lpc` 补 `if (!obj)` 守护（KB 06 §7.463 / Rule #245）；`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

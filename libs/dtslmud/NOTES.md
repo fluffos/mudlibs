@@ -786,3 +786,7 @@ pristine + build-debug，port 40015。`scripts/play_login.py` 注册并执行 `l
 ## 实机指令与战斗巡检（2026-11-30 Pass 2 Wave 2）
 
 - 修复实机指令崩溃：`cmds/usr/info.lpc` 在 `obj = present(arg, me)` 未判空即调用 `obj->query("name")` 报 `*Bad argument 1 to EFUN call_other()`，补齐 `if (!objectp(obj)) return notify_fail("你身上没有这样东西。\n");`；同步修复 `cmds/std/bid.lpc` `obj->move()` 后 `return notify_fail()` 返回 0 崩溃，`lpcc` 零告警。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

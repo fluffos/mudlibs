@@ -1034,3 +1034,7 @@ pristine + build-debug，port 40043。`scripts/play_login.py` 注册并执行 `l
 ## 实机指令与战斗巡检（2026-11-30 Pass 2 Wave 2）
 
 - 修复实机指令崩溃：`cmds/usr/prompt.lpc` 第 36 行调用了本馆 `F_MESSAGE` 未定义的 `get_prompt(str)` 导致 `prompt` 编译加载失败，改为直接使用已着色字串 `str`；同步修复 `cmds/std/bid.lpc` `obj->move()` 后 `return notify_fail()` 返回 0 崩溃，`lpcc` 零告警。
+
+## 深度功能测试（2026-12-01，Readiness Pass 3 Wave 1 预设巫师全指令巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --wiz --shapes quick` 以预设管理员账号巡检（`381v/0err(timeout)`）：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）；修复 `cmds/std/bid.lpc`（`load_object` + `write; return 1`）。

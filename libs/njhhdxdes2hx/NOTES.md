@@ -543,3 +543,7 @@ pristine + build-debug，归档端口 40194。`scripts/play_login.py` 注册并�
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`84` 条玩家指令扫测发现 `hp <不存在目标>` 在 `cmds/usr/hp.lpc` 第 18 行未检查 `objectp(ob)` 即调用 `ob->query("winner")` 报 `Bad argument 1 to EFUN call_other()`；已补齐 `objectp(ob) &&`，`lpcc` 编译 `0` 警告，实机复测 `hp` `0` 错误。
 - `play_sweep_many.py --probe combat`：`6` 个目标实机战斗探针，`0` 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

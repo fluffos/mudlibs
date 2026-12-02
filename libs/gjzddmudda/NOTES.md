@@ -554,3 +554,7 @@ pristine + build-debug，port 40122。`scripts/play_login.py` 注册。
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`100` 条玩家指令扫测发现两处编译崩溃：`cmds/npc/meditate.lpc` 第 35 行缺少右括号 `)`，以及 `cmds/usr/mount.lpc` 第 14 行使用未定义变量 `ob`；均已修复，`lpcc` 编译 `0` 警告，实机复测 `meditate`/`mount` `0` 错误。
 - `play_sweep_many.py --probe combat`：`3` 个目标实机战斗探针，`0` 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

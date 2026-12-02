@@ -514,3 +514,7 @@ pristine + build-debug，归档端口 40144 / 临时端口 49722。
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
 - 可达性 31 房间 + 22 物件 + 66 指令全通过；修复 `/cmds/std/berserk.lpc` `do_berserk()` 未判空 `enemy` 数组导致 `foreach` 报错，并补充 `scripts/play_login.py` 繁体种族选择规则以通过自动登录/重登与漫游巡检。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

@@ -576,3 +576,7 @@ pristine + build-debug，port 40267。`scripts/play_login.py` 注册并执行 `l
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`214` 条玩家指令扫测发现 `show` 在 `cmds/usr/show.lpc` 的 `do_show_eye()` 中 `if (!ob)` 与 `if (!objectp(ob))` 打印提示后缺少 `return;`，导致后续 `ob->query("id")` 报 `Bad argument 1 to EFUN call_other()`；已补齐 `return;`（并同步修复同源库 `shujian3/cmds/usr/eye.lpc` 与 `wxddym/cmds/usr/show.lpc`），复测 `show` `0` 错误。
 - `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/alarm.lpc` 补 `if (!obj)` 守护（KB 06 §7.463 / Rule #245）。
