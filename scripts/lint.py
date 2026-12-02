@@ -2293,7 +2293,7 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             targeted_bins["alarm_cmd"].append(item)
         if rel.startswith("/cmds/") and bn == "award.lpc":
             targeted_bins["award_cmd"].append(item)
-        if rel.startswith("/cmds/") and bn == "cp.lpc":
+        if rel.startswith("/cmds/") and (bn == "c.lpc" or bn.startswith("cp")) and bn.endswith(".lpc"):
             targeted_bins["cp_cmd"].append(item)
         if rel.startswith("/cmds/") and bn == "mv.lpc":
             targeted_bins["mv_cmd"].append(item)
