@@ -650,3 +650,9 @@ pristine + build-debug，port 40141。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 6 跨馆 `dbxframe`/`aband` 总清扫）
 
 - 同步修复 `cmds/imm/aband.lpc` 调用 `SKILL_D(arg)->valid_enable()` 前缺失 `file_size(SKILL_D(arg) + ".lpc") < 0` 保护的问题（KB 06 §7.469 / Rule #251 `aband-skill-file-size-guard`）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 9 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`301v/4err->0(timeout)`）：fixed cmds/adm/auth.lpc (+6 libs, Rule #254) & cmds/wiz/jinggao.lpc。
+- 同步修复 `cmds/*/jinggao.lpc` 对 `find_player(target)` 返回 `0` 未做 `if (!obj)` 保护的问题（KB 06 §7.463 / 扩展后的 Rule #245 `alarm-find-player-null-guard`）。
+- 同步修复 `cmds/adm/auth.lpc` 在 `securityd.lpc` 未实现 `query_security()` 时对 `0` 调用 `keys()` 报错的问题（KB 06 §7.472 / Rule #254 `auth-query-security-null-guard`）。

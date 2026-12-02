@@ -1036,3 +1036,8 @@ pristine + build-debug（归档端口 40025，临时测试端口 49651）。`scr
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 6 跨馆 `dbxframe`/`aband` 总清扫）
 
 - 同步修复 `cmds/debug/dbxframe.lpc` 将 `int main(string str)` 改为 `int main(object me, string str)` 并保护 `mapp(frame)`（KB 06 §7.468 / Rule #250 `dbxframe-missing-me-param`）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 9 跨馆 `cpall`/`jinggao`/`auth` 总清扫）
+
+- 同步修复 `cmds/*/cpall.lpc` 在 `read_file(arg)` 返回 `0` 时调用 `explode()` 报错的问题（KB 06 §7.473 / Rule #255 `cpall-read-file-null-guard`）。
+- 同步修复 `cmds/adm/auth.lpc` 在 `securityd.lpc` 未实现 `query_security()` 时对 `0` 调用 `keys()` 报错的问题（KB 06 §7.472 / Rule #254 `auth-query-security-null-guard`）。

@@ -3089,3 +3089,17 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Cause:** `auth.lpc` passes a username string as `user` to `SECURITY_D->valid_read(dir, usr, "ls")`, and `valid_read()` calls `base_name(user)` on `"/feature/%*s"` and `"/kungfu/condition/junquest_song"` before checking `objectp(user)`.
 **Fix:** Guard both checks with `objectp(user) && ...` (swept across 6 active vendored Nitan libs).
 **Detection:** `scripts/lint.py --rule securityd-valid-read-user-objectp`.
+
+### 7.472 `cmds/adm/auth.lpc` calling `SECURITY_D->query_security()` in libs whose `securityd.lpc` lacks it
+
+**Symptom:** Running `auth` as a wizard raises `*Bad argument 1 to keys() Expected: mapping Got: 0.` inside `auth_msg()` (and `*TRUST_D->valid_read: Invalid argument type of user.` for `auth <user> <dir>`).
+**Cause:** ES2/FY/XYJ libs copied Nitan's `cmds/adm/auth.lpc` while keeping an ES2 `adm/daemons/securityd.lpc` that does not implement `query_security()`, so `dtr` is `0`.
+**Fix:** Guard `if (!mapp(dtr)) return notify_fail("当前安全守护程序不支持该指令。\n");` right after `dtr = SECURITY_D->query_security("default_trusted_read");` (swept across 8 active vendored libs: `shenmo`, `sjsh`, `sjshwzb`, `sjshwzjqb`, `wllz3`, `wqfy`, `zzfy`, `zzfy3`).
+**Detection:** `scripts/lint.py --rule auth-query-security-null-guard`.
+
+### 7.473 `cmds/*/cpall.lpc` calling `explode(read_file(arg), "\n")` without guarding `stringp(file)`
+
+**Symptom:** Running `cpall <nonexistent_file>` as a wizard raises `*Bad argument 1 to explode() Expected: string Got: 0.`
+**Cause:** `file = read_file(arg);` returns `0` when the file does not exist or cannot be read, and `cpall.lpc` passes `0` straight to `explode(file, "\n")`.
+**Fix:** Guard `if (!stringp(file)) return notify_fail("无法读取文件。\n");` before `explode()` (swept across 11 active vendored FY/SJPL libs).
+**Detection:** `scripts/lint.py --rule cpall-read-file-null-guard`.
