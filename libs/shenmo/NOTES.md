@@ -1734,3 +1734,7 @@ pristine + build-debug（归档端口 `40067`，测试端口 `49067`）。`scrip
 ## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
 
 - 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 6 跨馆 `dbxframe`/`aband` 总清扫）
+
+- 同步修复 `cmds/imm/aband.lpc` 调用 `SKILL_D(arg)->valid_enable()` 前缺失 `file_size(SKILL_D(arg) + ".lpc") < 0` 保护的问题（KB 06 §7.469 / Rule #251 `aband-skill-file-size-guard`）。

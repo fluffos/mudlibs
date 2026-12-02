@@ -1568,3 +1568,7 @@ pristine + build-debug，归档端口 40045。`scripts/play_login.py` 注册并�
 ### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 3 跨馆孪生修复）
 
 - 同步修复 `cmds/adm/bag.lpc` 在 `me->disable_player(msg);` 后缺少 `return 1;` 导致返回 `0` 触发 `Illegal to move or destruct an object ... defining actions` 的问题（`lpcc` 编译通过）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 6 跨馆 `dbxframe`/`aband` 总清扫）
+
+- 同步修复 `cmds/debug/dbxframe.lpc` 将 `int main(string str)` 改为 `int main(object me, string str)` 并保护 `mapp(frame)`（KB 06 §7.468 / Rule #250 `dbxframe-missing-me-param`）。

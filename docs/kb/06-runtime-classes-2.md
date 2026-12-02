@@ -3061,3 +3061,17 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Cause:** `cmds/*/bid*.lpc` called `clone_object(MARKETPLACE)` instead of `load_object(MARKETPLACE)`, spawning a fresh room clone whose `setup()`/`reset()` created NPCs and equipped action-defining clothes inside the verb, then returned `notify_fail(...)` (`0`) when `paimaishi` was absent or idle.
 **Fix:** Use `load_object(MARKETPLACE)` and return `write(...); return 1;` after moving/loading objects in `bid*.lpc` (swept across 21 active vendored libs / 25 files).
 **Detection:** `scripts/lint.py --rule bid-clone-marketplace`.
+
+### 7.468 ES2 `cmds/*/dbxframe.lpc` declaring `int main(string str)` without `object me`
+
+**Symptom:** Running `dbxframe` as a wizard raises `*Bad argument 1 to sscanf Expected: string Got: /obj/user#2.` (and `*Value being indexed is zero.` if `query_error()` returns `0`).
+**Cause:** ES2/XKX/FY/XYJ mudlibs copied MudOS's 1-arg TMI-2 `dbxframe.c` (`int main(string str)`) directly into `cmds/debug/dbxframe.lpc` or `cmds/adm/dbxframe.lpc`, while ES2's `feature/command.lpc` dispatches `cmd->main(me, arg)`, passing `object me` into `str`.
+**Fix:** Change signature to `int main(object me, string str)` and guard `if (!mapp(frame) || !arrayp(frame["trace"]) || ...)` before indexing `frame["trace"]` (swept across 114 active vendored ES2 libs / 116 files).
+**Detection:** `scripts/lint.py --rule dbxframe-missing-me-param`.
+
+### 7.469 XYJ `cmds/*/aband.lpc` calling `SKILL_D(arg)->valid_enable()` without `file_size()` guard
+
+**Symptom:** Running `aband <unknown_skill>` as a wizard raises `*call_other() couldn't find object '/daemon/skill/<arg>'.`
+**Cause:** XYJ-lineage `cmds/imm/aband.lpc` invokes `SKILL_D(arg)->valid_enable()` directly on user input without verifying that the skill file exists.
+**Fix:** Guard `if (file_size(SKILL_D(arg) + ".lpc") < 0) return notify_fail("你并没有学过这项技能。\n");` before `SKILL_D(arg)->valid_enable()` (swept across 20 active vendored XYJ libs).
+**Detection:** `scripts/lint.py --rule aband-skill-file-size-guard`.

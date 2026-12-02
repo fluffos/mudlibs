@@ -1224,3 +1224,7 @@ pristine + build-debug，port 40004。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-01，Readiness Pass 3 Wave 1 预设巫师全指令巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --wiz --shapes quick` 以预设管理员账号巡检（`505v/0err(timeout)`）：全巫师指令 0 实机报错。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 6 跨馆 `dbxframe`/`aband` 总清扫）
+
+- 同步修复 `cmds/debug/dbxframe.lpc` 将 `int main(string str)` 改为 `int main(object me, string str)` 并保护 `mapp(frame)`（KB 06 §7.468 / Rule #250 `dbxframe-missing-me-param`）。

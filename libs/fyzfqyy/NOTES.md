@@ -593,3 +593,7 @@ pristine + build-debug，归档端口 40133。`scripts/play_login.py` 注册/连
 ### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 3 预设巫师动词扫测）
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`259v/0err(timeout)`）：clean (clear live-verified 0 findings)。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 6 跨馆 `dbxframe`/`aband` 总清扫）
+
+- 同步修复 `cmds/debug/dbxframe.lpc` 将 `int main(string str)` 改为 `int main(object me, string str)` 并保护 `mapp(frame)`（KB 06 §7.468 / Rule #250 `dbxframe-missing-me-param`）。

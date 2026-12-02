@@ -296,6 +296,8 @@ RULES: list[RuleSpec] = [
     RuleSpec("cp-missing-src-file-size-guard", "targeted", "KB 06 §7.465", "error", "`cmds/*/cp.lpc` calling `cp(src, dst)` without checking `file_size(src)` (raising `*: lstat failed`)"),
     RuleSpec("mv-missing-src-file-size-guard", "targeted", "KB 06 §7.466", "error", "`cmds/*/mv.lpc` calling `rename(src, dst)` without checking `file_size(src)` (raising `*: lstat failed`)"),
     RuleSpec("bid-clone-marketplace", "targeted", "KB 06 §7.467", "error", "`cmds/*/bid*.lpc` calling `clone_object(MARKETPLACE)` (spawning a room clone + NPC clothes defining actions) then returning `notify_fail()` = `0`"),
+    RuleSpec("dbxframe-missing-me-param", "targeted", "KB 06 §7.468", "error", "ES2 `cmds/*/dbxframe.lpc` declaring `int main(string str)` instead of `int main(object me, string str)` (crashing `sscanf(me, ...)`)"),
+    RuleSpec("aband-skill-file-size-guard", "targeted", "KB 06 §7.469", "error", "XYJ `cmds/*/aband.lpc` calling `SKILL_D(arg)->valid_enable()` without checking `file_size(SKILL_D(arg) + \".lpc\") < 0`"),
     RuleSpec("whole-file-duplicate", "file", "KB 04 §6.32", "warn", "Whole .lpc/.h file pasted twice (identical halves modulo whitespace)"),
     RuleSpec("throwing-combined-diamond", "file", "KB 04 §6.31", "error", "inherit THROWING + COMBINED_ITEM when THROWING already inherits COMBINED_ITEM"),
     RuleSpec("default-switch-only", "file", "KB 04 §6.30", "warn", "switch (...) { default: ... } with zero case labels"),
@@ -1898,7 +1900,7 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
                         col.add("sefun-read-file-arity", rp, "sefun::read_file() drops start_line/number_of_lines or lacks varargs")
 
     targeted_bins: dict[str, list[tuple[str, str, str]]] = {
-        k: [] for k in ("more", "toptend", "logind", "wabaod", "post", "menu", "books", "blockade", "command", "rankd", "ping", "warcraft", "mrdizi", "say", "cmdco", "sanshen", "skill_co", "rtcfg", "ver_cfg", "band", "embed_cand", "team", "animal2", "btsnake", "miscdir_cand", "semote", "rpadm", "fingerd", "guomai", "pharmacy", "xo_qboot", "qujing", "xyj_eof", "demogorgon", "dodge_party", "hy_migong_skill", "set_max_items", "xkx_blockers", "mishi_cctx", "qhlist_chidi", "sjsh_inc", "dtsl_blk", "mhxy_bagua", "xkx_rx", "sjsh_fhl", "sj_chan", "nt_baixing", "nt_chkskill", "nt_paimai", "xyj_yulan", "vrm_sched", "sje_blk", "pku_sw", "task1_hit", "rjl_blk", "weapon_feat", "sz_blk", "buliao_h", "cjp_tanzhu", "hs_doc", "m_bian", "ls_wmkj", "objmaker_zh", "fqyy_blk", "hy_dq", "jj_wx", "spekilled", "shquan", "fy_nt", "jhfy_crh", "competed", "qobj_ii", "fy2_ebc", "tx_bh", "xyj_xv", "zhao_cls", "tang_iac", "biaotou_w", "lcj_inc", "hell_zd", "sj3_dl", "jym_blk", "mhxy_yla", "chidi_cqd", "xkm_xj", "whz_sr", "hy3_pqj", "ldtx_tjm", "syxjl_dlj", "jhfy2_gb", "gumu_dc", "xkxc_blk", "wmkj_dt", "txwx_kx", "xjcq_sk", "tybx_qn", "xkxc_sp", "wlhd_sm", "bitao_fl", "sjsh_xyj03", "mmid_qh", "xyj42_hwz", "sjsh_tff", "sjsh_th", "music_w", "xlqy_lqf", "xlqy_cfg", "yyqy_hsy", "xkyx_cm", "xyxy_xs", "yxsj_tg", "wnpc_cg", "zzhj_ci", "bboard_doc", "youhulu_drink", "wyy_lingwu", "patrol_kill", "vendor_buy", "objmaker_mk", "msgd_del", "qujing_fd", "qujing_pg", "huan_dan", "sender_huan", "xianglu_name", "kf_ground2", "game_pai", "xyj_ts", "xyj_dntg_wl", "sjsz_arena", "piggy_get", "pldan_ebl", "hongniang_unmarry", "renzhi_steal", "changan_bx", "penglai_hua", "zombie_drive", "xyj_baowu", "game_card", "sheshenya_push", "xyj_txy", "muren_kill", "myst_steal", "rousi_fang", "bow_she", "yaowan_rong", "shan_sue", "bbsboard_mkcp", "cmds_cxb", "trash_npc", "equipmentd", "bid_cmd", "dyn_quest_d", "damage_feat", "wizlist_cmd", "chkemote_cmd", "securityd_oo", "alarm_cmd", "award_cmd", "cp_cmd", "mv_cmd")
+        k: [] for k in ("more", "toptend", "logind", "wabaod", "post", "menu", "books", "blockade", "command", "rankd", "ping", "warcraft", "mrdizi", "say", "cmdco", "sanshen", "skill_co", "rtcfg", "ver_cfg", "band", "embed_cand", "team", "animal2", "btsnake", "miscdir_cand", "semote", "rpadm", "fingerd", "guomai", "pharmacy", "xo_qboot", "qujing", "xyj_eof", "demogorgon", "dodge_party", "hy_migong_skill", "set_max_items", "xkx_blockers", "mishi_cctx", "qhlist_chidi", "sjsh_inc", "dtsl_blk", "mhxy_bagua", "xkx_rx", "sjsh_fhl", "sj_chan", "nt_baixing", "nt_chkskill", "nt_paimai", "xyj_yulan", "vrm_sched", "sje_blk", "pku_sw", "task1_hit", "rjl_blk", "weapon_feat", "sz_blk", "buliao_h", "cjp_tanzhu", "hs_doc", "m_bian", "ls_wmkj", "objmaker_zh", "fqyy_blk", "hy_dq", "jj_wx", "spekilled", "shquan", "fy_nt", "jhfy_crh", "competed", "qobj_ii", "fy2_ebc", "tx_bh", "xyj_xv", "zhao_cls", "tang_iac", "biaotou_w", "lcj_inc", "hell_zd", "sj3_dl", "jym_blk", "mhxy_yla", "chidi_cqd", "xkm_xj", "whz_sr", "hy3_pqj", "ldtx_tjm", "syxjl_dlj", "jhfy2_gb", "gumu_dc", "xkxc_blk", "wmkj_dt", "txwx_kx", "xjcq_sk", "tybx_qn", "xkxc_sp", "wlhd_sm", "bitao_fl", "sjsh_xyj03", "mmid_qh", "xyj42_hwz", "sjsh_tff", "sjsh_th", "music_w", "xlqy_lqf", "xlqy_cfg", "yyqy_hsy", "xkyx_cm", "xyxy_xs", "yxsj_tg", "wnpc_cg", "zzhj_ci", "bboard_doc", "youhulu_drink", "wyy_lingwu", "patrol_kill", "vendor_buy", "objmaker_mk", "msgd_del", "qujing_fd", "qujing_pg", "huan_dan", "sender_huan", "xianglu_name", "kf_ground2", "game_pai", "xyj_ts", "xyj_dntg_wl", "sjsz_arena", "piggy_get", "pldan_ebl", "hongniang_unmarry", "renzhi_steal", "changan_bx", "penglai_hua", "zombie_drive", "xyj_baowu", "game_card", "sheshenya_push", "xyj_txy", "muren_kill", "myst_steal", "rousi_fang", "bow_she", "yaowan_rong", "shan_sue", "bbsboard_mkcp", "cmds_cxb", "trash_npc", "equipmentd", "bid_cmd", "dyn_quest_d", "damage_feat", "wizlist_cmd", "chkemote_cmd", "securityd_oo", "alarm_cmd", "award_cmd", "cp_cmd", "mv_cmd", "dbxframe_cmd", "aband_cmd")
     }
     slug_set = set(slugs)
     has_embed = {s: os.path.isfile(f"{REPO}/libs/{s}/work/inherit/item/embed.h") for s in slugs}
@@ -2297,6 +2299,10 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             targeted_bins["cp_cmd"].append(item)
         if rel.startswith("/cmds/") and bn == "mv.lpc":
             targeted_bins["mv_cmd"].append(item)
+        if rel.startswith("/cmds/") and bn == "dbxframe.lpc":
+            targeted_bins["dbxframe_cmd"].append(item)
+        if rel.startswith("/cmds/") and bn == "aband.lpc":
+            targeted_bins["aband_cmd"].append(item)
         if rel == "/d/city/npc/paimaishi.lpc":
             targeted_bins["nt_paimai"].append(item)
         if rel in ("/d/kaifeng/npc/yulan.lpc", "/d/dntg/yunlou/npc/lj.lpc"):
@@ -4010,6 +4016,26 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             b = open(f"{REPO}/{p}", "rb").read()
             if bid_clone_rx.search(b):
                 col.add("bid-clone-marketplace", p, "`bid*.lpc` calls `clone_object(MARKETPLACE)` instead of `load_object(MARKETPLACE)` (spawns action-defining objects before returning `notify_fail()`)")
+
+    if col.wants("dbxframe-missing-me-param"):
+        dbx_rx = re.compile(rb'int\s+main\s*\(\s*string\b')
+        for slug, p, _ in targeted_bins["dbxframe_cmd"]:
+            if metas.get(slug, {}).get("hosting") in ("submodule-patch", "fluffos-upstream"):
+                continue
+            if not os.path.isfile(f"{REPO}/libs/{slug}/work/feature/command.lpc"):
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if dbx_rx.search(b):
+                col.add("dbxframe-missing-me-param", p, "ES2 `dbxframe.lpc` declares `int main(string str)` instead of `int main(object me, string str)`")
+
+    if col.wants("aband-skill-file-size-guard"):
+        ab_rx = re.compile(rb'SKILL_D\s*\(\s*arg\s*\)\s*->\s*valid_enable\s*\(')
+        for slug, p, _ in targeted_bins["aband_cmd"]:
+            if metas.get(slug, {}).get("hosting") in ("submodule-patch", "fluffos-upstream"):
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if b"file_size(SKILL_D(arg)" not in b and ab_rx.search(b):
+                col.add("aband-skill-file-size-guard", p, "`aband.lpc` calls `SKILL_D(arg)->valid_enable()` without checking `file_size(SKILL_D(arg) + \".lpc\") < 0`")
 
     if col.wants("say-delete-busy"):
         for _, p, _ in targeted_bins["say"]:

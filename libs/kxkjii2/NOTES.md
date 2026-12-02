@@ -630,3 +630,7 @@ pristine + build-debug，port 40160。`scripts/play_login.py` 注册并执行 `l
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`188` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
 - `play_sweep_many.py --probe combat`：`11` 个目标实机战斗探针，`0` 错误。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 6 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`272v/1err->0`）：fixed adm/daemons/guildd.lpc mapp(temp) guard + cmds/apr/compare.lpc valid_read。
