@@ -607,3 +607,8 @@ pristine + build-debug（归档端口 40159，临时测试端口 49661）。`scr
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 20 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`179v/0err`）与实机战斗（`6t/0err`）均 0 运行时错误。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 跨馆巫师/拍卖指令总清扫）
+
+- 同步修复 `cmds/std/bid.lpc` 的 `clone_object(MARKETPLACE)` -> `load_object(MARKETPLACE)` 并将移动后的 `notify_fail()` 改为 `write(...); return 1;`（KB 06 §7.467 / Rule #249 `bid-clone-marketplace`）。
+- 同步修复 `cmds/wiz/mv.lpc` 缺失 `file_size(src) == -1` 检查导致 `rename(src, dst)` 抛出 `lstat failed` 的问题（KB 06 §7.466 / Rule #248 `mv-missing-src-file-size-guard`）。

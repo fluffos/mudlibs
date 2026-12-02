@@ -981,3 +981,7 @@ pristine + build-debug，归档端口 40010。`scripts/mudplay.py`（port 49010�
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`192` 条玩家指令扫测发现 `bug`/`describe`/`idea` 在 `std/living/edit.lpc` 写入 `/tmp/...` 时报 `Wrong permissions for opening file /tmp/... for append. "No such file or directory"`——因 `esI` 的空运行目录（`tmp`、`tmp/log`、`log` 等）未登记在 `scripts/wasm_keep_dirs.txt`，纯净树与 WASM 包缺失 `/tmp`；已运行 `scripts/gen_keep_dirs.py --merge esI` 补齐 `5` 个目录，复测 `bug`/`describe`/`idea` 均正常进入/退出编辑器，`0` 错误。
 - `play_sweep_many.py --probe combat`：`7` 个目标实机战斗探针，`0` 错误。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`255v/0err(timeout)`）：clean (caught get_object() call_other only)。

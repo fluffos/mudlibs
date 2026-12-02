@@ -790,3 +790,9 @@ pristine + build-debug，port 40015。`scripts/play_login.py` 注册并执行 `l
 ## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
 
 - 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`240v/1err->0`）：fixed cmds/std/bid.lpc clone_object(MARKETPLACE)->load_object (+20 libs, Rule #249)。
+- 同步修复 `cmds/std/bid.lpc` 的 `clone_object(MARKETPLACE)` -> `load_object(MARKETPLACE)` 并将移动后的 `notify_fail()` 改为 `write(...); return 1;`（KB 06 §7.467 / Rule #249 `bid-clone-marketplace`）。
+- 同步修复 `cmds/arch/mv.lpc` 缺失 `file_size(src) == -1` 检查导致 `rename(src, dst)` 抛出 `lstat failed` 的问题（KB 06 §7.466 / Rule #248 `mv-missing-src-file-size-guard`）。

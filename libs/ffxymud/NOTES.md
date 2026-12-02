@@ -607,3 +607,7 @@ pristine + build-debug，port 40142。客户端版本握手（`shikongyouxia3.0`
 ## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
 
 - 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`263v/0err`）：clean (300-char ENAMETOOLONG only) + mv.lpc guard。

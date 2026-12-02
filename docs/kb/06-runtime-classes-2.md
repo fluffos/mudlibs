@@ -3047,3 +3047,17 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Cause:** FluffOS's `cp()` efun raises a runtime error when `src` does not exist, whereas legacy ES2/XKX `cp.lpc` expected `if (cp(src, dst))` to simply return `0`.
 **Fix:** Guard `if (file_size(src) < 0) return notify_fail("没有这个档案。\n");` before `if (cp(src, dst))` (swept across 103 active vendored libs / 116 files).
 **Detection:** `scripts/lint.py --rule cp-missing-src-file-size-guard`.
+
+### 7.466 `cmds/*/mv.lpc` calling `rename(src, dst)` without checking `file_size(src)`
+
+**Symptom:** Running `mv <nonexistent_file> <dst>` as a wizard raises `*/path: lstat failed` instead of returning non-zero.
+**Cause:** FluffOS's `rename()` efun raises a runtime error when `src` does not exist, whereas legacy ES2/XKX `mv.lpc` expected `if (!rename(src, dst))` to simply fail gracefully.
+**Fix:** Guard `if (file_size(src) == -1) return notify_fail("没有这个档案或目录。\n");` before `if (!rename(src, dst))` (using `== -1` rather than `< 0` so moving directories with `file_size == -2` still works; swept across 115 active vendored libs / 132 files).
+**Detection:** `scripts/lint.py --rule mv-missing-src-file-size-guard`.
+
+### 7.467 `cmds/*/bid*.lpc` calling `clone_object(MARKETPLACE)` then returning `notify_fail()`
+
+**Symptom:** Running `bid <arg>` when the auction room is not yet loaded raises `*Illegal to move or destruct an object (/obj/cloth/...) defining actions from a verb function(bid ...) in object(/obj/user#...) which returns zero.`
+**Cause:** `cmds/*/bid*.lpc` called `clone_object(MARKETPLACE)` instead of `load_object(MARKETPLACE)`, spawning a fresh room clone whose `setup()`/`reset()` created NPCs and equipped action-defining clothes inside the verb, then returned `notify_fail(...)` (`0`) when `paimaishi` was absent or idle.
+**Fix:** Use `load_object(MARKETPLACE)` and return `write(...); return 1;` after moving/loading objects in `bid*.lpc` (swept across 21 active vendored libs / 25 files).
+**Detection:** `scripts/lint.py --rule bid-clone-marketplace`.

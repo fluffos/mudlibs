@@ -1309,3 +1309,7 @@ pristine + build-debug，port 40088。`scripts/play_login.py` 注册。
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 13 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/std/shoot.lpc` 引用了未定义的 `ROOM_D`/`ARROW_D` 导致编译失败（`*No program in object '/cmds/std/shoot'`）。已替换为安全路径/空守护，`lpcc` 编译 0 警告且实机复测 `shoot` 0 错误。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 跨馆巫师/拍卖指令总清扫）
+
+- 同步修复 `cmds/adm/mv.lpc` 缺失 `file_size(src) == -1` 检查导致 `rename(src, dst)` 抛出 `lstat failed` 的问题（KB 06 §7.466 / Rule #248 `mv-missing-src-file-size-guard`）。

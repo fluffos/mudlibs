@@ -784,3 +784,7 @@ pristine + build-debug，归档端口 40148。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 22 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/std/bid.lpc` 与 `cmds/std/bid2.lpc` 用 `clone_object(MARKETPLACE)` 加载聊天室（移动留言板/兵器谱）后返回 `notify_fail()`（`0`），触发 `*Illegal to move or destruct an object ... which returns zero.`。已改为 `load_object(MARKETPLACE)` 且无拍卖时 `write(...); return 1;`，`lpcc` 编译 0 警告且实机复测 `bid`/`bid2` 0 错误。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 跨馆巫师/拍卖指令总清扫）
+
+- 同步修复 `cmds/bos/bid1.lpc` 的 `clone_object(MARKETPLACE)` -> `load_object(MARKETPLACE)` 并将移动后的 `notify_fail()` 改为 `write(...); return 1;`（KB 06 §7.467 / Rule #249 `bid-clone-marketplace`）。
