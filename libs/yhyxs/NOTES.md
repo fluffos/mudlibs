@@ -1176,3 +1176,7 @@ pristine + build-debug，port 40061。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 21 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/adm/dump.lpc` 缺少巫师权限校验且无参调用 `dumpallobj()` 触发 `*Invalid path '//OBJ_DUMP' for writing.`。已补 `if (!wizardp(me))` 守护并改写为 `dumpallobj("/log/OBJ_DUMP")`，`lpcc` 编译 0 警告。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 跨馆巫师/拍卖指令总清扫）
+
+- 同步修复 `cmds/admBAK/mv.lpc` 缺失 `file_size(src) == -1` 检查导致 `rename(src, dst)` 抛出 `lstat failed` 的问题（KB 06 §7.466 / Rule #248 `mv-missing-src-file-size-guard`）。

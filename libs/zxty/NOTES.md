@@ -749,3 +749,7 @@ pristine + build-debug，归档端口 40166。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 23 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/std/daub.lpc:78` 引用未定义的 `POISON` 宏（`Undefined variable 'POISON'`）。已补齐 `#ifndef POISON` 并加 `file_size()` 守护，`lpcc` 编译 0 警告且实机复测 `daub` 0 错误。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 跨馆巫师/拍卖指令总清扫）
+
+- 同步修复 `cmds/bos/bid1.lpc`、`cmds/std/bid.lpc` 的 `clone_object(MARKETPLACE)` -> `load_object(MARKETPLACE)` 并将移动后的 `notify_fail()` 改为 `write(...); return 1;`（KB 06 §7.467 / Rule #249 `bid-clone-marketplace`）。

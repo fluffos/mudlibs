@@ -959,3 +959,7 @@ pristine + build-debug，归档端口 40009。`scripts/play_login.py`（port 490
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`188` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
 - `play_sweep_many.py --probe combat`：`7` 个目标实机战斗探针，`0` 错误。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`251v/0err(timeout)`）：clean (caught get_object() call_other only; aid live-verified 0 findings)。
