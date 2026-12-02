@@ -1289,3 +1289,8 @@ pristine + build-debug（归档端口 40068，临时测试端口 49520）。`scr
   1. `cmds/comm/pker.lpc:16` 在无 `/log/pks` 且无参数时调用 `present(0, me)` 崩溃，已补 `if (!arg)` 与 `file_size(file) <= 0` 守护；
   2. `cmds/verb/zao.lpc:52` 未检查 `load_object(__DIR__ "zaoman")` 返回 `0` 便调用 `ob->query(arg)`，已加 `if (!objectp(ob))` 守护。
 - 两个文件 `lpcc` 编译均 0 警告，实机复测 `pker`/`zao` 全部 0 错误。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`176v/1err->0`）：fixed system/feature/user/message.lpc public write_prompt() + clone.lpc。
+- 同步修复 `cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。

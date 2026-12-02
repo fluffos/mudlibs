@@ -1238,3 +1238,7 @@ pristine + build-debug（归档端口 `40062`，测试端口 `49062`）。`scrip
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 21 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/usr/help旧.lpc` 在 `HELP_DIR + "main0.txt"` 缺失时将 `read_file()` 返回的 `0` 传给 `trans_color()` 导致 `replace_string(0, ...)` 崩溃（与 `xajh4gkb` 同源）。已加 `if (!stringp(show))` 守护，`lpcc` 编译 0 警告且实机复测 `help旧` 0 错误。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
+
+- 同步修复 `cmds/app/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
