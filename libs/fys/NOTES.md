@@ -696,3 +696,7 @@ pristine + build-debug，port 40164。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 跨馆巫师/拍卖指令总清扫）
 
 - 同步修复 `cmds/app/mv.lpc` 缺失 `file_size(src) == -1` 检查导致 `rename(src, dst)` 抛出 `lstat failed` 的问题（KB 06 §7.466 / Rule #248 `mv-missing-src-file-size-guard`）。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 3 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`200v/0err`）：clean。

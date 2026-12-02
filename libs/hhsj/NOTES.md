@@ -1344,3 +1344,7 @@ pristine + build-debug（归档端口 `40106`，测试端口 `49106`）。`scrip
 ## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
 
 - 同步 Pass 3 巫师指令总清扫：`cmds/*/alarm.lpc` 补 `if (!obj)` 守护（KB 06 §7.463 / Rule #245）。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 3 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`508v/0err(timeout)`）：clean。

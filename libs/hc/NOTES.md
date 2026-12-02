@@ -863,3 +863,7 @@ pristine + build-debug，port 40107。`scripts/play_login.py` 注册并执行 `l
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
 
 - 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 3 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`321v/2err->0(timeout)`）：fixed cmds/app/backup.lpc file_size(src) guard & cmds/adm/bag.lpc return 1; (+twin tianxiawuxue)。
