@@ -628,3 +628,7 @@ pristine + build-debug，归档端口 40191。`scripts/play_login.py` 注册进�
   1. `cmds/group/gresign.lpc:12-14` 在检查 `if (!me->query("group"))` 前先调用 `GROUP_D->query_home(me)` 触发 `*group daemons error.`，已调整顺序先判帮派；
   2. `cmds/std/yunyong.lpc:5` 包含未随库附带的 `/tmp/mpfight/war_include/war_temp.h`，已内联 `#define TRICK_D(x)`。
 - 两个文件 `lpcc` 编译均 0 警告，实机复测 `gresign`/`yunyong` 全部 0 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/award.lpc` 补 `return notify_fail(...)`（KB 06 §7.464 / Rule #246）。

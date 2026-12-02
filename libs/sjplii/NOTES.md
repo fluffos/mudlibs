@@ -656,3 +656,7 @@ pristine + build-debug，归档端口 40153。`scripts/play_login.py` 注册并�
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`210` 条玩家指令扫测发现 `cmds/std/sexarray.lpc` 误将 `main()` 声明为 `int main(object me, object target)` 导致带参崩溃；已改为 `string arg` + `present()`，`lpcc` 编译 `0` 警告，实机复测 `sexarray` `0` 错误。
 - `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

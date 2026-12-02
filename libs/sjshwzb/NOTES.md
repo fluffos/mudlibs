@@ -859,3 +859,7 @@ pristine + build-debug，port 40113。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 13 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/std/lifeheal.lpc` 声明 `int main(object me, string target)` 却直接调用 `target->...`，在玩家输入 `lifeheal <参数>` 时触发 `*call_other() couldn't find object`。已改为 `int main(object me, string arg)` 并通过 `present(arg, environment(me))` 查找目标对象，`lpcc` 编译 0 警告且实机复测 `lifeheal` 0 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

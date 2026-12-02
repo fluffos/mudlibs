@@ -456,3 +456,7 @@ pristine + build-debug，port 40104。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 21 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`99v/0err`）与实机战斗（`0t/0err`）均 0 运行时错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

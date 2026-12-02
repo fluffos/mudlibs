@@ -1340,3 +1340,7 @@ pristine + build-debug（归档端口 `40106`，测试端口 `49106`）。`scrip
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 8）
 
 - 同步修复：`cmds/*/wizlist*.lpc` `stat(..., -1)[1]` 越界保护（经 `stat_mtime()`，规则 `#242` / KB 06 §7.460）。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/alarm.lpc` 补 `if (!obj)` 守护（KB 06 §7.463 / Rule #245）。

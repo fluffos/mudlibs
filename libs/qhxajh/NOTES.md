@@ -370,3 +370,7 @@ pristine + build-debug，归档端口 40195。`scripts/play_login.py` 注册/连
 
 - `play_sweep_many.py --probe combat` 实机战斗探针捕获玩家阵亡崩溃：`include/login.h` 第 12 行 `DEATH_ROOM` 指向本库未附带的 `/d/place/death/yellow1`，玩家战死时报错 `*call_other() couldn't find object '/d/place/death/yellow1'`；已改为本库出生点 `/d/nanyang/beimen`，复测实机战斗至死亡复活 `0` 错误。
 - `play_sweep_many.py --probe sweep --shapes quick`：`115` 条玩家指令扫测发现 `disable <参数>` 在 `cmds/comm/disable.lpc` 中于检查技能存在前调用 `SKILL_D(skill)->is_knowledge()` 报 `call_other(0)`；已调整顺序并加 `file_size()` 检查，复测 `disable` `0` 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

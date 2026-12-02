@@ -1107,3 +1107,7 @@ pristine + build-debug（归档端口 `40069`，测试端口 `49069`）。`scrip
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 16 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/comm/disable.lpc:17` 在尚未检查玩家是否已领悟该技能及技能文件是否存在前即调用 `SKILL_D(skill)->is_knowledge()`，导致输入不存在技能名（如 `disable me`）时触发 `*Bad argument 1 to EFUN call_other()`。已调整检查顺序并加 `file_size()` 守护，`lpcc` 编译 0 警告且实机复测 `disable` 0 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

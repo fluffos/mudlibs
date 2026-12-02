@@ -740,3 +740,7 @@ pristine + build-debug，port 40182。`scripts/play_login.py` 注册。
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 6）
 
 - 同步注释遗留在 `cmds/std/questd.lpc` 中的 `init_dynamic_quest(1)`，避免玩家输入 `questd` 时在无 `main()` 的动词加载阶段移动物件崩溃（与 `hyiishzdscbb` 同源）。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/alarm.lpc` 补 `if (!obj)` 守护（KB 06 §7.463 / Rule #245）；`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

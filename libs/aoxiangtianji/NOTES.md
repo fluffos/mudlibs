@@ -859,3 +859,7 @@ pristine + build-debug，归档端口 40101。`scripts/play_login.py`（port 491
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
 - 全量编译 9,440 文件（0 活跃警告、0 活跃错误），可达性 1,404 房间 + 384 物件 + 164 指令全通过，注册/重登/漫游零报错；修复 `/cmds/adm/xupdate.lpc` `get_dir(file)` 返回 0 时 `foreach` 崩溃与 `cpu.lpc` `uptime()==0` 除零（§7.452）。
+
+## 深度功能测试（2026-12-01，Readiness Pass 3 Wave 1 预设巫师全指令巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --wiz --shapes quick` 以预设管理员账号巡检（`0v/0err(norobot)`）：全巫师指令 0 实机报错。

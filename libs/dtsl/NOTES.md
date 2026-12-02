@@ -1423,3 +1423,7 @@ pristine + build-debug，port 40008。`scripts/play_login.py` 注册并执行 `l
 ## 实机指令与战斗巡检（2026-11-30 Pass 2 Wave 2）
 
 - 修复实机 `bid` 动词崩溃：`cmds/std/bid.lpc` 在 `obj->move(MARKETPLACE)` 后直接 `return notify_fail(...)`（返回 `0`）触发 `*Illegal to move or destruct an object ... which returns zero.`（KB 06 §7.339 / §7.457）；改为 `write(...); return 1;` 并联动清扫全库 `23` 馆 `29` 个 `bid*.lpc`（新增 lint `bid-move-notify-fail` 共 `239` 条规则），`lpcc` 零告警。
+
+## 深度功能测试（2026-12-01，Readiness Pass 3 Wave 1 预设巫师全指令巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --wiz --shapes quick` 以预设管理员账号巡检（`239v/3err->0`）：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）；从同源馆 `xiyouji2003` 补入 `include/limit.h`（修复 `named.lpc`），并修复 `cmds/arch/changename.lpc`（`&&` 误写）与 `cmds/std/bid.lpc`。

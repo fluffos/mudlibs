@@ -888,3 +888,7 @@ pristine + build-debug，归档端口 40040。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 20 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现全部 64 条报错均来自 16 个帮派指令缺少 `GROUP_D` 宏与 `adm/daemons/groupd.lpc`。已从同作者（`tiantian`）同源馆 `xkm` 补入 `adm/daemons/groupd.lpc`，在 `include/group.h` 补定义 `GROUP_D`，同步修复 `cmds/{group,std,usr}/gresign.lpc` 顺序并补齐 `securityd.lpc` `.oo.o` 权限；`lpcc` 编译 0 警告且实机复测全部 17 个 `g*` 帮派指令（68 条输入）0 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

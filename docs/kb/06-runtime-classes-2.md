@@ -3026,3 +3026,24 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Cause:** FluffOS appends `__SAVE_EXTENSION__` (`".o"`) before calling `valid_write()`, so `save_object(file + ".oo")` checks `.../id.oo.o`, while `adm/daemons/securityd.lpc` only whitelisted `query_save_file() + ".oo"` (same root cause as §7.309).
 **Fix:** Allow both `query_save_file() + ".oo"` and `query_save_file() + ".oo.o"` in `valid_write()`'s `save_object` branch (swept across 21 active vendored libs).
 **Detection:** `scripts/lint.py --rule securityd-backup-oo-ext`.
+
+### 7.463 `cmds/*/alarm.lpc` dereferencing `find_player(target)` without `if (!obj)` guard
+
+**Symptom:** Running `alarm <offline_or_unknown_id> <msg>` as a wizard raises `*Bad argument 1 to EFUN call_other() Expected: object, string, array, Got: int(0).`
+**Cause:** `cmds/*/alarm.lpc` assigns `obj = find_player(target);` and immediately calls `obj->name(1)` in `write(...)` without checking whether the player is online.
+**Fix:** Add `if (!obj) return notify_fail("没有这个玩家在线。\n");` right after `obj = find_player(target);` (swept across 50 active vendored libs / 57 files).
+**Detection:** `scripts/lint.py --rule alarm-find-player-null-guard`.
+
+### 7.464 `cmds/*/award.lpc` missing `return` before `notify_fail()` after failed `sscanf()`
+
+**Symptom:** Running `award <single_arg>` as a wizard raises `*Bad argument 1 to find_player() Expected: string Got: 0.`
+**Cause:** `if (sscanf(arg, "%s %s %s", id, type, value) != 3) notify_fail(...);` omitted `return`, so execution fell through to `find_player(id)` with `id == 0`.
+**Fix:** Add `return` before `notify_fail(...)` (swept across 7 active vendored libs).
+**Detection:** `scripts/lint.py --rule award-missing-return-notify-fail`.
+
+### 7.465 `cmds/*/cp.lpc` calling `cp(src, dst)` without checking `file_size(src)`
+
+**Symptom:** Running `cp <nonexistent_file> <dst>` as a wizard raises `*/path: lstat failed` instead of returning `0`.
+**Cause:** FluffOS's `cp()` efun raises a runtime error when `src` does not exist, whereas legacy ES2/XKX `cp.lpc` expected `if (cp(src, dst))` to simply return `0`.
+**Fix:** Guard `if (file_size(src) < 0) return notify_fail("没有这个档案。\n");` before `if (cp(src, dst))` (swept across 103 active vendored libs / 116 files).
+**Detection:** `scripts/lint.py --rule cp-missing-src-file-size-guard`.

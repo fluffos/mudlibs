@@ -710,3 +710,7 @@ pristine + build-debug，port 40005。`scripts/play_login.py` 注册并执行 `l
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
 - 注册/重登/漫游零报错，可达性 910 房间 + 396 物件 + 202 指令全通过；修复 `/cmds/app/update.lpc` 裸输 `update` 且无 `cwf` 时 `sscanf(0, ...)` 崩溃与 `cpu.lpc` 除零（§7.452）。
+
+## 深度功能测试（2026-12-01，Readiness Pass 3 Wave 1 预设巫师全指令巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --wiz --shapes quick` 以预设管理员账号巡检（`505v/0err(timeout)`）：全巫师指令 0 实机报错。

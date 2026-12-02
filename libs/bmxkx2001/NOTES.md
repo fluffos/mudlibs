@@ -811,3 +811,7 @@ pristine + build-debug，归档端口 40039。`scripts/play_login.py` 注册并�
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
 - 注册/重登/漫游零报错，可达性 56 房间 + 22 物件全加载；修复 `/cmds/wiz/map2.lpc` 未定义 `TASK_D` 令 `cmds/` 100/100 全部编译通过，并修复 `cpu.lpc` `uptime()==0` 除零（§7.452）。
+
+## 深度功能测试（2026-12-01，Readiness Pass 3 Wave 1 预设巫师全指令巡检）
+
+- 使用 `scripts/play_sweep_many.py --probe sweep --wiz --shapes quick` 以预设管理员账号巡检（`207v/2err->0(norobot)`）：`cmds/*/award.lpc` 补 `return notify_fail(...)`（KB 06 §7.464 / Rule #246）。

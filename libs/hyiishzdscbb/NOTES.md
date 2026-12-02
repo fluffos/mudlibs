@@ -502,3 +502,7 @@ pristine + build-debug，port 40147。`scripts/play_login.py` 注册。
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`174` 条玩家指令扫测发现遗留在 `cmds/std/questd.lpc` 的守护进程副本（无 `main()`）在玩家输入 `questd` 加载时执行 `init_dynamic_quest(1)` 移动物件，触发 `*Illegal to move or destruct an object ... which returns zero.`；已注释该副本 `create()` 中的 `init_dynamic_quest(1)`（并同步修复 `fqyy2`/`hy`/`hy2000`/`hy2002` 共 5 馆），复测 `questd` `0` 错误。
 - `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/alarm.lpc` 补 `if (!obj)` 守护（KB 06 §7.463 / Rule #245）；`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。

@@ -1730,3 +1730,7 @@ pristine + build-debug（归档端口 `40067`，测试端口 `49067`）。`scrip
   3. `cmds/usr/ability.lpc` + `feature/ability.lpc` 混用 Nitan 二参 `query()`/`addn()` 且将 `get_ability_info()`/`check_ability()`/`improve_ability()` 整段注释；已修复为标准 `ob->query()`/`me->add()` 并取消注释。
   - 实机复测 `ability`/`lifeheal`/`score5` 均 `0` 错误。
 - `play_sweep_many.py --probe combat`：`4` 个目标实机战斗探针，`0` 错误。
+
+## 跨馆同源修复（2026-12-01，Readiness Pass 3 Wave 1）
+
+- 同步 Pass 3 巫师指令总清扫：`cmds/*/cp.lpc` 补 `file_size(src) < 0` 守护（KB 06 §7.465 / Rule #247）。
