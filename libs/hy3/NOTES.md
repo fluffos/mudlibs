@@ -951,3 +951,7 @@ pristine + build-debug，port 40162。
 ### 2026-11-30 跨库同源修复（Readiness Pass 2 Wave 9）
 
 - 同步修复 `cmds/*/chkemote.lpc` 未对 `point["target"]` 判空即调用 `replace_string()` 导致的运行时崩溃（规则 `#243` / KB 06 §7.461）。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 4 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`328v/1err->0(timeout)`）：fixed cmds/adm/access.lpc missing securd/print_access_list guard (+twin wqfy)。

@@ -697,3 +697,7 @@ pristine + build-debug，port 40128。`scripts/play_login.py` 注册并执行 `l
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`260` 条玩家指令扫测发现 `stlook`（`cmds/std/stlook.lpc`）第 98–347 行被误加 `/* ... */` 块注释吞掉了 `look_item()`/`look_living()`/`look_room_item()` 等函数定义，导致 `stlook <参数>` 报 `*Undefined function called: look_room_item`；已移除该多余块注释，`lpcc` 编译 `0` 警告，实机复测 `stlook` `0` 错误。
 - `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 4 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`337v/0err(timeout)`）：clean (dumpallobj valid_write denial only)。
