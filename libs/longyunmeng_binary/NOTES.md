@@ -384,3 +384,8 @@ pristine + build-debug，归档端口 40391。`scripts/play_login.py` 注册/连
 ## 跨馆同源修复（2026-12-01，Readiness Pass 2 Wave 20，KB 06 §7.462）
 
 - 同步 `xyj42` 修复：`adm/daemons/securityd.lpc` 在 `save_object` 放行 `query_save_file() + ".oo"` 时未放行 FluffOS 实际传入的 `.oo.o` 后缀，已补齐 `.oo.o` 放行，`lpcc` 编译 0 警告。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 6 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`0v/0err(norobot)`）：clean (norobot) + dbxframe.lpc。
+- 同步修复 `cmds/debug/dbxframe.lpc` 将 `int main(string str)` 改为 `int main(object me, string str)` 并保护 `mapp(frame)`（KB 06 §7.468 / Rule #250 `dbxframe-missing-me-param`）。

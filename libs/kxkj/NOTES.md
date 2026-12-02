@@ -1305,3 +1305,7 @@ pristine + build-debug，port 40047。`scripts/play_login.py` 注册并执行 `l
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`188` 条玩家指令扫测发现 `alias`（`cmds/std/alias.lpc`）在新角色 `me->query_all_alias()` 返回 `0` 时直接索引 `alias[arg]` 报 `*Value being indexed is zero.`；已补齐 `if (!mapp(alias)) alias = ([]);`（并同步修复 `kxkj1`/`kxkjii2`），实机复测 `alias` `0` 错误。
 - `play_sweep_many.py --probe combat`：`11` 个目标实机战斗探针，`0` 错误。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 6 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`273v/1err->0`）：fixed adm/daemons/guildd.lpc mapp(temp) guard + cmds/apr/compare.lpc valid_read。

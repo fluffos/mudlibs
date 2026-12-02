@@ -1184,3 +1184,7 @@ pristine + build-debug，归档端口 40075。`scripts/play_login.py` 注册并�
   2. `cmds/usr/maps.lpc:34` 在玩家无地图记录时对 `0` 调用 `keys()`，已补 `if (!mapp(me->query("maps")))` 守护；
   3. `cmds/usr/quests.lpc:6` 包含缺失的 `/d/kaifeng/npc/colors.h`，已从直系同源馆 `xyj20032` 补入 `d/kaifeng/npc/colors.h`。
 - 3 个指令 `lpcc` 编译均 0 警告，实机复测 `alias`/`maps`/`quests` 全部 0 错误。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 6 跨馆 `dbxframe`/`aband` 总清扫）
+
+- 同步修复 `cmds/imm/aband.lpc` 调用 `SKILL_D(arg)->valid_enable()` 前缺失 `file_size(SKILL_D(arg) + ".lpc") < 0` 保护的问题（KB 06 §7.469 / Rule #251 `aband-skill-file-size-guard`）。
