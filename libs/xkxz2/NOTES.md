@@ -1223,3 +1223,8 @@ pristine + build-debug，归档端口 40035。`scripts/play_login.py` 注册进�
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 13 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`259v/5err->0`）：fixed cmds/wiz/compile.lpc + cmds/wiz/clone.lpc filter_color (+30 Nitan libs, Rule #258)。
+- 同步修复 `cmds/*/clone.lpc` 在 `file->name(1)` 返回 `0` 时调用 `filter_color()` 报错的问题（KB 06 §7.476 / Rule #258 `clone-filter-color-null-name`）。

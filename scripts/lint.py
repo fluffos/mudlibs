@@ -304,6 +304,7 @@ RULES: list[RuleSpec] = [
     RuleSpec("cpall-read-file-null-guard", "targeted", "KB 06 §7.473", "error", "`cmds/*/cpall.lpc` calling `explode(read_file(arg), \"\\n\")` without checking `stringp(file)`"),
     RuleSpec("area-restore-before-seteuid", "targeted", "KB 06 §7.474", "error", "`clone/misc/area.lpc` calling `restore()` before `seteuid(getuid())` (crashing `dipan` on `new(\"/clone/misc/area\")`)"),
     RuleSpec("clone-destruct-notify-fail", "targeted", "KB 06 §7.475", "error", "`cmds/*/clone.lpc` returning `notify_fail(...)` (= `0`) right after `destruct(obj)` (`*Illegal to move or destruct an object ... which returns zero`)"),
+    RuleSpec("clone-filter-color-null-name", "targeted", "KB 06 §7.476", "error", "Nitan `cmds/*/clone.lpc` calling `filter_color(file->name(1))` without guarding `stringp(file->name(1))` (`Bad argument 1 to replace_string()`)"),
     RuleSpec("whole-file-duplicate", "file", "KB 04 §6.32", "warn", "Whole .lpc/.h file pasted twice (identical halves modulo whitespace)"),
     RuleSpec("throwing-combined-diamond", "file", "KB 04 §6.31", "error", "inherit THROWING + COMBINED_ITEM when THROWING already inherits COMBINED_ITEM"),
     RuleSpec("default-switch-only", "file", "KB 04 §6.30", "warn", "switch (...) { default: ... } with zero case labels"),
@@ -4107,6 +4108,14 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             b = open(f"{REPO}/{p}", "rb").read()
             if cd_rx.search(b):
                 col.add("clone-destruct-notify-fail", p, "`clone.lpc` returns `notify_fail()` (= 0) right after `destruct(obj)`")
+
+    if col.wants("clone-filter-color-null-name"):
+        for slug, p, _ in targeted_bins["clone_cmd"]:
+            if metas.get(slug, {}).get("hosting") in ("submodule-patch", "fluffos-upstream"):
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if b"filter_color(file->name(1))" in b:
+                col.add("clone-filter-color-null-name", p, "`clone.lpc` calls `filter_color(file->name(1))` without guarding `stringp(file->name(1))`")
 
     if col.wants("say-delete-busy"):
         for _, p, _ in targeted_bins["say"]:
