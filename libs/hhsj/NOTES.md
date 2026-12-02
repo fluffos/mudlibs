@@ -1348,3 +1348,7 @@ pristine + build-debug（归档端口 `40106`，测试端口 `49106`）。`scrip
 ### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 3 预设巫师动词扫测）
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`508v/0err(timeout)`）：clean。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 7 跨馆 Nitan 同步修复）
+
+- 同步修复 `cmds/arch/allemail.lpc` 在 `examine_player(arg)` 返回 `0` 时直接调用 `filter_color(r)` 报错的问题（增加 `if (stringp(r))` 保护，KB 06 §7.470 / Rule #252 `allemail-filter-color-null-guard`）。
