@@ -820,3 +820,8 @@ pristine + build-debug，归档端口 40158。`scripts/play_login.py` 注册并�
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 6 跨馆 `dbxframe`/`aband` 总清扫）
 
 - 同步修复 `cmds/debug/dbxframe.lpc` 将 `int main(string str)` 改为 `int main(object me, string str)` 并保护 `mapp(frame)`（KB 06 §7.468 / Rule #250 `dbxframe-missing-me-param`）。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 10 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`319v/4err->0(timeout)`）：fixed clone/misc/area.lpc restore() before seteuid() (+8 libs, Rule #256)。
+- 同步修复 `clone/misc/area.lpc` 在 `seteuid(getuid())` 之前调用 `restore()`（且未检查 `stringp(query("area"))`）导致 `dipan` 报错的问题（KB 06 §7.474 / Rule #256 `area-restore-before-seteuid`）。

@@ -651,3 +651,7 @@ pristine + build-debug，归档端口 40125。`scripts/play_login.py` 注册/连
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 13 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机指令与战斗均 0 运行时错误。
+
+### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 10 预设巫师动词扫测）
+
+- 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`0v/0err(norobot)`）：clean (norobot)。
