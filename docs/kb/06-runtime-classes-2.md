@@ -3117,3 +3117,10 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Cause:** Classic ES2 `clone.lpc` ends with `destruct(obj); return notify_fail("无法复制不能移动的物件(" + file + ")。\n");`, returning `0` after destructing an object that defined actions (KB 06 §7.339).
 **Fix:** Replace `return notify_fail(...);` right after `destruct(obj);` with `write(...); return 1;` (swept across 192 active vendored libs / 253 files).
 **Detection:** `scripts/lint.py --rule clone-destruct-notify-fail`.
+
+### 7.476 Nitan `cmds/*/clone.lpc` calling `filter_color(file->name(1))` without `stringp()` guard
+
+**Symptom:** Cloning an object whose `name(1)` returns `0` (such as a room or non-named object) as a non-admin wizard raises `*Bad argument 1 to replace_string() Expected: string Got: 0.` inside `filter_color()`.
+**Cause:** Nitan `clone.lpc` logs `message_system(..., filter_color(file->name(1)), ...)` assuming every clonable file has a string `name(1)`.
+**Fix:** Guard `filter_color(stringp(file->name(1)) ? file->name(1) : file)` (swept across 31 active vendored Nitan libs).
+**Detection:** `scripts/lint.py --rule clone-filter-color-null-name`.
