@@ -745,3 +745,7 @@ pristine + build-debug（归档端口 40124，临时测试端口 49518）。`scr
 
 - 同步修复 `cmds/std/bid.lpc` 的 `clone_object(MARKETPLACE)` -> `load_object(MARKETPLACE)` 并将移动后的 `notify_fail()` 改为 `write(...); return 1;`（KB 06 §7.467 / Rule #249 `bid-clone-marketplace`）。
 - 同步修复 `cmds/wiz/mv.lpc` 缺失 `file_size(src) == -1` 检查导致 `rename(src, dst)` 抛出 `lstat failed` 的问题（KB 06 §7.466 / Rule #248 `mv-missing-src-file-size-guard`）。
+
+### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 4 跨馆孪生修复）
+
+- 同步修复 `cmds/adm/access.lpc` 在 `securityd.lpc` 未提供 `print_access_list()` 时将 `0` 直接传入 `me->start_more()` 导致报错的问题（增加 `stringp(list)` 保护，`lpcc` 编译通过）。
