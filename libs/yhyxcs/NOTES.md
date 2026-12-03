@@ -476,3 +476,7 @@ pristine + build-debug，port 40104。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - 同步修复 `cmds/*/test.lpc` 未判 `if (!ob)` 即调用 `COMBAT_D->do_attack()` 的运行期崩溃（Rule #259，KB 06 §7.477）。
+
+## 深度功能测试（2026-12-03，Pass 3 Wave 15 巫师命令复测）
+
+- Pass 3 巫师命令实测：157 个巫师/管理命令快速实测全部通过（0 findings）。
