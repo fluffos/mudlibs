@@ -442,3 +442,7 @@ pristine + build-debug，port 40118。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 13 跨馆 `clone`/`call` 总清扫）
 
 - 同步修复 `cmds/wiz/call.lpc` 在 `sscanf(...) != 3` 后缺少 `return` 导致直接落入 `present(0, ...)` 的问题。
+
+## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
+
+- 同步修复 `cmds/*/test.lpc` 未判 `if (!ob)` 即调用 `COMBAT_D->do_attack()` 的运行期崩溃（Rule #259，KB 06 §7.477）。

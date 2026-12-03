@@ -305,6 +305,8 @@ RULES: list[RuleSpec] = [
     RuleSpec("area-restore-before-seteuid", "targeted", "KB 06 §7.474", "error", "`clone/misc/area.lpc` calling `restore()` before `seteuid(getuid())` (crashing `dipan` on `new(\"/clone/misc/area\")`)"),
     RuleSpec("clone-destruct-notify-fail", "targeted", "KB 06 §7.475", "error", "`cmds/*/clone.lpc` returning `notify_fail(...)` (= `0`) right after `destruct(obj)` (`*Illegal to move or destruct an object ... which returns zero`)"),
     RuleSpec("clone-filter-color-null-name", "targeted", "KB 06 §7.476", "error", "Nitan `cmds/*/clone.lpc` calling `filter_color(file->name(1))` without guarding `stringp(file->name(1))` (`Bad argument 1 to replace_string()`)"),
+    RuleSpec("test-cmd-present-null-guard", "targeted", "KB 06 §7.477", "error", "`cmds/*/test.lpc` passing `ob = present(arg, environment(me))` straight to `COMBAT_D->do_attack()` without `if (!ob)` guard"),
+    RuleSpec("xupdate-missing-file-arg-guard", "targeted", "KB 06 §7.478", "error", "`cmds/*/xupdate.lpc` resolving `file` without `if (!file) return help();` (bare `xupdate` recursively recompiles `/` and crashes `simul_efun`)"),
     RuleSpec("whole-file-duplicate", "file", "KB 04 §6.32", "warn", "Whole .lpc/.h file pasted twice (identical halves modulo whitespace)"),
     RuleSpec("throwing-combined-diamond", "file", "KB 04 §6.31", "error", "inherit THROWING + COMBINED_ITEM when THROWING already inherits COMBINED_ITEM"),
     RuleSpec("default-switch-only", "file", "KB 04 §6.30", "warn", "switch (...) { default: ... } with zero case labels"),
@@ -1907,7 +1909,7 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
                         col.add("sefun-read-file-arity", rp, "sefun::read_file() drops start_line/number_of_lines or lacks varargs")
 
     targeted_bins: dict[str, list[tuple[str, str, str]]] = {
-        k: [] for k in ("more", "toptend", "logind", "wabaod", "post", "menu", "books", "blockade", "command", "rankd", "ping", "warcraft", "mrdizi", "say", "cmdco", "sanshen", "skill_co", "rtcfg", "ver_cfg", "band", "embed_cand", "team", "animal2", "btsnake", "miscdir_cand", "semote", "rpadm", "fingerd", "guomai", "pharmacy", "xo_qboot", "qujing", "xyj_eof", "demogorgon", "dodge_party", "hy_migong_skill", "set_max_items", "xkx_blockers", "mishi_cctx", "qhlist_chidi", "sjsh_inc", "dtsl_blk", "mhxy_bagua", "xkx_rx", "sjsh_fhl", "sj_chan", "nt_baixing", "nt_chkskill", "nt_paimai", "xyj_yulan", "vrm_sched", "sje_blk", "pku_sw", "task1_hit", "rjl_blk", "weapon_feat", "sz_blk", "buliao_h", "cjp_tanzhu", "hs_doc", "m_bian", "ls_wmkj", "objmaker_zh", "fqyy_blk", "hy_dq", "jj_wx", "spekilled", "shquan", "fy_nt", "jhfy_crh", "competed", "qobj_ii", "fy2_ebc", "tx_bh", "xyj_xv", "zhao_cls", "tang_iac", "biaotou_w", "lcj_inc", "hell_zd", "sj3_dl", "jym_blk", "mhxy_yla", "chidi_cqd", "xkm_xj", "whz_sr", "hy3_pqj", "ldtx_tjm", "syxjl_dlj", "jhfy2_gb", "gumu_dc", "xkxc_blk", "wmkj_dt", "txwx_kx", "xjcq_sk", "tybx_qn", "xkxc_sp", "wlhd_sm", "bitao_fl", "sjsh_xyj03", "mmid_qh", "xyj42_hwz", "sjsh_tff", "sjsh_th", "music_w", "xlqy_lqf", "xlqy_cfg", "yyqy_hsy", "xkyx_cm", "xyxy_xs", "yxsj_tg", "wnpc_cg", "zzhj_ci", "bboard_doc", "youhulu_drink", "wyy_lingwu", "patrol_kill", "vendor_buy", "objmaker_mk", "msgd_del", "qujing_fd", "qujing_pg", "huan_dan", "sender_huan", "xianglu_name", "kf_ground2", "game_pai", "xyj_ts", "xyj_dntg_wl", "sjsz_arena", "piggy_get", "pldan_ebl", "hongniang_unmarry", "renzhi_steal", "changan_bx", "penglai_hua", "zombie_drive", "xyj_baowu", "game_card", "sheshenya_push", "xyj_txy", "muren_kill", "myst_steal", "rousi_fang", "bow_she", "yaowan_rong", "shan_sue", "bbsboard_mkcp", "cmds_cxb", "trash_npc", "equipmentd", "bid_cmd", "dyn_quest_d", "damage_feat", "wizlist_cmd", "chkemote_cmd", "securityd_oo", "alarm_cmd", "award_cmd", "cp_cmd", "mv_cmd", "dbxframe_cmd", "aband_cmd", "allemail_cmd", "auth_cmd", "cpall_cmd", "area_obj", "clone_cmd")
+        k: [] for k in ("more", "toptend", "logind", "wabaod", "post", "menu", "books", "blockade", "command", "rankd", "ping", "warcraft", "mrdizi", "say", "cmdco", "sanshen", "skill_co", "rtcfg", "ver_cfg", "band", "embed_cand", "team", "animal2", "btsnake", "miscdir_cand", "semote", "rpadm", "fingerd", "guomai", "pharmacy", "xo_qboot", "qujing", "xyj_eof", "demogorgon", "dodge_party", "hy_migong_skill", "set_max_items", "xkx_blockers", "mishi_cctx", "qhlist_chidi", "sjsh_inc", "dtsl_blk", "mhxy_bagua", "xkx_rx", "sjsh_fhl", "sj_chan", "nt_baixing", "nt_chkskill", "nt_paimai", "xyj_yulan", "vrm_sched", "sje_blk", "pku_sw", "task1_hit", "rjl_blk", "weapon_feat", "sz_blk", "buliao_h", "cjp_tanzhu", "hs_doc", "m_bian", "ls_wmkj", "objmaker_zh", "fqyy_blk", "hy_dq", "jj_wx", "spekilled", "shquan", "fy_nt", "jhfy_crh", "competed", "qobj_ii", "fy2_ebc", "tx_bh", "xyj_xv", "zhao_cls", "tang_iac", "biaotou_w", "lcj_inc", "hell_zd", "sj3_dl", "jym_blk", "mhxy_yla", "chidi_cqd", "xkm_xj", "whz_sr", "hy3_pqj", "ldtx_tjm", "syxjl_dlj", "jhfy2_gb", "gumu_dc", "xkxc_blk", "wmkj_dt", "txwx_kx", "xjcq_sk", "tybx_qn", "xkxc_sp", "wlhd_sm", "bitao_fl", "sjsh_xyj03", "mmid_qh", "xyj42_hwz", "sjsh_tff", "sjsh_th", "music_w", "xlqy_lqf", "xlqy_cfg", "yyqy_hsy", "xkyx_cm", "xyxy_xs", "yxsj_tg", "wnpc_cg", "zzhj_ci", "bboard_doc", "youhulu_drink", "wyy_lingwu", "patrol_kill", "vendor_buy", "objmaker_mk", "msgd_del", "qujing_fd", "qujing_pg", "huan_dan", "sender_huan", "xianglu_name", "kf_ground2", "game_pai", "xyj_ts", "xyj_dntg_wl", "sjsz_arena", "piggy_get", "pldan_ebl", "hongniang_unmarry", "renzhi_steal", "changan_bx", "penglai_hua", "zombie_drive", "xyj_baowu", "game_card", "sheshenya_push", "xyj_txy", "muren_kill", "myst_steal", "rousi_fang", "bow_she", "yaowan_rong", "shan_sue", "bbsboard_mkcp", "cmds_cxb", "trash_npc", "equipmentd", "bid_cmd", "dyn_quest_d", "damage_feat", "wizlist_cmd", "chkemote_cmd", "securityd_oo", "alarm_cmd", "award_cmd", "cp_cmd", "mv_cmd", "dbxframe_cmd", "aband_cmd", "allemail_cmd", "auth_cmd", "cpall_cmd", "area_obj", "clone_cmd", "test_cmd", "xupdate_cmd")
     }
     slug_set = set(slugs)
     has_embed = {s: os.path.isfile(f"{REPO}/libs/{s}/work/inherit/item/embed.h") for s in slugs}
@@ -2320,6 +2322,10 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             targeted_bins["area_obj"].append(item)
         if rel.startswith("/cmds/") and bn == "clone.lpc":
             targeted_bins["clone_cmd"].append(item)
+        if rel.startswith("/cmds/") and bn == "test.lpc":
+            targeted_bins["test_cmd"].append(item)
+        if rel.startswith("/cmds/") and bn == "xupdate.lpc":
+            targeted_bins["xupdate_cmd"].append(item)
         if rel == "/d/city/npc/paimaishi.lpc":
             targeted_bins["nt_paimai"].append(item)
         if rel in ("/d/kaifeng/npc/yulan.lpc", "/d/dntg/yunlou/npc/lj.lpc"):
@@ -4116,6 +4122,25 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             b = open(f"{REPO}/{p}", "rb").read()
             if b"filter_color(file->name(1))" in b:
                 col.add("clone-filter-color-null-name", p, "`clone.lpc` calls `filter_color(file->name(1))` without guarding `stringp(file->name(1))`")
+
+    if col.wants("test-cmd-present-null-guard"):
+        tc_rx = re.compile(rb'ob\s*=\s*present\([^\r\n]+;\s*(?:\r?\n)(?:[ \t]*//[^\r\n]*\r?\n)*[ \t]*COMBAT_D->do_attack')
+        tc_guard_rx = re.compile(rb'if\s*\(\s*!ob\b|if\s*\(\s*!objectp\s*\(\s*ob\s*\)')
+        for slug, p, _ in targeted_bins["test_cmd"]:
+            if metas.get(slug, {}).get("hosting") in ("submodule-patch", "fluffos-upstream"):
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if b"COMBAT_D->do_attack" in b and tc_rx.search(b) and not tc_guard_rx.search(b):
+                col.add("test-cmd-present-null-guard", p, "`test.lpc` passes `ob = present(...)` to `COMBAT_D->do_attack()` without `if (!ob)` guard")
+
+    if col.wants("xupdate-missing-file-arg-guard"):
+        xu_rx = re.compile(rb'int\s+main\s*\(\s*object\s+me\s*,\s*string\s+file\s*\)\s*\{\r?\n[ \t]*seteuid\([^\r\n]+;\r?\n[ \t]*file\s*=\s*resolve_path')
+        for slug, p, _ in targeted_bins["xupdate_cmd"]:
+            if metas.get(slug, {}).get("hosting") in ("submodule-patch", "fluffos-upstream"):
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if xu_rx.search(b):
+                col.add("xupdate-missing-file-arg-guard", p, "`xupdate.lpc` calls `resolve_path()` without `if (!file) return help();`")
 
     if col.wants("say-delete-busy"):
         for _, p, _ in targeted_bins["say"]:

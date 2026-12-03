@@ -922,3 +922,7 @@ pristine + build-debug，归档端口 40003。`scripts/play_login.py`（port 490
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 12 跨馆孪生修复）
 
 - 同步修复 `cmds/adm/profile.lpc` 在缺少 `/adm/daemons/profiled.lpc` 时直接调用 `PROFILE_D->make_profile()` 报错的问题（增加 `file_size(PROFILE_D + ".lpc") < 0` 保护，`lpcc` 编译通过）。
+
+## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
+
+- Pass 3 巫师命令实测：216 个巫师/管理命令实测发现 `cmds/wiz/edit.lpc` 硬编码 `write_file("/c/log/edit", ...)` 报 `No such file or directory`；已移除冗余写入（上方 `log_file("edit/" + geteuid(me), ...)` 已正常记录，3 处同源同步修复）并经 `lpcc` 与活体复测 0 findings。

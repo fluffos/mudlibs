@@ -1451,3 +1451,7 @@ pristine + build-debug，归档端口 40046。`scripts/play_login.py` 注册并�
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 12 预设巫师动词扫测）
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`211v/4err->0`）：fixed cmds/adm/profile.lpc missing profiled guard (+twins xyxy2/xyxyutf8)。
+
+## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
+
+- 同步移除 `cmds/wiz/edit.lpc` 硬编码 `write_file("/c/log/edit", ...)` 导致的 `No such file or directory` 崩溃。

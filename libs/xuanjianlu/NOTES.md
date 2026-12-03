@@ -1828,3 +1828,7 @@ pristine + build-debug，归档端口 40064。`scripts/play_login.py` 注册进�
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/imm/clone.lpc`、`cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
+
+- Pass 3 巫师命令实测：预设管理员登录启用独立二级巫师验证码（README 已记录），自动化机器人止步于二次验证属预期行为。
