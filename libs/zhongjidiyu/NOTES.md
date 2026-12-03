@@ -981,3 +981,7 @@ pristine + build-debug，归档端口 40072。`scripts/play_login.py`（port 490
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 13 跨馆 `clone`/`call` 总清扫）
 
 - 同步修复 `cmds/*/clone.lpc` 在 `file->name(1)` 返回 `0` 时调用 `filter_color()` 报错的问题（KB 06 §7.476 / Rule #258 `clone-filter-color-null-name`）。
+
+## 深度功能测试（2026-12-03，Pass 3 Wave 16 巫师命令复测）
+
+- Pass 3 巫师命令实测：245 个巫师/管理命令实测无任何运行期/编译期报错（0 runtime/compile）。

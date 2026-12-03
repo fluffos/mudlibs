@@ -1193,3 +1193,7 @@ pristine + build-debug，port 40081。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 23 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：全指令（`174v/0err`）与实机战斗（`1t/0err`）均 0 运行时错误。
+
+## 深度功能测试（2026-12-03，Pass 3 Wave 16 巫师命令复测）
+
+- Pass 3 巫师命令实测：174 个巫师/管理命令实测无任何运行期/编译期报错（0 runtime/compile）。
