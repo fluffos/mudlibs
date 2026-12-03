@@ -3124,3 +3124,17 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Cause:** Nitan `clone.lpc` logs `message_system(..., filter_color(file->name(1)), ...)` assuming every clonable file has a string `name(1)`.
 **Fix:** Guard `filter_color(stringp(file->name(1)) ? file->name(1) : file)` (swept across 31 active vendored Nitan libs).
 **Detection:** `scripts/lint.py --rule clone-filter-color-null-name`.
+
+### 7.477 `cmds/*/test.lpc` calling `COMBAT_D->do_attack()` with unguarded `ob = present(...)`
+
+**Symptom:** Running `test <nonexistent>` raises `*Bad argument 1 to EFUN call_other() Expected: object, string, array, Got: int(0).` inside `combatd.lpc`.
+**Cause:** Classic ES2/XYJ `cmds/*/test.lpc` runs `ob = present(arg, environment(me));` and immediately calls `COMBAT_D->do_attack(me, ob, ...)` without checking `if (!ob)`.
+**Fix:** Add `if (!ob) return notify_fail("这里没有这个人。\n");` right after `ob = present(...)` (swept across 47 active vendored libs).
+**Detection:** `scripts/lint.py --rule test-cmd-present-null-guard`.
+
+### 7.478 `cmds/*/xupdate.lpc` resolving `file` without `if (!file) return help();`
+
+**Symptom:** Running bare `xupdate` (with no argument) attempts to recursively recompile `/` (including `/adm/obj/simul_efun.lpc` and broken network daemons), crashing `destruct(0)` and spewing compile errors.
+**Cause:** `xupdate.lpc` calls `file = resolve_path(me->query("cwd"), file);` directly without checking `if (!file)`, so `resolve_path("/", 0)` returns `"/"`.
+**Fix:** Add `if (!file) return help();` before `resolve_path()` (swept across 4 active vendored libs: `aoxiangtianji`, `xiyouji2003`, `xyj2000`, `xyj2000f`).
+**Detection:** `scripts/lint.py --rule xupdate-missing-file-arg-guard`.

@@ -1196,3 +1196,7 @@ pristine + build-debug，归档端口 40075。`scripts/play_login.py` 注册并�
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 12 预设巫师动词扫测）
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`0v/0err(norobot)`）：clean (norobot)。
+
+## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
+
+- 同步修复 `cmds/adm/xupdate.lpc` 缺少 `if (!file) return help();` 导致裸调用递归重编译 `/` 的崩溃（Rule #260，KB 06 §7.478）。
