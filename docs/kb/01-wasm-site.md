@@ -137,7 +137,7 @@ Known one-offs: `xo` hangs at world entry under WASM only;
 **Site/SEO facts (updated 2026-12-04):**
 - English is the default (`/`, `x-default`). Chinese is at `/zh/`.
   `/en/` and `/cn/` are aliases.
-- Analytics: GA4 property `fluffos.info` (`properties/567412681`, Measurement ID `G-DZL36HE5PY`) is injected async (`gtag.js`) across `/`, `/zh/`, per-lib hubs, and `play.html`.
+- Analytics: GA4 property `fluffos.info` (`properties/567412681`, Measurement ID `G-DZL36HE5PY`) is injected async (`gtag.js`) across `mudlibs.fluffos.info` (`/`, `/zh/`, per-lib hubs, `play.html`) and `www.fluffos.info` (via `@docusaurus/preset-classic` `gtag` in `fluffos/fluffos`); `scripts/seo_metrics_snapshot.py` segments GA4 metrics by `hostName`.
 - Lib pages:
   - `/<slug>/` is the canonical hub; `/<slug>.html` and `/<slug>/info.html` are HTTP 200 SEO/bookmark aliases that canonicalize back to `/<slug>/`.
   - `/<slug>/play.html` carries its own canonical.
