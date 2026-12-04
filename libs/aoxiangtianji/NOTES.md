@@ -879,3 +879,7 @@ pristine + build-debug，归档端口 40101。`scripts/play_login.py`（port 491
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - 同步修复 `cmds/adm/xupdate.lpc` 缺少 `if (!file) return help();` 导致裸调用递归重编译 `/` 的崩溃（Rule #260，KB 06 §7.478）。
+
+## 深度功能测试（2026-12-04，西游记2000 全流程实玩与跨馆修复）
+
+- 修复 `d/death/npc/pang.lpc` 还阳提示错别字（`满满地聚成了一个人的样子` → `慢慢地聚成了一个人的样子`，全库 38 馆同步修复）。
