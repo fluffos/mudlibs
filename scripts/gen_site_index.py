@@ -90,6 +90,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 REPO_URL = "https://github.com/fluffos/mudlibs"
 SITE_URL = "https://mudlibs.fluffos.info"
+GA_MEASUREMENT_ID = "G-DZL36HE5PY"
 OG_IMAGE_URL = f"{SITE_URL}/og-image.png"
 FAVICON_ICO_URL = f"{SITE_URL}/favicon.ico"
 FAVICON_SVG_URL = f"{SITE_URL}/assets/icon.svg"
@@ -364,7 +365,7 @@ UI = {
     "zh": {
         "html_lang": "zh-CN", "og_locale": "zh_CN",
         "page_title": "LPC MUD / LPMud 博物馆 — 浏览器直接游玩",
-        "site_name": "LPC MUD 博物馆", "h1": "LPC MUD 博物馆",
+        "site_name": "LPC MUD 博物馆", "h1": "LPC MUD / LPMud 博物馆",
         "search_placeholder": "搜索游戏名 / 简介 / slug / 原始文件名 ……",
         "filter_all": "全部", "filter_playable": "✅ 可玩",
         "filter_limited": "⚠️ 受限", "filter_noboot": "❌ 不可启动",
@@ -398,7 +399,7 @@ UI = {
     "en": {
         "html_lang": "en", "og_locale": "en_US",
         "page_title": "LPMud / LPC MUD Museum — Play Classic Mudlibs in Your Browser",
-        "site_name": "LPC MUD Museum", "h1": "LPC MUD Museum",
+        "site_name": "LPC MUD Museum", "h1": "LPMud / LPC MUD Museum",
         "search_placeholder": "Search by name / description / slug / archive filename…",
         "filter_all": "All", "filter_playable": "✅ Playable",
         "filter_limited": "⚠️ Limited", "filter_noboot": "❌ Won't boot",
@@ -656,6 +657,53 @@ THEME_SCRIPT = """<script>
 </script>"""
 
 
+NOTES_LAZY_SCRIPT = """<script>
+document.querySelectorAll('details[data-notes-src]').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    if (!d.open || d.dataset.loaded) return;
+    d.dataset.loaded = '1';
+    var box = d.querySelector('.notes-body');
+    if (!box) return;
+    box.textContent = 'Loading NOTES.md…';
+    fetch(d.getAttribute('data-notes-src'))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (txt) {
+        var pre = document.createElement('pre');
+        pre.textContent = txt;
+        box.innerHTML = '';
+        box.appendChild(pre);
+      })
+      .catch(function () { box.textContent = 'Use the NOTES.md or GitHub link above to read.'; });
+  });
+});
+</script>"""
+
+
+def ga_head_tags():
+    """Async Google Tag (gtag.js) snippet for GA4 pageview tracking."""
+    return (
+        f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>\n'
+        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+        f"gtag('js',new Date());gtag('config','{GA_MEASUREMENT_ID}');</script>"
+    )
+
+
+def _trim_desc(text, max_len=160):
+    """Trim meta description cleanly at a word or CJK punctuation boundary."""
+    s = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(s) <= max_len:
+        return s
+    cut = s[: max_len - 1]
+    best = -1
+    for sep in (" ", "。", "，", "、", "；", "：", ".", ",", ";"):
+        pos = cut.rfind(sep)
+        if pos >= max_len // 2 and pos > best:
+            best = pos
+    if best > 0:
+        cut = cut[:best].rstrip(" ,;、，；：")
+    return cut + "…"
+
+
 def get_github_stars():
     """Best-effort GitHub star count for the engagement badge, fetched
     once at build time (not client-side -- no runtime API dependency,
@@ -792,10 +840,16 @@ def build_jsonld(status, lang, ui, numbers, canonical_url=None):
             {
                 "@type": "WebSite",
                 "name": ui["site_name"],
+                "alternateName": ["LPMud Museum", "LPC MUD Museum", "FluffOS Mudlibs"],
                 "url": canon,
                 "inLanguage": ui["html_lang"],
                 "isAccessibleForFree": True,
                 "image": OG_IMAGE_URL,
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": f"{SITE_URL}/?q={{search_term_string}}",
+                    "query-input": "required name=search_term_string",
+                },
             },
             {
                 "@type": "CollectionPage",
@@ -1049,7 +1103,7 @@ def render_upstream_box(slug, ui):
     )
 
 
-def render_lib_page(slug, info, commits, stars=None, page="landing"):
+def render_lib_page(slug, info, commits, stars=None, page="landing", siblings=None):
     """Full, server-side-rendered, crawlable landing page for one lib,
     served at /{slug}/ (see build_site.sh's assembly step). This is what
     fixes the site's core SEO problem: /{slug}/ used to serve straight
@@ -1141,45 +1195,41 @@ def render_lib_page(slug, info, commits, stars=None, page="landing"):
             doc_sections.append(
                 f'<section class="doc"><h2>README</h2>{render_markdown_html(text)}</section>')
     notes_path = REPO / "libs" / slug / "NOTES.md"
-    if notes_path.is_file():
-        text = notes_path.read_text(encoding="utf-8").strip()
-        if text:
-            # NOTES.md is a developer-facing porting/bug-fix log, not
-            # game content -- on a typical lib it runs to tens of
-            # thousands of words and was measured at 80-90% of this
-            # page's total weight, burying the actual description a
-            # visitor came to read under a wall of compiler-error
-            # minutiae before they ever reach "Play Now". Collapse it
-            # behind a native <details> disclosure (still real DOM --
-            # fully crawlable/indexable and screen-reader-navigable,
-            # no JS involved) so the page reads cleanly by default
-            # while the material stays one click away for anyone who
-            # wants it.
-            doc_sections.append(
-                '<details class="doc notes"><summary><h2>NOTES · 移植与修复记录</h2></summary>'
-                f'{render_markdown_html(text)}</details>')
+    if notes_path.is_file() and notes_path.read_text(encoding="utf-8").strip():
+        # NOTES.md is a developer-facing porting/bug-fix log (often
+        # 60-165 KB). Embedding it inline made 75-87% of lib pages
+        # boilerplate compiler logs and coincided with Google Search
+        # Console flagging flagship libs as "Crawled - currently not
+        # indexed". Keep the <details> disclosure but lazy-load
+        # /<slug>/NOTES.md (already shipped alongside the zip) on toggle.
+        notes_url = f"/{html.escape(slug)}/NOTES.md"
+        gh_notes_url = f"{REPO_URL}/blob/main/libs/{html.escape(slug)}/NOTES.md"
+        doc_sections.append(
+            f'<details class="doc notes" data-notes-src="{notes_url}">'
+            '<summary><h2>NOTES · 移植与修复记录</h2></summary>'
+            f'<p class="notes-links"><a href="{notes_url}">NOTES.md</a> · '
+            f'<a href="{gh_notes_url}" rel="noopener">GitHub</a></p>'
+            '<div class="notes-body"></div>'
+            '</details>')
     docs_html = "\n".join(doc_sections)
 
-    # page="landing" -> /<slug>/ (hub). page="info" -> /<slug>/info.html,
-    # a stable static URL for the same description/README content so
-    # Google can treat "info" the way /play.html is the stable play URL.
+    # page="landing" -> /<slug>/ (hub). page="info" -> /<slug>/info.html
+    # stays HTTP 200 for existing bookmarks, but canonicalizes back to
+    # /<slug>/ so search signals consolidate onto one URL per mudlib.
     if page not in ("landing", "info"):
         raise ValueError(f"unknown lib page kind: {page!r}")
     landing_url = f"{SITE_URL}/{slug}/"
-    info_url = f"{SITE_URL}/{slug}/info.html"
     play_url = f"{SITE_URL}/{slug}/play.html"
-    canonical_url = info_url if page == "info" else landing_url
-    # Prefer English description for the global meta (English is the
-    # site default); fall back to Chinese. Prefix with LPMud keywords so
-    # game pages can rank for the same queries as the index.
-    _desc_for_meta = (desc_en or primary_desc or info["name"]).strip()
-    if not _desc_for_meta.lower().startswith(("lpmud", "lpc mud", "mudlib")):
-        _desc_for_meta = f"LPMud mudlib — {_desc_for_meta}"
-    meta_desc_attr = html.escape(_desc_for_meta[:300])
+    canonical_url = landing_url
+    raw_desc = (desc_en or primary_desc or info["name"]).strip()
+    meta_raw = (
+        f"Play {h1_title} free in your browser (FluffOS WebAssembly) "
+        f"or download the source ZIP. {raw_desc}"
+    )
+    meta_desc_attr = html.escape(_trim_desc(meta_raw, 160))
 
     zip_url = f"{SITE_URL}/{slug}/{slug}.zip"
-    # VideoGame entity always points at the landing hub; info.html is a
-    # WebPage/alias for the same description, not a second game entity.
+    has_cjk = _is_cjk_name(info["name"]) or _is_cjk_name(primary_desc)
     jsonld_doc = {
         "@context": "https://schema.org",
         "@type": "VideoGame",
@@ -1187,10 +1237,13 @@ def render_lib_page(slug, info, commits, stars=None, page="landing"):
         "alternateName": primary_title if info.get("english_name") else None,
         "description": primary_desc or desc_en,
         "url": landing_url,
+        "image": OG_IMAGE_URL,
+        "applicationCategory": "Game",
+        "operatingSystem": "Web Browser",
         "genre": ["MUD", "Text Adventure", "RPG"],
         "gamePlatform": ["Web browser (WebAssembly)", "FluffOS (native)"],
         "playMode": "MultiPlayer",
-        "inLanguage": ["zh-CN", "en"],
+        "inLanguage": ["zh-CN", "en"] if has_cjk else ["en"],
         "isAccessibleForFree": True,
         "downloadUrl": zip_url,
         "installUrl": play_url,
@@ -1205,6 +1258,16 @@ def render_lib_page(slug, info, commits, stars=None, page="landing"):
     }
     jsonld_doc = {k: v for k, v in jsonld_doc.items() if v is not None}
 
+    if name_en and name_en != primary_title:
+        if name_en.lower() in primary_title.lower() or primary_title.lower() in name_en.lower():
+            full_title = h1_title
+        else:
+            bilingual = f"{name_en} ({primary_title})"
+            full_title = bilingual if len(bilingual) <= 52 else h1_title
+    else:
+        full_title = h1_title
+    full_title_esc = html.escape(full_title)
+
     # Visible trail + BreadcrumbList JSON-LD. Landing: Home → Name.
     # Info: Home → Name → Info (Name links back to the hub).
     crumb_label = info.get("english_name") or primary_title
@@ -1214,13 +1277,13 @@ def render_lib_page(slug, info, commits, stars=None, page="landing"):
             (crumb_label, landing_url),
             ("Info", None),
         ]
-        page_title_suffix = "Info — LPMud Museum"
+        page_title = f"{full_title_esc} — Info — Play LPMud Online Free | FluffOS"
     else:
         crumb_items = [
             ("Home", f"{SITE_URL}/"),
             (crumb_label, None),
         ]
-        page_title_suffix = "LPMud Museum"
+        page_title = f"{full_title_esc} — Play LPMud Online Free | FluffOS"
     crumb_html, crumb_ld = render_breadcrumbs(crumb_items)
     if crumb_ld:
         # Promote the single VideoGame node into an @graph so the
@@ -1232,13 +1295,25 @@ def render_lib_page(slug, info, commits, stars=None, page="landing"):
         }
     jsonld = json.dumps(jsonld_doc, ensure_ascii=False).replace("</", "<\\/")
 
-    site_name = html.escape(ui_zh["site_name"])
+    related_html = ""
+    if siblings:
+        items_li = "".join(
+            f'<li><a href="/{html.escape(s_slug)}/">{html.escape(s_label)}</a></li>'
+            for s_slug, s_label in siblings
+        )
+        related_html = (
+            '\n  <section class="related">'
+            '<h2>Related Mudlibs (Same Lineage)</h2>'
+            f'<ul>{items_li}</ul></section>'
+        )
+
+    site_name = html.escape(UI["en"]["site_name"])
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title_bits} — {page_title_suffix}</title>
+<title>{page_title}</title>
 <meta name="description" content="{meta_desc_attr}">
 <meta name="keywords" content="LPMud, LPC MUD, mudlib, FluffOS, play MUD online, WebAssembly, text MUD">
 <meta name="robots" content="index, follow">
@@ -1247,14 +1322,14 @@ def render_lib_page(slug, info, commits, stars=None, page="landing"):
 <link rel="alternate" hreflang="x-default" href="{canonical_url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{site_name}">
-<meta property="og:title" content="{title_bits}">
+<meta property="og:title" content="{full_title_esc}">
 <meta property="og:description" content="{meta_desc_attr}">
 <meta property="og:url" content="{canonical_url}">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="{title_bits}">
+<meta name="twitter:title" content="{full_title_esc}">
 <meta name="twitter:description" content="{meta_desc_attr}">
 {brand_head_tags()}
 <script type="application/ld+json">{jsonld}</script>
+{ga_head_tags()}
 {THEME_SCRIPT}
 <link rel="stylesheet" href="/assets/pico.min.css">
 <style>
@@ -1366,6 +1441,17 @@ def render_lib_page(slug, info, commits, stars=None, page="landing"):
   details.notes[open] summary::after {{ transform: rotate(90deg); }}
   details.notes summary:hover h2, details.notes summary:hover::after {{ color: var(--pico-primary); }}
   details.notes > *:not(summary) {{ margin-top: 4px; }}
+  .notes-links {{ font-size: 13px; color: var(--pico-muted-color); margin: 4px 0 10px; }}
+  .notes-body pre {{ white-space: pre-wrap; word-break: break-word; font-size: 13px; max-height: 70vh; overflow: auto; }}
+  .related {{ margin: 30px 0 0; }}
+  .related h2 {{ font-size: 16px; margin: 0 0 10px; color: var(--pico-muted-color); }}
+  .related ul {{ list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }}
+  .related a {{
+    display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 13px;
+    border: 1px solid var(--pico-muted-border-color); background: var(--pico-card-background-color);
+    text-decoration: none;
+  }}
+  .related a:hover {{ border-color: var(--pico-primary); }}
   body > footer {{ margin-top: 44px; font-size: 12px; color: var(--pico-muted-color); }}
 {THEME_STYLE_BLOCK}
 </style>
@@ -1387,17 +1473,17 @@ def render_lib_page(slug, info, commits, stars=None, page="landing"):
 </header>
 <main>
   <p class="play-cta"><a role="button" class="play-btn" href="play.html">▶ 开始游玩 · Play Now</a></p>
-  <p class="run-links"><a href="info.html" title="Static info page (description, README, NOTES)">info.html · 介绍</a>
-    · <a href="play.html" title="Play in browser via WebAssembly">play.html · 游玩</a>
+  <p class="run-links"><a href="play.html" title="Play in browser via WebAssembly">play.html · 游玩</a>
     · <a href="llms.txt" title="LLM-oriented download &amp; native-run instructions">llms.txt · 下载与本地运行</a>
     · <a href="{SITE_URL}/{slug}/{slug}.zip">ZIP</a>
     · <a href="{REPO_URL}/tree/main/libs/{slug}">GitHub</a></p>
   {desc_html}
-  {docs_html}
+  {docs_html}{related_html}
 </main>
 <footer>
 {FOOTER['zh']}
 </footer>
+{NOTES_LAZY_SCRIPT}
 </body>
 </html>
 """
@@ -1438,13 +1524,22 @@ def build_catalog(status, commits, lang, ui, numbers):
             linked = st != "noboot"
             meta_bits, admin_id = build_meta_bits(
                 slug, info, ui, commits, linked, index_card=True)
+            alt_desc = ""
+            if lang == "en" and info["description"] != desc_src:
+                alt_desc = info["description"][:120]
+            elif lang == "zh" and info.get("english_description", "") != desc_src:
+                alt_desc = info.get("english_description", "")[:120]
             search_bits = [
-                slug, info["name"], info["description"],
-                info.get("english_name", ""), info.get("english_description", ""),
+                slug, info["name"],
+                info.get("english_name", ""),
                 info.get("archive", ""), info.get("archive_num", ""),
                 admin_id or "",
                 (load_upstreams().get(slug) or {}).get("repo") or "",
+                alt_desc,
             ]
+            search_str = " ".join(
+                dict.fromkeys(" ".join(b for b in search_bits if b).lower().split())
+            )
             cards.append({
                 "slug": slug,
                 "status": st,
@@ -1453,7 +1548,7 @@ def build_catalog(status, commits, lang, ui, numbers):
                 "badge": label,
                 "icon": icon,
                 "linked": linked,
-                "search": " ".join(b for b in search_bits if b).lower(),
+                "search": search_str,
                 "meta": "\n    ".join(meta_bits),
             })
             if linked:
@@ -1698,6 +1793,7 @@ def render_index(status, commits, lang="zh", canonical_url=None, stars=None):
 <meta name="twitter:title" content="{html.escape(page_title)}">
 <meta name="twitter:description" content="{meta_desc_attr}">
 <script type="application/ld+json">{jsonld}</script>
+{ga_head_tags()}
 {THEME_SCRIPT}
 <link rel="stylesheet" href="/assets/pico.min.css">
 <style>
@@ -1815,7 +1911,7 @@ def render_index(status, commits, lang="zh", canonical_url=None, stars=None):
     if (!needle) return 1;
     var slug = (c.getAttribute('data-slug') || '').toLowerCase();
     var name = (c.getAttribute('data-name') || '').toLowerCase();
-    var hay = (c.getAttribute('data-search') || (c.textContent || '')).toLowerCase();
+    var hay = ((c.textContent || '') + ' ' + (c.getAttribute('data-search') || '')).toLowerCase();
     if (slug === needle) return 1000;
     if (slug.indexOf(needle) === 0) return 900;
     if (boundaryIndex(slug, needle) >= 0) return 800;
@@ -2007,18 +2103,12 @@ def render_sitemap_xml(status, commits=None):
     urls = [
         url_el(f"{SITE_URL}/", "weekly", site_lastmod),
         url_el(f"{SITE_URL}/zh/", "weekly", site_lastmod),
-        url_el(f"{SITE_URL}/llms.txt", "weekly", site_lastmod),
-        url_el(f"{SITE_URL}/games.json", "weekly", site_lastmod),
-        url_el(f"{SITE_URL}/assets/catalog-en.json", "weekly", site_lastmod),
-        url_el(f"{SITE_URL}/assets/catalog-zh.json", "weekly", site_lastmod),
     ]
     for slug in slugs:
         lm = lastmod_for(slug)
         esc = html.escape(slug)
         urls.append(url_el(f"{SITE_URL}/{esc}/", "monthly", lm))
-        urls.append(url_el(f"{SITE_URL}/{esc}/info.html", "monthly", lm))
         urls.append(url_el(f"{SITE_URL}/{esc}/play.html", "monthly", lm))
-        urls.append(url_el(f"{SITE_URL}/{esc}/llms.txt", "monthly", lm))
     body = "\n".join(urls)
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -2279,6 +2369,7 @@ def export_astro_museum_data(status, commits, stars, dest: Path):
             "jsonld": jsonld,
             "crumb_html": crumb_html,
             "engage_html": render_engage_badges(lang, stars),
+            "ga_measurement_id": GA_MEASUREMENT_ID,
             "clusters": clusters,
         }
 
@@ -2451,17 +2542,37 @@ def main():
     # etc) that write_play_page.sh produces under the same slug dir, so
     # /{slug}/ serves this crawlable page and /{slug}/play.html is the
     # actual game, reached only via this page's "Play Now" link.
+    numbers = load_numbers()
+    clusters_by_base = {}
+    for s, s_info in sorted(
+        ((k, v) for k, v in status["libs"].items() if v["status"] != "noboot"),
+        key=lambda kv: (numbers.get(kv[0], (9999, 0)), kv[0]),
+    ):
+        base = numbers.get(s, (9999, 0))[0]
+        if base < 9999:
+            clusters_by_base.setdefault(base, []).append((s, s_info))
+
     n_landing = 0
     for slug, info in status["libs"].items():
         if info["status"] == "noboot":
             continue
+        base = numbers.get(slug, (9999, 0))[0]
+        siblings = []
+        for sib_slug, sib_info in clusters_by_base.get(base, []):
+            if sib_slug == slug:
+                continue
+            sib_primary, sib_en = page_title_parts(sib_slug, sib_info)
+            sib_label = (sib_info.get("english_name") or sib_en or sib_primary).strip()
+            siblings.append((sib_slug, sib_label))
+            if len(siblings) >= 12:
+                break
         lib_dir = out_dir / slug
         lib_dir.mkdir(parents=True, exist_ok=True)
         (lib_dir / "index.html").write_text(
-            render_lib_page(slug, info, commits, stars=stars, page="landing"),
+            render_lib_page(slug, info, commits, stars=stars, page="landing", siblings=siblings),
             encoding="utf-8")
         (lib_dir / "info.html").write_text(
-            render_lib_page(slug, info, commits, stars=stars, page="info"),
+            render_lib_page(slug, info, commits, stars=stars, page="info", siblings=siblings),
             encoding="utf-8")
         (lib_dir / "llms.txt").write_text(
             render_lib_llms_txt(slug, info), encoding="utf-8")

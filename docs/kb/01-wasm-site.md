@@ -134,17 +134,17 @@ For each lib that isn't `playable`:
 Known one-offs: `xo` hangs at world entry under WASM only;
 `xajhxo`'s finalization is timing-flaky under the harness.
 
-**Site/SEO facts (2026-09-13):**
+**Site/SEO facts (updated 2026-12-04):**
 - English is the default (`/`, `x-default`). Chinese is at `/zh/`.
   `/en/` and `/cn/` are aliases.
+- Analytics: GA4 property `fluffos.info` (`properties/567412681`, Measurement ID `G-DZL36HE5PY`) is injected async (`gtag.js`) across `/`, `/zh/`, per-lib hubs, and `play.html`.
 - Lib pages:
-  - `/<slug>/` is the hub; `/<slug>.html` is an SEO alias.
-  - `/<slug>/play.html` and `/<slug>/info.html` each carry their own
-    canonical.
+  - `/<slug>/` is the canonical hub; `/<slug>.html` and `/<slug>/info.html` are HTTP 200 SEO/bookmark aliases that canonicalize back to `/<slug>/`.
+  - `/<slug>/play.html` carries its own canonical.
   - `/<slug>/llms.txt` exists for every bootable lib.
+  - Per-lib `NOTES.md` lazy-loads on `<details>` toggle (keeping inline HTML focused on game content instead of 60–165 KB compiler logs); `sitemap.xml` lists canonical HTML pages only (`/`, `/zh/`, `/<slug>/`, `/<slug>/play.html`).
 - Root files: `llms.txt`, `games.json`, sitemap with `lastmod`.
-- Index pages are prerendered by Astro (`web/`) from `museum.json`.
-  Cards load from `/assets/catalog-{en,zh}.json`.
+- Index pages are prerendered by Astro (`web/`) from `museum.json`, with supplemental search tokens only in `data-search` (combined client-side with visible card text).
 - `display_name()` strips a trailing `(slug)`. The English name goes in
   an `.aka` line, not the H1.
 - **Publish invariant:** `build_site.sh` overlays **every** staging file
@@ -156,8 +156,8 @@ Known one-offs: `xo` hangs at world entry under WASM only;
   2. `scripts/seo_telemetry.py` = the *live origin* still serves
      robots/sitemap/canonicals/canary hubs (lima, tmi2, …) and a
      sitemap sample. Weekly agent timer `mudlibs-seo-telemetry` runs
-     it, then (when `~/.config/gsc/` has an OAuth token) fills the
-     ranking half via GSC MCP: 28d performance, WoW compare, URL
+     it, then (when `~/.config/gsc/service_account_credentials.json` or an OAuth token exists) fills the
+     ranking half via GSC MCP (`sc-domain:fluffos.info`): 28d performance, WoW compare, URL
      inspection + indexing issues on the canary set, sitemap
      submission status. A green CI build does not prove Google can
      fetch or rank the site.

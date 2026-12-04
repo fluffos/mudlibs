@@ -142,16 +142,64 @@ EOF
 # they need no per-lib patching here.)
 GAME_NAME=$(sed -n 's/^# *//p' "$LIB/README.md" 2>/dev/null | head -1)
 [ -n "$GAME_NAME" ] || GAME_NAME=$SLUG
-export SLUG GAME_NAME CUSTOM_DRIVER_DIR
+export SLUG GAME_NAME CUSTOM_DRIVER_DIR LIB
 python3 - "$SHELL_PAGE" "$OUT/play.html" <<'PYEOF'
-import os, sys
+import html as _html
+import json
+import os
+import re
+import sys
+
 src, dst = sys.argv[1], sys.argv[2]
 html = open(src, encoding='utf-8').read()
 slug = os.environ['SLUG']
-name = os.environ['GAME_NAME']
+raw_name = os.environ['GAME_NAME']
+lib_dir = os.environ.get('LIB', '')
 site_url = 'https://mudlibs.fluffos.info'
-import json
+ga_id = 'G-DZL36HE5PY'
 has_custom_driver = bool(os.environ['CUSTOM_DRIVER_DIR'])
+
+meta = {}
+if lib_dir:
+    meta_path = os.path.join(lib_dir, 'meta.json')
+    if os.path.isfile(meta_path):
+        try:
+            meta = json.load(open(meta_path, encoding='utf-8'))
+        except Exception:
+            meta = {}
+
+primary_name = re.sub(r'\s*\(' + re.escape(slug) + r'\)\s*$', '', raw_name).strip() or raw_name
+name_en = (meta.get('english_name') or '').strip()
+if name_en and name_en != primary_name:
+    if name_en.lower() in primary_name.lower() or primary_name.lower() in name_en.lower():
+        display_title = name_en
+    elif len(f'{name_en} ({primary_name})') <= 52:
+        display_title = f'{name_en} ({primary_name})'
+    else:
+        display_title = name_en
+else:
+    display_title = name_en or primary_name
+
+crumb_name = name_en or primary_name
+raw_desc = re.sub(r'\s+', ' ', (meta.get('english_description') or '').strip())
+if raw_desc:
+    full_desc = f'Play {display_title} free in your browser via FluffOS WebAssembly. {raw_desc}'
+else:
+    full_desc = f'Play {display_title} free in your browser via FluffOS WebAssembly. No install required.'
+
+if len(full_desc) > 160:
+    cut = full_desc[:159]
+    sp = cut.rfind(' ')
+    if sp >= 80:
+        cut = cut[:sp].rstrip(' ,;.')
+    meta_desc = cut + '…'
+else:
+    meta_desc = full_desc
+
+esc_title = _html.escape(display_title, quote=True)
+esc_crumb = _html.escape(crumb_name, quote=True)
+esc_desc = _html.escape(meta_desc, quote=True)
+esc_slug = _html.escape(slug, quote=True)
 
 # A lib with its own driver (fluffos.js/.wasm copied into this lib's own
 # site dir, see the shell script above) references them locally instead
@@ -181,41 +229,47 @@ for old, new in required:
                  'scripts/write_play_page.sh)' % (src, old))
     html = html.replace(old, new)
 
+ld_json = json.dumps({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home",
+         "item": site_url + "/"},
+        {"@type": "ListItem", "position": 2, "name": crumb_name,
+         "item": "%s/%s/" % (site_url, slug)},
+        {"@type": "ListItem", "position": 3, "name": "Play",
+         "item": "%s/%s/play.html" % (site_url, slug)},
+    ],
+}, ensure_ascii=False).replace('</', '<\\/')
+
+ga_snippet = (
+    '<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n'
+    '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
+    "gtag('js',new Date());gtag('config','%s');</script>" % (ga_id, ga_id)
+)
+
 cosmetic = [
     # Stable static URL for Google: /<slug>/play.html is the playable
     # page's own canonical (not /<slug>/). Without this, crawlers see a
     # JS shell with no self-URL and often skip indexing the play link.
     ('<title>FluffOS — WebAssembly driver</title>',
-     '<title>%s — Play in Browser | FluffOS WASM</title>\n'
+     '<title>%s — Play Online Free | FluffOS WASM</title>\n'
      '<link rel="canonical" href="%s/%s/play.html">\n'
      '<meta name="robots" content="index, follow">\n'
-     '<meta name="description" content="Play %s in your browser via '
-     'FluffOS WebAssembly. No install required.">\n'
+     '<meta name="description" content="%s">\n'
      '<link rel="icon" href="/favicon.ico" sizes="any">\n'
      '<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">\n'
      '<meta property="og:type" content="website">\n'
      '<meta property="og:url" content="%s/%s/play.html">\n'
-     '<meta property="og:title" content="%s — Play in Browser">\n'
-     '<meta property="og:description" content="Play %s in your browser '
-     'via FluffOS WebAssembly.">\n'
+     '<meta property="og:title" content="%s — Play Online Free">\n'
+     '<meta property="og:description" content="%s">\n'
      '<meta property="og:image" content="%s/og-image.png">\n'
      '<meta name="twitter:card" content="summary_large_image">\n'
      '<meta name="twitter:image" content="%s/og-image.png">\n'
-     '<script type="application/ld+json">%s</script>'
-     % (name, site_url, slug, name, site_url, slug, name, name,
-        site_url, site_url,
-        json.dumps({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "Home",
-                 "item": site_url + "/"},
-                {"@type": "ListItem", "position": 2, "name": name,
-                 "item": "%s/%s/info.html" % (site_url, slug)},
-                {"@type": "ListItem", "position": 3, "name": "Play",
-                 "item": "%s/%s/play.html" % (site_url, slug)},
-            ],
-        }, ensure_ascii=False))),
+     '<script type="application/ld+json">%s</script>\n'
+     '%s'
+     % (esc_title, site_url, esc_slug, esc_desc, site_url, esc_slug,
+        esc_title, esc_desc, site_url, site_url, ld_json, ga_snippet)),
     # Breadcrumb trail above the play H1: Home / <lib> / Play. Keeps the
     # WASM shell oriented in the museum hierarchy (and gives crawlers /
     # users a way back) without the old «-in-H1 hack.
@@ -223,9 +277,9 @@ cosmetic = [
      '<nav class="crumbs" aria-label="Breadcrumb" '
      'style="font-size:12px;opacity:.75;margin:0 0 4px">'
      '<a href="../" style="color:inherit">Home</a>'
-     ' / <a href="info.html" style="color:inherit">%s</a>'
+     ' / <a href="./" style="color:inherit">%s</a>'
      ' / <span aria-current="page">Play</span></nav>'
-     '<h1>%s</h1>' % (name, name)),
+     '<h1>%s</h1>' % (esc_crumb, esc_title)),
 ]
 for old, new in cosmetic:
     if html.count(old) == 1:
