@@ -55,6 +55,7 @@ HARD_PATHS = [
     "/lima/info.html",
     "/lima/play.html",
     "/lima/llms.txt",
+    "/lima",     # extensionless GitHub Pages alias → canonical must point at /lima/
     "/lima.html",  # SEO alias → same hub, canonical must point at /lima/
     "/tmi2/",
     "/tmi2.html",
@@ -241,20 +242,41 @@ def check_hard_paths() -> list[Check]:
                 ok = False
                 detail += " missing_canonical"
             else:
-                # Alias /lima.html and /lima/info.html must canonicalize to /lima/
-                if path.endswith(".html") and "/" not in path.strip("/"):
-                    slug = path.strip("/").removesuffix(".html")
+                # Extensionless /lima, alias /lima.html, and /lima/info.html
+                # must canonicalize to /lima/.
+                stripped = path.strip("/")
+                is_root_alias = bool(stripped) and "/" not in stripped and (
+                    path.endswith(".html") or not path.endswith("/")
+                )
+                if is_root_alias:
+                    slug = stripped.removesuffix(".html")
                     expected = f"{SITE}/{slug}/"
                     if canon.rstrip("/") != expected.rstrip("/"):
                         ok = False
                         detail += f" alias_canonical_wrong={canon}"
                 elif path.endswith("/info.html"):
-                    slug = path.strip("/").split("/")[0]
+                    slug = stripped.split("/")[0]
                     expected = f"{SITE}/{slug}/"
                     if canon.rstrip("/") != expected.rstrip("/"):
                         ok = False
                         detail += f" info_canonical_wrong={canon}"
                 detail += f" canonical={canon}"
+                # Per-lib hubs and aliases (not /, /zh/, or /<slug>/play.html)
+                # must use root-relative links so /<slug> and /<slug>.html work.
+                if path not in ("/", "/zh/") and not path.endswith("/play.html"):
+                    hub_slug = stripped.split("/")[0].removesuffix(".html")
+                    if f'href="/{hub_slug}/play.html"' not in html:
+                        ok = False
+                        detail += " missing_root_relative_play_link"
+                    for bad in (
+                        'href="play.html"',
+                        'href="llms.txt"',
+                        f'href="{hub_slug}.zip"',
+                    ):
+                        if bad in html:
+                            ok = False
+                            detail += " broken_relative_links"
+                            break
             if path in ("/", "/zh/"):
                 hl = extract_hreflang(html)
                 meta["hreflang"] = hl

@@ -142,6 +142,7 @@ Known one-offs: `xo` hangs at world entry under WASM only;
   - `/<slug>/` is the canonical hub; `/<slug>.html` and `/<slug>/info.html` are HTTP 200 SEO/bookmark aliases that canonicalize back to `/<slug>/`.
   - `/<slug>/play.html` carries its own canonical.
   - `/<slug>/llms.txt` exists for every bootable lib.
+  - Hub/alias root-relative links: `build_site.sh` copies `/<slug>/index.html` to `/<slug>.html`, and GitHub Pages serves `<slug>.html` at both `/<slug>.html` and extensionless `/<slug>` (HTTP 200 without redirect). Per-lib hub HTML MUST use root-relative links (`/<slug>/play.html`, `/<slug>/llms.txt`, `/<slug>/<slug>.zip`)—never bare relative filenames, which 404/misresolve at root depth (enforced by `verify_site_publish.py` and `seo_telemetry.py`).
   - Per-lib `NOTES.md` lazy-loads on `<details>` toggle (keeping inline HTML focused on game content instead of 60–165 KB compiler logs); `sitemap.xml` lists canonical HTML pages only (`/`, `/zh/`, `/<slug>/`, `/<slug>/play.html`).
 - Root files: `llms.txt`, `games.json`, sitemap with `lastmod`.
 - Index pages are prerendered by Astro (`web/`) from `museum.json`, with supplemental search tokens only in `data-search` (combined client-side with visible card text).

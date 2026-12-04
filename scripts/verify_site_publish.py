@@ -153,22 +153,40 @@ def main() -> int:
         if "googletagmanager.com/gtag/js?id=G-" not in zh_text:
             missing.append("zh/index.html missing Google Tag (gtag.js)")
 
-    # Check a sample packable lib landing + play page for gtag.js.
+    # Check all staged per-lib hubs, root aliases, and play pages for gtag.js
+    # and root-relative links (/<slug>.html and extensionless /<slug> sit at /
+    # depth on GitHub Pages, so relative play.html / llms.txt / <slug>.zip 404).
     for index in sorted(staging.glob("*/index.html")):
         slug = index.parent.name
         if slug in ("zh", "en", "cn", "assets"):
             continue
-        hub_path = site / slug / "index.html"
-        if hub_path.is_file():
-            hub_text = hub_path.read_text(encoding="utf-8", errors="replace")
+        for label, html_path in (
+            (f"{slug}/index.html", site / slug / "index.html"),
+            (f"{slug}.html", site / f"{slug}.html"),
+        ):
+            if not html_path.is_file():
+                continue
+            hub_text = html_path.read_text(encoding="utf-8", errors="replace")
             if "googletagmanager.com/gtag/js?id=G-" not in hub_text:
-                missing.append(f"{slug}/index.html missing Google Tag (gtag.js)")
+                missing.append(f"{label} missing Google Tag (gtag.js)")
+            if f'href="/{slug}/play.html"' not in hub_text:
+                missing.append(
+                    f"{label} missing root-relative /{slug}/play.html link"
+                )
+            for bad in (
+                'href="play.html"',
+                'href="llms.txt"',
+                f'href="{slug}.zip"',
+            ):
+                if bad in hub_text:
+                    missing.append(
+                        f"{label} contains broken relative link {bad}"
+                    )
         play_path = site / slug / "play.html"
         if play_path.is_file():
             play_text = play_path.read_text(encoding="utf-8", errors="replace")
             if "googletagmanager.com/gtag/js?id=G-" not in play_text:
                 missing.append(f"{slug}/play.html missing Google Tag (gtag.js)")
-        break
 
     # --- 6. sitemap lastmod consistency ------------------------------------
     sitemap = site / "sitemap.xml"
