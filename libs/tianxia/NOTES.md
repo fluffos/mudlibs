@@ -1194,3 +1194,7 @@ pristine + build-debug，port 40044。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 10 预设巫师动词扫测）
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`177v/0err`）：clean。
+
+## 深度功能测试（2026-12-04，西游记2000 全流程实玩与跨馆修复）
+
+- 修复 `adm/daemons/logind.lpc` 登录首屏 BIG5 乱码（`き絏` / `﹁村癘` 等 GB18030 误解码字节无损还原为正确繁体 UTF-8；永久 CI 规则 Rule #261 `logind-big5-mojibake`，KB 06 §7.479，全库 62 馆同步修复）。

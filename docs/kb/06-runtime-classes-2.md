@@ -3138,3 +3138,10 @@ delete_temp("quest/jinshe2/step2", 1, who);
 **Cause:** `xupdate.lpc` calls `file = resolve_path(me->query("cwd"), file);` directly without checking `if (!file)`, so `resolve_path("/", 0)` returns `"/"`.
 **Fix:** Add `if (!file) return help();` before `resolve_path()` (swept across 4 active vendored libs: `aoxiangtianji`, `xiyouji2003`, `xyj2000`, `xyj2000f`).
 **Detection:** `scripts/lint.py --rule xupdate-missing-file-arg-guard`.
+
+### 7.479 `adm/daemons/logind.lpc` GB18030-decoded BIG5 mojibake on login screen
+
+**Symptom:** The first screen of XYJ/ES2 mudlibs prints garbled mojibake such as `﹁村癘舧眤ㄓ砐ㄏノき絏產叫龄big5` and `Select 国标码 GB or き絏 BIG5 (gb/big5):`.
+**Cause:** Original MudOS `logind.lpc` embedded raw BIG5 bytes alongside GB2312 bytes in the same source file; converting the whole file from GB18030 to UTF-8 decoded the BIG5 spans as GB18030.
+**Fix:** Losslessly recover the original Traditional Chinese UTF-8 strings (`gb18030` encode → `big5` decode: `大五碼`, `西游記歡迎您來訪！使用大五碼的玩家請鍵入：`, etc.; swept across 62 active vendored libs).
+**Detection:** `scripts/lint.py --rule logind-big5-mojibake`.

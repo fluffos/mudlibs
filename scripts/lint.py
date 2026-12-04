@@ -307,6 +307,7 @@ RULES: list[RuleSpec] = [
     RuleSpec("clone-filter-color-null-name", "targeted", "KB 06 §7.476", "error", "Nitan `cmds/*/clone.lpc` calling `filter_color(file->name(1))` without guarding `stringp(file->name(1))` (`Bad argument 1 to replace_string()`)"),
     RuleSpec("test-cmd-present-null-guard", "targeted", "KB 06 §7.477", "error", "`cmds/*/test.lpc` passing `ob = present(arg, environment(me))` straight to `COMBAT_D->do_attack()` without `if (!ob)` guard"),
     RuleSpec("xupdate-missing-file-arg-guard", "targeted", "KB 06 §7.478", "error", "`cmds/*/xupdate.lpc` resolving `file` without `if (!file) return help();` (bare `xupdate` recursively recompiles `/` and crashes `simul_efun`)"),
+    RuleSpec("logind-big5-mojibake", "targeted", "KB 06 §7.479", "error", "`adm/daemons/logind.lpc` containing GB18030-decoded BIG5 mojibake (`き絏` / `﹁村癘` / `ㄏノ`) on the login banner/prompt"),
     RuleSpec("whole-file-duplicate", "file", "KB 04 §6.32", "warn", "Whole .lpc/.h file pasted twice (identical halves modulo whitespace)"),
     RuleSpec("throwing-combined-diamond", "file", "KB 04 §6.31", "error", "inherit THROWING + COMBINED_ITEM when THROWING already inherits COMBINED_ITEM"),
     RuleSpec("default-switch-only", "file", "KB 04 §6.30", "warn", "switch (...) { default: ... } with zero case labels"),
@@ -4141,6 +4142,17 @@ def run_targeted_checks(col: LintCollector, metas: dict[str, dict], gitlinks: se
             b = open(f"{REPO}/{p}", "rb").read()
             if xu_rx.search(b):
                 col.add("xupdate-missing-file-arg-guard", p, "`xupdate.lpc` calls `resolve_path()` without `if (!file) return help();`")
+
+    if col.wants("logind-big5-mojibake"):
+        moji_needles = ("き絏".encode("utf-8"), "﹁村癘".encode("utf-8"), "ㄏノ".encode("utf-8"))
+        for slug, p, rel in targeted_bins["logind"]:
+            if rel != "/adm/daemons/logind.lpc":
+                continue
+            if metas.get(slug, {}).get("hosting") in ("submodule-patch", "fluffos-upstream"):
+                continue
+            b = open(f"{REPO}/{p}", "rb").read()
+            if any(n in b for n in moji_needles):
+                col.add("logind-big5-mojibake", p, "`logind.lpc` contains GB18030-decoded BIG5 mojibake on the login prompt")
 
     if col.wants("say-delete-busy"):
         for _, p, _ in targeted_bins["say"]:
