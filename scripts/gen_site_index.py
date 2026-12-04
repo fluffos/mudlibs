@@ -1119,7 +1119,8 @@ def render_lib_page(slug, info, commits, stars=None, page="landing", siblings=No
     st = info["status"]
     icon, label, _ = BADGE[st]
     ui_zh = UI["zh"]
-    meta_bits, _ = build_meta_bits(slug, info, ui_zh, commits, True)
+    meta_bits, _ = build_meta_bits(
+        slug, info, ui_zh, commits, True, index_card=True)
     meta_html = '<p class="meta">' + "\n    ".join(meta_bits) + '</p>'
     upstream_html = render_upstream_box(slug, ui_zh)
 
@@ -1307,6 +1308,7 @@ def render_lib_page(slug, info, commits, stars=None, page="landing", siblings=No
             f'<ul>{items_li}</ul></section>'
         )
 
+    esc_slug = html.escape(slug)
     site_name = html.escape(UI["en"]["site_name"])
     return f"""<!doctype html>
 <html lang="en">
@@ -1472,11 +1474,11 @@ def render_lib_page(slug, info, commits, stars=None, page="landing", siblings=No
   {upstream_html}
 </header>
 <main>
-  <p class="play-cta"><a role="button" class="play-btn" href="play.html">▶ 开始游玩 · Play Now</a></p>
-  <p class="run-links"><a href="play.html" title="Play in browser via WebAssembly">play.html · 游玩</a>
-    · <a href="llms.txt" title="LLM-oriented download &amp; native-run instructions">llms.txt · 下载与本地运行</a>
-    · <a href="{SITE_URL}/{slug}/{slug}.zip">ZIP</a>
-    · <a href="{REPO_URL}/tree/main/libs/{slug}">GitHub</a></p>
+  <p class="play-cta"><a role="button" class="play-btn" href="/{esc_slug}/play.html">▶ 开始游玩 · Play Now</a></p>
+  <p class="run-links"><a href="/{esc_slug}/play.html" title="Play in browser via WebAssembly">play.html · 游玩</a>
+    · <a href="/{esc_slug}/llms.txt" title="LLM-oriented download &amp; native-run instructions">llms.txt · 下载与本地运行</a>
+    · <a href="/{esc_slug}/{esc_slug}.zip">ZIP</a>
+    · <a href="{REPO_URL}/tree/main/libs/{esc_slug}">GitHub</a></p>
   {desc_html}
   {docs_html}{related_html}
 </main>

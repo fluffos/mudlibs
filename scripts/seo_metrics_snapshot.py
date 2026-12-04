@@ -185,7 +185,7 @@ def collect_ga4(token: str) -> dict[str, Any]:
         views = int(_ga_metric_val(r, 0))
         if host == "mudlibs.fluffos.info":
             mudlibs_views += views
-            if path.endswith("/play.html"):
+            if path.endswith(("/play.html", "/play")):
                 play_views += views
         if i < 15:
             top_pages.append(
