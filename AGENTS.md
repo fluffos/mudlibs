@@ -50,6 +50,37 @@ corpus. To find work:
     safe pin bumps, watch Pages CI, and open or update the patch-failure
     issue.
   - Do not recreate `.github/workflows/upstream-rebase.yml`.
+- **SEO & Analytics monitoring and traffic optimization:**
+  - Credentials & IDs: non-expiring service account
+    `mudlibs-seo@fluffos-mudlibs-seo.iam.gserviceaccount.com`
+    (`~/.config/gsc/service_account_credentials.json`, wired into
+    `gscServer` MCP in Antigravity and Cursor), Search Console domain
+    property `sc-domain:fluffos.info`, GA4 property `fluffos.info`
+    (`properties/567412681`, `G-DZL36HE5PY`, async `gtag.js` across
+    `/`, `/zh/`, hubs, and `play.html`).
+  - Hourly monitoring cadence (for now; downshift to daily/weekly once
+    indexing stabilizes): daemon schedule running
+    `python3 scripts/seo_telemetry.py` +
+    `uvx --from mcp-search-console python scripts/seo_metrics_snapshot.py`
+    (appends history to gitignored `scratchpad/seo-metrics.jsonl`).
+  - Optimization & anti-thrash rules:
+    1. Fix hard regressions immediately (canary HTTP/SEO failures,
+       missing GA tag, canonical drift, sitemap errors).
+    2. Prioritize evidence-backed traffic levers (at most one focused
+       improvement batch per wake): high-impression/low-CTR titles,
+       descriptions, bilingual content, unindexed flagship mudlibs
+       (`discworld`, `ds386`, `lpmud245`), internal linking / curated
+       lineage entry points, `hub → play.html` GA4 conversion friction,
+       and `www.fluffos.info` cross-links (via PR in `fluffos/fluffos`).
+    3. After any site SEO change, verify locally (`gen_site_index.py` +
+       `verify_site_publish.py`), commit with explicit paths (never bare
+       `git status` or `git add .`), push to `origin/main`, watch Pages
+       CI until green, verify live, and resubmit
+       `https://mudlibs.fluffos.info/sitemap.xml` via GSC API when
+       URLs or the sitemap change.
+    4. Do not thrash: if metrics are healthy and awaiting Googlebot
+       recrawl with no new actionable bottleneck, keep the snapshot
+       logged and stop without making churn commits.
 - **Document as you go, in the same turn.** Reusable traps go in the matching
   `docs/kb/` file as a compact entry (symptom → cause → fix → detection,
   3–10 lines; the long story goes in the lib's `NOTES.md`). Standing
@@ -148,9 +179,11 @@ mandates with no completion target:
 1. **Quality.** Find and fix genuine programming bugs (§10.7), keep
    descriptions accurate and content-only, keep WASM statuses honest.
 2. **Discoverability.** Bilingual site (English default, Chinese at
-   `/zh/`), JSON-LD/sitemap/`llms.txt`/`games.json`, and onboarding
-   genuine new mudlibs. Submit the sitemap to Search Console/Bing after
-   SEO changes.
+   `/zh/`), JSON-LD/sitemap/`llms.txt`/`games.json`, GA4
+   (`G-DZL36HE5PY`), Search Console (`sc-domain:fluffos.info`),
+   metrics-driven SEO iteration via `scripts/seo_metrics_snapshot.py`,
+   and onboarding genuine new mudlibs. Submit the sitemap to Search
+   Console/Bing after SEO changes.
 
 ### 13.2 Act, don't ask
 - Make the reasonable call and proceed: edit, commit, push to
