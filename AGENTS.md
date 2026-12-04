@@ -60,7 +60,7 @@ corpus. To find work:
     `mudlibs.fluffos.info` (`/`, `/zh/`, hubs, `play.html`) and
     `www.fluffos.info` via `@docusaurus/preset-classic` `gtag` in
     `fluffos/fluffos`).
-  - Hourly monitoring cadence (for now; downshift to daily/weekly once
+  - 4-hour monitoring cadence (`0 */4 * * *`, downshift to daily/weekly once
     indexing stabilizes): daemon schedule running
     `python3 scripts/seo_telemetry.py` +
     `uvx --from mcp-search-console python scripts/seo_metrics_snapshot.py`
