@@ -151,7 +151,7 @@ Known one-offs: `xo` hangs at world entry under WASM only;
   onto `site/`. `scripts/verify_site_publish.py` must pass; it blocks
   deploy. When you add a published URL, extend the verifier. Never
   delete it.
-- **Live SEO telemetry & hourly optimization loop (two layers — do not merge them):**
+- **Live SEO telemetry & 4-hour optimization loop (two layers — do not merge them):**
   1. CI publish invariant above = the *artifact* is coherent.
   2. `scripts/seo_telemetry.py` = the *live origin* still serves
      robots/sitemap/canonicals/canary hubs (lima, tmi2, …) and a
@@ -164,9 +164,9 @@ Known one-offs: `xo` hangs at world entry under WASM only;
      (`sc-domain:fluffos.info`: 28d vs prior 28d clicks/impressions/CTR/pos,
      low-CTR query opportunities, sitemaps, and 6 canary URL inspections
      including `discworld`, `ds386`, `lpmud245`) and appends deltas to
-     gitignored `scratchpad/seo-metrics.jsonl`. An hourly daemon schedule
-     runs both checks to catch regressions and ship at most one
-     evidence-backed traffic improvement per wake (without churn commits
+     gitignored `scratchpad/seo-metrics.jsonl`. A 4-hour daemon schedule
+     (`0 */4 * * *`) runs both checks to catch regressions and ship at most
+     one evidence-backed traffic improvement per wake (without churn commits
      while waiting on Googlebot recrawls; downshift to daily/weekly once
      indexing stabilizes). A green CI build does not prove Google can
      fetch or rank the site.
