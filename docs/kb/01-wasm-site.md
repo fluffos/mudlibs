@@ -151,15 +151,24 @@ Known one-offs: `xo` hangs at world entry under WASM only;
   onto `site/`. `scripts/verify_site_publish.py` must pass; it blocks
   deploy. When you add a published URL, extend the verifier. Never
   delete it.
-- **Live SEO telemetry (two layers — do not merge them):**
+- **Live SEO telemetry & hourly optimization loop (two layers — do not merge them):**
   1. CI publish invariant above = the *artifact* is coherent.
   2. `scripts/seo_telemetry.py` = the *live origin* still serves
      robots/sitemap/canonicals/canary hubs (lima, tmi2, …) and a
-     sitemap sample. Weekly agent timer `mudlibs-seo-telemetry` runs
-     it, then (when `~/.config/gsc/service_account_credentials.json` or an OAuth token exists) fills the
-     ranking half via GSC MCP (`sc-domain:fluffos.info`): 28d performance, WoW compare, URL
-     inspection + indexing issues on the canary set, sitemap
-     submission status. A green CI build does not prove Google can
+     sitemap sample. `scripts/seo_metrics_snapshot.py` (run via
+     `uvx --from mcp-search-console python scripts/seo_metrics_snapshot.py`)
+     uses the non-expiring service account
+     `~/.config/gsc/service_account_credentials.json` to capture GA4
+     (`properties/567412681`, `G-DZL36HE5PY`: realtime/24h/7d traffic,
+     top pages, `play.html` share, sources) plus Search Console
+     (`sc-domain:fluffos.info`: 28d vs prior 28d clicks/impressions/CTR/pos,
+     low-CTR query opportunities, sitemaps, and 6 canary URL inspections
+     including `discworld`, `ds386`, `lpmud245`) and appends deltas to
+     gitignored `scratchpad/seo-metrics.jsonl`. An hourly daemon schedule
+     runs both checks to catch regressions and ship at most one
+     evidence-backed traffic improvement per wake (without churn commits
+     while waiting on Googlebot recrawls; downshift to daily/weekly once
+     indexing stabilizes). A green CI build does not prove Google can
      fetch or rank the site.
 
 ### 1.5 Admin account seeding
