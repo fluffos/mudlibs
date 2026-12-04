@@ -134,12 +134,37 @@ def collect_ga4(token: str) -> dict[str, Any]:
     last_24h = _ga_summary_report(token, "yesterday", "today")
     last_7d = _ga_summary_report(token, "7daysAgo", "today")
 
+    host_resp = _ga_post(
+        token,
+        "runReport",
+        {
+            "dateRanges": [{"startDate": "7daysAgo", "endDate": "today"}],
+            "dimensions": [{"name": "hostName"}],
+            "metrics": [
+                {"name": "activeUsers"},
+                {"name": "sessions"},
+                {"name": "screenPageViews"},
+            ],
+            "orderBys": [{"metric": {"metricName": "screenPageViews"}, "desc": True}],
+            "limit": 20,
+        },
+    )
+    by_host = [
+        {
+            "host": (r.get("dimensionValues") or [{}])[0].get("value", ""),
+            "users": int(_ga_metric_val(r, 0)),
+            "sessions": int(_ga_metric_val(r, 1)),
+            "views": int(_ga_metric_val(r, 2)),
+        }
+        for r in (host_resp.get("rows") or [])
+    ]
+
     pages_resp = _ga_post(
         token,
         "runReport",
         {
             "dateRanges": [{"startDate": "7daysAgo", "endDate": "today"}],
-            "dimensions": [{"name": "pagePath"}],
+            "dimensions": [{"name": "hostName"}, {"name": "pagePath"}],
             "metrics": [
                 {"name": "screenPageViews"},
                 {"name": "activeUsers"},
@@ -150,21 +175,28 @@ def collect_ga4(token: str) -> dict[str, Any]:
         },
     )
     all_page_rows = pages_resp.get("rows") or []
-    total_views = sum(int(_ga_metric_val(r, 0)) for r in all_page_rows)
-    play_views = sum(
-        int(_ga_metric_val(r, 0))
-        for r in all_page_rows
-        if ((r.get("dimensionValues") or [{}])[0].get("value") or "").endswith("/play.html")
-    )
-    top_pages = [
-        {
-            "path": (r.get("dimensionValues") or [{}])[0].get("value", ""),
-            "views": int(_ga_metric_val(r, 0)),
-            "users": int(_ga_metric_val(r, 1)),
-            "engagementRate": round(float(_ga_metric_val(r, 2, is_float=True)), 4),
-        }
-        for r in all_page_rows[:15]
-    ]
+    mudlibs_views = 0
+    play_views = 0
+    top_pages: list[dict[str, Any]] = []
+    for i, r in enumerate(all_page_rows):
+        dvs = r.get("dimensionValues") or []
+        host = dvs[0].get("value", "") if len(dvs) > 0 else ""
+        path = dvs[1].get("value", "") if len(dvs) > 1 else ""
+        views = int(_ga_metric_val(r, 0))
+        if host == "mudlibs.fluffos.info":
+            mudlibs_views += views
+            if path.endswith("/play.html"):
+                play_views += views
+        if i < 15:
+            top_pages.append(
+                {
+                    "host": host,
+                    "path": path,
+                    "views": views,
+                    "users": int(_ga_metric_val(r, 1)),
+                    "engagementRate": round(float(_ga_metric_val(r, 2, is_float=True)), 4),
+                }
+            )
 
     src_resp = _ga_post(
         token,
@@ -200,8 +232,9 @@ def collect_ga4(token: str) -> dict[str, Any]:
         },
         "last_24h": last_24h,
         "last_7d": last_7d,
-        "play_share_7d": round(play_views / total_views, 4) if total_views > 0 else 0.0,
+        "play_share_7d": round(play_views / mudlibs_views, 4) if mudlibs_views > 0 else 0.0,
         "play_views_7d": play_views,
+        "by_host_7d": by_host,
         "top_pages_7d": top_pages,
         "top_sources_7d": top_sources,
     }
@@ -460,10 +493,17 @@ def print_summary(snap: dict[str, Any], prev: dict[str, Any] | None) -> None:
         f"views={d7['screenPageViews']}{_fmt_delta(d7['screenPageViews'], p7.get('screenPageViews'))}  "
         f"playShare={ga['play_share_7d']*100:.1f}% ({ga['play_views_7d']} play views)"
     )
+    if ga.get("by_host_7d"):
+        hosts = ", ".join(
+            f"{h['host'] or '(none)'}: {h['users']}u/{h['sessions']}s/{h['views']}v"
+            for h in ga["by_host_7d"]
+        )
+        print(f"  By host (7d): {hosts}")
     if ga["top_pages_7d"]:
         print("  Top GA4 pages (7d):")
         for row in ga["top_pages_7d"][:8]:
-            print(f"    {row['views']:5d} views  {row['users']:4d} users  {row['path']}")
+            prefix = row.get("host") or ""
+            print(f"    {row['views']:5d} views  {row['users']:4d} users  {prefix}{row['path']}")
     if ga["top_sources_7d"]:
         print("  Top GA4 sources (7d):")
         for row in ga["top_sources_7d"][:6]:

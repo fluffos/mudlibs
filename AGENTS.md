@@ -57,7 +57,9 @@ corpus. To find work:
     `gscServer` MCP in Antigravity and Cursor), Search Console domain
     property `sc-domain:fluffos.info`, GA4 property `fluffos.info`
     (`properties/567412681`, `G-DZL36HE5PY`, async `gtag.js` across
-    `/`, `/zh/`, hubs, and `play.html`).
+    `mudlibs.fluffos.info` (`/`, `/zh/`, hubs, `play.html`) and
+    `www.fluffos.info` via `@docusaurus/preset-classic` `gtag` in
+    `fluffos/fluffos`).
   - Hourly monitoring cadence (for now; downshift to daily/weekly once
     indexing stabilizes): daemon schedule running
     `python3 scripts/seo_telemetry.py` +
