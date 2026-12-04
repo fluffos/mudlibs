@@ -144,6 +144,31 @@ def main() -> int:
                 f"index.html only has {n_cards} prerendered catalog cards "
                 "(Astro SSR expected a full museum grid for SEO)"
             )
+        if "googletagmanager.com/gtag/js?id=G-" not in text:
+            missing.append("index.html missing Google Tag (gtag.js)")
+
+    zh_html = site / "zh" / "index.html"
+    if zh_html.is_file():
+        zh_text = zh_html.read_text(encoding="utf-8", errors="replace")
+        if "googletagmanager.com/gtag/js?id=G-" not in zh_text:
+            missing.append("zh/index.html missing Google Tag (gtag.js)")
+
+    # Check a sample packable lib landing + play page for gtag.js.
+    for index in sorted(staging.glob("*/index.html")):
+        slug = index.parent.name
+        if slug in ("zh", "en", "cn", "assets"):
+            continue
+        hub_path = site / slug / "index.html"
+        if hub_path.is_file():
+            hub_text = hub_path.read_text(encoding="utf-8", errors="replace")
+            if "googletagmanager.com/gtag/js?id=G-" not in hub_text:
+                missing.append(f"{slug}/index.html missing Google Tag (gtag.js)")
+        play_path = site / slug / "play.html"
+        if play_path.is_file():
+            play_text = play_path.read_text(encoding="utf-8", errors="replace")
+            if "googletagmanager.com/gtag/js?id=G-" not in play_text:
+                missing.append(f"{slug}/play.html missing Google Tag (gtag.js)")
+        break
 
     # --- 6. sitemap lastmod consistency ------------------------------------
     sitemap = site / "sitemap.xml"

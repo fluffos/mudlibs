@@ -47,6 +47,7 @@ export type MuseumIndex = {
   jsonld: string;
   crumb_html: string;
   engage_html: string;
+  ga_measurement_id?: string;
   clusters: MuseumCluster[];
 };
 

@@ -241,13 +241,19 @@ def check_hard_paths() -> list[Check]:
                 ok = False
                 detail += " missing_canonical"
             else:
-                # Alias /lima.html must canonicalize to /lima/
+                # Alias /lima.html and /lima/info.html must canonicalize to /lima/
                 if path.endswith(".html") and "/" not in path.strip("/"):
                     slug = path.strip("/").removesuffix(".html")
                     expected = f"{SITE}/{slug}/"
                     if canon.rstrip("/") != expected.rstrip("/"):
                         ok = False
                         detail += f" alias_canonical_wrong={canon}"
+                elif path.endswith("/info.html"):
+                    slug = path.strip("/").split("/")[0]
+                    expected = f"{SITE}/{slug}/"
+                    if canon.rstrip("/") != expected.rstrip("/"):
+                        ok = False
+                        detail += f" info_canonical_wrong={canon}"
                 detail += f" canonical={canon}"
             if path in ("/", "/zh/"):
                 hl = extract_hreflang(html)
@@ -317,15 +323,23 @@ def gsc_section_stub() -> dict[str, Any]:
     get_performance_overview, batch_url_inspection, check_indexing_issues).
     """
     creds = Path.home() / ".config" / "gsc"
+    mcp_gsc = Path.home() / ".config" / "mcp-gsc"
+    has_sa = (creds / "service_account_credentials.json").is_file()
     has_secrets = (creds / "client_secrets.json").is_file()
-    has_token = (creds / "credentials.json").is_file() or (
-        creds / "token.json"
-    ).is_file()
+    has_token = (
+        (creds / "credentials.json").is_file()
+        or (creds / "token.json").is_file()
+        or (mcp_gsc / "token.json").is_file()
+    )
+    has_auth = has_sa or has_token
+    auth_mode = "service_account" if has_sa else ("oauth" if has_token else "none")
     return {
-        "status": "skipped_no_oauth" if not has_token else "ready_for_agent_mcp",
+        "status": "ready_for_agent_mcp" if has_auth else "skipped_no_auth",
+        "auth_mode": auth_mode,
+        "has_service_account": has_sa,
         "has_client_secrets": has_secrets,
         "has_oauth_token": has_token,
-        "property_hint": "https://mudlibs.fluffos.info/",
+        "property_hint": "sc-domain:fluffos.info",
         "canary_urls": [
             f"{SITE}/",
             f"{SITE}/zh/",
@@ -384,11 +398,10 @@ def main() -> int:
             f"hard_fail={len(hard_fail)} soft_fail={len(soft_fail)} "
             f"duration={report['duration_s']}s"
         )
-        if report["gsc"]["status"] == "skipped_no_oauth":
+        if report["gsc"]["status"].startswith("skipped"):
             print(
-                "GSC: no OAuth token at ~/.config/gsc/ — complete "
-                "gscServer.reauthenticate once, then the weekly agent "
-                "prompt fills the ranking/indexing half."
+                "GSC: no credentials at ~/.config/gsc/ — configure "
+                "service_account_credentials.json or OAuth for gscServer."
             )
 
     return 1 if hard_fail else 0
