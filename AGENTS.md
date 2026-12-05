@@ -66,20 +66,27 @@ corpus. To find work:
     `uvx --from mcp-search-console python scripts/seo_metrics_snapshot.py`
     (appends history to gitignored `scratchpad/seo-metrics.jsonl`).
   - Optimization & anti-thrash rules:
-    1. Fix hard regressions immediately (canary HTTP/SEO failures,
-       missing GA tag, canonical drift, sitemap errors).
+    1. Self-discover and fix hard regressions immediately (canary
+       HTTP/SEO failures, missing GA tag, canonical/trailing-slash drift,
+       sitemap errors, crawler blocks). `scripts/seo_telemetry.py` audits
+       both `mudlibs.fluffos.info` (`/`, `/zh/`, `/english/`, `/wuxia/`,
+       `/robots.txt`, `/llms.txt`, `/llm.txt`, `/sitemap.xml`) and
+       `www.fluffos.info` (`/`, `/zh-CN/`, `robots.txt`, `llms.txt`,
+       `sitemap.xml`, `zh-CN/sitemap.xml`, bot User-Agents).
     2. Prioritize evidence-backed traffic levers (at most one focused
        improvement batch per wake): high-impression/low-CTR titles,
        descriptions, bilingual content, unindexed flagship mudlibs
        (`discworld`, `ds386`, `lpmud245`), internal linking / curated
-       lineage entry points, `hub → play.html` GA4 conversion friction,
-       and `www.fluffos.info` cross-links (via PR in `fluffos/fluffos`).
+       lineage entry points (`/english/`, `/wuxia/`), `hub → play.html`
+       GA4 conversion friction, and `www.fluffos.info` fixes via PR in
+       `fluffos/fluffos`.
     3. After any site SEO change, verify locally (`gen_site_index.py` +
        `verify_site_publish.py`), commit with explicit paths (never bare
        `git status` or `git add .`), push to `origin/main`, watch Pages
        CI until green, verify live, and resubmit
-       `https://mudlibs.fluffos.info/sitemap.xml` via GSC API when
-       URLs or the sitemap change.
+       `https://mudlibs.fluffos.info/sitemap.xml` (and
+       `https://www.fluffos.info/zh-CN/sitemap.xml` when `www` changes)
+       via GSC API when URLs or the sitemap change.
     4. Do not thrash: if metrics are healthy and awaiting Googlebot
        recrawl with no new actionable bottleneck, keep the snapshot
        logged and stop without making churn commits.

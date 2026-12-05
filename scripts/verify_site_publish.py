@@ -69,8 +69,8 @@ def main() -> int:
     # --- 2. play.html for every staged lib landing -------------------------
     for index in staging.glob("*/index.html"):
         slug = index.parent.name
-        # skip language alias dirs
-        if slug in ("zh", "en", "cn", "assets"):
+        # skip language alias and curated collection dirs
+        if slug in ("zh", "en", "cn", "assets", "english", "wuxia"):
             continue
         play = site / slug / "play.html"
         if not play.is_file():
@@ -110,6 +110,8 @@ def main() -> int:
         "zh/index.html",
         "en/index.html",
         "cn/index.html",
+        "english/index.html",
+        "wuxia/index.html",
         "llms.txt",
         "games.json",
         "robots.txt",
@@ -153,12 +155,26 @@ def main() -> int:
         if "googletagmanager.com/gtag/js?id=G-" not in zh_text:
             missing.append("zh/index.html missing Google Tag (gtag.js)")
 
+    for col_rel, must_href in (
+        ("english/index.html", 'href="/discworld/play.html"'),
+        ("english/index.html", 'href="/ds386/play.html"'),
+        ("wuxia/index.html", 'href="/es2/play.html"'),
+        ("wuxia/index.html", 'href="/xkx2001/play.html"'),
+    ):
+        col_path = site / col_rel
+        if col_path.is_file():
+            col_text = col_path.read_text(encoding="utf-8", errors="replace")
+            if "googletagmanager.com/gtag/js?id=G-" not in col_text:
+                missing.append(f"{col_rel} missing Google Tag (gtag.js)")
+            if must_href not in col_text:
+                missing.append(f"{col_rel} missing curated link {must_href}")
+
     # Check all staged per-lib hubs, root aliases, and play pages for gtag.js
     # and root-relative links (/<slug>.html and extensionless /<slug> sit at /
     # depth on GitHub Pages, so relative play.html / llms.txt / <slug>.zip 404).
     for index in sorted(staging.glob("*/index.html")):
         slug = index.parent.name
-        if slug in ("zh", "en", "cn", "assets"):
+        if slug in ("zh", "en", "cn", "assets", "english", "wuxia"):
             continue
         for label, html_path in (
             (f"{slug}/index.html", site / slug / "index.html"),

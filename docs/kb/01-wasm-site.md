@@ -144,7 +144,8 @@ Known one-offs: `xo` hangs at world entry under WASM only;
   - `/<slug>/llms.txt` exists for every bootable lib.
   - Hub/alias root-relative links: `build_site.sh` copies `/<slug>/index.html` to `/<slug>.html`, and GitHub Pages serves `<slug>.html` at both `/<slug>.html` and extensionless `/<slug>` (HTTP 200 without redirect). Per-lib hub HTML MUST use root-relative links (`/<slug>/play.html`, `/<slug>/llms.txt`, `/<slug>/<slug>.zip`)—never bare relative filenames, which 404/misresolve at root depth (enforced by `verify_site_publish.py` and `seo_telemetry.py`).
   - Per-lib `NOTES.md` lazy-loads on `<details>` toggle (keeping inline HTML focused on game content instead of 60–165 KB compiler logs); `sitemap.xml` lists canonical HTML pages only (`/`, `/zh/`, `/<slug>/`, `/<slug>/play.html`).
-- Root files: `llms.txt`, `games.json`, sitemap with `lastmod`.
+- **Index & curated pages:** `/english/` (Classic English Mudlibs: LPmud 2.4.5, Dead Souls, Discworld, Lima, TMI-2, Nightmare, Skylib) and `/wuxia/` (Chinese Wuxia / Xianxia Classics: 东方故事, 侠客行, 泥潭, 风云, 书剑, 笑傲江湖) provide direct `▶ Play Now` + hub links and sit in `sitemap.xml`; homepage cards (`build_catalog()` + `.meta a.play-now`) also include a direct `▶ Play` link above the card overlay.
+- **Root files:** `llms.txt`, `llm.txt`, `games.json`, `robots.txt` (with `llms.txt` pointer), sitemap with `lastmod` (`/`, `/zh/`, `/english/`, `/wuxia/`, `/<slug>/`, `/<slug>/play.html`).
 - Index pages are prerendered by Astro (`web/`) from `museum.json`, with supplemental search tokens only in `data-search` (combined client-side with visible card text).
 - `display_name()` strips a trailing `(slug)`. The English name goes in
   an `.aka` line, not the H1.
@@ -155,8 +156,12 @@ Known one-offs: `xo` hangs at world entry under WASM only;
 - **Live SEO telemetry & 4-hour optimization loop (two layers — do not merge them):**
   1. CI publish invariant above = the *artifact* is coherent.
   2. `scripts/seo_telemetry.py` = the *live origin* still serves
-     robots/sitemap/canonicals/canary hubs (lima, tmi2, …) and a
-     sitemap sample. `scripts/seo_metrics_snapshot.py` (run via
+     `mudlibs.fluffos.info` robots/llms/llm/sitemap/canonicals/gtag.js/hubs
+     (`/`, `/zh/`, `/english/`, `/wuxia/`, `/lima`, `/lima.html`, `/tmi2/`, …),
+     a sitemap sample, `www.fluffos.info` health (`/`, `/zh-CN/`, `robots.txt`,
+     `llms.txt`, `sitemap.xml`, `zh-CN/sitemap.xml`, plus soft warnings for
+     `/llm.txt` and non-trailing-slash sitemap URLs), and search/AI crawler
+     bot UAs (`Googlebot`, `GPTBot`). `scripts/seo_metrics_snapshot.py` (run via
      `uvx --from mcp-search-console python scripts/seo_metrics_snapshot.py`)
      uses the non-expiring service account
      `~/.config/gsc/service_account_credentials.json` to capture GA4

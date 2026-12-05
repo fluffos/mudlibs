@@ -47,7 +47,10 @@ SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 HARD_PATHS = [
     "/",
     "/zh/",
+    "/english/",
+    "/wuxia/",
     "/llms.txt",
+    "/llm.txt",
     "/games.json",
     "/robots.txt",
     "/sitemap.xml",
@@ -85,11 +88,12 @@ def fetch(
     *,
     timeout: float = 30.0,
     method: str = "GET",
+    user_agent: str = UA,
 ) -> tuple[int, dict[str, str], bytes]:
     req = urllib.request.Request(
         url,
         method=method,
-        headers={"User-Agent": UA, "Accept": "*/*"},
+        headers={"User-Agent": user_agent, "Accept": "*/*"},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -245,8 +249,12 @@ def check_hard_paths() -> list[Check]:
                 # Extensionless /lima, alias /lima.html, and /lima/info.html
                 # must canonicalize to /lima/.
                 stripped = path.strip("/")
-                is_root_alias = bool(stripped) and "/" not in stripped and (
-                    path.endswith(".html") or not path.endswith("/")
+                is_collection = path in ("/", "/zh/", "/english/", "/wuxia/")
+                is_root_alias = (
+                    not is_collection
+                    and bool(stripped)
+                    and "/" not in stripped
+                    and (path.endswith(".html") or not path.endswith("/"))
                 )
                 if is_root_alias:
                     slug = stripped.removesuffix(".html")
@@ -261,9 +269,13 @@ def check_hard_paths() -> list[Check]:
                         ok = False
                         detail += f" info_canonical_wrong={canon}"
                 detail += f" canonical={canon}"
-                # Per-lib hubs and aliases (not /, /zh/, or /<slug>/play.html)
+                if path in ("/", "/zh/", "/english/", "/wuxia/", "/lima/", "/lima/play.html"):
+                    if "G-DZL36HE5PY" not in html:
+                        ok = False
+                        detail += " missing_gtag_G-DZL36HE5PY"
+                # Per-lib hubs and aliases (not collections or /<slug>/play.html)
                 # must use root-relative links so /<slug> and /<slug>.html work.
-                if path not in ("/", "/zh/") and not path.endswith("/play.html"):
+                if not is_collection and not path.endswith("/play.html"):
                     hub_slug = stripped.split("/")[0].removesuffix(".html")
                     if f'href="/{hub_slug}/play.html"' not in html:
                         ok = False
@@ -337,6 +349,65 @@ def check_sitemap_sample(n: int, *, strict: bool) -> list[Check]:
     return checks
 
 
+def check_ecosystem_health() -> list[Check]:
+    """Self-discovery checks across www.fluffos.info and key bot User-Agents."""
+    www = "https://www.fluffos.info"
+    checks: list[Check] = []
+    for path in ("/", "/zh-CN/", "/robots.txt", "/llms.txt", "/sitemap.xml", "/zh-CN/sitemap.xml"):
+        url = www + path
+        code, _, body = fetch(url)
+        ok = code == 200 and len(body) > 0
+        detail = f"HTTP {code} bytes={len(body)}"
+        if ok and path in ("/", "/zh-CN/"):
+            html = body.decode("utf-8", errors="replace")
+            if "G-DZL36HE5PY" not in html:
+                ok = False
+                detail += " missing_gtag_G-DZL36HE5PY"
+        checks.append(Check(name=f"eco:www:{path}", ok=ok, detail=detail, hard=True, meta={"url": url, "status": code}))
+
+    # Soft self-discovery warnings for www.fluffos.info SEO gaps (PR #1518 fixes these).
+    code_llm, _, _ = fetch(f"{www}/llm.txt")
+    checks.append(Check(
+        name="eco:www:/llm.txt",
+        ok=code_llm == 200,
+        detail=f"HTTP {code_llm} (alias for /llms.txt)",
+        hard=False,
+        meta={"url": f"{www}/llm.txt", "status": code_llm},
+    ))
+    sm_code, _, sm_body = fetch(f"{www}/sitemap.xml")
+    if sm_code == 200 and sm_body:
+        try:
+            locs = [loc for loc, _ in parse_sitemap_locs(sm_body)]
+            no_slash = sum(1 for u in locs if not u.endswith("/"))
+            has_search = any(u.rstrip("/").endswith("/search") for u in locs)
+            checks.append(Check(
+                name="eco:www:sitemap_clean",
+                ok=(no_slash == 0 and not has_search),
+                detail=f"locs={len(locs)} non_trailing_slash={no_slash} has_search={has_search}",
+                hard=False,
+                meta={"locs": len(locs), "no_slash": no_slash, "has_search": has_search},
+            ))
+        except ET.ParseError as e:
+            checks.append(Check(name="eco:www:sitemap_clean", ok=False, detail=f"xml_parse_error={e}", hard=False))
+
+    bot_uas = [
+        ("Googlebot", "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"),
+        ("GPTBot", "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.2; +https://openai.com/gptbot"),
+    ]
+    for bot_name, ua_str in bot_uas:
+        for label, url in (("mudlibs", f"{SITE}/"), ("www", f"{www}/")):
+            code, _, body = fetch(url, user_agent=ua_str)
+            ok = code == 200 and len(body) > 0
+            checks.append(Check(
+                name=f"bot:{bot_name}:{label}",
+                ok=ok,
+                detail=f"HTTP {code} bytes={len(body)}",
+                hard=True,
+                meta={"url": url, "status": code, "bot": bot_name},
+            ))
+    return checks
+
+
 def gsc_section_stub() -> dict[str, Any]:
     """Placeholder consumed by the weekly agent prompt via GSC MCP.
 
@@ -394,6 +465,7 @@ def main() -> int:
     started = time.time()
     checks: list[Check] = []
     checks.extend(check_hard_paths())
+    checks.extend(check_ecosystem_health())
     checks.extend(check_sitemap_sample(args.sample, strict=args.strict_sample))
 
     hard_fail = [c for c in checks if c.hard and not c.ok]
