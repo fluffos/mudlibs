@@ -374,6 +374,7 @@ UI = {
         "admin_nopw": "无密码", "admin_pw_readme": "密码见 README",
         "updated_label": "更新", "commit_title": "该游戏库最近一次改动的提交",
         "source_label": "源码", "source_title": "该游戏库的源代码目录",
+        "play_now_label": "▶ 游玩", "play_now_title": "在浏览器中直接启动试玩 (WebAssembly)",
         "download_label": "下载 ZIP", "download_title": "下载这个游戏库的独立源码压缩包（无需克隆整个仓库）",
         "footer_source": "源代码与修复记录", "footer_driver": "驱动",
         "footer_copyright": "游戏内容版权归原作者所有,仅作历史保存用途。",
@@ -411,6 +412,7 @@ UI = {
         "updated_label": "Updated",
         "commit_title": "Most recent commit that changed this library",
         "source_label": "Source", "source_title": "Source directory for this library",
+        "play_now_label": "▶ Play", "play_now_title": "Launch directly in browser (WebAssembly)",
         "download_label": "Download ZIP", "download_title": "Download a standalone source archive for this library (no need to clone the whole repo)",
         "footer_source": "Source & restoration notes", "footer_driver": "Driver",
         "footer_copyright": "Game content copyright belongs to the original "
@@ -496,7 +498,13 @@ INTRO = {
         "    style=\"color:var(--pico-primary)\">FluffOS</a> 驱动上。整个驱动通过 WebAssembly\n"
         "    在你的浏览器里运行 —— 点击任意一款游戏,即可像当年 telnet 泥潭一样注册、\n"
         "    登录、行走江湖。无需安装,无需服务器。每张卡片还标注了预置的管理员账号\n"
-        "    (🔑)——用它登录即可获得巫师权限,自由探索游戏世界与代码。"
+        "    每张卡片还标注了预置的管理员账号\n"
+        "    (🔑)——用它登录即可获得巫师权限,自由探索游戏世界与代码。<br>\n"
+        '    精选专题：<a href="/wuxia/" style="color:var(--pico-primary)">中文武侠 / 仙侠经典合集</a>'
+        '（侠客行、风云、泥潭、东方故事、书剑）· '
+        '<a href="/english/" style="color:var(--pico-primary)">经典英文 Mudlib 合集</a>'
+        '（Dead Souls、Discworld、Lima、LPmud 2.4.5）· '
+        '<a href="/" style="color:var(--pico-primary)">English</a>。'
     ),
     "en": (
         "    A free, browser-playable <b>LPMud / LPC MUD museum</b>: {n_total} restored\n"
@@ -507,8 +515,11 @@ INTRO = {
         "    LPMud driver compiled to WebAssembly. Click any game to register, log in,\n"
         "    and explore exactly as players did over telnet decades ago. No install, no\n"
         "    server. Every card lists a pre-seeded admin account (🔑) for immediate\n"
-        "    wizard-level access to the game world and its source. Chinese UI at\n"
-        "    <a href=\"/zh/\" style=\"color:var(--pico-primary)\">/zh/</a>."
+        "    wizard-level access to the game world and its source.<br>\n"
+        '    Browse curated guides: <a href="/english/" style="color:var(--pico-primary)">Classic English Mudlibs</a> '
+        "(Dead Souls, Discworld, Lima, LPmud 2.4.5, Skylib) · "
+        '<a href="/wuxia/" style="color:var(--pico-primary)">Chinese Wuxia Classics</a> · '
+        '<a href="/zh/" style="color:var(--pico-primary)">中文版</a>.'
     ),
 }
 STATS = {
@@ -999,7 +1010,7 @@ def render_markdown_html(md):
     return "".join(out)
 
 
-def build_meta_bits(slug, info, ui, commits, linked, *, index_card=False):
+def build_meta_bits(slug, info, ui, commits, linked, *, index_card=False, play_link=False):
     """The admin-credential / updated-commit / source / download-zip line
     shared by both the index card (render_index) and the per-lib landing
     page (render_lib_page). Returns (meta_bits_html_list, admin_id) --
@@ -1008,8 +1019,15 @@ def build_meta_bits(slug, info, ui, commits, linked, *, index_card=False):
 
     index_card=True uses site-root-relative ZIP hrefs (`/<slug>/<slug>.zip`)
     because index pages live at `/` and `/zh/`, where a bare `{slug}.zip`
-    would resolve to the wrong path."""
+    would resolve to the wrong path. play_link=True prepends a direct
+    root-relative `▶ Play` link above the card's full-card overlay."""
     meta_bits = []
+    if linked and play_link:
+        meta_bits.append(
+            f'<a class="play-now" href="/{html.escape(slug)}/play.html" '
+            f'title="{html.escape(ui["play_now_title"])}">'
+            f'{html.escape(ui["play_now_label"])}</a>'
+        )
     admin_id, admin_pw = parse_admin(slug)
     if admin_id:
         if admin_pw:
@@ -1525,7 +1543,7 @@ def build_catalog(status, commits, lang, ui, numbers):
                 desc_suffix = ""
             linked = st != "noboot"
             meta_bits, admin_id = build_meta_bits(
-                slug, info, ui, commits, linked, index_card=True)
+                slug, info, ui, commits, linked, index_card=True, play_link=True)
             alt_desc = ""
             if lang == "en" and info["description"] != desc_src:
                 alt_desc = info["description"][:120]
@@ -2064,11 +2082,253 @@ def render_games_json(status, commits):
     return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
 
 
+def render_collection_page(kind, status, commits, stars=None):
+    """Curated topical landing page (/english/ or /wuxia/) targeting
+    high-intent discovery queries and routing readers straight to Play."""
+    libs = status["libs"]
+    numbers = load_numbers()
+    en_cn_desc_slugs = {"dtsl", "hell", "huoying", "moniHuafu", "imud"}
+
+    if kind == "english":
+        lang = "en"
+        html_lang = "en"
+        og_locale = "en_US"
+        canonical_url = f"{SITE_URL}/english/"
+        page_title = "Classic English LPMud & LPC Mudlibs — Play Online Free in Browser | FluffOS"
+        h1 = "Classic English LPMud & LPC Mudlibs"
+        meta_desc = (
+            "Play restored classic English LPMud & LPC mudlibs free in your browser "
+            "(FluffOS WebAssembly) — LPmud 2.4.5, Dead Souls, Discworld, Lima, TMI-2, Nightmare, Skylib."
+        )
+        lead = (
+            "Explore foundational English LPMud and LPC mudlibs restored to boot "
+            "directly in your browser with FluffOS WebAssembly — no client install or "
+            "local server required. Click <b>▶ Play Now</b> to enter any game immediately, "
+            "or open its info page for restoration notes, admin credentials, and standalone source ZIP."
+        )
+        switch_html = (
+            f'<a href="/zh/">中文首页</a> · <a href="/wuxia/">中文武侠合集</a> · '
+            f'<a href="/">All {len(libs)} Games</a>'
+        )
+        crumb_items = [("Home", f"{SITE_URL}/"), ("English Mudlibs", None)]
+        play_label = "▶ Play Now"
+        info_label = "Info & Notes"
+        groups = [
+            ("Foundational & Historic LPMuds", ["lpmud141", "lpmud245", "genesis", "nanny", "tmi2", "tmi3", "lil", "lpuni"]),
+            ("Dead Souls & Nightmare Lineage", ["ds386", "dsI", "dsII", "dsIII", "deadsouls_fluffos", "nightmare3", "nightmare4", "foundation1", "foundation2", "residuum", "dshakkard", "riftsds"]),
+            ("Discworld, Lima & Flagship Worlds", ["discworld", "dw_fluffos_v1", "dw_fluffos_v2", "lima", "finalrealms", "skylib", "simud", "sunshadow", "mortremains", "swmud", "merentha", "majik3", "majik4", "heaven7", "osb", "morgengrauen", "arkadia"]),
+        ]
+        listed = {s for _, sl in groups for s in sl}
+        more = sorted(
+            (
+                s for s, info in libs.items()
+                if info["status"] != "noboot"
+                and s not in listed
+                and s not in en_cn_desc_slugs
+                and not _is_cjk_name(info["name"])
+            ),
+            key=lambda s: (numbers.get(s, (9999, 0)), s),
+        )
+        if more:
+            groups.append(("More Restored English & European Mudlibs", more))
+    elif kind == "wuxia":
+        lang = "zh"
+        html_lang = "zh-CN"
+        og_locale = "zh_CN"
+        canonical_url = f"{SITE_URL}/wuxia/"
+        page_title = "经典中文武侠 / 仙侠 LPC MUD 博物馆 — 浏览器免安装在线游玩 | FluffOS"
+        h1 = "经典中文武侠 / 仙侠 MUD 合集"
+        meta_desc = (
+            "免安装浏览器直玩经典中文武侠 / 仙侠 LPC MUD：东方故事Ⅱ、侠客行、泥潭、风云、"
+            "书剑天下、笑傲江湖、西游记、三国志等（FluffOS WebAssembly）。"
+        )
+        lead = (
+            "这里精选了上世纪九十年代以来最具代表性的中文武侠、仙侠与奇幻 LPC MUD 游戏库，"
+            "已修复历史编码与驱动兼容问题并编译为 FluffOS WebAssembly。"
+            "点击 <b>▶ 立即游玩</b> 即可免安装进入江湖，每个站点详情页均附带预置管理员账号与源码下载。"
+        )
+        switch_html = (
+            '<a href="/zh/">全部游戏</a> · <a href="/english/">Classic English Mudlibs</a> · '
+            '<a href="/">English Index</a>'
+        )
+        crumb_items = [("首页", f"{SITE_URL}/zh/"), ("中文武侠 / 仙侠合集", None)]
+        play_label = "▶ 立即游玩"
+        info_label = "详情与修复记录"
+        groups = [
+            ("东方故事 & 侠客行谱系 (ES2 / XKX)", ["es2", "dfgs2", "xkx2001", "xkx100", "hy2002"]),
+            ("泥潭、书剑、笑傲与金庸江湖", ["nt7", "nt1", "bxsj", "xajh4gkb", "dtsl", "hell"]),
+            ("风云、西游、三国与特色世界", ["fy2005", "fy3dz", "xiyouji450", "sanguozhi", "shzs", "yhyxcs"]),
+        ]
+        listed = {s for _, sl in groups for s in sl}
+        more = sorted(
+            (
+                s for s, info in libs.items()
+                if info["status"] != "noboot"
+                and s not in listed
+                and (_is_cjk_name(info["name"]) or s in en_cn_desc_slugs)
+            ),
+            key=lambda s: (numbers.get(s, (9999, 0)), s),
+        )
+        if more:
+            groups.append(("更多中文经典 Mudlib", more))
+    else:
+        raise ValueError(f"unknown collection kind: {kind!r}")
+
+    ui = UI[lang]
+    sections_html = []
+    total_cards = 0
+    for heading, slugs in groups:
+        card_html = []
+        for slug in slugs:
+            info = libs.get(slug)
+            if not info or info["status"] == "noboot":
+                continue
+            total_cards += 1
+            st = info["status"]
+            icon = BADGE[st][0]
+            label = ui["badge"][st]
+            title_src = (
+                info.get("english_name") or display_name(slug, info["name"])
+                if lang == "en"
+                else display_name(slug, info["name"])
+            )
+            desc_src = (
+                info.get("english_description") or info["description"]
+                if lang == "en"
+                else info["description"]
+            )
+            desc_short = _trim_desc(desc_src or title_src, 220)
+            esc_slug = html.escape(slug)
+            card_html.append(
+                f'<article class="c-card">'
+                f'<div class="c-head">'
+                f'<h3><a href="/{esc_slug}/">{html.escape(title_src)}</a></h3>'
+                f'<span class="badge {st}">{icon} {html.escape(label)}</span>'
+                f'</div>'
+                f'<p class="c-slug">{esc_slug}</p>'
+                f'<p class="c-desc">{html.escape(desc_short)}</p>'
+                f'<p class="c-actions">'
+                f'<a class="play-btn-sm" href="/{esc_slug}/play.html">{play_label}</a>'
+                f'<a href="/{esc_slug}/">{info_label}</a>'
+                f'<a href="/{esc_slug}/{esc_slug}.zip">ZIP</a>'
+                f'</p></article>'
+            )
+        if card_html:
+            sections_html.append(
+                f'<section class="c-group"><h2>{html.escape(heading)}</h2>'
+                f'<div class="c-grid">{"".join(card_html)}</div></section>'
+            )
+
+    crumb_html, crumb_ld = render_breadcrumbs(crumb_items)
+    graph = [
+        {
+            "@type": "CollectionPage",
+            "name": h1,
+            "url": canonical_url,
+            "description": meta_desc,
+            "numberOfItems": total_cards,
+            "isPartOf": {"@type": "WebSite", "url": f"{SITE_URL}/"},
+        }
+    ]
+    if crumb_ld:
+        graph.append(crumb_ld)
+    jsonld = json.dumps(
+        {"@context": "https://schema.org", "@graph": graph},
+        ensure_ascii=False,
+    ).replace("</", "<\\/")
+
+    site_name = html.escape(ui["site_name"])
+    title_esc = html.escape(page_title)
+    desc_esc = html.escape(meta_desc)
+    return f"""<!doctype html>
+<html lang="{html_lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title_esc}</title>
+<meta name="description" content="{desc_esc}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{canonical_url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{site_name}">
+<meta property="og:locale" content="{og_locale}">
+<meta property="og:title" content="{html.escape(h1)}">
+<meta property="og:description" content="{desc_esc}">
+<meta property="og:url" content="{canonical_url}">
+<meta name="twitter:title" content="{html.escape(h1)}">
+<meta name="twitter:description" content="{desc_esc}">
+{brand_head_tags()}
+<script type="application/ld+json">{jsonld}</script>
+{ga_head_tags()}
+{THEME_SCRIPT}
+<link rel="stylesheet" href="/assets/pico.min.css">
+<style>
+  :root {{
+    --pico-font-family: -apple-system, "PingFang SC", "Microsoft YaHei",
+          "Noto Sans CJK SC", var(--pico-font-family-sans-serif);
+    --pico-background-color: #0b0e14; --pico-color: #d5dbe5;
+    --pico-h1-color: #d5dbe5; --pico-h2-color: #d5dbe5; --pico-h3-color: #d5dbe5;
+    --pico-muted-color: #6b7484; --pico-muted-border-color: #232a38;
+    --pico-primary: #7aa2f7; --pico-primary-inverse: #0b0e14;
+    --pico-card-background-color: #11151f; --pico-card-border-color: #232a38;
+    --ok: #9ece6a; --warn: #e0af68; --bad: #f7768e; --fg: #d5dbe5;
+  }}
+  body > header, body > main, body > footer {{ max-width: 1100px; }}
+  body > header {{ padding-bottom: 0; }}
+  .breadcrumbs {{ font-size: 13px; margin: 0 0 6px; }}
+  .breadcrumbs ol {{ list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0; padding: 0; margin: 0; color: var(--pico-muted-color); }}
+  .breadcrumbs li {{ display: inline-flex; align-items: center; }}
+  .breadcrumbs li:not(:last-child)::after {{ content: "/"; margin: 0 8px; opacity: .55; }}
+  .breadcrumbs a {{ color: var(--pico-muted-color); text-decoration: none; }}
+  .breadcrumbs .current span {{ color: var(--fg); font-weight: 600; }}
+  h1 {{ font-size: 28px; margin: 10px 0 8px; }}
+  .lead {{ color: var(--pico-muted-color); margin: 0 0 22px; line-height: 1.65; }}
+  .c-group {{ margin: 26px 0; }}
+  .c-group h2 {{ font-size: 18px; margin: 0 0 12px; border-bottom: 1px solid var(--pico-muted-border-color); padding-bottom: 6px; }}
+  .c-grid {{ display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }}
+  .c-card {{ background: var(--pico-card-background-color); border: 1px solid var(--pico-card-border-color); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }}
+  .c-head {{ display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }}
+  .c-head h3 {{ margin: 0; font-size: 16px; }}
+  .c-head a {{ text-decoration: none; color: var(--fg); }}
+  .c-head a:hover {{ color: var(--pico-primary); }}
+  .badge {{ font-size: 11.5px; font-weight: 600; white-space: nowrap; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }}
+  .badge.playable {{ color: var(--ok); }}
+  .badge.limited {{ color: var(--warn); }}
+  .c-slug {{ margin: 0; font-size: 12px; color: var(--pico-muted-color); font-family: ui-monospace, monospace; }}
+  .c-desc {{ margin: 0; font-size: 13px; line-height: 1.55; flex: 1; }}
+  .c-actions {{ margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12.5px; }}
+  .play-btn-sm {{ display: inline-block; background: var(--pico-primary); color: var(--pico-primary-inverse); font-weight: 700; padding: 4px 11px; border-radius: 6px; text-decoration: none; }}
+  .play-btn-sm:hover {{ opacity: .9; }}
+  body > footer {{ margin-top: 38px; font-size: 12px; color: var(--pico-muted-color); }}
+{THEME_STYLE_BLOCK}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div>{crumb_html}<p>{switch_html}</p></div>
+    {render_engage_badges(lang, stars)}
+  </div>
+  <h1>{html.escape(h1)}</h1>
+  <p class="lead">{lead}</p>
+</header>
+<main>
+{"".join(sections_html)}
+</main>
+<footer>
+{FOOTER[lang]}
+</footer>
+</body>
+</html>
+"""
+
+
 def render_robots_txt():
     return f"""User-agent: *
 Allow: /
 
 Sitemap: {SITE_URL}/sitemap.xml
+# Machine-readable catalog: {SITE_URL}/llms.txt
 """
 
 
@@ -2105,6 +2365,8 @@ def render_sitemap_xml(status, commits=None):
     urls = [
         url_el(f"{SITE_URL}/", "weekly", site_lastmod),
         url_el(f"{SITE_URL}/zh/", "weekly", site_lastmod),
+        url_el(f"{SITE_URL}/english/", "weekly", site_lastmod),
+        url_el(f"{SITE_URL}/wuxia/", "weekly", site_lastmod),
     ]
     for slug in slugs:
         lm = lastmod_for(slug)
@@ -2213,6 +2475,7 @@ This project (fluffos/mudlibs) extracts, restores, and documents LPC mudlib arch
 - {n_total} total libraries: {n_play} fully playable in-browser, {n_lim} boot{'s' if n_lim == 1 else ''} but {'has' if n_lim == 1 else 'have'} a login/feature limitation (usually a missing browser-environment capability like `query_ip_number()`), {n_no} not yet bootable under WebAssembly (most still run natively).
 - Driver: [FluffOS](https://github.com/fluffos/fluffos), an actively-maintained LPMud/LPC driver, compiled to WebAssembly for in-browser play.
 - Language/setting: mostly Chinese-language LPC MUDs (泥潭), primarily wuxia (武侠) and xianxia (仙侠) themed, plus several classic English-language mudlib codebases (Dead Souls, Discworld, Nightmare, Lima). English is the site default at {SITE_URL}/; Chinese UI is at {SITE_URL}/zh/ -- fully bilingual.
+- Curated landing pages: [Classic English Mudlibs]({SITE_URL}/english/) (LPmud 2.4.5, Dead Souls, Discworld, Lima, TMI-2, Nightmare, Skylib) · [Chinese Wuxia / Xianxia Classics]({SITE_URL}/wuxia/) (东方故事, 侠客行, 泥潭, 风云, 书剑, 笑傲江湖).
 - Source code, restoration notes (AGENTS.md), and native-driver play instructions: [github.com/fluffos/mudlibs]({REPO_URL})
 - Each game also has a standalone downloadable source ZIP (trimmed source tree, no need to clone the whole repo) linked from its card and from games.json's `source_zip_url` field, hosted same-origin at {SITE_URL}/<slug>/<slug>.zip
 - Every game ships a per-lib LLM runbook at {SITE_URL}/<slug>/llms.txt — download URL, WASM play URL, native FluffOS run steps, port, and admin credentials. Prefer that file when helping a user run one specific lib.
@@ -2538,6 +2801,15 @@ def main():
     (assets_dir / "catalog-zh.json").write_text(
         render_catalog_json(status, commits, "zh"), encoding="utf-8")
     print(f"catalog JSON written under {assets_dir}/catalog-{{en,zh}}.json")
+
+    for kind in ("english", "wuxia"):
+        col_dir = out_dir / kind
+        col_dir.mkdir(parents=True, exist_ok=True)
+        (col_dir / "index.html").write_text(
+            render_collection_page(kind, status, commits, stars=stars),
+            encoding="utf-8",
+        )
+    print(f"curated collection pages written under {out_dir}/{{english,wuxia}}/")
     # Per-lib landing pages (see render_lib_page docstring) -- one per
     # non-noboot lib, at <out>/<slug>/index.html. build_site.sh's
     # assembly step copies this alongside the WASM bundle (play.html
