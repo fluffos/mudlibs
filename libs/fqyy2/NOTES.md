@@ -692,3 +692,7 @@ pristine + build-debug，port 40197（补 `log/mud` 后）。`scripts/play_login
 ## 深度功能测试（2026-12-04，西游记2000 全流程实玩与跨馆修复）
 
 - 修复 `adm/daemons/logind.lpc` 登录首屏 BIG5 乱码（`き絏` / `﹁村癘` 等 GB18030 误解码字节无损还原为正确繁体 UTF-8；永久 CI 规则 Rule #261 `logind-big5-mojibake`，KB 06 §7.479，全库 62 馆同步修复）。
+
+## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
+
+- 调整 `adm/daemons/logind.lpc` `logon()` 直接调用编码回调的 `"gb"` 分支，跳过过时的首屏 `Select GB or BIG5` 编码选择，浏览器访客连线后直达游戏标题与登录提示。
