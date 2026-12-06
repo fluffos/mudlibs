@@ -47,7 +47,7 @@ object FindObject( mixed obj )
 int AddFuncsToMixed( mixed *array, object obj, mixed func )
 {
   object ob;
-  int pos, found;
+  int pos;
   mixed *array2;
   ob = FindObject( obj );
   pos = 0;
@@ -149,7 +149,7 @@ void event_death( object ob )
           RunFuncsOnObjects( death_funcs  , ob );
 }
 
-void event_enter( object ob )
+varargs void event_enter( object ob )
 {
    if( sizeof( enter_funcs ) )
           RunFuncsOnObjects( enter_funcs  , ob );
