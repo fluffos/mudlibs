@@ -60,6 +60,7 @@ HARD_PATHS = [
     "/lima/llms.txt",
     "/lima",     # extensionless GitHub Pages alias → canonical must point at /lima/
     "/lima.html",  # SEO alias → same hub, canonical must point at /lima/
+    "/xiyangzaixian3/",  # renamed slug redirect stub → /xyzx3/
     "/tmi2/",
     "/tmi2.html",
     "/ds386/",
@@ -268,14 +269,33 @@ def check_hard_paths() -> list[Check]:
                     if canon.rstrip("/") != expected.rstrip("/"):
                         ok = False
                         detail += f" info_canonical_wrong={canon}"
+                    if f'url=/{slug}/' not in html:
+                        ok = False
+                        detail += " info_missing_redirect_stub"
+                elif path == "/xiyangzaixian3/":
+                    expected = f"{SITE}/xyzx3/"
+                    if canon.rstrip("/") != expected.rstrip("/"):
+                        ok = False
+                        detail += f" renamed_canonical_wrong={canon}"
+                    if 'url=/xyzx3/' not in html:
+                        ok = False
+                        detail += " renamed_missing_redirect_stub"
                 detail += f" canonical={canon}"
                 if path in ("/", "/zh/", "/english/", "/wuxia/", "/lima/", "/lima/play.html"):
                     if "G-DZL36HE5PY" not in html:
                         ok = False
                         detail += " missing_gtag_G-DZL36HE5PY"
-                # Per-lib hubs and aliases (not collections or /<slug>/play.html)
+                if path.endswith("/play.html"):
+                    if ">Driver crashed</h2>" in html:
+                        ok = False
+                        detail += " static_driver_crashed_heading"
+                    if 'id="bootDesc"' not in html:
+                        ok = False
+                        detail += " missing_bootDesc"
+                # Per-lib hubs and aliases (not collections, redirect stubs, or play.html)
                 # must use root-relative links so /<slug> and /<slug>.html work.
-                if not is_collection and not path.endswith("/play.html"):
+                is_redirect_stub = path.endswith("/info.html") or path == "/xiyangzaixian3/"
+                if not is_collection and not is_redirect_stub and not path.endswith("/play.html"):
                     hub_slug = stripped.split("/")[0].removesuffix(".html")
                     if f'href="/{hub_slug}/play.html"' not in html:
                         ok = False
@@ -389,6 +409,20 @@ def check_ecosystem_health() -> list[Check]:
             ))
         except ET.ParseError as e:
             checks.append(Check(name="eco:www:sitemap_clean", ok=False, detail=f"xml_parse_error={e}", hard=False))
+
+    legacy_results: list[str] = []
+    legacy_ok = True
+    for lpath in ("/zh-CN/efun/sprintf.html", "/concepts/general/MudOSdriver.html"):
+        lcode, _, lbody = fetch(f"{www}{lpath}")
+        if lcode not in (200, 301, 302) or len(lbody) == 0:
+            legacy_ok = False
+        legacy_results.append(f"{lpath}={lcode}")
+    checks.append(Check(
+        name="eco:www:legacy_redirects",
+        ok=legacy_ok,
+        detail=" ".join(legacy_results),
+        hard=False,
+    ))
 
     bot_uas = [
         ("Googlebot", "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"),

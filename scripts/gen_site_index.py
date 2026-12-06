@@ -124,6 +124,50 @@ STATUS_MAP = {
 # excluded outright rather than shipped in a "limited" state or patched
 # around.
 # binary-pending-tooling: a compiled-only release with no LPC source (AGENTS.md 13.8), nothing to boot in the browser
+# Slugs renamed in commit 026b367e4d0 -- emit lightweight redirect stubs
+# so pre-rename Google Search results and external links land on the new URLs.
+RENAMED_SLUG_REDIRECTS: dict[str, str] = {
+    "beimeixiakexing2001": "bmxkx2001",
+    "dongfanggushi2": "dfgs2",
+    "datangshuanglong": "dtsl2",
+    "llmud_datangshuanglong": "dtslmud",
+    "fengyun2qinghua": "fy2qh",
+    "fengyun3dianzang": "fy3dz",
+    "fengyun3xiuding": "fy3xd",
+    "jianghufengyun": "jhfy",
+    "jinyongqunxiazhuan2008": "jqxz2008",
+    "jinyongqunxiazhuan2008_deluxe": "jqxz2008dlx",
+    "jinyongqunxiazhuan2008_std": "jqxz2008std",
+    "jinyongqunxiazhuan2015": "jqxz2015",
+    "xinkuangxiangkongjian2": "kxkj",
+    "kuangxiangkongjian": "kxkj1",
+    "menghuanxiyou2002": "mhxyqd",
+    "shanhaizhanshen": "shzs",
+    "sanjiechuanshuo": "sjcs",
+    "shujianpiaoling2": "sjpl2",
+    "shujiantianxia": "sjtx2",
+    "suiyuanxijianlu": "syxjl",
+    "weimingkongjian": "wmkj",
+    "xiaoaojianghu2": "xajh2",
+    "xiaoaojianghu_xo": "xajhxo",
+    "xiaoaojianghu_client": "xajhzcjh",
+    "xianjianchuanqi": "xjcq2000",
+    "xiakexinzhuan2": "xkxz2",
+    "xiakeyingxiong3": "xkyx3b",
+    "xianlvqingyuanzheda": "xlqyzdb",
+    "fluffos_xiyou2000": "xyj2000f",
+    "unknownlib20150716": "xyxy2",
+    "xiyangzaixian3": "xyzx3",
+    "xiyangzaixian_fengkuang": "xyzxfk",
+    "xiyangzaixian_fengyun2": "xyzxfy2",
+    "xingzhanyingxiong": "xzyx",
+    "yanhuangyingxiongshi": "yhyxs",
+    "yanlongfengyin_xiaoao3": "ylfyxa3",
+    "yuxuechongsheng": "yxcs",
+    "zhongjidiyu_airuoyoulan": "zjdyaryl",
+    "chongshengdeshijie": "zsdsj",
+    "zuizhonghuanjing": "zzhj",
+}
 EXCLUDE_STATUSES = {"not-mudlib", "not-convertible", "deprioritized", "partial", "binary-pending-tooling", ""}
 
 
@@ -1118,6 +1162,26 @@ def render_upstream_box(slug, ui):
         f'  <p class="upstream-note">{html.escape(ui[note_key])}</p>\n'
         f'  {extra_html}\n'
         f'</aside>'
+    )
+
+
+def render_redirect_page(target_path: str, title_text: str, canonical_url: str) -> str:
+    """Emit a lightweight static redirect page preserving bookmarks without duplicate HTML."""
+    esc_title = html.escape(title_text)
+    esc_target = html.escape(target_path)
+    esc_canon = html.escape(canonical_url)
+    js_target = json.dumps(target_path)
+    return (
+        '<!doctype html><html lang="en"><head>'
+        '<meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<title>Redirecting — {esc_title}</title>'
+        f'<meta http-equiv="refresh" content="0; url={esc_target}">'
+        f'<link rel="canonical" href="{esc_canon}">'
+        f'<script>window.location.replace({js_target} + window.location.search + window.location.hash);</script>'
+        '</head><body>'
+        f'<p>Redirecting to <a href="{esc_target}">{esc_title}</a>…</p>'
+        '</body></html>\n'
     )
 
 
@@ -2842,16 +2906,42 @@ def main():
                 break
         lib_dir = out_dir / slug
         lib_dir.mkdir(parents=True, exist_ok=True)
+        hub_title = display_name(slug, info.get("name") or slug)
         (lib_dir / "index.html").write_text(
             render_lib_page(slug, info, commits, stars=stars, page="landing", siblings=siblings),
             encoding="utf-8")
         (lib_dir / "info.html").write_text(
-            render_lib_page(slug, info, commits, stars=stars, page="info", siblings=siblings),
+            render_redirect_page(f"/{slug}/", hub_title, f"{SITE_URL}/{slug}/"),
             encoding="utf-8")
         (lib_dir / "llms.txt").write_text(
             render_lib_llms_txt(slug, info), encoding="utf-8")
         n_landing += 1
-    print(f"per-lib landing pages + llms.txt: {n_landing} written under {out_dir}/<slug>/")
+
+    n_redirects = 0
+    for old_slug, new_slug in sorted(RENAMED_SLUG_REDIRECTS.items()):
+        if old_slug in status["libs"] or new_slug not in status["libs"]:
+            continue
+        new_info = status["libs"][new_slug]
+        if new_info["status"] == "noboot":
+            continue
+        redir_title = display_name(new_slug, new_info.get("name") or new_slug)
+        old_dir = out_dir / old_slug
+        old_dir.mkdir(parents=True, exist_ok=True)
+        hub_redir = render_redirect_page(
+            f"/{new_slug}/", redir_title, f"{SITE_URL}/{new_slug}/"
+        )
+        (old_dir / "index.html").write_text(hub_redir, encoding="utf-8")
+        (old_dir / "info.html").write_text(hub_redir, encoding="utf-8")
+        (old_dir / "play.html").write_text(
+            render_redirect_page(
+                f"/{new_slug}/play.html",
+                f"{redir_title} — Play",
+                f"{SITE_URL}/{new_slug}/play.html",
+            ),
+            encoding="utf-8",
+        )
+        n_redirects += 1
+    print(f"per-lib landing pages + llms.txt: {n_landing} written under {out_dir}/<slug>/ ({n_redirects} renamed-slug redirects)")
 
     (out_dir / "robots.txt").write_text(render_robots_txt(), encoding="utf-8")
     (out_dir / "sitemap.xml").write_text(render_sitemap_xml(status, commits),

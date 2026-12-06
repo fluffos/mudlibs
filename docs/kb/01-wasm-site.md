@@ -139,8 +139,9 @@ Known one-offs: `xo` hangs at world entry under WASM only;
   `/en/` and `/cn/` are aliases.
 - Analytics: GA4 property `fluffos.info` (`properties/567412681`, Measurement ID `G-DZL36HE5PY`) is injected async (`gtag.js`) across `mudlibs.fluffos.info` (`/`, `/zh/`, per-lib hubs, `play.html`) and `www.fluffos.info` (via `@docusaurus/preset-classic` `gtag` in `fluffos/fluffos`); `scripts/seo_metrics_snapshot.py` segments GA4 metrics by `hostName`.
 - Lib pages:
-  - `/<slug>/` is the canonical hub; `/<slug>.html` and `/<slug>/info.html` are HTTP 200 SEO/bookmark aliases that canonicalize back to `/<slug>/`.
-  - `/<slug>/play.html` carries its own canonical.
+  - `/<slug>/` is the canonical hub; `/<slug>.html` is an HTTP 200 SEO alias that canonicalizes back to `/<slug>/`, while `/<slug>/info.html` is a lightweight meta-refresh redirect stub to `/<slug>/` (replacing the earlier 26 KB duplicate page that cannibalized `/discworld/`, `/ds386/`, and `/lima/` in Google's index).
+  - `RENAMED_SLUG_REDIRECTS` in `scripts/gen_site_index.py` emits lightweight redirect stubs at `/<old_slug>/{index.html,info.html,play.html}` for the 40 slugs shortened in `026b367e4d0` (so external links and pre-rename search results like `/xiyangzaixian3/` redirect cleanly to `/xyzx3/`).
+  - `/<slug>/play.html` carries its own canonical, leaves `#errorModalTitle` empty at rest (so crawlers never index a hidden `Driver crashed` heading as a Soft 404), and pre-populates `#bootDesc` + `#infoDocs` with static game description prose and links back to `/<slug>/`.
   - `/<slug>/llms.txt` exists for every bootable lib.
   - Hub/alias root-relative links: `build_site.sh` copies `/<slug>/index.html` to `/<slug>.html`, and GitHub Pages serves `<slug>.html` at both `/<slug>.html` and extensionless `/<slug>` (HTTP 200 without redirect). Per-lib hub HTML MUST use root-relative links (`/<slug>/play.html`, `/<slug>/llms.txt`, `/<slug>/<slug>.zip`)—never bare relative filenames, which 404/misresolve at root depth (enforced by `verify_site_publish.py` and `seo_telemetry.py`).
   - Per-lib `NOTES.md` lazy-loads on `<details>` toggle (keeping inline HTML focused on game content instead of 60–165 KB compiler logs); `sitemap.xml` lists canonical HTML pages only (`/`, `/zh/`, `/<slug>/`, `/<slug>/play.html`).
@@ -157,16 +158,16 @@ Known one-offs: `xo` hangs at world entry under WASM only;
   1. CI publish invariant above = the *artifact* is coherent.
   2. `scripts/seo_telemetry.py` = the *live origin* still serves
      `mudlibs.fluffos.info` robots/llms/llm/sitemap/canonicals/gtag.js/hubs
-     (`/`, `/zh/`, `/english/`, `/wuxia/`, `/lima`, `/lima.html`, `/tmi2/`, …),
+     (`/`, `/zh/`, `/english/`, `/wuxia/`, `/lima`, `/lima.html`, `/lima/info.html`, `/lima/play.html`, `/xiyangzaixian3/`, `/tmi2/`, …),
      a sitemap sample, `www.fluffos.info` health (`/`, `/zh-CN/`, `robots.txt`,
      `llms.txt`, `sitemap.xml`, `zh-CN/sitemap.xml`, plus soft warnings for
-     `/llm.txt` and non-trailing-slash sitemap URLs), and search/AI crawler
+     `/llm.txt`, sitemap hygiene, and legacy redirects), and search/AI crawler
      bot UAs (`Googlebot`, `GPTBot`). `scripts/seo_metrics_snapshot.py` (run via
      `uvx --from mcp-search-console python scripts/seo_metrics_snapshot.py`)
      uses the non-expiring service account
      `~/.config/gsc/service_account_credentials.json` to capture GA4
      (`properties/567412681`, `G-DZL36HE5PY`: realtime/24h/7d traffic,
-     top pages, `play.html` share, sources) plus Search Console
+     top pages, host-filtered `play.html` share, sources) plus Search Console
      (`sc-domain:fluffos.info`: 28d vs prior 28d clicks/impressions/CTR/pos,
      low-CTR query opportunities, sitemaps, and 6 canary URL inspections
      including `discworld`, `ds386`, `lpmud245`) and appends deltas to

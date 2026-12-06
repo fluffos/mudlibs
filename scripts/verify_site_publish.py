@@ -38,6 +38,33 @@ from urllib.parse import urlparse
 SITE_ORIGIN = "https://mudlibs.fluffos.info"
 
 
+def is_redirect_stub(p: Path) -> bool:
+    """Return True when HTML file is a lightweight meta-refresh redirect stub."""
+    if not p.is_file():
+        return False
+    return 'http-equiv="refresh"' in p.read_text(encoding="utf-8", errors="replace")
+
+
+def check_redirect_stub(
+    missing: list[str], label: str, p: Path, site: Path, *, expected_target: str | None = None
+) -> None:
+    """Validate that a redirect stub carries a canonical link and resolves inside site/."""
+    text = p.read_text(encoding="utf-8", errors="replace")
+    m_canon = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', text, re.I)
+    m_ref = re.search(r'<meta\s+http-equiv="refresh"\s+content="0;\s*url=([^"]+)"', text, re.I)
+    if not m_canon or not m_ref:
+        missing.append(f"{label} redirect stub missing canonical or meta refresh")
+        return
+    target = m_ref.group(1).strip()
+    if expected_target and target != expected_target:
+        missing.append(f"{label} redirect target={target!r} (expected {expected_target!r})")
+    rel = target.lstrip("/")
+    if rel.endswith("/"):
+        rel += "index.html"
+    if not site_path_exists(site, rel):
+        missing.append(f"{label} redirect target missing in site/: {target}")
+
+
 def main() -> int:
     if len(sys.argv) != 3:
         print(
@@ -66,11 +93,14 @@ def main() -> int:
         if not dst.is_file():
             missing.append(f"staging→site missing: {rel.as_posix()}")
 
-    # --- 2. play.html for every staged lib landing -------------------------
+    # --- 2. play.html + <slug>.html + info.html redirects ------------------
     for index in staging.glob("*/index.html"):
         slug = index.parent.name
         # skip language alias and curated collection dirs
         if slug in ("zh", "en", "cn", "assets", "english", "wuxia"):
+            continue
+        if is_redirect_stub(index):
+            check_redirect_stub(missing, f"{slug}/index.html", site / slug / "index.html", site)
             continue
         play = site / slug / "play.html"
         if not play.is_file():
@@ -78,6 +108,21 @@ def main() -> int:
         alias = site / f"{slug}.html"
         if not alias.is_file():
             missing.append(f"SEO alias missing: {slug}.html")
+        info_stub = site / slug / "info.html"
+        if not info_stub.is_file() or not is_redirect_stub(info_stub):
+            missing.append(f"{slug}/info.html missing or not a redirect stub")
+        else:
+            check_redirect_stub(
+                missing, f"{slug}/info.html", info_stub, site, expected_target=f"/{slug}/"
+            )
+
+    xyzx_redir = site / "xiyangzaixian3" / "index.html"
+    if not xyzx_redir.is_file() or not is_redirect_stub(xyzx_redir):
+        missing.append("renamed slug redirect missing: xiyangzaixian3/index.html")
+    else:
+        check_redirect_stub(
+            missing, "xiyangzaixian3/index.html", xyzx_redir, site, expected_target="/xyzx3/"
+        )
 
     # --- 3. sitemap locs ---------------------------------------------------
     sitemap = site / "sitemap.xml"
@@ -176,6 +221,8 @@ def main() -> int:
         slug = index.parent.name
         if slug in ("zh", "en", "cn", "assets", "english", "wuxia"):
             continue
+        if is_redirect_stub(index):
+            continue
         for label, html_path in (
             (f"{slug}/index.html", site / slug / "index.html"),
             (f"{slug}.html", site / f"{slug}.html"),
@@ -203,6 +250,10 @@ def main() -> int:
             play_text = play_path.read_text(encoding="utf-8", errors="replace")
             if "googletagmanager.com/gtag/js?id=G-" not in play_text:
                 missing.append(f"{slug}/play.html missing Google Tag (gtag.js)")
+            if ">Driver crashed</h2>" in play_text:
+                missing.append(f"{slug}/play.html contains static '>Driver crashed</h2>' text (Soft 404 trigger)")
+            if 'id="bootDesc"' not in play_text:
+                missing.append(f"{slug}/play.html missing static '#bootDesc' crawlable description")
 
     # --- 6. sitemap lastmod consistency ------------------------------------
     sitemap = site / "sitemap.xml"

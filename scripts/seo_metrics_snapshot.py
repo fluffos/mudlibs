@@ -175,28 +175,44 @@ def collect_ga4(token: str) -> dict[str, Any]:
         },
     )
     all_page_rows = pages_resp.get("rows") or []
-    mudlibs_views = 0
-    play_views = 0
+    mudlibs_views = next((h["views"] for h in by_host if h["host"] == "mudlibs.fluffos.info"), 0)
+    play_resp = _ga_post(
+        token,
+        "runReport",
+        {
+            "dateRanges": [{"startDate": "7daysAgo", "endDate": "today"}],
+            "dimensions": [{"name": "pagePath"}],
+            "dimensionFilter": {
+                "andGroup": {
+                    "expressions": [
+                        {"filter": {"fieldName": "hostName", "stringFilter": {"value": "mudlibs.fluffos.info"}}},
+                        {"filter": {"fieldName": "pagePath", "stringFilter": {"matchType": "CONTAINS", "value": "/play"}}},
+                    ]
+                }
+            },
+            "metrics": [{"name": "screenPageViews"}],
+            "limit": 500,
+        },
+    )
+    play_views = sum(
+        int(_ga_metric_val(r, 0))
+        for r in (play_resp.get("rows") or [])
+        if ((r.get("dimensionValues") or [{}])[0].get("value", "")).endswith(("/play.html", "/play"))
+    )
     top_pages: list[dict[str, Any]] = []
-    for i, r in enumerate(all_page_rows):
+    for i, r in enumerate(all_page_rows[:15]):
         dvs = r.get("dimensionValues") or []
         host = dvs[0].get("value", "") if len(dvs) > 0 else ""
         path = dvs[1].get("value", "") if len(dvs) > 1 else ""
-        views = int(_ga_metric_val(r, 0))
-        if host == "mudlibs.fluffos.info":
-            mudlibs_views += views
-            if path.endswith(("/play.html", "/play")):
-                play_views += views
-        if i < 15:
-            top_pages.append(
-                {
-                    "host": host,
-                    "path": path,
-                    "views": views,
-                    "users": int(_ga_metric_val(r, 1)),
-                    "engagementRate": round(float(_ga_metric_val(r, 2, is_float=True)), 4),
-                }
-            )
+        top_pages.append(
+            {
+                "host": host,
+                "path": path,
+                "views": int(_ga_metric_val(r, 0)),
+                "users": int(_ga_metric_val(r, 1)),
+                "engagementRate": round(float(_ga_metric_val(r, 2, is_float=True)), 4),
+            }
+        )
 
     src_resp = _ga_post(
         token,

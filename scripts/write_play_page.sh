@@ -182,6 +182,23 @@ else:
 
 crumb_name = name_en or primary_name
 raw_desc = re.sub(r'\s+', ' ', (meta.get('english_description') or '').strip())
+readme_intro = ''
+if lib_dir:
+    readme_path = os.path.join(lib_dir, 'README.md')
+    if os.path.isfile(readme_path):
+        try:
+            rtext = open(readme_path, encoding='utf-8').read()
+            hm = re.search(r'^#\s+.+$', rtext, re.M)
+            if hm:
+                intro_block = re.split(r'^#', rtext[hm.end():], maxsplit=1, flags=re.M)[0]
+                for para in re.split(r'\n\s*\n', intro_block.strip()):
+                    para_clean = re.sub(r'\s+', ' ', para.replace('\n', '')).strip()
+                    if para_clean:
+                        readme_intro = para_clean
+                        break
+        except Exception:
+            readme_intro = ''
+
 if raw_desc:
     full_desc = f'Play {display_title} free in your browser via FluffOS WebAssembly. {raw_desc}'
 else:
@@ -280,6 +297,27 @@ cosmetic = [
      ' / <a href="./" style="color:inherit">%s</a>'
      ' / <span aria-current="page">Play</span></nav>'
      '<h1>%s</h1>' % (esc_crumb, esc_title)),
+    ('<div id="bootText">loading driver…</div>',
+     '<div id="bootText">loading driver…</div>\n'
+     '    <p id="bootDesc" style="color:var(--dim);font-size:12px;max-width:520px;'
+     'text-align:center;margin:6px 0 0;line-height:1.5">'
+     '%s · <a href="./" style="color:var(--accent)">Game info &amp; source ZIP</a></p>'
+     % esc_desc),
+    ('<div id="infoDocs"></div>',
+     '<div id="infoDocs">'
+     '<h2>About %s</h2>'
+     '<p>%s</p>%s'
+     '<p>Type standard LPMud commands such as <code>look</code>, <code>help</code>, '
+     'or <code>who</code> once connected; saves persist locally in your browser.</p>'
+     '<p><a href="./">View full archive page, README &amp; source ZIP download</a></p>'
+     '</div>'
+     % (
+         esc_title,
+         _html.escape(raw_desc or full_desc, quote=True),
+         ('<p>%s</p>' % _html.escape(readme_intro, quote=True))
+         if readme_intro and readme_intro != raw_desc
+         else '',
+     )),
 ]
 for old, new in cosmetic:
     if html.count(old) == 1:
