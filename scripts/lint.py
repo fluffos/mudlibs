@@ -89,6 +89,12 @@ RULES: list[RuleSpec] = [
     RuleSpec("keep-dirs-manifest", "repo", "KB 06 §7.212, §7.384", "error", "Validates scripts/wasm_keep_dirs.txt format, slugs, relative paths, duplicates"),
     RuleSpec("meta-ports", "repo", "AGENTS §10.5", "error", "Unique valid ports across libs/*/meta.json for playable non-duplicate libs"),
     RuleSpec("meta-cfg-port", "repo", "AGENTS §10.5", "warn", "config.fluffos port number matches meta.json port"),
+    RuleSpec("no-upstream-rebase-workflow", "repo", "AGENTS", "error", "Upstream rebase runs from an agent timer, never .github/workflows/upstream-rebase.yml"),
+    RuleSpec("meta-schema", "repo", "AGENTS", "error", "libs/*/meta.json schema (allowed keys, slug match, hosting/wasm_status enum) and config.fluffos mudlib directory"),
+    RuleSpec("no-old-range-behavior", "repo", "KB 06 §7.209", "error", "config.fluffos must not enable `old range behavior : 1` (use [<n] ranges instead)"),
+    RuleSpec("no-log-refs-in-meta", "repo", "AGENTS", "error", "meta.json english_description must describe game content, not boot.log/debug.log or QA narrative"),
+    RuleSpec("no-local-paths-in-docs", "repo", "AGENTS", "error", "Root docs and meta.json must not leak machine-local /home/<user>/ or /Users/<user>/ paths"),
+    RuleSpec("lib-numbering-sync", "repo", "AGENTS §13.8", "error", "scripts/lib_numbering.json must stay in sync with every libs/*/meta.json (run assemble_numbering.py)"),
     # Targeted zero-hit / baseline runtime & compile checks
     RuleSpec("sefun-cat-unguarded", "targeted", "KB 06 §7.297, §7.388", "error", "Active sefun::cat() passing unguarded read_file() to write()/receive()/message()"),
     RuleSpec("sefun-read-file-arity", "targeted", "KB 06 §7.389", "error", "sefun::read_file() lacking varargs or <3 args (drops start_line/number_of_lines)"),
@@ -1235,6 +1241,90 @@ def run_repo_checks(col: LintCollector, metas: dict[str, dict], skip_ntfs: bool,
                         f"port number {cm.group(1)} != meta.json port {p}",
                         as_error=(True if (col.strict or touched) else None),
                     )
+
+    if col.wants("no-upstream-rebase-workflow"):
+        if os.path.exists(f"{REPO}/.github/workflows/upstream-rebase.yml"):
+            col.add("no-upstream-rebase-workflow", ".github/workflows/upstream-rebase.yml",
+                    "upstream rebase must run from a scheduled agent timer, not a GitHub Action")
+
+    if col.wants("meta-schema"):
+        allowed_keys = {
+            "archive", "duplicate_of", "english_description", "english_name",
+            "hosting", "name", "number", "port", "slug", "upstream", "wasm_status",
+        }
+        allowed_ws = {"", "limited", "noboot", "not-mudlib", "playable"}
+        allowed_hosting = {None, "vendored", "submodule-patch", "fluffos-upstream"}
+        for slug, m in sorted(metas.items()):
+            extra = sorted(set(m.keys()) - allowed_keys)
+            if extra:
+                col.add("meta-schema", f"libs/{slug}/meta.json", f"unexpected keys: {extra}")
+            if m.get("slug") != slug:
+                col.add("meta-schema", f"libs/{slug}/meta.json", f"slug {m.get('slug')!r} != dir {slug!r}")
+            ws = m.get("wasm_status", "")
+            if ws not in allowed_ws:
+                col.add("meta-schema", f"libs/{slug}/meta.json", f"invalid wasm_status {ws!r}")
+            if m.get("hosting") not in allowed_hosting:
+                col.add("meta-schema", f"libs/{slug}/meta.json", f"invalid hosting {m.get('hosting')!r}")
+            cfg = f"{REPO}/libs/{slug}/config.fluffos"
+            if os.path.isfile(cfg):
+                txt = open(cfg, encoding="utf-8", errors="replace").read()
+                mm = re.search(r"(?m)^mudlib directory\s*:\s*(\S+)", txt)
+                if mm:
+                    val = mm.group(1).rstrip("/")
+                    if not (val.endswith(f"libs/{slug}/work") or val.endswith(f"libs/{slug}/work/lib")
+                            or val in {"./work", "work", "./work/lib", "work/lib"}):
+                        col.add("meta-schema", f"libs/{slug}/config.fluffos",
+                                f"mudlib directory {val!r} does not match libs/{slug}/work")
+
+    if col.wants("no-old-range-behavior"):
+        old_range_allow = {"shadowgate"}
+        for slug in sorted(metas.keys()):
+            if slug in old_range_allow:
+                continue
+            cfg = f"{REPO}/libs/{slug}/config.fluffos"
+            if os.path.isfile(cfg):
+                txt = open(cfg, encoding="utf-8", errors="replace").read()
+                if re.search(r"(?m)^old range behavior\s*:\s*1\b", txt):
+                    col.add("no-old-range-behavior", f"libs/{slug}/config.fluffos",
+                            "old range behavior : 1 is forbidden (use [<n] negative-from-end ranges)")
+
+    if col.wants("no-log-refs-in-meta"):
+        for slug, m in sorted(metas.items()):
+            desc = m.get("english_description") or ""
+            if re.search(r"\b(boot\.log|debug\.log)\b", desc):
+                col.add("no-log-refs-in-meta", f"libs/{slug}/meta.json",
+                        "english_description references boot.log/debug.log")
+
+    if col.wants("no-local-paths-in-docs"):
+        local_pat = re.compile(r"(?:/home/[a-zA-Z0-9_-]+/|/Users/[a-zA-Z0-9_-]+/)")
+        for doc in ("AGENTS.md", "README.md", "CONTRIBUTING.md", "TOOLKIT.md"):
+            dp = f"{REPO}/{doc}"
+            if os.path.isfile(dp):
+                txt = open(dp, encoding="utf-8", errors="replace").read()
+                m_loc = local_pat.search(txt)
+                if m_loc:
+                    col.add("no-local-paths-in-docs", doc, f"machine-local path {m_loc.group(0)!r}")
+        for slug, m in sorted(metas.items()):
+            desc = m.get("english_description") or ""
+            m_loc = local_pat.search(desc)
+            if m_loc:
+                col.add("no-local-paths-in-docs", f"libs/{slug}/meta.json",
+                        f"machine-local path {m_loc.group(0)!r} in english_description")
+
+    if col.wants("lib-numbering-sync"):
+        ln_path = f"{REPO}/scripts/lib_numbering.json"
+        if os.path.isfile(ln_path):
+            ln = {x["slug"]: x for x in json.load(open(ln_path, encoding="utf-8")).get("libs", [])
+                  if isinstance(x, dict) and "slug" in x}
+            for slug, m in sorted(metas.items()):
+                if slug not in ln:
+                    col.add("lib-numbering-sync", f"libs/{slug}/meta.json",
+                            "missing from scripts/lib_numbering.json (run scripts/assemble_numbering.py)")
+                else:
+                    for k in ("number", "wasm_status"):
+                        if str(m.get(k) or "") != str(ln[slug].get(k) or ""):
+                            col.add("lib-numbering-sync", f"libs/{slug}/meta.json",
+                                    f"{k}={m.get(k)!r} != lib_numbering.json {ln[slug].get(k)!r}")
 
 
 QUERY_TYPO_PAT = re.compile(

@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Unit tests for executable repo-hygiene rules in scripts/lint.py."""
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+import unittest
+
+import scripts.lint as lint
+
+
+class TestRepoLintRules(unittest.TestCase):
+    def _run_rule(self, rule: str, setup_fn) -> list[tuple]:
+        with tempfile.TemporaryDirectory() as tmp:
+            orig_repo = lint.REPO
+            try:
+                lint.REPO = tmp
+                metas = setup_fn(tmp)
+                col = lint.LintCollector({rule}, True, None)
+                lint.run_repo_checks(col, metas, skip_ntfs=True)
+                return col.findings
+            finally:
+                lint.REPO = orig_repo
+
+    def test_no_upstream_rebase_workflow(self):
+        def setup_bad(tmp):
+            wf = os.path.join(tmp, ".github", "workflows")
+            os.makedirs(wf, exist_ok=True)
+            open(os.path.join(wf, "upstream-rebase.yml"), "w").write("name: bad\n")
+            return {}
+
+        self.assertEqual(len(self._run_rule("no-upstream-rebase-workflow", setup_bad)), 1)
+        self.assertEqual(len(self._run_rule("no-upstream-rebase-workflow", lambda tmp: {})), 0)
+
+    def test_meta_schema(self):
+        def setup_bad(tmp):
+            os.makedirs(os.path.join(tmp, "libs", "foo"), exist_ok=True)
+            open(os.path.join(tmp, "libs", "foo", "config.fluffos"), "w").write(
+                "mudlib directory : /opt/wrong/work\n"
+            )
+            return {
+                "foo": {
+                    "slug": "bar",
+                    "wasm_status": "bogus",
+                    "hosting": "unknown",
+                    "extra_prose": "nope",
+                }
+            }
+
+        errs = self._run_rule("meta-schema", setup_bad)
+        self.assertEqual(len(errs), 5)
+
+        def setup_good(tmp):
+            os.makedirs(os.path.join(tmp, "libs", "foo"), exist_ok=True)
+            open(os.path.join(tmp, "libs", "foo", "config.fluffos"), "w").write(
+                "mudlib directory : libs/foo/work\n"
+            )
+            return {"foo": {"slug": "foo", "wasm_status": "playable", "hosting": "vendored"}}
+
+        self.assertEqual(len(self._run_rule("meta-schema", setup_good)), 0)
+
+    def test_no_old_range_behavior(self):
+        def setup_bad(tmp):
+            os.makedirs(os.path.join(tmp, "libs", "foo"), exist_ok=True)
+            open(os.path.join(tmp, "libs", "foo", "config.fluffos"), "w").write(
+                "old range behavior : 1\n"
+            )
+            return {"foo": {"slug": "foo"}}
+
+        self.assertEqual(len(self._run_rule("no-old-range-behavior", setup_bad)), 1)
+
+    def test_no_log_refs_in_meta(self):
+        errs = self._run_rule(
+            "no-log-refs-in-meta",
+            lambda tmp: {"foo": {"slug": "foo", "english_description": "Zero errors in debug.log."}},
+        )
+        self.assertEqual(len(errs), 1)
+        ok = self._run_rule(
+            "no-log-refs-in-meta",
+            lambda tmp: {"foo": {"slug": "foo", "english_description": "A classic wuxia MUD."}},
+        )
+        self.assertEqual(len(ok), 0)
+
+    def test_no_local_paths_in_docs(self):
+        def setup_bad(tmp):
+            open(os.path.join(tmp, "AGENTS.md"), "w").write("Run /home/alice/.local/bin/gh\n")
+            return {}
+
+        self.assertEqual(len(self._run_rule("no-local-paths-in-docs", setup_bad)), 1)
+
+    def test_lib_numbering_sync(self):
+        def setup_bad(tmp):
+            os.makedirs(os.path.join(tmp, "scripts"), exist_ok=True)
+            json.dump({"libs": [{"slug": "foo", "number": "001", "wasm_status": "noboot"}]},
+                      open(os.path.join(tmp, "scripts", "lib_numbering.json"), "w"))
+            return {"foo": {"slug": "foo", "number": "001", "wasm_status": "playable"}}
+
+        self.assertEqual(len(self._run_rule("lib-numbering-sync", setup_bad)), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
