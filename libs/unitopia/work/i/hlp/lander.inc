@@ -16,7 +16,6 @@
 //
 
 #pragma save_types
-#pragma strong_types
 
 #include <config.h>
 #include <level.h>
