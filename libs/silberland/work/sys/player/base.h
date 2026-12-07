@@ -201,8 +201,8 @@ int QueryGuest();
 int invis(string str);
 int vis(string str);
 
-varargs nosave void stop_heart_beats(mixed obs);
-nosave void restart_heart_beats();
+varargs protected void stop_heart_beats(mixed obs);
+protected void restart_heart_beats();
 
 void save_me(mixed value_items);
 

@@ -296,8 +296,8 @@ int ToggleTask(string questid, mixed player, int task);
 int QueryTask(string questid, mixed player, int task);
 int QueryTaskPercent(string questid, mixed player, int task);
 
-nosave bool_t secure();
-nosave void save();
+protected bool_t secure();
+protected void save();
 
 #undef NEED_QM_PROTOTYPES
 #endif // NEED_QM_PROTOTYPES

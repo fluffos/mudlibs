@@ -1,5 +1,4 @@
 // diverse Compilerpruefungen einschalten
-#pragma strong_types
 
 //Name des Gebietes angeben
 #define GEBIET "std"

@@ -5,7 +5,6 @@
  *
  */
 
-#pragma strong_types
 
 #define REGION "ebene"
 #define WIZARD "rohkopfrex"

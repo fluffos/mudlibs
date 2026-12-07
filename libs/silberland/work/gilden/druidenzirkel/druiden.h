@@ -377,7 +377,6 @@
 
 void tdm(string str) 
 {
-  string *y;
   int c;
 
   for (c = 0; c < sizeof(DRUIDENMAGIER); c++) 

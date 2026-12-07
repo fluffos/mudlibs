@@ -8,7 +8,6 @@
 
 // diverse Compilerpruefungen einschalten
 
-#pragma strong_types
 
 #define GEBIET "hafen"
 

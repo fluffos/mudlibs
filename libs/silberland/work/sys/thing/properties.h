@@ -77,11 +77,11 @@
 // prototypes
 
 // (E)UID-Methods
-nosave mixed _query_uid();
-nosave mixed _query_euid();
+protected mixed _query_uid();
+protected mixed _query_euid();
 
 // Property-Initialisation
-nosave void InitializeProperties();
+protected void InitializeProperties();
 
 // direct property access
 public varargs mixed Set( string name, mixed Value, int Type, int extern );
@@ -96,7 +96,7 @@ public void SetProperties( mapping props );
 public mapping QueryProperties();
 
 // misc/interna
-nosave int allowed();
+protected int allowed();
 public mixed *__query_properties();
 public void _set_save_data(mixed data);
 public mixed _get_save_data();

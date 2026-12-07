@@ -94,7 +94,7 @@ int         valid_query_snoop(object wiz);
 mixed       valid_read(string path, string euid, string fun, object obj);
 int         valid_snoop(object me, object you);
 mixed       valid_write(string path, string euid, string fun, object obj);
-nosave void wiz_decay();
+protected void wiz_decay();
 
 
 // Userinfo-Handling
@@ -103,11 +103,11 @@ int          clear_cache();
 int          delete_player(string passwd, string real_name);
 int          find_userinfo(string user);
 mixed        *get_userinfo(string user);
-nosave mixed *get_full_userinfo(string user);
+protected mixed *get_full_userinfo(string user);
 int          get_wiz_level(string user);
 string       query_player_object( string name );
 int          query_wiz_level(mixed player);
-nosave void  save_userinfo(string user);
+protected void  save_userinfo(string user);
 int          set_player_object(string user, string objectname);
 mixed        *show_cache();
 int          update_wiz_level(string user,int lev);

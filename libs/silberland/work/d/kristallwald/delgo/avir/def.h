@@ -1,6 +1,5 @@
 // diverse Compilerpruefungen einschalten
 
-#pragma strong_types
 
 // Die Waldlaeufer-Storys fuer Avir Bibliothek
 

@@ -1,4 +1,3 @@
-#pragma strong_types
 #define MAGIERNAME "yondala"
 #include "../def.h"
 

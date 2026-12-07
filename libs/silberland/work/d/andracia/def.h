@@ -8,7 +8,6 @@
 //=========================================================================
 
 // diverse Compilerpruefungen einschalten
-#pragma strong_types
 #include "../def.h"
 
 #ifndef _ANDRACIA_H_

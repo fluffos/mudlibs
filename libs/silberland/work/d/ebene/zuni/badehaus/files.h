@@ -9,7 +9,6 @@
  angepasst : 28.04.2004
 */
 
-#pragma strong_types
 #define DEBUG(x,y) if (find_player("zuni")) tell_object(find_player("zuni"), "|**"+x+"**| "+y+"\n")
 
 #include <defines.h>

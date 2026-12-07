@@ -1,4 +1,3 @@
-#pragma strong_types
 
 // Hochzeit
 #define KLEIDUNG "\ndelfenhochzeitskleidung" 

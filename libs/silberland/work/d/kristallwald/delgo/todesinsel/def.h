@@ -13,7 +13,6 @@
 #endif
 // dicerse Compilerpruefungen einschalten
 
-#pragma strong_types
 
 //Name des Gebietes angeben
 

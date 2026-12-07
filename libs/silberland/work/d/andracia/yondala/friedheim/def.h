@@ -9,7 +9,6 @@
 
 // diverse Compilerpruefungen einschalten
 
-#pragma strong_types
 
 //Gebiet angeben
 

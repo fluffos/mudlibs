@@ -1,6 +1,5 @@
 //** Saemtliche Defines/Includes/Inherits **********************************//
 //-- Compilerpruefungen einschalten ------------------------------------------
-#pragma strong_types
 
 //-- Standard ----------------------------------------------------------------
 #include <defines.h>

@@ -1,6 +1,6 @@
 // Das CheckIfAllowed ist ausgelagert, da wir es oefter brauchen
 
-nosave int CheckIfAllowed()
+protected int CheckIfAllowed()
 {
  object ob;
  string fname;

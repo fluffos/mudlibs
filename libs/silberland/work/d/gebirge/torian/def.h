@@ -1,4 +1,3 @@
-#pragma strong_types
 #define REGION "gebirge"
 #define MAGIERNAME "torian"
 #include "../def.h"

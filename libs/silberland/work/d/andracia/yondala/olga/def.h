@@ -1,7 +1,6 @@
 
 // diverse Compilerpruefungen einschalten
 
-#pragma strong_types
 
 //Magiername angeben
 
