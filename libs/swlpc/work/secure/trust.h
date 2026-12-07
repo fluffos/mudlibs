@@ -42,7 +42,7 @@ else
 
 int allow(string str) 
 {
-    array allow_who;
+    mixed *allow_who;
 
 	allow_who = ({ "gandalf", "dredd", "rhys", "whiplash",
 	"germaine", "llati", "pandora", "gods" });

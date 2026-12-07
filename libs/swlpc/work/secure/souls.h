@@ -39,7 +39,7 @@ restore_souls()
     object ws;
     int i, s;
     string gh;
-    array newSouls;
+    mixed *newSouls;
 
     // set_this_player(myself);
     if (query_ghost()) gh = "ghost/";
@@ -118,7 +118,7 @@ restore_souls()
 soul(a,silent)
 {
     int i, s, num;
-    array inv;
+    mixed *inv;
     string nam;
 
     inv = GetAliasedLS(0)[1];

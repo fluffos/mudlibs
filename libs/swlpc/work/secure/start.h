@@ -288,7 +288,7 @@ nosave status_messages()
     if (query_pow() < 3 && !query_wiz())
 			write("*** Your life force is running out ***\n");
     if (query_wiz()) {
-	array files = ({ });
+	mixed *files = ({ });
 	if (file_size("log/"+name) >= 0)
 	    files = ({ "LOG" });
 	if (file_size("log/"+name+".err") >= 0)
@@ -340,7 +340,7 @@ nosave logon_messages()
 nosave start_location() 
 {
     object start_loc;
-    array locs = [ "room/city/inn", "room/vill/inn", 
+    mixed *locs = [ "room/city/inn", "room/vill/inn", 
 	"players/dodinas/villages/room/deall/innupper" ];
     string fail;
 
