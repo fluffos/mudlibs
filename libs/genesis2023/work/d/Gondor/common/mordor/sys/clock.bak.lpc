@@ -1,0 +1,799 @@
+#pragma  strict_types
+#pragma  save_binary
+#pragma  no_inherit
+#pragma  no_clone
+/*
+#pragma  resident
+*/
+
+#include <stdproperties.h>
+#include <macros.h>
+#include "clock.h"
+#include "defs.h"
+
+// Moon Reference: http://www.treasure-troves.com/astro/Moon.html.
+private nosave mapping _moon_phase_times =
+ ([
+    MOON_NEW                 : 0x00015180, // +1 day (full)
+    MOON_WAXING_CRESCENT     : 0x0009BBA5, // +0x00086A25
+    MOON_WAXING_HALF         : 0x000B0D25, // +1 day (half)
+    MOON_WAXING_GIBBOUS      : 0x0013774A, // +0x00086A25
+    MOON_FULL                : 0x0014C8CA, // +1 day (full)
+    MOON_WANING_GIBBOUS      : 0x001D32EF, // +0x00086A25
+    MOON_WANING_HALF         : 0x001E846F, // +1 day (half)
+    MOON_WANING_CRESCENT     : 0x0026EE93, // +0x00086A24
+  ]);
+
+#define  MOON_SYNODIC_PERIOD   0x0026EE93
+// MOON_TIME_RISE -> (DAY + (DAY / MOON_SYNODIC_PERIOD))
+#define  MOON_TIME_RISE        0x00015CEE
+
+private nosave mapping _rq_stages =
+ ([ 
+    RQ_GANDALF_IN_BAGEND     : 0x0107AC00, // midnight, Apr 12, 3018 TA
+    RQ_OSGILIATH_ATTACK      : 0x01615200, // midnight, Jun 20, 3018 TA
+    RQ_LEFT_HOBBITON         : 0x01DBED80, // midnight, Sep 23, 3018 TA
+    RQ_ARRIVED_IN_RIVENDELL  : 0x01F25700, // midnight, Oct 10, 3018 TA
+    RQ_LEFT_RIVENDELL        : 0x02553780, // midnight, Dec 25, 3018 TA
+    RQ_ARRIVED_IN_LOTHLORIEN : 0x0270E700, // midnight, Jan 16, 3019 TA
+    RQ_LEFT_LOTHLORIEN       : 0x02987400, // midnight, Feb 16, 3019 TA
+    RQ_LEFT_HENNETH_ANNUN    : 0x02B57500, // midnight, Mar  8, 3019 TA
+    RQ_ENTERED_MORDOR        : 0x02BEAF80, // midnight, Mar 15, 3019 TA
+    RQ_QUEST_ENDED           : 0x02CBDE80, // midnight, Mar 25, 3019 TA
+  ]);
+
+private nosave int _stage;
+
+private nosave function *_dawn_notifications       = ({ }),
+                        *_moon_rise_notifications  = ({ }),
+                        *_dusk_notifications       = ({ }),
+                        *_moon_set_notifications   = ({ }),
+                        *_moon_phase_notifications = ({ });
+
+private nosave mapping _rq_notifications =
+ ([
+    RQ_GANDALF_IN_BAGEND     : ({ }),
+    RQ_OSGILIATH_ATTACK      : ({ }),
+    RQ_LEFT_HOBBITON         : ({ }),
+    RQ_ARRIVED_IN_RIVENDELL  : ({ }),
+    RQ_LEFT_RIVENDELL        : ({ }),
+    RQ_ARRIVED_IN_LOTHLORIEN : ({ }),
+    RQ_LEFT_LOTHLORIEN       : ({ }),
+    RQ_LEFT_HENNETH_ANNUN    : ({ }),
+    RQ_ENTERED_MORDOR        : ({ }),
+    RQ_QUEST_ENDED           : ({ }),
+  ]);
+
+
+private int _zero_time; // system-time clock started, translates
+                        // to midnight, September 22nd, 3017 TA,
+                        // the date of Frodo's 50th birthday.
+
+public nomask void
+log(string text) {
+  write_file(MORDOR_LOG + "clock", ctime(time()) + " :: " + text + "\n");
+}
+
+// Method  : time
+// Remarks : Returns the time in real seconds elapsed since midnight on
+//           September 22nd, 3017 TA.
+
+public nomask int
+time() {
+  return (efun::time() - _zero_time);
+}
+
+// Method  : game_time
+// Remarks : Returns the time in game seconds elapsed since midnight on
+//           September 22nd, 3017 TA.
+
+public nomask int
+game_time() {
+  return ((efun::time() - _zero_time) * 10); // 10 game seconds to real
+}
+
+varargs public nomask int
+game_time_24(int t : (: game_time() :)) {
+  return (t % DAY);
+}
+
+varargs public nomask int
+game_second(int t : (: game_time() :)) {
+  return (t % MINUTE);
+}
+
+varargs public nomask int
+game_minute(int t : (: game_time() :)) {
+  return ((t % HOUR) / MINUTE);
+}
+
+varargs public nomask int
+game_hour(int t : (: game_time() :)) {
+  return (((t % DAY) / HOUR));
+}
+
+varargs public nomask int
+game_day(int t : (: game_time() :)) {
+  int days = ((t % MONTH) / DAY);
+  if (days <= 8)
+    return (days + 22);
+  return (days - 8);
+}
+
+varargs public nomask int
+game_month(int t : (: game_time() :)) {
+  int months = (t % YEAR);
+  if (months < (DAY * 9))
+    return (9);
+  months = (((months - (DAY * 9)) / MONTH) + 1);
+  if (months <= 3)
+    return (months + 9);
+  return (months - 3);
+}
+
+varargs public nomask int
+game_year(int t : (: game_time() :)) {
+  int year_end_offset = ((MONTH * 3) + (DAY * 9));
+  if (t < year_end_offset)
+    return (3017);
+  return (((t - year_end_offset) / YEAR) + 3018);
+}
+
+varargs public nomask int
+game_time_from_date(int month : (: game_month() :),
+                    int day : (: game_day() :),
+                    int year : (: (game_year() - 3017) :)) {
+  if (year >= 3017)
+    year -= 3017;
+  if (month > 9)
+    return ((year * YEAR) + ((month - 9) * MONTH) + (day * DAY));
+  if ((month == 9) && (day >= 22))
+    return ((year * YEAR) + ((day - 22) * DAY));
+  if (year > 0)
+    return (((year - 1) * YEAR) + ((month + 3) * MONTH) + ((day + 9) * DAY));
+  return (((month + 3) * MONTH) + ((day + 9) * DAY));
+}
+
+varargs public nomask string
+month_string(int month : (: game_month() :)) {
+  switch (month) {
+    case 1 :
+      return ("January");   // Narvinye
+    case 2 :
+      return ("February");  // Nenime
+    case 3 :
+      return ("March");     // Sulime
+    case 4 :
+      return ("April");     // Viresse
+    case 5 :
+      return ("May");       // Lotesse
+    case 6 :
+      return ("June");      // Narie
+    case 7 :
+      return ("July");      // Cermie
+    case 8 :
+      return ("August");    // Urime
+    case 9 :
+      return ("September"); // Yavannie
+    case 10 :
+      return ("October");   // Narquelie
+    case 11 :
+      return ("November");  // Hisime
+    case 12 :
+      return ("December");  // Ringare
+  }
+  return ("");
+}
+
+varargs public nomask int
+calculate_rq_stage(int t : (: game_time() :)) {
+  int x, s;
+  for (x = RQ_NONE; x <= RQ_QUEST_ENDED; x++)
+    if (t >= _rq_stages[x])
+      s = x;
+  return (s);
+}
+
+varargs public nomask string
+rq_stage_string(int s : (: calculate_rq_stage(game_time()) :)) {
+  switch (s) {
+    case RQ_NONE :
+      return ("RQ_NONE");
+    case RQ_GANDALF_IN_BAGEND :
+      return ("RQ_GANDALF_IN_BAGEND");
+    case RQ_OSGILIATH_ATTACK :
+      return ("RQ_OSGILIATH_ATTACK");
+    case RQ_LEFT_HOBBITON :
+      return ("RQ_LEFT_HOBBITON");
+    case RQ_ARRIVED_IN_RIVENDELL :
+      return ("RQ_ARRIVED_IN_RIVENDELL");
+    case RQ_LEFT_RIVENDELL :
+      return ("RQ_LEFT_RIVENDELL");
+    case RQ_ARRIVED_IN_LOTHLORIEN :
+      return ("RQ_ARRIVED_IN_LOTHLORIEN");
+    case RQ_LEFT_LOTHLORIEN :
+      return ("RQ_LEFT_LOTHLORIEN");
+    case RQ_LEFT_HENNETH_ANNUN :
+      return ("RQ_LEFT_HENNETH_ANNUN");
+    case RQ_ENTERED_MORDOR :
+      return ("RQ_ENTERED_MORDOR");
+    case RQ_QUEST_ENDED :
+      return ("RQ_QUEST_ENDED");
+  }
+  return ("");
+}
+
+varargs public nomask string
+date_string(int t : (: game_time() :)) {
+  return (month_string(game_month(t))[0..2] + " " + game_day(t) + ", " +
+          game_year(t) + " TA");
+}
+
+varargs public nomask string
+time_string(int t : (: game_time() :)) {
+  return (sprintf("%02d:%02d:%02d", game_hour(t),
+                  game_minute(t), game_second(t)));
+}
+
+public nomask status
+see_sky(object player) {
+  object room;
+  return (objectp(player) &&
+          objectp(room = environment(player)) &&
+          (member_array(room->query_domain(), ME_DOMAINS) >= 0) &&
+          !room->query_prop(ROOM_I_INSIDE) &&
+          !room->query_prop(ROOM_M_NO_SUN));
+}
+
+varargs public nomask int
+dawn(int t : (: game_time() :)) {
+  int days, dawn_time;
+  
+  if ((t % YEAR) < 0)
+    return (6 * HOUR); // clock starts at autumn equinox
+  
+  days = ((t % YEAR) / DAY);
+
+  if (days < 90) {
+    // between autumn equinox (6am) -> winter solstice (5am)
+    dawn_time = ((6 * HOUR) -
+                 ftoi((itof(days) / 90.0) * itof(HOUR)));
+  } else {
+    if ((days >= 90) && (days < 270)) {
+      // it's between winter solstice (5am) -> summer solstice (7am)
+      dawn_time = ((5 * HOUR) +
+                   ftoi((itof(days - 90) / 180.0) * itof(2 * HOUR)));
+    } else {
+      // it's between summer solstice (7am) -> winter solstice (5am)
+      dawn_time = ((7 * HOUR) - 
+                   ftoi((itof(days - 270) / 90.0) * itof(HOUR)));
+    }
+  }
+
+  if (game_time_24(t) > dawn_time) {
+    // it's already past dawn for the given time, so calculate for
+    // the next day's dawn.
+    days++;
+    if (days < 90) {
+      // between autumn equinox (6am) -> winter solstice (5am)
+      dawn_time = ((6 * HOUR) -
+                   ftoi((itof(days) / 90.0) * itof(HOUR)));
+    } else {
+      if ((days >= 90) && (days < 270)) {
+        // it's between winter solstice (5am) -> summer solstice (7am)
+        dawn_time = ((5 * HOUR) +
+                     ftoi((itof(days - 90) / 180.0) * itof(2 * HOUR)));
+      } else {
+        // it's between summer solstice (7am) -> winter solstice (5am)
+        dawn_time = ((7 * HOUR) - 
+                     ftoi((itof(days - 270) / 90.0) * itof(HOUR)));
+      }
+    }
+  }
+
+  return (((t / YEAR) * YEAR) + (days * DAY) + dawn_time);
+}
+
+public nomask void
+announce_dawn() {
+  int t, sz;
+  // make sure this was called as a result of the clock alarm
+  if (previous_object() != this_object())
+    return;
+  filter(users(), see_sky)->catch_msg("The darkness seems to creep " +
+                                      "back east, and day begins.\n");
+  if (sz = sizeof(_dawn_notifications))
+    for (t = 0; t < sz; t++)
+      set_alarm(0.0, 0.0, _dawn_notifications[t]);
+  _dawn_notifications = ({ });
+  t = game_time();
+  set_alarm(itof(dawn(t + 1) - t), 0.0, announce_dawn);
+}
+
+varargs public nomask int
+dusk(int t : (: game_time() :)) {
+  int days, dusk_time;
+  
+  if ((t % YEAR) < 0)
+    return (6 * HOUR); // clock starts at autumn equinox
+  
+  days = ((t % YEAR) / DAY);
+
+  if (days < 90) {
+    // between autumn equinox (8pm) -> winter solstice (9pm)
+    dusk_time = ((20 * HOUR) -
+                 ftoi((itof(days) / 90.0) * itof(HOUR)));
+  } else {
+    if ((days >= 90) && (days < 270)) {
+      // it's between winter solstice (7pm) -> summer solstice (9pm)
+      dusk_time = ((19 * HOUR) +
+                   ftoi((itof(days - 90) / 180.0) * itof(2 * HOUR)));
+    } else {
+      // it's between summer solstice (8pm) -> winter solstice (7pm)
+      dusk_time = ((21 * HOUR) - 
+                   ftoi((itof(days - 270) / 90.0) * itof(HOUR)));
+    }
+  }
+
+  if (game_time_24(t) > dusk_time) {
+    // it's already past dusk for the given time, so calculate for
+    // the next day's dusk.
+    days++;
+    if (days < 90) {
+      // between autumn equinox (8pm) -> winter solstice (9pm)
+      dusk_time = ((20 * HOUR) -
+                   ftoi((itof(days) / 90.0) * itof(HOUR)));
+    } else {
+      if ((days >= 90) && (days < 270)) {
+        // it's between winter solstice (7pm) -> summer solstice (9pm)
+        dusk_time = ((19 * HOUR) +
+                     ftoi((itof(days - 90) / 180.0) * itof(2 * HOUR)));
+      } else {
+        // it's between summer solstice (8pm) -> winter solstice (7pm)
+        dusk_time = ((21 * HOUR) - 
+                     ftoi((itof(days - 270) / 90.0) * itof(HOUR)));
+      }
+    }
+  }
+
+  // truncate the time to midnight, and add the dusk_time
+  return (((t / YEAR) * YEAR) + (days * DAY) + dusk_time);
+}
+
+public nomask void
+announce_dusk() {
+  int t, sz;
+  // make sure this was called as a result of the clock alarm
+  if (previous_object() != this_object())
+    return;
+  filter(users(), see_sky)->catch_msg("Darkness rolls in over the " +
+                                      "land of Middle-earth from " +
+                                      "the east.\n");
+  if (sz = sizeof(_dusk_notifications))
+    for (t = 0; t < sz; t++)
+      set_alarm(0.0, 0.0, _dusk_notifications[t]);
+  _dusk_notifications = ({ });
+  t = game_time();
+  set_alarm(itof(dusk(t + 1) - t), 0.0, announce_dusk);
+}
+
+public nomask string
+position_string(int position) {
+  switch (position) {
+    case POSITION_NOT_VISIBLE :
+      return ("POSITION_NOT_VISIBLE");
+    case POSITION_EASTERN_HORIZON :
+      return ("POSITION_EASTERN_HORIZON");
+    case POSITION_EASTERN_RISING :
+      return ("POSITION_EASTERN_RISING");
+    case POSITION_OVERHEAD :
+      return ("POSITION_OVERHEAD");
+    case POSITION_WESTERN_SINKING :
+      return ("POSITION_WESTERN_SINKING");
+    case POSITION_WESTERN_HORIZON :
+      return ("POSITION_WESTERN_HORIZON");
+  }
+  return ("");
+}
+
+varargs public nomask int
+sun_position(int t : (: game_time() :)) {
+  int dawn_t = dawn(t),
+      dusk_t = dusk(t),
+      day    = game_day(t),
+      t_24;
+  if (game_day(dawn_t) != day)
+    // it's already past dawn for today
+    dawn_t = dawn(t - DAY);
+  if (game_day(dusk_t) != day)
+    // it's already past dusk for today
+    dusk_t = dusk(t - DAY);
+  if ((t < dawn_t) || (t > dusk_t))
+    return (POSITION_NOT_VISIBLE);
+  if (t < (dawn_t + HOUR))
+    return (POSITION_EASTERN_HORIZON);
+  t_24 = game_time_24(t);
+  if (t_24 < ((11 * HOUR) + (30 * MINUTE)))
+    return (POSITION_EASTERN_RISING);
+  if (t_24 < ((13 * HOUR) + (30 * MINUTE)))
+    return (POSITION_OVERHEAD);
+  if (t < (dusk_t - HOUR))
+    return (POSITION_WESTERN_SINKING);
+  if (t < dusk_t)
+    return (POSITION_WESTERN_HORIZON);
+  return (POSITION_NOT_VISIBLE);
+}
+
+varargs public nomask int
+moon_phase(int t : (: game_time() :)) {
+  int x;
+  t = (t % MOON_SYNODIC_PERIOD);
+  for (x = MOON_NEW; x <= MOON_WANING_CRESCENT; x++)
+    if (t < _moon_phase_times[x])
+      return (x);
+}
+
+varargs public nomask string
+moon_phase_string(int t : (: game_time() :)) {
+  switch (moon_phase(game_time())) {
+    case MOON_NEW :
+      return ("new");
+    case MOON_WAXING_CRESCENT :
+      return ("waxing crescent");
+    case MOON_WAXING_HALF :
+      return ("waxing half");
+    case MOON_WAXING_GIBBOUS :
+      return ("waxing gibbous");
+    case MOON_FULL :
+      return ("full");
+    case MOON_WANING_GIBBOUS :
+      return ("waning gibbous");
+    case MOON_WANING_HALF :
+      return ("waning half");
+    case MOON_WANING_CRESCENT :
+      return ("waning crescent");
+  }
+}
+
+varargs private nomask string
+moon_phase_macro_string(int phase : (: moon_phase(game_time()) :)) {
+  switch (phase) {
+    case MOON_NEW :
+      return ("MOON_NEW");
+    case MOON_WAXING_CRESCENT :
+      return ("MOON_WAXING_CRESCENT");
+    case MOON_WAXING_HALF :
+      return ("MOON_WAXING_HALF");
+    case MOON_WAXING_GIBBOUS :
+      return ("MOON_WAXING_GIBBOUS");
+    case MOON_FULL :
+      return ("MOON_FULL");
+    case MOON_WANING_GIBBOUS :
+      return ("MOON_WANING_GIBBOUS");
+    case MOON_WANING_HALF :
+      return ("MOON_WANING_HALF");
+    case MOON_WANING_CRESCENT :
+      return ("MOON_WANING_CRESCENT");
+  }
+  return ("");
+}
+
+public nomask int
+moon_phase_time(int phase) {
+  int t, x;
+  if ((phase < MOON_NEW) || (phase > MOON_WANING_CRESCENT))
+    return (0);
+  t = game_time();
+  x = (game_time() % MOON_SYNODIC_PERIOD);
+  if (x <= _moon_phase_times[phase - 1])
+    return (t + (_moon_phase_times[phase - 1] - x));
+  return (t + _moon_phase_times[phase - 1] + (MOON_SYNODIC_PERIOD - x));
+}
+
+varargs public nomask int
+moon_rise(int t : (: game_time() :)) {
+  return (t + (MOON_TIME_RISE - (t % MOON_TIME_RISE)));
+}
+
+varargs public nomask int
+moon_set(int t : (: game_time() :)) {
+  return (moon_rise(t) + (12 * HOUR));
+}
+
+varargs public nomask int
+moon_position(int t : (: game_time() :)) {
+  int rise_t = moon_rise(t),
+      set_t  = moon_set(t),
+      day    = game_day(t);
+  if (game_day(rise_t) != day)
+    // it's already past moon rise for today
+    rise_t = moon_rise(t - DAY);
+  if (game_day(set_t) != day)
+    // it's already past moon set for today
+    set_t = moon_set(t - DAY);
+  if ((t < rise_t) || (t > set_t))
+    return (POSITION_NOT_VISIBLE);
+  if (t < (rise_t + HOUR))
+    return (POSITION_EASTERN_HORIZON);
+  if (t < (rise_t + (5 * HOUR) + (30 * MINUTE)))
+    return (POSITION_EASTERN_RISING);
+  if (t < (rise_t + (6 * HOUR) + (30 * MINUTE)))
+    return (POSITION_OVERHEAD);
+  if (t < (set_t - HOUR))
+    return (POSITION_WESTERN_SINKING);
+  if (t < set_t)
+    return (POSITION_WESTERN_HORIZON);
+  return (POSITION_NOT_VISIBLE);
+}
+
+public nomask void
+announce_moon_rise() {
+  int x, sz, t = game_time(), sun = sun_position(t);
+  // make sure this was called as a result of the clock alarm
+  if (previous_object() != this_object())
+    return;
+  if ((sun < POSITION_EASTERN_RISING) || (sun > POSITION_WESTERN_SINKING)) {
+    if (moon_phase(t) == MOON_NEW)
+      filter(users(), see_sky)->catch_msg("Ithil appears from behind the " +
+                                          "eastern horizon, but sheds no " +
+                                          "light as he is new.\n");
+    else
+      filter(users(), see_sky)->catch_msg("Ithil's silvery light appears " +
+                                          "as he rises from behind the " +
+                                          "eastern horizon.\n");
+  }
+  if (sz = sizeof(_moon_rise_notifications))
+    for (x = 0; x < sz; x++)
+      set_alarm(0.0, 0.0, _moon_rise_notifications[x]);
+  _moon_rise_notifications = ({ });
+  set_alarm((itof(moon_rise(t + 1) - t) / 10.0), 0.0, announce_moon_rise);
+}
+
+public nomask void
+announce_moon_set() {
+  int x, sz, t = game_time(), sun = sun_position(t);
+  // make sure this was called as a result of the clock alarm
+  if (previous_object() != this_object())
+    return;
+  if ((sun < POSITION_EASTERN_RISING) || (sun > POSITION_WESTERN_SINKING)) {
+    if (moon_phase(t) == MOON_NEW)
+      filter(users(), see_sky)->catch_msg("Ithil disappears behind the " +
+                                          "western horizon.\n");
+    else
+      filter(users(), see_sky)->catch_msg("Ithil's silvery light " +
+                                          "disappears as he sinks below " +
+                                          "the western horizon.\n");
+  }
+  if (sz = sizeof(_moon_set_notifications))
+    for (x = 0; x < sz; x++)
+      set_alarm(0.0, 0.0, _moon_set_notifications[x]);
+  _moon_set_notifications = ({ });
+  set_alarm((itof(moon_set(t + 1) - t) / 10.0), 0.0, announce_moon_set);
+}
+
+public nomask void
+announce_moon_phase() {
+  int x, sz, t, position, sun, phase;
+  // make sure this was called as a result of the clock alarm
+  if (previous_object() != this_object())
+    return;
+  t = game_time();
+  sun = sun_position(t);
+  phase = moon_phase(t);
+  if ((sun < POSITION_EASTERN_RISING) || (sun > POSITION_WESTERN_SINKING)) {
+    if (moon_position(t) != POSITION_NOT_VISIBLE) {
+      switch (phase) {
+        case MOON_NEW :
+          filter(users(), see_sky)->catch_msg("Ithil's silvery light " +
+                                             "winks out as he becomes " +
+                                             "new.\n");
+          break;
+        case MOON_WAXING_CRESCENT :
+          filter(users(), see_sky)->catch_msg("Ithil's silvery light " +
+                                             "appears as he waxes into " +
+                                             "his crescent phase.\n");
+          break;
+        case MOON_WAXING_HALF :
+        case MOON_WANING_HALF :
+          filter(users(), see_sky)->catch_msg("Ithil is now half-full.\n");
+          break;
+        case MOON_WAXING_GIBBOUS :
+          filter(users(), see_sky)->catch_msg("Ithil's silvery light " +
+                                             "grows as he waxes into " +
+                                             "his gibbous phase.\n");
+          break;
+        case MOON_FULL :
+          if (sun == POSITION_NOT_VISIBLE)
+            filter(users(), see_sky)->catch_msg("Ithil's silvery light " +
+                                               "illuminates the land as " +
+                                               "he becomes full, " +
+                                               "casting shadows in the " +
+                                               "darkness.\n");
+          else
+            filter(users(), see_sky)->catch_msg("Ithil's is now full.\n");
+          break;
+        case MOON_WANING_GIBBOUS :
+          filter(users(), see_sky)->catch_msg("Ithil's silvery light " +
+                                             "diminishes as he wanes " +
+                                             "into his gibbous phase.\n");
+          break;
+        case MOON_WANING_CRESCENT :
+          filter(users(), see_sky)->catch_msg("Ithil's silvery light " +
+                                             "diminishes as he wanes " +
+                                             "into his crescent phase.\n");
+          break;
+      }
+    }
+  }
+  if (sz = sizeof(_moon_phase_notifications))
+    for (x = 0; x < sz; x++) {
+      function f = _moon_phase_notifications[x];
+      set_alarm(0.0, 0.0, (: f, phase :));
+    }
+  _moon_phase_notifications = ({ });
+  if (phase == MOON_WANING_CRESCENT)
+    set_alarm((itof(moon_phase_time(MOON_NEW) - t) / 10.0), 0.0,
+              announce_moon_phase);
+  else
+    set_alarm((itof(moon_phase_time(phase + 1) - t) / 10.0), 0.0,
+              announce_moon_phase);
+}
+
+public nomask int
+query_rq_stage() {
+  return (_stage);
+}
+
+public nomask void
+increment_rq_stage() {
+  function *funcs;
+  int x, sz;
+  // make sure this was called as a result of the clock alarm
+  if ((previous_object() != this_object()) &&
+      (calling_object() != this_object()))
+    return;
+  if (((_stage = calculate_rq_stage()) > RQ_NONE) &&
+      (calling_function() != "create")) {
+    for (x = _stage; x <= RQ_QUEST_ENDED; x++)
+      _rq_notifications[x] -= ({ 0 });
+    funcs = _rq_notifications[_stage];
+    _rq_notifications[_stage] = ({ });
+    sz = sizeof(funcs);
+    for (x = 0; x < sz; x++) {
+      function f = funcs[x];
+      set_alarm(0.0, 0.0, (: f, _stage :));
+    }
+  }
+  if (_stage < RQ_QUEST_ENDED)
+    set_alarm((itof(_rq_stages[_stage + 1] - game_time()) / 10.0),
+              0.0, increment_rq_stage);
+}
+
+public nomask void
+notify_dawn(function callback) {
+  if (!functionp(callback))
+    return;
+  _dawn_notifications -= ({ 0 });
+  _dawn_notifications += ({ callback });
+}
+
+public nomask void
+notify_moon_rise(function callback) {
+  if (!functionp(callback))
+    return;
+  _moon_rise_notifications -= ({ 0 });
+  _moon_rise_notifications += ({ callback });
+}
+
+public nomask void
+notify_dusk(function callback) {
+  if (!functionp(callback))
+    return;
+  _dusk_notifications -= ({ 0 });
+  _dusk_notifications += ({ callback });
+}
+
+public nomask void
+notify_moon_set(function callback) {
+  if (!functionp(callback))
+    return;
+  _moon_set_notifications -= ({ 0 });
+  _moon_set_notifications += ({ callback });
+}
+
+public nomask void
+notify_rq_stage(function callback, int s) {
+  int x;
+  if (!functionp(callback) || (s <= _stage) || (s > RQ_QUEST_ENDED))
+    return;
+  for (x = _stage; x <= RQ_QUEST_ENDED; x++)
+    _rq_notifications[x] -= ({ 0 });
+  _rq_notifications[s] += ({ callback });
+}
+
+public nomask string
+stat_object() {
+  int t = game_time(),
+      dawn_t = dawn(t),
+      dusk_t = dusk(t),
+      moon_rise_t = moon_rise(t),
+      moon_set_t = moon_set(t),
+      phase = moon_phase(t),
+      phase_t = moon_phase_time((phase == MOON_WANING_CRESCENT) ?
+                                MOON_NEW : (phase + 1)),
+      rqt = _rq_stages[_stage + 1];
+  string s =
+    "Middle-Earth Clock :" +
+    "\n-----------------------------------------------------" +
+    "\n   Start time              | " +
+    ctime(_zero_time) +
+    "\n   Game time               | " +
+    time_string(t) + " " + date_string(t) +
+    "\n   Sun                     |" +
+    "\n      Dawn                 | " +
+    time_string(dawn_t) + " " + date_string(dawn_t) +
+    "\n      Dusk                 | " +
+    time_string(dusk_t) + " " + date_string(dusk_t) +
+    "\n      Position             | " +
+    position_string(sun_position(t)) +
+    "\n   Moon                    |" +
+    "\n      Rise                 | " +
+    time_string(moon_rise_t) + " " + date_string(moon_rise_t) +
+    "\n      Set                  | " +
+    time_string(moon_set_t) + " " + date_string(moon_set_t) +
+    "\n      Phase                | " +
+    moon_phase_macro_string(phase) +
+    "\n      Next phase time      | " +
+    time_string(phase_t) + " " + date_string(phase_t) +
+    "\n      Position             | " +
+    position_string(moon_position(t)) +
+    "\n   Ring quest              |" +
+    "\n      Stage                | " +
+    rq_stage_string(calculate_rq_stage(t)) +
+    "\n      Next stage           | " +
+    rq_stage_string(_stage + 1) +
+    "\n      Next stage time      | " +
+    time_string(rqt) + " " + date_string(rqt);
+  mixed *alarms = get_all_alarms();
+  int x, szx = sizeof(alarms);
+  if (szx) {
+    s += "\n   Alarms                  |\n";
+    for (x = 0; x < szx; x++)
+      s += sprintf("      %-19s  | %O seconds.\n",
+                   alarms[x][1], alarms[x][2]);
+  }
+  return (s);
+}
+
+// Method  : create
+// Remarks : Constructor.
+
+public nomask void
+create() {
+  int t, x;
+  seteuid(getuid(this_object()));
+  if (!restore_object(MASTER)) {
+    log("restore_object() failed, reinitializing clock.");
+    _zero_time = efun::time();
+    save_object(MASTER);
+  }
+  increment_rq_stage();
+  if (_stage >= RQ_QUEST_ENDED) {
+    log("the quest has ended, reinitializing clock.");
+    _zero_time = efun::time();
+    save_object(MASTER);
+    increment_rq_stage();
+  }
+  t = game_time();
+  set_alarm((itof(dawn(t)      - t) / 10.0), 0.0, announce_dawn);
+  set_alarm((itof(dusk(t)      - t) / 10.0), 0.0, announce_dusk);
+  set_alarm((itof(moon_rise(t) - t) / 10.0), 0.0, announce_moon_rise);
+  set_alarm((itof(moon_set(t)  - t) / 10.0), 0.0, announce_moon_set);
+  if ((x = moon_phase(t)) == MOON_WANING_CRESCENT)
+    set_alarm((itof(moon_phase_time(moon_phase(MOON_NEW)) - t) / 10.0),
+              0.0, announce_moon_phase);
+  else
+    set_alarm((itof(moon_phase_time(moon_phase(x + 1)) - t) / 10.0),
+              0.0, announce_moon_phase);
+  log("clock initialized.");
+}

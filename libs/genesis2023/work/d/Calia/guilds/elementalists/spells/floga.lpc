@@ -1,0 +1,514 @@
+/*
+ * Fire Tendrils Attack Spell for the Elemental Guilds of Calia
+ *
+ * Created by Petros, December 2010
+ *
+ * Combat aid modified following global review of layman guilds
+ * Arman (AoB) August 2019
+ *
+ * Updated to inherit from /d/Genesis/specials/new/magic/
+ * Arman (AoB) December 2021
+ *
+ * Revised caid to take into account global changes to how
+ * heals/harms work.
+ * Arman (AoB) April 2022
+ */
+
+#pragma strict_types
+
+#include <ss_types.h>
+#include <macros.h>
+#include <composite.h>
+#include <tasks.h>
+#include "defs.h"
+
+#include "/d/Genesis/specials/local.h"
+inherit SPELL_DIR + "harm";
+inherit (ELEMENTALIST_SPELLS + "spell_functions");
+
+#define MAX_FLOGA_CAID     50.0
+#define SECOND_BUFF_CAID   15.0
+#define MAIN_BUFF_CAID     30.0
+
+/*
+ * Function:    is_worshipper_power_spell
+ * Description: Used for filtering spells into the right categories
+ */
+public int
+is_worshipper_power_spell()
+{
+    return 1;
+}
+
+/*
+ * Function:    config_harm_spell
+ * Description: Config function for harm spells. Redefine this in your
+ *              own harm spells to override the defaults.
+ * Arguments:   Same as config_spell
+ * Returns:     Same as config spell
+ */
+public void
+config_harm_spell()
+{
+    set_spell_name("floga");
+    set_spell_desc("Burn your enemies with fire tendrils");
+
+    set_ability_stats(STAT_WEIGHTING);
+    set_spell_class(SPELL_CLASS_3);
+
+    set_spell_combat_aid(MAX_FLOGA_CAID);
+    set_spell_time_factor(1.5);
+    set_spell_task(TASK_HARD);
+    set_spell_fail("You fail in your efforts to invoke the prayer.\n");    
+
+    set_spell_element(SS_ELEMENT_FIRE, 20);
+    set_spell_form(SS_FORM_ABJURATION, 20);
+}
+
+/*
+ * Function:    query_spell_combat_aid_modifier
+ * Description: Value between 1.0 and 100.0 that will modify
+ *              the maximum combat aid granted by this spell.
+ */
+public float
+query_spell_combat_aid_modifier()
+{
+    // If the player has both defensive spells on, we reduce the
+    // total combat aid provided by this spell.
+
+    // Whether defensive spells are active has no impact on caid 
+    // of this spell anymore.
+/*
+    if (sizeof(GUILD_MANAGER->query_defensive_spells_active(this_player())) > 1)
+    {
+        return 100.0 * 30.0 / 55.0;    
+    }
+*/
+    
+
+    // modify base caid by active maintained spells.
+    float total_combat_aid = MAX_FLOGA_CAID;
+    float available_combat_aid = MAX_FLOGA_CAID;
+    float caid_mod;
+    object caster = this_player();
+
+    if (query_spell_apply_whitehit_aid())
+    {
+        total_combat_aid += itof(query_white_hit_combat_aid());
+        available_combat_aid += itof(query_white_hit_combat_aid());
+    }
+
+    // If the player has defensive spells on, we reduce the
+    // total combat aid provided by this spell.
+    if(sizeof(GUILD_MANAGER->get_existing_unteristi_objects(caster)))
+    {
+        available_combat_aid -= SECOND_BUFF_CAID;
+    }
+
+    if(sizeof(GUILD_MANAGER->get_existing_schirmo_objects(caster)))
+    {
+        available_combat_aid -= SECOND_BUFF_CAID;
+    }
+
+    if(sizeof(GUILD_MANAGER->get_existing_dynami_objects(caster)) ||
+        sizeof(GUILD_MANAGER->get_existing_evimero_objects(caster)))
+    {
+        if (sizeof(GUILD_MANAGER->query_defensive_spells_active(this_player())) > 1)
+        {
+            available_combat_aid -= (MAIN_BUFF_CAID - SECOND_BUFF_CAID);
+        }
+        else
+        {
+            available_combat_aid -= MAIN_BUFF_CAID;
+        }
+    }
+
+    caid_mod = (available_combat_aid / total_combat_aid) * 100.0; 
+    return caid_mod;
+}
+
+/*
+ * Function:    query_harm_ingredients
+ * Description: This function defines what components are required for
+ *              this harm spell.
+ */
+public string *
+query_harm_ingredients(object caster)
+{
+    // One herb, and one leftover. No gem requirements
+    return ({ "_floga_component_" });
+}
+
+public int
+query_spell_can_be_learned(object player)
+{
+    if (!objectp(player))
+    {
+        return 0;
+    }
+    
+    if (player->query_npc())
+    {
+        // npcs can always learn the spell.
+        return 1;
+    }
+    
+    setuid();
+    seteuid(getuid());
+    // We don't allow the "cast" verb to be used
+    if (calling_function(-1) == "cast" || calling_function(-1) == "spells")
+    {
+        return 0;
+    }
+
+    if (player->query_stat(SS_LAYMAN) < SPELL_MINIMUM_GSTAT_FLOGA)
+    {
+        return 0;
+    }
+
+    return 1;
+}
+
+varargs public int 
+check_valid_action(object caster, mixed * targets, string arg, int execute : (: 0 :))
+{
+    if (!::check_valid_action(caster, targets, arg, execute))
+    {
+        return 0;
+    }
+
+    if (!can_cast_elementalist_spell(caster))
+    {
+        return 0;
+    }
+
+    // If either dynami or evimero are active, we are not allowed to cast 
+    // this spell
+    // Restriction removed, Arman April 2022
+/*
+    if (sizeof(GUILD_MANAGER->query_power_spells_active(caster)))
+    {
+        caster->catch_tell("You cannot invoke floga while another "+
+        	"Elemental Power prayer is active.\n");
+        return 0;
+    }
+*/        
+    if (!GUILD_MANAGER->is_fire_carved(caster))
+    {
+        caster->catch_tell("Without having carved the Word of Power into "+
+        	"the Fire "
+                           + "Wand, you cannot hope to invoke the gift of "
+                           + "floga.\n");
+        return 0;
+    }
+
+    return 1;
+}
+
+// HOOKS TO BE DEFINED
+
+/*
+ * Function name: concentrate_msg
+ * Description:   Give messages indicating that spell concentration has begun
+ * Arguments:     1. (object)   The caster
+ *                2. (mixed *) The targets
+ *                3. (string)   The arguments passed to the "cast" command
+ */
+public void
+concentrate_msg(object caster, mixed * targets, string arg)
+{
+    string caster_message, watcher_message;
+    switch (random(2))
+    {
+    case 0:
+        caster_message = "You hold out your palm with the fingers pointed "
+            + "away from you and focus on gathering the power of the "
+            + "heat in the air.\n";
+        watcher_message = QCTNAME(caster) + " holds out "
+            + caster->query_possessive() + " palm and concentrates.\n";
+        break;
+    
+    case 1:
+    default:
+        caster_message = "You summon your inner reserves of power and "
+            + "focus your mind on utilizing the element of fire.\n";
+        watcher_message = QCTNAME(caster) + " closes "
+            + caster->query_possessive() + " eyes and concentrates.\n";
+        break;
+    }
+        
+    caster->catch_tell(caster_message);
+    tell_room(environment(caster), watcher_message, ({ caster }), caster);
+    
+    setuid();
+    seteuid(getuid());
+    GUILD_MANAGER->add_practice_level(caster, 2);
+    GUILD_MANAGER->add_guild_conduit(2);
+}
+
+/*
+ * Function name: desc_harm_damage
+ * Description:   Write out some text describing the damage done.  This can
+ *                be redefined for custom messages.
+ * Arguments:     object caster - the caster
+ *                object target - the target
+ *                mixed *result - return value from harm's hit_me.
+ */
+public void
+desc_harm_damage(object caster, object target, mixed *result)
+{
+    string caster_message, target_message, watcher_message;
+    int phurt = result[0];
+    string hitloc_desc = result[1];
+    // result is in array of:
+    //  ({ proc_hurt, hitloc desc, phit, dam, hitloc id })
+    if (phurt < 0)
+    {
+        // Missed! give the miss messages.
+        target_message = "Fire tendrils fly towards you with great speed, "+
+        	"but at "
+            + "the last moment you are able to move aside and dodge them, "
+            + "escaping unscathed.\n";
+        watcher_message = "Fire tendrils fly towards " + QTNAME(target) + 
+        	" with "
+            + "great speed, but at the last moment " + target->query_pronoun()
+            + " is able to move aside and dodge them, escaping unscathed.\n";
+    }
+    else
+    {        
+        switch (phurt) // percentage hurt
+        {
+        case 0:
+            target_message = "Swirling fiery tendrils strike you on the "
+                + hitloc_desc + " and barely hurts you.\n";
+            watcher_message = "Swirling fiery tendrils strike " + QTNAME(target)
+                + " on the " + hitloc_desc + " and barely hurts "
+                + target->query_objective() + ".\n";
+            break;
+            
+        case 1..2:
+            target_message = "Fiery tendrils dig deeply into your " + 
+            	hitloc_desc
+                + " and cause you to bleed.\n";
+            watcher_message = "Fiery tendrils dig deeply into " + 
+            	QTPNAME(target)
+                + " " + hitloc_desc + " and cause " + target->query_objective()
+                + " to bleed.\n";
+            break;
+            
+        case 3..5:
+            target_message = "You turn your body to try and dodge the "+
+            	"many fiery "
+                + "tendrils hurtling towards you, but are unable to keep "+
+                "them from "
+                + "burning your " + hitloc_desc + ".\n";
+            watcher_message = QCTNAME(target) + " turns " 
+                + target->query_possessive() + " body to try and dodge "+
+                "the many "
+                + "fiery tendrils hurtling towards " + 
+                target->query_objective()
+                + ", but " + target->query_pronoun() + 
+                " is unable to keep them "
+                + "from burning " + target->query_possessive() + " "
+                + hitloc_desc + ".\n";
+            break;
+            
+        case 6..9:
+            target_message = "White fiery tendrils strike you and break upon "
+                + "contact into burning sparks, searing you on your "
+                + hitloc_desc + " and causing many wounds.\n";
+            watcher_message = "White fiery tendrils strike " + 
+            	QTNAME(target) + " and "
+                + "break upon contact into burning sparks, searing "
+                + target->query_objective() + " on " + 
+                target->query_possessive()
+                + " " + hitloc_desc + " and causing many wounds.\n";
+            break;
+            
+        case 10..15:
+            target_message = "Flying past you at tremendous speeds, "+
+            	"the fiery tendrils "
+                + "seem to miss you, but at the last moment they come "+
+                "hurtling "
+                + "back and wrap your " + hitloc_desc + 
+                ", burning you deeply.\n";
+            watcher_message = "Flying past " + target->query_objective() + 
+            " at "
+                + "tremendous speeds, the fiery tendrils seem to miss " 
+                + target->query_objective() + ", but at the last moment "+
+                "they come "
+                + "hurtling back and wrap " + target->query_possessive()
+                + " " + hitloc_desc + ", burning " + target->query_objective() 
+                + " deeply.\n";
+            break;
+            
+        case 16..25:
+            target_message = "Fiery tendrils strike your " + hitloc_desc + 
+            	" and "
+                + "dig into your skin before exploding inside of you, causing "
+                + "scorching pain.\n";
+            watcher_message = "Fiery tendrils strike " + QTNAME(target) + 
+            	" on the "
+                + hitloc_desc + " and dig into " + target->query_possessive()
+                + " skin before exploding inside of " + 
+                target->query_objective()
+                + ", causing scorching pain.\n";
+            break;
+       
+        case 26..40:
+            target_message = "A streak of fire hurtles towards you, splits "
+                + "into dozens of fiery tendrils, wraps your "
+                + hitloc_desc + " until it forms again into a sheet of "
+                + "burning fire that burns you deeply, forcing you to your "
+                + "knees in pain.\n";
+            watcher_message = "A streak of fire hurtles towards " + 
+            	QTNAME(target)
+                + ", splits into dozens of fiery tendrils, wraps "
+                + target->query_possessive() + " " + hitloc_desc + 
+                " until it "
+                + "forms again into a sheet of burning fire that burns "
+                + target->query_objective() + " deeply, forcing "
+                + target->query_objective() + " to " + 
+                target->query_possessive()
+                + " knees in pain.\n";
+            break;
+
+        case 41..65:
+            target_message = "The impact of the fiery tendrils striking your "
+                + hitloc_desc + " is so great, and the heat from the fire so "
+                + "incendiary, that you only momentarily feel the pain "
+                + "before it burns away your nerves and boils your blood.\n";
+            watcher_message = "The impact of the fiery tendrils striking "
+                + QTNAME(target) + " is so great, and the heat from the fire "
+                + "so incendiary, that " + target->query_pronoun() + "only "
+                + "briefly feels pain until it burns away " + 
+                target->query_possessive()
+                + " nerves and boils " + target->query_possessive() + 
+                " blood.\n";
+            break;
+            
+        default:
+            target_message = "Hundreds of fiery tendrils explode into sight "
+                + "and pummel you on your " + hitloc_desc + ", digging into "
+                + "your body and exploding from within, causing your blood "
+                + "to boil out of your body with excruciating pain.\n";
+            watcher_message = "Hundreds of fiery tendrils explode into sight "
+                + "and pummel " + QTNAME(target) + " on " + 
+                target->query_possessive()
+                + " " + hitloc_desc + ", digging into " + 
+                target->query_possessive()
+                + " body and exploding from within, causing the blood to boil "
+                + "out of the body with excruciating pain.\n";
+            break;
+        }
+    }
+        
+    caster->catch_msg(watcher_message);
+    target->catch_msg(target_message);
+    target->tell_watcher(watcher_message, target, ({ caster, target }));
+}
+
+/*
+ * Function name: desc_harm_cast
+ * Description:   Describe casting of the spell, not including damage messages.
+ *                This can be redefined for custom messages.
+ * Arguments:     object caster - the caster
+ *                object target - the target
+ */
+public void
+desc_harm_cast(object caster, object * targets)
+{
+    string caster_message, target_message, watcher_message;
+    object target;
+    
+    target = targets[0];
+    
+    switch (random(2))
+    {
+    case 0:
+        caster_message = "Fire begins to form at your fingertips and "
+            + "gradually grows into fiery tendrils. You direct them towards "
+            + QTNAME(target) + ".\n";
+        target_message = "Fiery tendrils forms at " + QPNAME(caster) + 
+        	" fingertips "
+            + "as " + caster->query_pronoun() + " pushes out "
+            + caster->query_possessive() + " palm towards you.\n";
+        watcher_message = "Fiery tendrils form at " + QTPNAME(caster) + 
+        	" fingertips "
+            + "as " + caster->query_pronoun() + " pushes out "
+            + caster->query_possessive() + " palm towards "
+            + QTNAME(target) + ".\n";
+        break;
+        
+    case 1:
+    default:
+        caster_message = "White and yellow energies swirl around your "
+            + "outstretched palm and form into fiery tendrils. You push "
+            + "them towards " + QTNAME(target) + ".\n";
+        target_message = "White and yellow energies swirl around the "
+            + "outstretched palm of " + QTNAME(caster) + " as "
+            + caster->query_pronoun() + " pushes out the fiery tendrils "
+            + "towards you.\n";
+        watcher_message = "White and yellow energies swirl around the "
+            + "outstretched palm of " + QTNAME(caster) + " as "
+            + caster->query_pronoun() + " pushes out the fiery tendrils "
+            + "towards " + QTNAME(target) + ".\n";        
+    }
+    
+    caster->catch_msg(caster_message);
+    target->catch_msg(target_message);
+    caster->tell_watcher(watcher_message, targets, ({ caster }) + targets);    
+}
+
+/*
+ * Function:    resolve_harm_spell
+ * Description: Called at the beginning of resolve_spell in order to perform
+ *              spell specific actions.
+ * Arguments:   Same as resolve_spell
+ */
+public void
+resolve_harm_spell(object caster, object *targets, int *resist, int result)
+{
+}
+
+/*
+ * Function name: hook_no_ingredients_fail
+ * Description:   Return the message that should be printed when the caster
+ *                doesn't have the right ingredients
+ * Returns:       The message to print.
+ */
+public void
+hook_no_ingredients_fail(mixed * ingredients_needed)
+{
+    write("You need a proper ritual component to generate "
+        + "the manifestation of " + query_spell_name() + ".\n");
+}
+
+/*
+ * Function:    query_spell_ingredients_description
+ * Description: Returns a string description of the ingredients. Can be used
+ *              in messages to casters about what is actually required
+ *              for this spell.
+ */
+public string
+query_spell_ingredients_description()
+{
+    return "fireweed, fire opal";
+}
+
+/*
+ * Function name: list_spells
+ * Description:   This function is called to list the spells from
+ *                the player soul when the command "prayers" is used.
+ */
+public void
+list_spells()
+{
+    string ingredients_description = query_spell_ingredients_description();
+    if (!strlen(ingredients_description))
+    {
+        ingredients_description = "none";
+    }
+    write(sprintf("%-15s %s (%s)\n", query_spell_name(), ::query_spell_desc(),
+        ingredients_description));
+}

@@ -1,0 +1,534 @@
+/*******************************************************************\
+| MZENSKA.C                                                         |
+\*******************************************************************/
+
+/*
+ * 06/09/02 Arandir     Fixed use of XOBJ style macros
+ * 03/09/16 Arandir     Fixed path for saving state
+ * 03/05/16 Arandir     Fixed so that food does not get wasted
+ *                      when the lizard does not eat it all
+ * 03/05/10 Arandir     Polished up
+ * 02/05/02 Arandir	Ported to new area without rewrite
+ * 01/01/26 Manat	Added the possibility of an amulet quest
+ * 01/01/18 Manat	Added an amulet to the description
+ * 00/12/28 Manat	Changed the feed command to process numbers
+ *			better. Also changed devout to use tell room
+ *			instead of say.
+ * 00/12/26 Manat	Fixed a typo
+ * 99/08/15 Cirion	Created
+ *
+ */
+
+#include <const.h>
+#include <macros.h>
+#include <ss_types.h>
+#include <wa_types.h>
+#include <alignment.h>
+#include <state_desc.h>
+
+#include "../defs.h"
+
+inherit "/std/creature";
+inherit "/std/combat/unarmed";
+
+inherit DG_OBJ_LIBS;
+inherit M_PLAYER_LIBS;
+
+//-------------------------------------------------------------------
+
+private nosave string *asReactEmotions = ({ });
+private nosave string *asReactCommands = ({ });
+private nosave int    *aiReactPlayers  = ({ });
+
+public int iHunger = 300;
+
+#define M_STATS_MIN     10
+#define M_STATS_MAX     (SD_STATLEVEL_SUP * 2)
+
+#define M_HUNGER_MIN    0
+#define M_HUNGER_MAX    1000
+
+#define M_SUSTENANCE    100
+
+//-------------------------------------------------------------------
+
+/*
+ * Function name : m_filename
+ * Function name : m_save_object
+ * Function name : m_restore_object
+ * Description   : Functions to save and restore the object.
+ *
+ */
+
+string m_filename ()
+{
+  return (M_PATH_VAR_NPC + "/" + dg_base_name ());
+}
+
+void m_save_object ()
+{
+  DG_FIXUID;
+  save_object (m_filename ());
+}
+
+void m_restore_object ()
+{
+  DG_FIXUID;
+  restore_object (m_filename ());
+}
+
+//-------------------------------------------------------------------
+
+/*******************************************************************\
+| Support for reacting to actions                                   |
+\*******************************************************************/
+
+/*
+ * Function name : m_add_reaction
+ *
+ */
+
+void m_add_reaction (mixed mEmotion, string sCommand, int iPlayer)
+{
+  int iEmotion;
+
+  if (pointerp (mEmotion))
+  {
+    for (iEmotion = 0 ; iEmotion < sizeof (mEmotion) ; iEmotion ++)
+    {
+      m_add_reaction (mEmotion [iEmotion], sCommand, iPlayer);
+    }
+  }
+  else
+  {
+    asReactEmotions += ({ mEmotion });
+    asReactCommands += ({ sCommand });
+    aiReactPlayers += ({ iPlayer });
+  }
+}
+
+
+/*
+ * Function name : emote_hook
+ * Description   : Reacts to the emotes performed in the room or
+ *                 on the lizard directly.
+ *
+ */
+
+varargs void emote_hook (string sEmote, object oActor, string sAdverb : (: NULL :), object *aoTargets : (: NULL :), int iAttributes : (: 0 :), int iTarget : (: FALSE :))
+{
+  int iIndex;
+
+  iIndex = member_array (sEmote, asReactEmotions);
+
+  if (iIndex != -1)
+  {
+    if (aiReactPlayers [iIndex])
+    {
+      command (asReactCommands [iIndex] + " " + OB_NAME (oActor));
+    }
+    else
+    {
+      command (asReactCommands [iIndex]);
+    }
+  }
+}
+
+//-------------------------------------------------------------------
+
+/*
+ * Function name : query_base_stat
+ * Description   : Returns stats based on hunger
+ *
+ */
+
+int query_base_stat (int iStat)
+{
+  int iResult;
+
+  // Stats are exponentially proportional to the amount
+  // of food it has been given ...
+
+  iResult = (iHunger * iHunger) / 2000;
+  iResult = MAX (M_STATS_MIN, iResult);
+  iResult = MIN (M_STATS_MAX, iResult);
+
+  return (iResult);
+}
+
+//-------------------------------------------------------------------
+
+/*
+ * Function name : m_hunger_desc_short
+ *
+ */
+
+string m_hunger_desc_short ()
+{
+  switch (iHunger)
+  {
+    case 0..100:       return ("starving");
+    case 101..200:     return ("very hungry");
+    case 201..300:     return ("hungry");
+    case 301..400:     return ("thin");
+    case 401..500:     return ("lean");
+    case 501..600:     return ("strong");
+    case 601..700:     return ("fierce");
+    case 701..800:     return ("terrifying");
+    case 801..900:     return ("majestic");
+    case 901..10000:   return ("invincible");
+    default:           return ("hungry");
+  }
+}
+
+/*
+ * Function name : m_hunger_desc_long
+ *
+ */
+
+string m_hunger_desc_long ()
+{
+  switch (iHunger)
+  {
+    case 0..10:       return ("He is looking on the verge of death from hunger.");
+    case 11..100:     return ("He is looking extemely hungry.");
+    case 101..200:    return ("He is looking like he could eat a lot more.");
+    case 201..300:    return ("He is looking a bit hungry.");
+    case 301..400:    return ("He is looking a bit thin.");
+    case 401..500:    return ("He is looking rather lean.");
+    case 501..600:    return ("He is looking strong, although a bit hungry as usual.");
+    case 601..700:    return ("He is looking strong and fierce, although he looks as though he could eat a bit more.");
+    case 701..800:    return ("He is looking fierce and terrible, like he could tear your limbs off just by looking at them. He seems as though he might want to eat a bit more ...");
+    case 801..900:    return ("He is looking majestic and fierce.");
+    case 901..10000:  return ("He is looking as if nothing could stop him. He also seems very well fed.");
+    default:          return ("He looks like he could eat a bit more.");
+  }
+}
+
+//-------------------------------------------------------------------
+
+/*
+ * Function name : m_is_food
+ * Description   : Determines whether this is something we can eat
+ *
+ */
+
+int m_is_food (object oItem)
+{
+  return ((function_exists ("create_food", oItem)) &&
+          (oItem->query_amount () > 0));
+}
+
+/*
+ * Function name : m_pinch_heap
+ * Description   : Pinches a bit off a heap.
+ *
+ */
+
+object m_pinch_heap (object oHeap, int iAmount)
+{
+  object oRemnant;
+  int    iSize;
+
+  iSize = oHeap->num_heap ();
+  oHeap->split_heap (iSize - iAmount);
+  oRemnant = oHeap->make_leftover_heap ();
+
+  return (oRemnant);
+}
+
+/*
+ * Function name : m_devour
+ * Description   : Devours a single food object
+ *   oFood         : What to devour
+ * Returns       : True if everything was devoured, false if
+ *                 some food was left because we are full
+ *
+ */
+
+int m_devour (object oFood)
+{
+  object oMe = this_object ();
+  int iAmountAvailable, iAmountPossible;
+  int iAmountEaten;
+  int iCountAvailable;
+  int iCountEaten;
+  float fPercentHP;
+
+  // First, we have to calculate how much we can actually eat.
+  // We presume that all food comes in heaps, same as in the
+  // standard eat command in the MudLib.
+
+  iAmountAvailable = oFood->query_amount ();
+  iAmountPossible = (M_HUNGER_MAX - iHunger) * M_SUSTENANCE;
+  iCountAvailable = oFood->num_heap ();
+
+  if (iAmountAvailable * iCountAvailable > iAmountPossible)
+  {
+    iCountEaten = iAmountPossible / iAmountAvailable;
+    oFood = m_pinch_heap (oFood, iCountEaten);
+  }
+  else
+  {
+    iCountEaten = iCountAvailable;
+  }
+
+  iAmountEaten = iCountEaten * iAmountAvailable;
+
+  if (iAmountEaten > 0)
+  {
+    // The message has to be printed before devouring the food
+    // because otherwise we loose the short description.
+
+    tell_room (environment (oMe), QCTNAME (oMe) + " devours " +
+               LANG_ASHORT (oFood) + ".\n", oMe, oMe);
+
+    // Feeding raises the stats, we need to raise the
+    // hit points to preserve the current percentage.
+
+    fPercentHP = itof (query_hp ()) / itof (query_max_hp ());
+    iHunger += iAmountEaten / M_SUSTENANCE;
+    set_hp (ftoi (itof (query_max_hp ()) / fPercentHP));
+
+    eat_food (iAmountEaten, FALSE);
+    oFood->remove_food ();
+  }
+
+  return (iCountEaten == iCountAvailable);
+}
+
+/*
+ * Function name : m_action_feed
+ * Description   : Feeds the lizard
+ *
+ */
+
+int m_action_feed (string sArgs)
+{
+  object oHim = this_player ();
+  object oMe = this_object ();
+  mixed  *axItems;
+  int    iCount;
+  int    iIndex, iTotal;
+
+  // Just in case we fail ...
+
+  notify_fail ("Feed lizard with what ?\n");
+
+  if (!parse_command (sArgs, all_inventory (oHim), "'lizard' / 'mzenska' [with] %i", axItems))
+    return (FALSE);
+
+  if (sizeof (axItems) < 1) return (FALSE);
+
+  iTotal = axItems [0];
+  iIndex = 1;
+
+  if (iTotal < 0)
+  {
+    // The player used specification such as "first", we
+    // need to find which item this really is ...
+
+    for ( ; iIndex < sizeof (axItems) ; iIndex ++)
+    {
+      iTotal += MAX (1, axItems [iIndex]->num_heap ());
+      if (iTotal >= 0) break;
+    }
+
+    if (iTotal < 0) return (FALSE);
+
+    iTotal = 1;
+  }
+  else if (iTotal == 0)
+  {
+    // The player used specification such as "all" ...
+
+    iTotal = MAXINT;
+  }
+
+  // We just eat what we were told to now ...
+
+  for ( ; (iIndex < sizeof (axItems)) && (iTotal > 0) ; iIndex ++)
+  {
+    if (m_is_food (axItems [iIndex]))
+    {
+      iCount = MAX (1, axItems [iIndex]->num_heap ());
+      if (iCount > iTotal)
+      {
+        iCount = iTotal;
+        axItems [iIndex] = m_pinch_heap (axItems [iIndex], iCount);
+      }
+      oHim->catch_msg ("You feed " + LANG_THESHORT (axItems [iIndex]) + " to " + QTNAME (oMe) + ".\n" );
+      say (QCTNAME (oHim) + " feeds " + LANG_THESHORT (axItems [iIndex]) + " to " + QTNAME (oMe) + ".\n");
+      if (!m_devour (axItems [iIndex]))
+      {
+        write (XCTNAME (oHim, oMe) + " does not want more food right now, " +
+               "but knowing " + XPOS (oMe) + " appetite, you can always " +
+               "leave a few tidbits just in case " + XPNOUN (oMe) + " gets " +
+               "hungry later.\n");
+        break;
+      }
+    }
+    else
+    {
+      write (XCTNAME (oHim, oMe) + " does not want " + LANG_THESHORT (axItems [iIndex]) + ".\n");
+    }
+
+    iTotal -= iCount;
+  }
+
+  m_save_object ();
+  return (TRUE);
+}
+
+//-------------------------------------------------------------------
+
+void init_living ()
+{
+    ::init_living ();
+
+    add_action("m_action_feed", "feed");
+}
+
+//-------------------------------------------------------------------
+
+void default_config_npc (int iStats)
+{
+  int iIndex;
+
+  for (iIndex = 0 ; iIndex < SS_NO_STATS ; iIndex ++)
+  {
+    set_base_stat (iIndex, iStats);
+  }
+}
+
+//-------------------------------------------------------------------
+
+/*
+ * Function name : reset_npc
+ * Description   : Called periodically to make the lizard grow hungry.
+ *
+ */
+
+void reset_npc ()
+{
+  object oMe = this_object ();
+  object oRoom = environment ();
+  object *aoFood;
+  int    iIndex;
+
+  iHunger = MAX (M_HUNGER_MIN, iHunger - (10 + random (20)));
+
+  // We attempt to eat all the food that is present.
+
+  aoFood = filter (all_inventory (oRoom), &m_is_food ());
+  for (iIndex = 0 ; iIndex < sizeof (aoFood) ; iIndex ++)
+  {
+    m_devour (aoFood [iIndex]);
+  }
+
+  m_save_object ();
+}
+
+//-------------------------------------------------------------------
+
+string m_short ()
+{
+  return (m_hunger_desc_short () + " fire lizard");
+}
+
+
+string m_long ()
+{
+  object oHim = this_player ();
+  string sDesc;
+
+  sDesc = "Long and sinuous, this fire lizard has ruby-red " +
+          "eyes and long, sharp irridescent scales. He lies curled " +
+          "at the base of the stairs, peering around intently. ";
+
+  if (dg_is_invisible (oHim))
+    sDesc += "His eyes rest on you, even in your invisible state. ";
+  else if (dg_is_hidden (oHim))
+    sDesc += "He stares at you with disdain, despite " +
+             "your efforts to hide. ";
+
+  sDesc += m_hunger_desc_long () + "\n";
+
+  return (sDesc);
+}
+
+
+void create_creature ()
+{
+  set_name ("fire lizard");
+  add_name ("lizard");
+  add_name ("mzenska");
+  add_adj ("fire");
+  add_adj ("sinuous");
+
+  // Note that due to bugs in MudLib it is not OK to use
+  // function pointer in calls to set_short even though
+  // the documentation states it should work.
+
+  set_short (VBFC_ME ("m_short"));
+  set_long (&m_long ());
+
+  set_race_name ("dragon");
+
+  set_alignment (ALIGN_GOOD);
+  default_config_npc (SD_STATLEVEL_EPIC);
+  set_skill (SS_UNARM_COMBAT, 100);
+  set_skill (SS_DEFENCE, 100);
+
+  add_prop (LIVE_I_SEE_INVIS, TRUE);
+  add_prop (LIVE_I_NEVERKNOWN, TRUE);
+
+  set_attack_unarmed (0,  100, 100, W_IMPALE, 50, "jaws");
+  set_attack_unarmed (1, 100, 100, W_BLUDGEON, 50, "tail");
+  set_hitloc_unarmed (0, ({ 100 }), 10, "head");
+  set_hitloc_unarmed (1, ({ 100 }), 80, "body");
+  set_hitloc_unarmed (2, ({ 100 }), 10, "tail");
+
+  m_add_reaction (({ "pet", "hug", "cuddle", "pat", "ruffle" }), "purr", FALSE);
+  m_add_reaction (({ "snuggle", "smile" }), "emote chirps happily.", FALSE);
+  m_add_reaction ("grin", "leer mischievously", TRUE);
+
+  m_add_reaction (({ "growl", "scowl", "snarl" }), "snarl", TRUE);
+  m_add_reaction ("tackle", "blink", FALSE);
+  m_add_reaction (({ "fart", "burp", "puke" }), "stare disgustedly", TRUE);
+
+  m_add_reaction ("ack", "jump", FALSE);
+  m_add_reaction ("agree", "nod sagely", TRUE);
+  m_add_reaction ("applaud", "bow clumsily", FALSE);
+  m_add_reaction ("admire", "blush", FALSE);
+  m_add_reaction ("apologize", "emote chirps happily.", FALSE);
+  m_add_reaction ("avert", "avert", TRUE);
+  m_add_reaction ("back", "snarl mischievously", TRUE);
+  m_add_reaction ("beg", "shake", TRUE);
+  m_add_reaction ("blank", "blank", FALSE);
+  m_add_reaction ("blush", "sigh .", FALSE);
+  m_add_reaction ("bow", "stare .", TRUE);
+  m_add_reaction (({ "bat", "blow", "caress", "gesture", "grope",
+                     "fawn", "fondle", "french", "puke", "nuzzle",
+                     "nibble" }), "back", TRUE);
+  m_add_reaction ("bite", "emote snaps its jaws.", FALSE);
+  m_add_reaction ("blink", "blink .", FALSE);
+  m_add_reaction ("boggle", "bounce", FALSE);
+  m_add_reaction ("brighten", "emote chirps merrily.", FALSE);
+  m_add_reaction ("beckon", "back", TRUE);
+  m_add_reaction ("blanch", "emote chirps with concern.", FALSE);
+  m_add_reaction ("bounce", "bounce", FALSE);
+
+  // Set variables based on the saved hunger ...
+
+  m_restore_object ();
+  set_hp (query_max_hp ());
+  set_fatigue (query_max_fatigue ());
+
+  // The alarm makes us grow hungry ...
+
+  set_alarm (1800.0, 5400.0, &reset_npc ());
+}
+
+//-------------------------------------------------------------------
+

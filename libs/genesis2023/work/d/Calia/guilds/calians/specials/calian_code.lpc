@@ -1,0 +1,435 @@
+
+/* 
+   Calian functions
+
+   Coded by Glykron and Maniac
+
+   History: 
+    4/4/02      updates ready for Calian Trainees         Maniac
+   27/9/01      adjusted leaving combat xp                Maniac 
+   26/7/01      updates for glass medallion               Maniac 
+   7/12/96      added removal of maul/swarm registration on leaving 
+                                                          Maniac 
+   22/5/96      removal of skills on leaving changed      Maniac 
+   28.7.95      Another bug corrected                     Maniac 
+   13.3.95      Bugs taken out from present() and leave   Maniac   
+    6.4.95      accepted players feature added            Maniac
+   10.7.95      Skill decay stuff sorted out              Maniac
+   17/7/95      cleanup cinfo on player leaving, changed
+                xp adjustment                             Maniac
+  27/10/95      honourable discharge added, lose less xp  Maniac
+  28/12/95      when a player leaves, remove special
+
+*/
+
+
+#pragma save_binary
+
+#include <macros.h>
+#include <ss_types.h>
+#include <language.h>
+#include <std.h>
+#include "defs.h"
+
+inherit CALIAN_UTILITY;
+
+#include CALIAN_HEADER
+#include COUNCIL_HEADER
+#include RECRUITER_HEADER
+
+#define NUM_SKILLS 11
+
+nosave int *skill_list =
+({
+    SS_WEP_SWORD, SS_WEP_POLEARM, SS_WEP_AXE, SS_WEP_KNIFE,
+    SS_WEP_MISSILE, SS_WEP_JAVELIN, SS_2H_COMBAT, SS_PARRY, SS_DEFENCE,
+    SS_SWARM, SS_MOVE_BEHIND
+});
+
+/* Standard function for the various ways of leaving the guild (how), 
+   which include leaving by one's own action, expulsion and
+   honourable discharge. */
+int
+leave(string str, object player, string how)
+{
+    int xp_remove, was_trainee, was_follower;
+    object tp;
+    string rm;
+
+    if (str != "trust" && str != "my trust")
+        return 0;
+
+    if (!objectp(player))
+        tp = TP;
+    else
+        tp = player;
+
+    if (!stringp(how) || 
+        ((how != "discharge") && (how != "expulsion")))
+        how = "leaving";
+
+    if (!is_calian(tp))
+    {
+        if (how == "leaving")
+            tp->catch_tell("You are not a member of the Calian " +
+                           "guild.\n");
+        return 1;
+    }
+
+    was_trainee  = IS_CALIAN_TRAINEE(tp);
+    was_follower = IS_CALIAN_FOLLOWER(tp);
+
+    if (tp->remove_guild_occ())
+    {
+        object medallion;
+        int i;
+
+        if (how == "leaving") 
+        {
+            tp->catch_tell("You are no longer a member of the Calian guild.\n");
+            tell_room(environment(tp), QCTNAME(tp) + " leaves the Calian " +
+                                                      "guild.\n", tp);
+        }
+
+        if (was_trainee || was_follower)
+        { 
+            xp_remove = tp->query_exp_combat() / 9; 
+            tp->add_exp(-xp_remove, 1); 
+            tp->catch_tell("You lose a little of your combat experience.\n"); 
+        } 
+        else if (how == "discharge") 
+        { 
+            xp_remove = (tp->query_exp_combat() * 2) / 17; 
+            tp->add_exp(-xp_remove, 1); 
+            tp->catch_tell("You lose a little of your combat experience.\n"); 
+        } 
+        else 
+        {
+            xp_remove = (tp->query_exp_combat() * 2) / 9;
+            tp->add_exp(-xp_remove, 1);
+            tp->catch_tell("A ray of light shines down from the heavens on " +
+                  "you. A pained expression comes over your face " +
+                  "as you are drained " +
+                  "of life force. The light then fades, leaving " +
+                  "you looking a broken " + tp->query_race_name() + 
+                  ".\n");
+            tell_room(environment(tp), "A ray of light shines down from " +
+                "the heavens on " + 
+                QTNAME(tp) + ". A pained expression comes over " +
+                tp->query_possessive() + " face as " +
+                tp->query_pronoun() + " is " +
+                "drained of life force. The light then fades, " +
+                "leaving " + tp->query_objective() + " looking a broken " + 
+                tp->query_race_name() + ".\n", tp);
+        }
+
+        setuid();
+        seteuid(getuid()); 
+        RECRUITER_CODE->add_event_item(tp, how);
+        CALIAN_MEMBER_HANDLER->remove_calian_member(tp->query_real_name());
+        log_file("left_guild", tp->query_real_name() + " left the " + 
+                  "Calian guild, " + how + ", " + xp_remove + 
+                  " experience lost, " +  ctime(time()) + ".\n"); 
+
+        tp->remove_skill(SS_SWARM); 
+        tp->remove_skill(SS_MOVE_BEHIND); 
+        tp->remove_skill(SS_CALIAN_RIPOSTE_SKILL);
+        tp->remove_skill(CALIAN_RACK_POINTS); 
+        tp->remove_skill(CALIAN_OPTIONS); 
+        tp->remove_skill(REWARD); 
+
+        rm = explode(ROOM("light_guild"), ".")[0];
+
+        if (tp->query_default_start_location() == rm)
+        {
+            tp->set_default_start_location(tp->query_def_start());
+            tp->catch_tell("You no longer start at the Calian guild.\n");
+        }
+
+        tp->clear_guild_stat(SS_OCCUP);
+        tp->set_guild_pref(SS_OCCUP, 0);
+        tp->remove_cmdsoul(CALIAN_CMDSOUL);
+        tp->update_hooks();
+        tp->setup_skill_decay();
+    }
+    else 
+    {
+        tp->catch_tell("Because of a bug you cannot leave the guild.\n");
+    }
+    return 1;
+}
+
+int
+follow_caliana(string str)
+{
+    object tp, shadow, gm; 
+    int wiz_jr; 
+    string rn; 
+
+    if (!str || str != "caliana")
+    {
+        return 0;
+    }
+    
+    tp = TP;
+    
+    if (tp->query_guild_member(GUILD_NAME))
+    {
+        write("You are already a member of this guild.\n");
+        return 1;
+    }
+
+    if (tp->query_guild_style("magic"))
+    {
+        write("You cannot join this guild while you are a member of a " +
+            "mage guild.\n");
+        return 1;
+    }
+
+    if (tp->query_guild_member(GUILD_TYPE))
+    {
+        write("You are already a member of another " + GUILD_TYPE +
+            " guild.\n"); 
+        return 1;
+    }
+
+    if (!(gm = present("guildmaster", 
+         find_object(ROOM("light_trainroom")))))
+    {
+        write("You cannot become a Follower while the guildmaster is not here.\n");
+        return 1;
+    }
+
+    if (tp->query_alignment() < min((tp->query_stat(SS_OCCUP) - 1) * 5, 1100))
+    {
+        write(
+            "I heard rumours you've been up to no good lately.  " +
+            "You must atone for your deeds before you can be trusted.  " +
+            "\n");
+        return 1;
+    }
+
+    if (!CADET_TRAIN_ROOM->is_registered_graduate(tp->query_real_name())
+        && RECRUITER_CODE->query_level_block(tp))
+    {
+        write("Sorry, to follow Caliana, you must either be a Cadet "
+            + "Graduate, or your level must be at least \"" + 
+              RECRUITER_CODE->query_application_level() + "\".\n"); 
+        return 1;
+    }
+    
+    seteuid(getuid());
+    COUNCIL_CODE->carry_out_punishments(tp);
+    if (COUNCIL_CODE->is_expelled(tp))
+    {
+        tp->catch_tell(
+	    "You were expelled from the guild before, and have not been " +
+	    "granted a pardon by the Calian Council.\n");
+        return 1;
+    }
+
+    shadow = clone_object(CALIAN_SHADOW);
+    if (shadow->shadow_me(tp, GUILD_TYPE, GUILD_STYLE, GUILD_NAME) != 1)
+    {
+        NF("For some unknown reason you cannot join this guild.\n");
+        shadow->remove_shadow();
+        return 1;
+    }
+    
+    write("The guildmaster smiles at you and welcomes you to the guild.\n" +
+        "You are now a Follower of Caliana.\n");
+    write("\nThe guildmaster says to you, \"You can find your way to the "
+        + "white room where you can start each day two north, east, and "
+        + "north from here.\"\n");      
+    say("The guildmaster smiles at " + QCTNAME(tp) + " and welcomes the "
+      + "newest Follower of Caliana.\n");
+
+    rn = capitalize(tp->query_real_name()); 
+
+    if (!wiz_jr) 
+        OBJECT("calian_members_poster")->update_poster(
+            rn + " joined our guild!\n"); 
+
+    CALIAN_MEMBER_HANDLER->add_calian_member(tp->query_real_name());
+    RECRUITER_CODE->add_app(tp->query_real_name());     
+    RECRUITER_CODE->add_event_item(tp, "join follower");
+    
+    tp->clear_guild_stat(SS_OCCUP);
+    tp->set_guild_pref(SS_OCCUP, CALIAN_FOLLOWER_TAX);
+    tp->set_learn_pref(tp->query_learn_pref(-1));
+
+    if (!present(MEDALLION_ID, tp))
+    {
+        write("The guildmaster gives you a medallion.\n");
+        say("The guildmaster gives " + QTNAME(tp) + " a medallion.\n");
+        clone_object(CALIAN_MEDALLION)->move(tp);
+    }
+
+    tp->add_cmdsoul(CALIAN_CMDSOUL);
+    tp->update_hooks();
+    tp->setup_skill_decay();
+
+    return 1;
+}
+
+int
+promise_trust(string str)
+{
+    object tp, orb, shadow, gm; 
+    int wiz_jr; 
+    string rn; 
+
+    if (!IS_CALIAN_FOLLOWER(this_player()))
+    {
+        // Only Followers can promise trust
+        return 0;
+    }
+    
+    if (str != "trust" && str != "my trust")
+    {
+        notify_fail("Promise trust?\n");
+        return 0;
+    }
+    
+    tp = TP;
+
+    if (!(gm = present("guildmaster", 
+         find_object(ROOM("light_trainroom")))))
+    {
+        write("You cannot become a Trainee while the guildmaster is not here.\n");
+        return 1;
+    }
+
+    if (tp->query_alignment() < min((tp->query_stat(SS_OCCUP) - 1) * 5, 1100))
+    {
+        write(
+            "I heard rumours you've been up to no good lately.  " +
+            "You must atone for your deeds before you can be trusted.  " +
+            "\n");
+        return 1;
+    }
+
+    if (!(wiz_jr = wildmatch("*jr", tp->query_real_name())) && 
+        !objectp(orb = present("Calia_orb", gm))) 
+    { 
+        write("The guildmaster says: You must give me a crystalline orb " +
+            "before you can be trusted. You'll need help from a " +
+            "current member to get it." +
+            "\n");
+        return 1;
+    }
+    
+    CALIAN_MEMBER_HANDLER->set_calian_trainee(tp->query_real_name());
+    // If all the conditions are met, set the branch to the Trainee branch
+    if (!CALIAN_MEMBER_HANDLER->query_is_trainee(tp->query_real_name()))
+    {
+        notify_fail("Unable to accept as a Trainee. Please contact the "
+                  + "guildmaster.\n");
+        return 0;
+    }
+    
+    orb->remove_object();
+    write("The guildmaster turns the orb into dust and sprinkles it on you.\n" +
+        "You are now a Calian Trainee.\n");
+    say("The guildmaster turns the orb into dust and sprinkles it on " +
+        QCTNAME(tp) + ".\n");
+    RECRUITER_CODE->add_event_item(tp, "promise trust");
+    setuid(); seteuid(getuid());
+    (CRPALACE_LIGHT_ROOMS + "stairs2")->reset_room(); // replace the orb in the stairs room
+    
+    return 1;
+}
+
+
+/* 
+ * Function:     accept 
+ * Description:  Action function to accept a Calian trainee as 
+ *               a full member of the guild. 
+ * Arguments:    string str - the person to admit (must be present 
+ *                            in this room). 
+ * Returns:      int - 1 or 0
+ */
+int
+accept(string str)
+{
+    object accepted, guildmaster;
+    string tpname, rn; 
+
+    if (!stringp(str) || !strlen(str)) 
+    { 
+         notify_fail("Accept whom?\n"); 
+         return 0; 
+    } 
+
+    if (!objectp(accepted = present(str = lower_case(str), this_object()))) 
+    { 
+        notify_fail("Accept whom?\n"); 
+        return 0; 
+    } 
+
+    if (!living(accepted)) 
+    { 
+        notify_fail("Accept whom?\n"); 
+        return 0; 
+    } 
+
+    if (!is_calian(TP))
+    {
+        write("You are not a member of this guild.\n");
+        return 1;
+    }
+
+    if (!CAN_SEE(TP, accepted) || 
+        !CAN_SEE_IN_ROOM(TP)) 
+    { 
+         notify_fail("Accept whom?\n"); 
+         return 0; 
+    } 
+
+    guildmaster = present("krom", THIS);
+    if (!objectp(guildmaster))
+    {
+        write("You cannot accept someone while the guildmaster is not " +
+            "here.\n");
+        return 1;
+    }
+
+    tpname = TP->query_real_name(); 
+
+    if (!RECRUITER_CODE->is_recruiter(tpname) && 
+        !COUNCIL_CODE->is_council_member(tpname)) 
+    { 
+        write("Only a councillor or recruiter may accept " + 
+              "someone as a full member of the Calian guild.\n"); 
+        return 1; 
+    } 
+
+    if (!IS_CALIAN_TRAINEE(accepted)) 
+    { 
+        write(accepted->query_The_name(TP) + " is not a Calian Trainee.\n"); 
+        return 1; 
+    } 
+
+    CALIAN_MEMBER_HANDLER->set_calian_warrior(accepted->query_real_name());
+    write(accepted->query_The_name(TP) + 
+          " is accepted as a full member of the Calian warrior's guild.\n"); 
+    say(QCTNAME(accepted) + " is accepted as a full member of the " + 
+        "Calian warrior's guild.\n", ({ accepted })); 
+    tell_object(accepted, "You are accepted as a full member of the " + 
+        "Calian warrior's guild.\n"); 
+
+    RECRUITER_CODE->rem_app(rn = accepted->query_real_name()); 
+    RECRUITER_CODE->add_event_item(accepted, "accept full warrior");
+    
+    (CRPALACE_OBJECTS + "calian_members_poster")->update_poster(
+        capitalize(rn) + " was accepted as " + 
+        "a full member by " + capitalize(tpname) + ".\n");
+    return 1; 
+}
+
+int
+break_trust(string str)
+{
+    return leave(str, this_player(), "leaving");
+}
+

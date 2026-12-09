@@ -1,0 +1,599 @@
+inherit "/std/container";
+
+#include <filter_funs.h>
+#include <macros.h>
+#include <cmdparse.h>
+#include <composite.h>
+#include <stdproperties.h>
+#include <files.h>
+#include <wa_types.h>
+
+#include "/d/Gondor/defs.h"
+
+int rack_type;
+
+public void
+create_container()
+{
+    set_short("equipment rack");
+    set_name("rack");
+    set_adj("equipment");
+    set_long("This massive equipment rack is set deeply into the north wall. " +
+        "It stretches nearly the entire length of the chamber and from the " +
+        "floor to the ceiling. Countless hooks, chains and straps line its " +
+        "interior for effective ordering and storage of various equipment " +
+        "types.\n");
+
+    set_no_show_composite(1);
+
+    add_prop(OBJ_M_NO_GET, "It is too heavy, you cannot take it.\n");
+    add_prop(CONT_I_MAX_VOLUME, 2000000);
+    add_prop(CONT_I_MAX_WEIGHT, 5000000);
+    add_prop(CONT_I_VOLUME,  5000);
+    add_prop(CONT_I_WEIGHT, 25000);
+    add_prop(CONT_I_RIGID,     1);
+    add_prop(CONT_I_TRANSP,    0);
+    add_prop(CONT_I_CLOSED,    0);
+
+    rack_type = 0;
+}
+
+/* 
+ * Function name: set_rack_type
+ * Description  : Set the type of rack
+ * Arguments    : type - the type of the rack (0 - saving items, 1 - non
+ *              :   saving items without mark, 2 - non saving with mark)
+ */
+void set_rack_type(int type)
+{
+    rack_type = type;
+}
+
+/*
+ * Function name: describe_contents
+ * Description:   Give a description of items in this container
+ * Arguments:     object for_obj - To whom to give the description
+ *                object *obarr  - The items to describe
+ */
+public void
+describe_contents(object for_obj, object *obarr)
+{
+    // Since we have a list command, we don't show the equipment when
+    // examining the container.
+    for_obj->catch_tell("You can 'list' or 'list <type>' the various " +
+        "equipment and 'sort' whatever equipment you are carrying.\n");
+}
+
+/*
+ * Function name: is_armour
+ * Description  : Armour filter
+ * Arguments    : ob - the object to test
+ * Returns      : 0 when not an armour, 1 when it is
+ */
+int is_armour(object ob)
+{
+    return IS_ARMOUR_OBJECT(ob);
+}
+
+/*
+ * Function name: is_weapon
+ * Description  : weapon filter
+ * Arguments    : ob - the object to test
+ * Returns      : 0 when not an weapon, 1 when it is
+ */
+int is_weapon(object ob)
+{
+    return IS_WEAPON_OBJECT(ob);
+}
+
+/*
+ * Function name: figure_category
+ * Description:   Figure out which category ob belongs to
+ * Arguments:     ob - the object to describe
+ * Returns:       The category - weapon type, armour type or "General"
+ */
+public string
+query_category(object ob)
+{
+    int val;
+    if (ob->check_weapon())
+        switch(ob->query_wt())
+        {
+            case W_SWORD: return "Sword";
+            case W_AXE: return "Axe";
+            case W_KNIFE: return "Knife";
+            case W_CLUB: return "Club";
+            case W_POLEARM: return "Polearm";
+            case W_MISSILE: return "Missile";
+            case W_JAVELIN: return "Javelin";
+            default: return "Weapon";
+        }
+    if (ob->check_armour())
+    {
+        val = ob->query_at();
+        if (val == A_SHIELD) return "Shield";
+        if ((val & A_BODY) || (val & A_BACK)) return "Body";
+        if (val == A_HEAD) return "Helmet";
+        if (val & A_LEGS) return "Legs";
+        if (val & A_FEET) return "Boots";
+        if (val & A_ARMS) return "Arms";
+        if (val & A_HANDS) return "Gloves";        
+        if (val & A_FINGERS) return "Ring";
+        return "Armour";
+    }
+    return "General";
+}
+
+/*
+ * Function name: compare_object_arrays
+ * Description:   Sort the list of objects through sort_array
+ * Arguments:     a, b - arrays of identical objects
+ * Returns:       1 if a after b, else -1
+ */
+public int
+compare_object_arrays(object *a, object *b)
+{
+    if (b[0]->check_weapon() && !a[0]->check_weapon()) return 1;
+    if (!b[0]->check_weapon() && a[0]->check_weapon()) return -1;
+    if (b[0]->check_armour() && !a[0]->check_armour()) return 1;
+    if (!b[0]->check_armour() && a[0]->check_armour()) return -1;
+    if (query_category(a[0]) < query_category(b[0])) return -1;
+    if (query_category(a[0]) > query_category(b[0])) return 1;
+    if (a[0]->short() < b[0]->short()) return -1;
+    return 1;
+}
+
+/*
+ * Function name: sort_inventory
+ * Description  : Goes through the inventory and sort the items based on 
+ *              : category.
+ * Returns      : an array with items
+ */
+mixed *sort_inventory(object *oblist)
+{
+    oblist = filter(oblist, objectp);
+    oblist = FILTER_DEAD(oblist);
+    oblist = unique_array(oblist, "short", 0);
+    oblist = sort_array(oblist, "compare_object_arrays", this_object());
+
+    return oblist;
+}
+
+/*
+ * Function name: list_cmd
+ * Description:   List the equipment in the rack
+ * Arguments:     args - command line arguments
+ * Returns:       0 on failure, 1 on success
+ */
+int list_cmd(string args)
+{
+    object *obs;
+    mixed  *sorted;
+    int     i;
+    string  result, prev_category, category;
+
+    // Find all objects in our inventory
+    obs = all_inventory(this_object());
+    obs = filter(obs, (: $1->check_seen($(this_player())) :));
+
+    // Default argument is 'all'
+    if(!stringp(args) || !strlen(args))
+        args = "all";
+
+    // Add filtering
+    switch(args)
+    {
+        case "all":
+        {
+            // No filtering to do here
+            break;
+        }
+
+        case "general":
+        {
+            obs = filter(obs, not @ is_weapon);
+            obs = filter(obs, not @ is_armour);
+            break;
+        }
+
+        // Armour listings
+        case "armour":
+        case "armours":
+        {
+            obs = filter(obs, is_armour);
+            break;
+        }
+
+        case "body":
+        {
+            obs = filter(obs, (: (A_BODY) & ($1->query_at()) :)) + 
+                filter(obs, (: (A_BACK) & ($1->query_at()) :));
+            break;
+        }
+
+        case "shield":
+        case "shields":
+        {
+            obs = filter(obs, (: (A_SHIELD) == ($1->query_at()) :));
+            break;
+        }
+
+        case "glove":
+        case "gloves":
+        {
+            obs = filter(obs, (: (A_HANDS) & ($1->query_at()) :));
+            break;
+        }
+
+        case "helm":
+        case "helms":
+        case "helmet":
+        case "helmets":
+        {
+            obs = filter(obs, (: (A_HEAD) == ($1->query_at()) :));
+            break;
+        }
+
+        case "ring":
+        case "rings":
+        {
+            obs = filter(obs, (: (A_FINGERS) & ($1->query_at()) :));
+            break;
+        }
+
+        case "boot":
+        case "boots":
+        {
+            obs = filter(obs, (: (A_FEET) & ($1->query_at()) :));
+            break;
+        }
+
+        case "leg":
+        case "legs":
+        {
+            obs = filter(obs, (: (A_LEGS) & ($1->query_at()) :));
+            break;
+        }
+
+        case "arm":
+        case "arms":
+        {
+            obs = filter(obs, (: (A_ARMS) & ($1->query_at()) :));
+            break;
+        }
+
+        // Weapon listings
+        case "weapon":
+        case "weapons":
+        {
+            obs = filter(obs, is_weapon);
+            break;
+        }
+
+        case "sword":
+        case "swords":
+        {
+            obs = filter(obs, is_weapon);
+            obs = filter(obs, (: (W_SWORD) == ($1->query_wt()) :));
+            break;
+        }
+
+        case "axe":
+        case "axes":
+        {
+            obs = filter(obs, (: (W_AXE) == ($1->query_wt()) :));
+            break;
+        }
+
+        case "knife":
+        case "knives":
+        {
+            obs = filter(obs, (: (W_KNIFE) == ($1->query_wt()) :));
+            break;       
+        }
+
+        case "club":
+        case "clubs":
+        {
+            obs = filter(obs, (: (W_CLUB) == ($1->query_wt()) :));
+            break;       
+        }
+
+        case "polearm":
+        case "polearms":
+        {
+            obs = filter(obs, (: (W_POLEARM) == ($1->query_wt()) :));
+            break;       
+        }
+
+        case "missile":
+        case "missiles":
+        {
+            obs = filter(obs, (: (W_MISSILE) == ($1->query_wt()) :));
+            break;       
+        }
+
+        case "javelin":
+        case "javelins":
+        {
+            obs = filter(obs, (: (W_JAVELIN) == ($1->query_wt()) :));
+            break;       
+        }
+
+        // Fallback
+        default:
+        {
+            // Unknown type
+            notify_fail("You cannot list the '" + args + "' equipment, " +
+                "it's not a known type.\n");
+            return 0;
+        }
+    }
+
+    // See if we have any equipment
+    if(!sizeof(obs))
+    {
+        if(args == "all")
+        {
+            write("The equipment rack is completely empty.\n");
+        }
+        else
+        {
+            write("The equipment rack does not contain any '" + 
+                args + "'.\n");
+        }
+        return 1;
+    }
+
+    // List the equipment
+    sorted = sort_inventory(obs);
+    result = "The rack contains:\n";
+    result += "+----------------------------------------------------+----------+------+\n";
+    result += "|                 Name                               | Category | Qty. |\n",
+    result += "+----------------------------------------------------+----------+------+\n";
+    for(i=0;i<sizeof(sorted);i++)
+    {
+        category = query_category(sorted[i][0]);
+        if(category != prev_category)
+        {
+            prev_category = category;
+            result += "|                                                    |          |      |\n";
+        }
+
+        result += sprintf("| %-50s | %-8s | %4d |\n",
+            extract(sorted[i][0]->short(), 0, 49), category, sizeof(sorted[i]));
+    }
+    result += "|                                                    |          |      |\n";
+    result += "+----------------------------------------------------+----------+------+\n";
+
+    this_player()->more(result, 0);
+    return 1;
+}
+
+/*
+ * Function name: filter_allow_rack
+ * Description  : Filter out any items that cannot be dropped, given etc
+ * Arguments    : ob - the object to check
+ * Returns      : 1 to keep it, 0 to not
+ */
+varargs int filter_allow_rack(object ob, int keepcheck : (: 0 :))
+{
+    // Check for the various properties
+    if(ob->query_prop(OBJ_M_NO_DROP)) return 0;
+    if(ob->query_prop(OBJ_M_NO_GIVE)) return 0;
+    if(ob->query_prop(OBJ_I_BROKEN)) return 0;
+    if(ob->query_prop(OBJ_M_NO_INS)) return 0;
+    if(ob->query_worn()) return 0;
+    if(ob->query_wielded()) return 0;
+    if(ob->query_auto_load()) return 0;
+    if(keepcheck) if(ob->query_keep()) return 0;
+
+    return 1;
+}
+
+/*
+ * Function name: query_nosort_message
+ * Description  : Determine what message to write on failure
+ * Arguments    : obs - the objects to check
+ * Returns      : the message
+ */
+string query_nosort_message(object *obs)
+{
+    mixed ret;
+
+    // For multiple objects it's easy
+    if(sizeof(obs) > 1)
+        return "You cannot sort " + COMPOSITE_DEAD(obs) + ".\n";
+
+    // Check for no drop
+    ret = obs[0]->query_prop(OBJ_M_NO_DROP);
+    if(ret)
+    {
+        if(stringp(ret)) return ret;
+        return "The " + obs[0]->short() + " cannot be dropped.\n";
+    }
+
+    // Check for no give
+    ret = obs[0]->query_prop(OBJ_M_NO_GIVE);
+    if(ret)
+    {
+        if(stringp(ret)) return ret;
+        return "The " + obs[0]->short() + " cannot be given away.\n";
+    }
+
+    // Check for no insert
+    ret = obs[0]->query_prop(OBJ_M_NO_INS);
+    if(ret)
+    {
+        if(stringp(ret)) return ret;
+        return "The " + obs[0]->short() + " cannot be placed inside " +
+            "the rack.\n";
+    }
+
+    if(obs[0]->query_worn() || obs[0]->query_wielded())
+    {
+        return "You are using the " + obs[0]->short() + ".\n";
+    }
+
+    // Check for broken items
+    if(obs[0]->query_prop(OBJ_I_BROKEN))
+    {
+         return "The " + obs[0]->short() + " is broken.\n";
+    }
+
+    if(obs[0]->query_keep())
+    {
+        return "The " + obs[0]->short() + " is keep protected, 'unkeep' " +
+            "it first.\n";
+    }
+
+    return "Unable to sort " + obs[0]->query_short() + ".\n";
+}
+
+/*
+ * Function name: is_ithil
+ * Description  : Is this an ithil object
+ * Arguments    : ob - the object to check
+ * Returns      : 0 if not, 1 if it is
+ */
+int is_ithil(object ob)
+{
+    if(ob->id("_ithil_armour")) return 1;
+    if(ob->id("_ithil_weapon")) return 1;
+    if(ob->query_prop(GONDOR_M_MORGUL_NO_SELL)) return 1;
+
+    return 0;
+}
+
+/*
+ * Function name: is_recoverable
+ * Description  : See if we can recover this item
+ * Arguments    : ob - the item to check
+ * Returns      : 0 when unrecoverable, 1 when it is
+ */
+int is_recoverable(object ob)
+{
+    if(ob->query_recover() && !ob->may_not_recover())
+        return 1;
+    return 0;
+}
+
+/*
+ * Function name: sort_cmd
+ * Description  : Command which allows players to sort equipment quickly
+ * Arguments    : args - command line arguments
+ * Returns      : 0 on failure, 1 on success
+ */
+int sort_cmd(string args)
+{
+    object  *selected_obs;
+    object  *useable_obs;
+    object  *rack_obs;
+    mixed   parse_result;
+    int     keepcheck;
+
+    // Force arguments
+    if(!stringp(args) || !strlen(args))
+    {
+        notify_fail("Sort what?\n", 0);
+        return 0;
+    }
+    
+    // If the arguments starts with !, the keepcheck will be skipped
+    if(args[0] == '!')
+    {
+        // Drop the keepcheck and fix the args
+        keepcheck = 0;
+        args = args[1..];
+    }
+    else
+    {
+        keepcheck = 1;
+    }
+
+    // What if they want to sort all
+    if((args == "all") || (args == "everything"))
+    {
+        selected_obs = all_inventory(this_player());
+    }
+    else
+    {
+        // Find the intended items
+        if(!parse_command(args, this_player(), "%i", selected_obs))
+        {
+            notify_fail("You don't carry any '" + args + "' to sort.\n");
+            return 0;
+        }
+
+        selected_obs = NORMAL_ACCESS(selected_obs, 0, 0);
+    }
+
+    // See if we have anything
+    if(!sizeof(selected_obs))
+    {
+        notify_fail("You don't have anything to sort.\n");
+        return 0;
+    }
+
+    // Filter out unwanted objects
+    useable_obs = filter(selected_obs, (: filter_allow_rack($1, $(keepcheck)) :));
+    if(!sizeof(useable_obs))
+    {
+        this_player()->catch_msg(query_nosort_message(selected_obs));
+        return 1;
+    }
+
+    // Make sure the items belongs in the rack
+    rack_obs = filter(useable_obs, is_weapon);
+    rack_obs += filter(useable_obs, is_armour);
+    switch(rack_type)
+    {
+        // Saving items
+        case 0:
+        {
+            rack_obs = filter(rack_obs, is_recoverable);
+            break;
+        }
+        // Non saving items without the mark
+        case 1:
+        {
+            rack_obs = filter(rack_obs, not @ is_recoverable);
+            rack_obs = filter(rack_obs, not @ is_ithil);
+            break;
+        }
+        // Non saving items with the mark
+        case 2:
+        {
+            rack_obs = filter(rack_obs, not @ is_recoverable);
+            rack_obs = filter(rack_obs, is_ithil);
+            break;
+        }
+    }
+
+    // Do another check
+    if(!sizeof(rack_obs))
+    {
+        this_player()->catch_msg("You cannot sort " + 
+            COMPOSITE_DEAD(useable_obs) + " into this rack.\n");
+        return 1;
+    }
+
+    // Do the actual racking
+    this_player()->catch_msg("You place " + COMPOSITE_DEAD(rack_obs) + 
+        " into the equipment rack.\n");
+    say(QCTNAME(this_player()) + " places " + COMPOSITE_DEAD(rack_obs) + 
+        " into the equipment rack.\n");
+    rack_obs->move(this_object());
+    return 1;
+}
+
+/*
+ * Function name: init
+ * Description  : Add commands
+ */
+void init()
+{
+    ::init();
+    add_action("list_cmd",    "list");
+    add_action("sort_cmd",    "sort");
+}

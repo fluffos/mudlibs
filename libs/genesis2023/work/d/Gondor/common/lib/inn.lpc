@@ -1,0 +1,488 @@
+/*
+ *	/d/Gondor/common/lib/inn.c
+ *
+ *	Standard functions for inns and pubs.
+ *
+ *	Olorin, November 1995
+ *	Using old code by Elessar.
+ *
+ *	Modification log:
+ *
+ *	Gnadnar, 15-Feb-98:	support an optional Innkeeper_npc npc;
+ *				also allow customizing innkeeper name
+ *				even if the inn doesn't use an npc.
+ */
+#pragma strict_types
+
+inherit "/lib/trade.c";
+
+#include <language.h>
+#include <macros.h>
+#include <money.h>
+#include <stdproperties.h>
+
+#include "/d/Gondor/defs.h"
+
+#define NUM		sizeof(MONEY_TYPES)
+#define COIN_TYPES	({ "cc", "sc", "gc", "pc" })
+#define MY_PRICES	({ 3, 8, 12, 36, 75, 12, 24, 48, 216, 540, 144})
+#define STAND_DIR	(RANGER_DIR + "obj/")
+
+#define	INNKEEPER_PRESENT \
+    (!Have_innkeeper || (objectp(Innkeeper_npc) && ENV(Innkeeper_npc) == TO))
+#define	CAP_INNKEEPER(pl) \
+    (Have_innkeeper ? Innkeeper_npc->query_The_name(pl) : Innkeeper_Name)
+#define	LOW_INNKEEPER(pl) \
+    (Have_innkeeper ? Innkeeper_npc->query_the_name(pl) : Innkeeper_name)
+#define	QCT_INNKEEPER \
+    (Have_innkeeper ? QCTNAME(Innkeeper_npc) : Innkeeper_Name)
+#define	QT_INNKEEPER \
+    (Have_innkeeper ? QTNAME(Innkeeper_npc) : Innkeeper_name)
+
+
+nosave int	Have_innkeeper;	/* is there an npc innkeeper?	*/
+nosave object	Innkeeper_npc;	/* the npc. 			*/
+
+/* if not using an npc, can still customize the innkeeper's name */
+nosave string	Innkeeper_Name = "The innkeeper";
+nosave string	Innkeeper_name = "the innkeeper";
+
+public int     can_afford(int price, int number, string ware,
+                   string pay_type, string get_type);
+public int     do_buy(string str);
+public int     check_inn_time(string str);
+public string  price_long();
+public void    set_innkeeper_npc(object npc);
+public void    set_innkeeper_name(string name);
+
+/*
+ * Function name: init_inn
+ * Description:   set up the commands
+ * Usage:         void
+ *                init()
+ *                {
+ *                    init_inn();
+ *                    ::init();
+ *                }
+ */
+void
+init_inn()
+{
+    add_action("do_buy", "buy",   0);
+    add_action("do_buy", "order", 0);
+
+    add_action("check_inn_time", "time", 0);
+}
+
+/*
+ * Function name: money_text
+ * Description:   convert a price in cc into a formatted
+ *                string, giving the price using the smallest
+ *                number of coins
+ * Arguments:     am - the price in cc
+ * Returns:       the string, eg: 1 pc  2 gc 10 sc  9 cc
+ */
+public string
+money_text(int am)
+{
+    int    *arr = MONEY_SPLIT(am),
+            ind = NUM;
+    string  txt = "";
+
+    while (--ind >= 0)
+    {
+        if (arr[ind])
+            txt += sprintf("%2d %2s ", arr[ind], COIN_TYPES[ind]);
+        else
+            txt += "      ";
+    }
+
+    return txt;
+}
+
+/*
+ * Function name: price_long
+ * Description:   print the menu
+ *                dummy example
+ * Usage:         in create_room()
+ *                add_item(({"menu", "prices", }), price_long());
+ *                add_cmd_item(({"menu", "prices", }), "read", price_long());
+ */
+string
+price_long()
+{
+   return (
+      "The pricelist reads:\n\n"
+    + "DRINKS:\n"
+    + "   Water                 ...  " + money_text(MY_PRICES[0]) + "\n"
+    + "   Golden Ale            ...  " + money_text(MY_PRICES[1]) + "\n"
+    + "   Prime Beer            ...  " + money_text(MY_PRICES[2]) + "\n"
+    + "   Wine from Ithilien    ...  " + money_text(MY_PRICES[3]) + "\n"
+    + "   Whiskey from Rohan    ...  " + money_text(MY_PRICES[4]) + "\n\n"
+    + "HOT MEALS:\n"
+    + "   Porridge              ...  " + money_text(MY_PRICES[5]) + "\n"
+    + "   Vegetable stew        ...  " + money_text(MY_PRICES[6]) + "\n"
+    + "   Bacon and beans       ...  " + money_text(MY_PRICES[7]) + "\n"
+    + "   Pheasant              ...  " + money_text(MY_PRICES[8]) + "\n"
+    + "   Stag steak            ...  " + money_text(MY_PRICES[9]) + "\n\n"
+    + "ROOMS:\n"
+    + "   Key for a room        ...  " + money_text(MY_PRICES[10]) + "\n\n");
+}
+
+/*
+ * Function name: buy_item
+ * Description:   clone and move the bought item
+ * Arguments:     item   - filename of item to clone
+ *                number - heap size of item
+ *                desc   - description for item
+ */
+varargs void
+buy_item(string item, int number : (: 1 :), string desc : (: 0 :))
+{
+    object  ob,
+	    tp = TP;
+
+    ob = clone_object(item);
+    ob->set_heap_size(number);
+
+    if (ob->move(tp))
+    {
+        WRITE("Since you cannot carry that much, "+LOW_INNKEEPER(tp)
+	  + " puts the "+ob->short()+" down on a table.");
+        if (ob->move(TO))
+            ob->move(TO, 1);
+    }
+
+    if (strlen(desc))
+        SAY(" orders " + desc + ".");
+    else
+        SAY(" orders " + LANG_ASHORT(ob) + ".");
+}
+
+/*
+ * Function name: buy_it
+ * Description:   identify the item the player tries to buy
+ *                dummy example
+ * Arguments:     item_name - the name
+ *                number    - the amount
+ *                pay_type  - coins to pay with
+ *                get_type  - coins for change
+ * Returns:       0/1 - failure/success
+ */
+public int
+buy_it(string item_name, int number, string pay_type, string get_type)
+{
+    string	tmpstr;
+    switch (item_name)
+    {
+        case "water":
+            if (can_afford(MY_PRICES[0], number, "water", pay_type, get_type))
+                buy_item(STAND_DIR + "water", number);
+            break;
+        case "ale":
+        case "golden ale":
+            if (can_afford(MY_PRICES[1], number, "golden ale",
+			   pay_type, get_type))
+                buy_item(STAND_DIR + "ale", number);
+            break;
+        case "beer":
+        case "prime beer":
+            if (can_afford(MY_PRICES[2], number, "prime beer",
+			   pay_type, get_type))
+                buy_item(STAND_DIR + "beer", number);
+            break;
+        case "wine":
+        case "wine from ithilien":
+            if (can_afford(MY_PRICES[3], number, "wine from Ithilien",
+			   pay_type, get_type))
+                buy_item(STAND_DIR + "wine", number);
+            break;
+        case "whiskey":
+        case "whiskey from rohan":
+            if (can_afford(MY_PRICES[4], number, "whiskey from Rohan",
+			   pay_type, get_type))
+                buy_item(STAND_DIR + "whiskey", number);
+            break;
+        case "porridge":
+            if (can_afford(MY_PRICES[5], number, "porridge",
+			   pay_type, get_type))
+                buy_item(STAND_DIR + "porridge", number);
+            break;
+        case "stew":
+        case "vegetable stew":
+            if (can_afford(MY_PRICES[6], number, "vegetable stew",
+			   pay_type, get_type))
+                buy_item(STAND_DIR + "stew", number);
+            break;
+        case "beans":
+        case "bacon":
+        case "bacon and beans":
+            if (can_afford(MY_PRICES[7], number, "bacon and beans",
+			   pay_type, get_type))
+                buy_item(STAND_DIR + "beans", number);
+            break;
+        case "pheasant":
+            if (can_afford(MY_PRICES[8], number, "pheasant",
+			   pay_type, get_type))
+                buy_item(STAND_DIR + "pheasant", number);
+            break;
+        case "stag":
+        case "steak":
+        case "stag steak":
+            if (can_afford(MY_PRICES[9], number, "stag steak",
+			   pay_type, get_type))
+                buy_item(STAND_DIR + "steak", number);
+            break;
+        case "room":
+        case "key":
+        case "key for a room":
+        case "single room":
+        case "night":
+            if (TO->query_friend_or_foe(TP) == -1)
+            {
+                tmpstr = CAP_INNKEEPER(TP);
+                write(tmpstr+" glares at you.\n"+
+                      tmpstr+" says: I'll let you drink "+
+		          "my ale and eat my food.\n"+
+                      tmpstr+" says: But I will not have "+
+		          "filthy scum like you sleeping in my beds!\n");
+                return 1;
+            }
+	    if (number > 1)
+	    {
+		WRITE(CAP_INNKEEPER(TP)+
+		  " says: Only one room at a time! And only for one night!");
+		return 1;
+	    }
+            if (can_afford(MY_PRICES[10], number, "room", pay_type, get_type))
+            {
+                buy_item(MINAS_DIR + "obj/guesthouse_key", number,
+                    "a single room to spend the night in Minas Tirith");
+                WRITE(CAP_INNKEEPER(TP)+
+		    " gives you the key to the room. Don't lose it!");
+            }
+            break;
+        default:
+            NF(CAP_INNKEEPER(TP)+
+		" says: We don't have that on the menu.\n");
+            return 0;
+            break;
+    }
+
+    return 1;
+}
+
+public int
+hook_query_max_items()
+{
+    return 6;
+}
+
+/*
+ * Function name: do_buy
+ * Description:   parse the command
+ * Arguments:     str - argument to command verb
+ * Returns:       0/1 - failure/success
+ */
+public int
+do_buy(string str)
+{
+    object  tp = TP;
+    int     number,
+	    max_buy = hook_query_max_items();
+    string  item_name,
+            pay_type,
+            get_type;
+
+    if (!strlen(str))
+        return 0;
+
+    if (TO->query_prop(OBJ_I_LIGHT) < 1)
+    {
+	if ( INNKEEPER_PRESENT )
+	{
+            if (CAN_SEE_IN_ROOM(tp))
+		WRITE(CAP_INNKEEPER(tp)
+		    + " says: Sorry, it's too dark in here - I can't see!");
+            else
+		write("Someone says: Sorry, it's too dark in here - "
+		    + "I can't see!\n");
+	}
+	else
+	{
+            if (CAN_SEE_IN_ROOM(tp))
+		write("There is no one here to serve you.\n");
+	    else
+		/* strictly speaking, we should let them figure out that
+		 * there's no response by making no response, but someone's
+		 * sure to report that as a bug.
+		 */
+		write("You hear no response to your request for service.\n");
+	}
+        return 1;
+    }
+
+    if ( !INNKEEPER_PRESENT )
+    {
+	write("There is no one here to serve you.\n");
+	return 1;
+    }
+
+    str = LOW(str);
+
+    if ((sscanf(str,"%d %s for %s and get %s",
+		number, item_name, pay_type, get_type) != 4) &&
+        (sscanf(str,"%s for %s and get %s",
+		    item_name, pay_type, get_type) != 3))
+    {
+        get_type = "";
+        if ((sscanf(str,"%d %s for %s", number, item_name, pay_type) != 3) &&
+            (sscanf(str,"%s for %s", item_name, pay_type) != 2))
+	{
+            pay_type = "";
+            if (sscanf(str, "%d %s", number, item_name) != 2)
+                item_name = str;
+        }
+    }
+
+    if (number <= 0)
+        number = 1;
+
+    if (number > max_buy)
+    {
+        NFN("You cannot buy more than "+max_buy+" items at a time!");
+        return 0;
+    }
+
+    return buy_it(item_name, number, pay_type, get_type);
+}
+
+public void
+hook_not_got_coin_type(string pay_type, object tp)
+{
+    write(CAP_INNKEEPER(tp)+" says: You haven't got any "
+      + pay_type + " coins, honoured "
+      + (tp->query_gender() ? "Madame" : "Sir") + ".\n");
+}
+
+public void
+hook_not_enough_coin_type(string pay_type, string ware, object tp)
+{
+    write(CAP_INNKEEPER(tp)+" says: You haven't got enough "
+      + pay_type + " coins to pay for the " + ware
+      + ", honoured "
+      + (tp->query_gender() ? "Madam" : "Sir") + ".\n");
+}
+
+public void
+hook_not_enough_money(object tp, string ware)
+{
+    write(CAP_INNKEEPER(tp)+" says: If you had enough money "
+      + "to pay for the " + ware + ", I would be glad to serve "
+      + "you, honoured "
+      + (tp->query_gender() ? "Madam" : "Sir") + ".\n");
+}
+
+/*
+ * Function name: can_afford
+ * Description:   Test if this_player has more money on him than the price
+ * Arguments:     price  - the price in cc
+ *                number - the amount to buy
+ *                ware   - a description of the item to buy
+ *                pay_type - coins to pay with
+ *                get_type - coin type for change
+ * Returns:       0/1 - failure/success
+ */
+public int
+can_afford(int price, int number, string ware, string pay_type, string get_type)
+{
+    object  tp = TP;
+    int    *money_arr,
+            tot_price;
+    string  coin_pay_text,
+            coin_get_text;
+
+    tot_price = price * number;
+
+    if (sizeof(money_arr = pay(tot_price, tp, pay_type, 0, 0, get_type)) == 1)
+    {
+        switch (money_arr[0])
+        {
+            case 2:
+		hook_not_got_coin_type(pay_type, tp);
+                break;
+            case 1:
+		hook_not_enough_coin_type(pay_type, ware, tp);
+                break;
+            default:
+		hook_not_enough_money(tp, ware);
+                break;
+        }
+        return 0;
+    }
+
+    coin_pay_text = text(exclude_array(money_arr, NUM, NUM*2-1));
+    coin_get_text = text(exclude_array(money_arr, 0, NUM-1));
+
+    if (number == 1)
+        WRITE("You order "+LANG_ADDART(ware)+" and pay "+coin_pay_text+".\n");
+    else
+        WRITE("You order "+LANG_WNUM(number)+" "+LANG_PWORD(ware)
+          + " and pay "+coin_pay_text+".\n");
+    if (strlen(coin_get_text))
+        WRITE(CAP_INNKEEPER(tp)+" hands you "+coin_get_text+
+	      " back in change.\n");
+    return 1;
+}
+
+/*
+ * Function name: check_inn_time
+ * Description:   Redefine 'time' command inside the inn
+ * Argument:      str - command verb argument
+ * Returns:       1
+ */
+public int
+check_inn_time(string str)
+{
+    object	tp = TP;
+    if (INNKEEPER_PRESENT)
+    {
+	WRITE("You ask "+LOW_INNKEEPER(tp)+" what time it is.");
+	tell_room(TO,
+	    QCTNAME(tp)+" asks "+QT_INNKEEPER+" what time it is.\n", tp);
+	tell_room(TO, QCT_INNKEEPER+" says: It is about "+TO->qstime()+".\n");
+	return 1;
+    }
+    return 0;	/* fall back on normal "time" command */
+}
+
+
+/*
+ * Function name:	set_innkeeper_npc
+ * Description	:	use a real npc as the innkeeper
+ * Arguments	:	object npc -- the npc
+ *
+ * This should be called each time the npc is cloned.
+ */
+public void
+set_innkeeper_npc(object npc)
+{
+    Have_innkeeper = 1;
+    Innkeeper_npc = npc;
+}
+
+/*
+ * Function name:	set_innkeeper_name
+ * Description	:	customize the innkeeper name when not
+ *			using a real npc as the innkeeper
+ * Arguments	:	string arg -- the name (e.g., "the bartender")
+ */
+public void
+set_innkeeper_name(string name)
+{
+    if ( strlen(name) )
+    {
+	Innkeeper_name = LOW(name);
+	Innkeeper_Name = CAP(name);
+    }
+}

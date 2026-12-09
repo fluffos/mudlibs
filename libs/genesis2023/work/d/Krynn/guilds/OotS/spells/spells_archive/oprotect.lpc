@@ -1,0 +1,285 @@
+/*
+ * Protection from death magic spell for OotS
+ *
+ * Coded by Arman 2017.
+ */
+ 
+#pragma strict_types
+
+#include <macros.h>
+#include <tasks.h>
+#include <stdproperties.h>
+#include <flags.h>
+#include <ss_types.h>
+#include <composite.h>
+#include <files.h>
+#include "../defs.h"
+#include "/d/Krynn/common/defs.h"
+
+inherit "/d/Genesis/specials/std/spells/resistance";
+
+#include "../oots_god_descs.h"
+
+/*
+ * Function:    config_shadow_spell
+ * Description: Config function for shadow spells. Redefine this in your
+ *              own shadow spells to override the defaults.
+ * Arguments:   Same as config_spell
+ * Returns:     Same as config spell
+ */
+public void
+config_resistance_spell()
+{
+    set_spell_name("oprotect");
+    set_spell_desc("Protection from necromancy and death magic");
+
+    set_spell_element(SS_ELEMENT_LIFE,  40);
+    set_spell_form(SS_FORM_ABJURATION, 40);
+    set_spell_task(TASK_HARD);
+
+    set_spell_vocal(1);
+    set_spell_visual(1);
+    set_spell_stationary(1);
+    set_spell_peaceful(0);
+    set_spell_offensive(0);
+    set_spell_can_be_renewed(1);
+   
+    set_spell_object(OOTS_SPELL_OBJS + "protect_death_obj");
+    // 30 caid for a single resistance spell equates to 38 resistance
+    // benefit according to 'man resistance'
+    add_resistance(MAGIC_I_RES_DEATH, 38);
+
+
+}
+
+/*
+ * Function:    query_spell_can_be_learned
+ * Description: Place restrictions on whether this spell can be used
+ *              by the guild member.
+ */
+public int
+query_spell_can_be_learned(object player)
+{
+    if (!objectp(player))
+    {
+        return 0;
+    }
+    
+    if (player->query_npc())
+    {
+        // npcs can always learn the spell.
+        return 1;
+    }
+
+    // Level 8 (Devout Disciple) spell
+    if(OOTS_LEVEL(player) < 8)
+    {
+        return 0;
+    }
+
+    return 1;
+}
+
+/*
+ * Function:    query_resistance_ingredients
+ * Description: This function defines what components are required for
+ *              this resistance spell.
+ */
+public string *
+query_resistance_ingredients(object caster)
+{
+    return ({ "_oots_holy_water", "solinaith" });
+}
+
+void
+hook_use_ingredients(object *ingrs)
+{
+    write("A phial of holy water evaporates into a fine mist and a dusty " +
+          "white leaf glows before dissipating into motes of light as " +
+          "your prayer is granted.\n");
+
+}
+
+/*
+ * Function:    query_spell_ingredients_description
+ * Description: Returns a string description of the ingredients. Can be used 
+ *              in messages to casters about what is actually required
+ *              for this spell.
+ */
+public string
+query_spell_ingredients_description()
+{
+    return "solinaith, holy water";
+}
+
+/*
+ * Function name: hook_no_ingredients_fail
+ * Description:   Return the message that should be printed when the caster
+ *                doesn't have the right ingredients
+ * Returns:       The message to print.
+ */
+public void
+hook_no_ingredients_fail(mixed * ingredients_needed)
+{
+    write("You are missing an ingredient to invoke the blessing of " +
+          "protection!\n");
+}
+
+/*
+ * Function:    query_spell_combat_aid_modifier
+ * Description: Value between 1.0 and 100.0 that will modify
+ *              the maximum combat aid granted by this spell.
+ */
+public float
+query_spell_combat_aid_modifier()
+{
+    // If the player has defensive spells on, we reduce the
+    // total combat aid provided by this spell.
+
+    float caid_mod, align_mod;
+    int caster_align = TP->query_alignment();
+
+    if(caster_align < 1000)
+    {
+        align_mod = itof(caster_align) / 1000.0;
+    }
+    else
+    {
+        align_mod = 1.0;
+    }
+
+    caid_mod = 100.0 * align_mod;    
+
+// DEBUG("Caid_mod: " +ftoi(caid_mod)+ " align_mod: " +ftoi(align_mod * 10.0));
+    
+    return caid_mod;
+}
+
+/*
+ * Function name: concentrate_msg
+ * Description:   Give messages indicating that spell concentration has begun
+ * Arguments:     1. (object)   The caster
+ *                2. (mixed *) The targets
+ *                3. (string)   The arguments passed to the "cast" command
+ */
+public void
+concentrate_msg(object caster, mixed * targets, string arg)
+{
+    string caster_message, watcher_message;
+    object target = targets[0];
+
+    caster_message = "You whisper a prayer, supplicating " +
+              oots_god_name(caster)+ " for the blessing of protection " +
+              "from necromancy and death magic.\n";
+    watcher_message = QCTNAME(caster) + " whispers a prayer to the "
+              +oots_god_desc(caster)+ " " +oots_god_name(caster)+".\n";
+        
+    caster->catch_tell(caster_message);
+    tell_room(environment(caster), watcher_message, ({ caster }), caster);
+
+    setuid();
+    seteuid(getuid());  
+}
+
+varargs public int 
+check_valid_action(object caster, mixed * targets, string arg, int execute : (: 0 :))
+{
+    if (!::check_valid_action(caster, targets, arg, execute))
+        return 0;
+
+    if (caster->query_alignment() < 600)
+    {
+        caster->catch_tell("Your recent behaviours and actions do not " +
+           "align with the teachings of " +oots_god_name(caster)+ 
+           ". Your prayer goes unanswered.\n");
+        return 0;
+    }
+
+    if("/d/Krynn/guilds/OotS/spells/obless"->has_spell_object(TP))
+    {
+        caster->catch_tell("You can only maintain one holy protection " +
+            "upon yourself at any one time.\n");
+        return 0;
+    }
+
+    if(caster->query_feared_ec_shadow())
+    {
+        caster->catch_tell("You are currently focused on turning undead, " +
+            "and are unable to maintain two prayers at the same time!\n");
+        return 0;
+    }
+
+    int c_aid = ftoi(query_spell_combat_aid());
+    // DEBUG("Protect combat aid: " + c_aid);
+
+    return 1;
+}
+
+/*
+ * Function:    hook_describe_cast_resistance
+ * Description: Function that gets called to display the caster casting the
+ *              spell towards his intended targets.
+ */
+public void
+hook_describe_cast_resistance(object caster, object * targets)
+{
+    object * message_targets = targets + ({ });
+    message_targets -= ({ caster });
+    if (IN_ARRAY(caster, targets))
+    {
+        if (sizeof(message_targets))
+        {
+            caster->catch_tell("You pray for divine protection upon "
+                + "yourself and " + COMPOSITE_LIVE(message_targets) + ".\n");
+        }
+        else
+        {
+// caster->catch_tell("You are protected from necromancy and death magic.\n");
+        }
+    }
+    else
+    {
+        caster->catch_tell("You prays for protection from necromancy " +
+            "and death magic spell upon " + COMPOSITE_LIVE(message_targets) 
+            + ".\n");
+    }
+    caster->tell_watcher(QCTNAME(caster) + " prays for divine " +
+        "protection.\n", ({ }) );
+}
+
+public int
+is_valid_medallion(object caster, object obj)
+{
+    if (!objectp(obj) || !obj->id("oots_guild_object"))
+    {
+        return 0;
+    }
+    
+    return 1;
+}
+
+/*
+ * Function name: query_casting_success
+ * Description:   Determine if a spell is successfully cast
+ * Returns:       The result as an integer indicating success or
+ *                failure (0 indicating failure, positive integer
+ *                indicating % success)
+ */
+protected int
+query_casting_success(object caster)
+{
+    object * med = filter(all_inventory(TP), &is_valid_medallion(caster,));
+
+    int ret = ::query_casting_success(caster);
+
+    /* If we don't wear the medallion, there is only a 10% chance
+     * the spell will actually go through
+     */
+    if(!med[0]->query_worn())
+    {
+        if (random(10))
+            return 0;
+    }
+        
+    return ret;
+}

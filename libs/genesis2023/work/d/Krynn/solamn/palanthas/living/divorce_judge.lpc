@@ -1,0 +1,339 @@
+/*
+ * created by Aridor 03/27/94 
+ * 
+ * updated 08-December-2000 by Shadowlynx
+ *    - To allow a single person to force a divorce under special
+ *      circumstances (ie partner gone over 70 days, or refuses)
+ */
+
+#include "../local.h"
+
+inherit CITIZEN;
+inherit "/lib/trade";
+
+#include "/d/Genesis/homes/relation.h"
+#include <ss_types.h>
+#include <macros.h>
+#include <cmdparse.h>
+#include <std.h>
+#define DIVORCELOG    TDIR + "log/divorcelog"
+
+/*prototypes*/
+string my_answer();
+void perform_it();
+
+object pers1,pers2;
+string reason1, reason2;
+
+EMOTE_HOOK
+
+void
+clean_me_up()
+{
+    pers1 = 0;
+    pers2 = 0;
+}
+
+
+void
+create_krynn_monster()
+{
+    config_default_trade();
+    set_name("devirco");
+    set_race_name("human");
+    set_adj("friendly");
+    add_adj("sad");
+    add_name("judge");
+
+    set_long("This is the divorce judge of Palanthas. His sad task " +
+	"is to divorce couples who, for some reason or other, " +
+	"cannot live together anymore.\n");
+
+    set_stats(({60, 64, 65, 80, 111, 60}));
+    set_hp(5000);
+
+    add_ask(({"fee","payment","money","pay"}), VBFC_ME("answer_pay"));
+    add_ask(({"divorce"}),VBFC_ME("divorce_answer"));
+    add_ask(({"special divorce","special","circumstances","special circumstances"}),
+      VBFC_ME("special_divorce_answer"));
+    add_ask(({"syntax"}),"say The syntax is 'divorce me from <who> because <reason>'.",1);
+    add_ask(({"form","sign form","to sign form"}),
+      "say I don't sign forms, I just divorce couples here.",1);
+    set_default_answer(VBFC_ME("my_answer"));
+    set_introduce(1);
+    add_emote_hook("bow",1.0,&command("bow"));
+
+    clean_me_up();
+}
+
+string
+answer_pay()
+{
+    command("say Yes, you have to pay the fee of 16 platinum coins to get divorced.");
+    command("say Both persons involved will be charged 8 platinum coins each if " +
+      "the divorce was successful.");
+    command("say In the event of divorce under special circumstances, the 16 platinum " +
+      "coins must be covered by the person alone.");
+    return "";
+}
+
+init_living()
+{
+    ADA("divorce");
+}
+
+
+string
+my_answer()
+{
+    set_alarm(1.0,0.0,"command","shrug");
+    set_alarm(3.0,0.0,"command","say I cannot help you with that.");
+    return "";
+}
+
+string
+special_divorce_answer()
+{
+    command("say A divorce under special circumstances is if your" +
+      " spouse is not able to make it to this event. Typically," +
+      " a valid reason is if your spouse is no longer around, has" +
+      " been lost in the void for awhile, or simply refuses to" +
+      " allow a divorce to happen.");
+    command("say The fee for a special divorce is 16 platinum coins.");
+    return "";
+}
+
+string
+divorce_answer()
+{
+    command("say You have come to the right person.");
+    command("say My sad job is to divorce couples who do not want " +
+      "to stay together any more.");
+    command("say Both partners have to be present so I can perform " +
+      "my duties.");
+    command("say There is a fee to pay for the service, though.");
+    command("say Under special circumstances, a divorce can be conducted " +
+      "with only one person present.");
+    return "";
+}
+
+void
+single_divorce(object pers, string spouse, string reason)
+{
+    object *ring = FIND_STR_IN_OBJECT("marriage ring",pers);
+    string spouse_test;
+
+    command("emote has finished reading and writing and turns towards you.");
+    if (!ring || sizeof(ring) == 0)
+    {
+	command("say You don't seem to have a marriage ring. I'm afraid I cannot divorce you now.");
+	return;
+    }
+    if (sizeof(ring) > 1)
+    {
+	command("say Oh my, everything seems to go wrong today.");
+	command("say I must take back your marriage ring. Since you have more " +
+	  "than one marriage ring, I cannot divorce you.");
+	command("shrug");
+	return;
+    }
+    spouse_test = ring[0]->query_person();
+    if (!spouse_test || spouse != spouse_test ||
+      !QUERY_HAVE_A_RELATION(pers->query_real_name(),spouse))
+/*
+ *       {
+ *      if (!spouse_test)
+ *          spouse_test = "'unknown'";
+ *     command("say The marriage ring you are wearing indicates that you are " +
+ *        "married to " + C(spouse_test) + ", not to " + C(spouse) +
+ *        " from whom you intend to be divorced.\n");
+ *      command("say I'm afraid I cannot divorce you.");
+ *      return;
+ *       }
+ */
+    if (!sizeof(pay(27648, pers,"platinum gold silver copper",1,0)))
+    {
+	command("say Hmmmm, you don't seem to have enough money to pay the price.");
+	command("say Well, I cannot divorce you now.");
+	command("shrug");
+	return;
+    }
+    pay(27648, pers,"platinum gold silver copper",0,0);
+    pers->catch_msg("You pay the necessary sum of 16 platinum coins.\n");
+    pers->remove_cmdsoul("/d/Emerald/common/marriage/wedding_soul");
+    pers->update_hooks();
+
+    (ring[0])->remove_object();
+    REMOVE_PLAYER_FROM_RELATION(pers->query_real_name());
+    /*how about:  CHANGE_RELATION_TYPE(pers->query_real_name(), "divorced"); ?????? */
+    write_file(DIVORCELOG, ctime(time())[4..23] + ": " + 
+      pers->query_name() + " because " + reason + "; " + 
+      C(spouse) + " because I was unable or refused to attend this" +
+      " divorce hearing.\n");
+    command("say I hereby declare you divorced.");
+}
+
+
+int
+divorce(string str)
+{
+    string str1, str2;
+    object *dummy, person;
+
+    NF("Divorce yourself from who because what?\n");
+    if (!str)
+	return 0;
+    if (sscanf(str, "me from %s because %s", str1, str2) != 2)
+	return 0;
+    NF("Your reasoning is too short to be accepted.\n");
+    if (strlen(str2) < 10)
+	return 0;
+
+    /* branch off here to players whose spouse has been deleted or hasn't
+     * logged on for a while 
+     */
+    if (!SECURITY->exist_player(str1) ||
+      (SECURITY->exist_player(str1) &&
+	file_time("/players/" + str1[0..0] + "/" + str1 + ".o") + 1 < time()))
+    {
+	write("You have asked for a divorce from " + C(str1) +
+	  ", because " + str2 + ".\n");
+	say(QCTNAME(TP) + " has asked for a divorce from " + 
+	  C(str1) + ", because " + str2 + ".\n");
+	command("say You have asked for a divorce under special circumstances. So be it.");
+	command("emote gets out a scroll and starts reading and writing.");
+	set_alarm(3.0,0.0,(: single_divorce, TP,str1,str2 :));
+	return 1;
+    }
+
+    dummy = FIND_STR_IN_OBJECT(str1,E(TO));
+    NF("You have to be specific, you cannot get a divorce from more than one person at the same time.\n");
+    if (sizeof(dummy) > 1)
+	return 0;
+    NF(capitalize(str1) + " is not present in this room.\n");
+    if (sizeof(dummy) == 0)
+	return 0;
+    if (sizeof(dummy) == 1)
+	person = dummy[0];
+
+    NF("You can't get a divorce from yourself! Be serious!\n");
+    if (TP == person)
+	return 0;
+
+    if (!pers1 && !pers2)
+    {
+	pers1 = TP;
+	pers2 = person;
+	reason1 = str2;
+	write("You have asked for a divorce from " + person->query_name() + 
+	  ", because " + str2 + ".\n");
+	say(QCTNAME(TP) + " has asked for a divorce from " + 
+	  QCTNAME(person) + ", because " + str2 + ".\n");
+	return 1;
+    }
+
+    if (person != pers1 || TP != pers2)
+    {
+	write("The previous request did not match this request. Please try again.\n");
+	say(QCTNAME(TP) + " requested a divorce, but it did not get approved.\n");
+	clean_me_up();
+	return 1;
+    }
+
+    /*  perform the divorce itself */
+
+    reason2 = str2;
+    write("You have asked for a divorce from " + person->query_name() +
+      ", because " + str2 + ".\n");
+    say(QCTNAME(TP) + " has asked for a divorce from " + 
+      QCTNAME(person) + ", because " + str2 + ".\n");
+
+    command("say You have both given your consent into this divorce. So be it.");
+    command("emote gets out a scroll and starts reading and writing.");
+    set_alarm(3.0,0.0,"perform_it");
+    return 1;
+}
+
+
+void
+perform_it()
+{
+    object *ring1, *ring2;
+
+    command("emote has finished reading and writing and turns towards you.");
+    ring1 = FIND_STR_IN_OBJECT("marriage ring",pers1);
+    ring2 = FIND_STR_IN_OBJECT("marriage ring",pers2);
+    if (sizeof(ring1) > 1 || sizeof(ring2) > 1)
+    {
+	command("say Oh my, everything seems to go wrong today.");
+	command("say I must take back your marriage ring. Since one of you has more than one marriage ring, I cannot divorce you.");
+	command("shrug");
+	clean_me_up();
+	return;
+    }   
+    if (sizeof(ring1) < 1 || sizeof(ring2) < 1)
+    {
+	command("say Oh my, everything seems to go wrong today.");
+	command("say I must take back your marriage ring. Since you don't have one, I cannot divorce you.");
+	command("shrug");
+	clean_me_up();
+    }
+    if (!QUERY_HAVE_A_RELATION(pers1->query_real_name(), pers2->query_real_name()) &&
+      (L((ring1[0])->query_person()) != pers2->query_real_name() ||
+	L((ring2[0])->query_person()) != pers1->query_real_name()))
+    {
+	command("hmm");
+	command("frown");
+	command("say It appears you have not been married correctly - or not at all.");
+	command("say I'm afraid I can't divorce you now.");
+	clean_me_up();
+	return;
+    }
+
+    command("nod");
+    command("smile sadly");
+    command("say Ah, yes, I have found the registration.");
+
+    if (!pers1 || !pers2 || (E(pers1) != E(TO)) || (E(pers2) != E(TO)))
+    {
+	command("peer all");
+	command("say Where have you gone??");
+	command("say Well, I cannot proceed then.");
+	command("shrug");
+	clean_me_up();
+	return;
+    }
+    command("emote makes a short remark on his scroll.");
+    if (!sizeof(pay(13824, pers1,"platinum gold silver copper",1,0)) ||
+      !sizeof(pay(13824, pers2,"platinum gold silver copper",1,0)))
+    {
+	command("say Hmmmm, you don't seem to have enough money to pay the price.");
+	command("say Well, I cannot divorce you now.");
+	command("shrug");
+	clean_me_up();
+	return;
+    }
+    seteuid(getuid(TO));
+    pay(13824, pers1,"platinum gold silver copper",0,0);
+    pay(13824, pers2,"platinum gold silver copper",0,0);
+    pers1->catch_msg("You pay the necessary sum of 8 platinum coins.\n");
+    pers2->catch_msg("You pay the necessary sum of 8 platinum coins.\n");
+
+    "/d/Emerald/common/marriage/marriage_manager"->divorce(pers1->query_real_name());
+    pers1->remove_cmdsoul("/d/Emerald/common/marriage/wedding_soul");
+    pers1->update_hooks();
+    pers2->remove_cmdsoul("/d/Emerald/common/marriage/wedding_soul");
+    pers2->update_hooks();
+
+    (ring1[0])->remove_object();
+    (ring2[0])->remove_object();
+    REMOVE_PLAYER_FROM_RELATION(pers1->query_real_name());
+    /*how about:  CHANGE_RELATION_TYPE(pers1->query_real_name(), "divorced");
+		  CHANGE_RELATION_TYPE(pers2->query_real_name(), "divorced");    ???????*/
+    write_file(DIVORCELOG, ctime(time())[4..23] + ": " + 
+      pers1->query_name() + " because " + reason1 + "; " + 
+      pers2->query_name() + " because " + reason2 + ".\n");
+    command("say I hereby declare you divorced.");
+    clean_me_up();
+
+}

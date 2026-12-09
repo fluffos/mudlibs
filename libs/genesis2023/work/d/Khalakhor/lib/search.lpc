@@ -1,0 +1,238 @@
+/* File         : /d/Khalakhor/std/room/search.c
+ * Creator      : Rastlin or Aridor@Genesis
+ * Date         : Unknown         
+ * Purpose      : Simplified search routines for all Khalakhor rooms      
+ * Related Files: 
+ * Comments     : Please see guide below.
+ * Modifications: Modified by Teth, Feb 03, 2002 for Khalakhor
+ *              : Feb-05-02 - Added standard objects for terrains - Teth.
+ */
+
+/*    /d/Krynn/std/room/search.c
+ *
+ *    add_search("here for gold", 15, "/d/Krynn/xxx/gold", 2);
+ *    add_search(({"here for stone", "here for stones"}), 11,
+ *		   "You can't find any stones here.\n"); 
+ *    add_search("here", 3, "my_find",1);
+ *	.
+ *	.
+ *    mixed my_find(object searcher, string what)
+ *    {
+ *        return "You find that there is no exit in this room.\n";
+ *    }
+ */
+
+#pragma no_clone
+
+#include <language.h>
+#include <macros.h>
+#include <stdproperties.h>
+
+nosave mapping gSearch_items = ([ ]);
+
+/*
+ * Function name: add_search
+ * Description  : Adds a searchable item to the room. See header
+ *                of /d/Khalakhor/std/room/search.c for usage.
+ * Arguments    : ids: A string or a list of strings to search for
+ *                  NOTE: The ids can only be searched if they either
+ *                  start with 'here' or are an add_item at
+ *                  the same time!
+ *                stime: The time the search takes.
+ *                effect: This can be one of several things:
+ *                - a filename (must start with '/'!) of an object
+ *                  to clone and move to the room (to the player
+ *                  if switch < 0).
+ *                - a functionname (this is indicated with switch
+ *                  != 0) with a function to call when the search
+ *                  was successful. The function will get the searcher
+ *                  and the search arg passed as arguments. Note that
+ *                  moving the found object to the player or room must
+ *                  be done inside the function!
+ *                - a normal string. This is returned. Switch must
+ *                  be 0 or not present.
+ *                  NOTE: The string CAN'T be a VBFC.
+ *                switch: (See above) an integer indicating the number of
+ *                  things that can be found per reset or allows
+ *                  to distinguish between function call and string.
+ * Returns      : Add the ids to the room so they can be searched.
+ *                  When they are searched successfully, do whatever the
+ *                  effect is set to. Else return the default message.
+ */
+varargs nomask public void
+add_search(mixed ids, int stime, mixed effect, int sw : (: 0 :))
+{
+    int size, i = -1;
+    mixed tmp;
+
+    if (stringp(ids))
+	gSearch_items += ([ids : ({ stime, effect, sw, sw }) ]);
+    else
+	if (pointerp(ids))
+	{
+	    tmp = ({ stime, effect, sw, sw });
+	    size = sizeof(ids);
+
+	    while (++i < size)
+		gSearch_items += ([ ids[i] : tmp ]);
+	}
+}
+
+/*
+ * Function name: query_search_items
+ * Description  : Query the items that can be searched.
+ * Returns      : An array of the searches in the room.
+ */
+protected mapping
+query_search_items()
+{
+    return gSearch_items;
+}
+
+/*
+ * Function     : reset_search_room
+ * Description  : Resets the searchable items in the room using this
+ *                search library
+ * Comments     : Called in reset_room() of the standard room.
+ */
+ 
+public nomask void
+reset_search_room()
+{
+    int size, i = -1;
+    mixed idx = m_indexes(gSearch_items);
+
+    size = sizeof(idx);
+
+    while (++i < size)
+        gSearch_items[idx[i]][2] = gSearch_items[idx[i]][3];
+}
+
+/*
+ * Function name: search_object
+ * Description  : Someone tries to search this object
+ * Arguments    : str - The string search
+ */
+nomask public void
+search_object(string str)
+{
+    mixed this_search = gSearch_items[str];
+
+    if (this_search && pointerp(this_search))
+    {
+	add_prop(OBJ_I_SEARCH_TIME, this_search[0]);
+	add_prop(OBJ_S_SEARCH_FUN, "khalakhor_search_fun");
+    }
+    ::search_object(str);
+}
+
+/*
+ * Function name: herb_search
+ * Description  : Can be redefined to give a new fail message (I think)
+ * Arguments    : searcher - The player searching.
+                : what - What they are searching for.
+ * Returns      : 0 - The default fail message 
+ */
+public mixed
+herb_search(object searcher, string what)
+{
+    string  place,
+    *herb_names = ({}),
+    this_herb;
+    int     i;
+    mixed   herbs = this_object()->query_herb_files();
+
+    if (!places)
+	places = ({"here","ground"});
+
+    if (sscanf(what,"%s for %s", place, this_herb) == 2
+      && (member_array(place,places) > -1))
+    {
+	if (this_herb == "herbs")
+	    return this_object()->search_for_herbs(searcher);
+
+	for (i = 0; i < sizeof(herbs); i++) 
+	    herb_names += ({ herbs[i]->query_herb_name() });
+	if ((i = member_array(this_herb, herb_names)) > -1)
+	    return this_object()->search_for_herbs(searcher, herbs[i]);
+    }
+    return "";
+}
+
+/*
+ * Function name: khalakhor_search_fun
+ * Description  : This function is called from object.c to handle
+ *                a search.
+ * Arguments    : search - The player searching.
+ *              : what - What they are searching for.
+ */
+nomask public mixed
+khalakhor_search_fun(object searcher, string what)
+{
+    mixed this_search = gSearch_items[what];
+    string effect, str;
+    mixed sw;
+    object ob;
+
+    /* Remove the prop so it isn't some obscure value for normal search */
+    remove_prop(OBJ_I_SEARCH_TIME);
+
+    if (!this_search || !pointerp(this_search))
+	return herb_search(searcher, what);
+
+    effect = this_search[1];
+    sw = this_search[2];
+
+    if (!effect || !stringp(effect))
+	return herb_search(searcher, what);
+
+    if (effect[0..0] == "/")
+    {
+	if (sw > 0)
+	{
+	    this_search[2]--;
+
+	    ob = clone_object(effect);
+	    str = LANG_ASHORT(ob);
+	    ob->move(this_object());
+
+	    str = "Your search reveals " + str + "!\n";
+	    tell_room(this_object(), QCTNAME(searcher) + " finds something.\n",
+		      searcher);
+	}
+	else if (sw < 0)
+	{
+	    this_search[2]++;
+
+	    ob = clone_object(effect);
+	    str = LANG_ASHORT(ob);
+	    if (!ob->move(searcher))
+	    {
+		str = "Your search reveals " + str + " and you pick it up!\n";
+		tell_room(this_object(), QCTNAME(searcher) + " finds something and " +
+			  "picks it up.\n", searcher);
+	    }
+	    else
+	    {
+		ob->move(environment(searcher),1);
+		str = "Your search reveals " + str + " but you are unable " +
+		  "to pick it up!\n";
+		tell_room(this_object(), QCTNAME(searcher) + " finds something.\n",
+			  searcher);
+	    }
+	}
+	if (str)
+	    return str;
+
+	return herb_search(searcher, what);
+    }
+    if (sw)
+	sw = call_other(this_object(), effect, searcher, what);
+    else
+	sw = effect;
+
+    if (sw)
+	return sw;
+
+    return herb_search(searcher, what);
+}

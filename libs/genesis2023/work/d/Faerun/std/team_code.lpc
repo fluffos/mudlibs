@@ -1,0 +1,177 @@
+/* This file makes your npcs auto-team with other npcs.
+ * When an npcs enters a room, it'll check which of the
+ * present npcs he can add to his team.
+ * This means:
+ *
+ *   - No need to write team joining code in the rooms when cloning the npcs.
+ *     (Clone two npcs into the room and they'll join automatically).
+ *   - You can have a wandering npc which will pick up any suitable npc
+ *     while going somewhere. Upon arrival, the team will be hard to beat... :)
+ *
+ * 1) Just inherit this file along with your /std/monster.
+ *    in Krynn this is done with 'inherit AUTO_TEAM', defined in common/defs.h.
+ * 2) Redefine init_living() to call init_team_pickup();
+ * 28.6.2002 changed by Milan
+ * 3) In create_monster(), call set_pick_up_team(<arg>); where arg is
+ *    following:   an array of strings   eg.  ({"baaz","bozak"});
+ *    The monster will then try to pick up only other npcs which respond to one
+ *    of these names!
+ *
+ *
+ *  Aridor, 07/95
+ *
+ * 29.12.1998 updated by Milan.
+ * Added functions set_no_team_member() and query_no_team_member().
+ * If query_no_team_member() returns true then NPC will not be picked
+ * up into team. Also added check
+ *
+ * int query_not_accept_member(object ob)
+ *
+ * that allows you to specify further if two NPCs join the team. Thus you
+ * can make e.g. join only dracoinians of the same color. This function can
+ * be defined in NPC and if it returns 1 no joining happens.
+ *
+ *
+ *
+ *
+ *
+ * 8/4/2004 -- Tilorop:  Made some minor define alterings in the code, but
+ *                       the rest is intact. The default teamsize is set to 10
+ *                       though it should most likely to be lowered. 
+ *                       We may use this file if permitted as the domain's
+ *                       standard team-code.
+ *
+ */
+
+//#include "/d/Faerun/sys/paths.h"
+#include "/d/Faerun/defs.h"
+#include <cmdparse.h>
+#include <macros.h>
+
+int gMax_team_size = 10, gNoTeamMember = 0;
+string *gProspective_team = ({});
+
+/* use this if you do not want this NPC to be picked into the team
+ * It still can be a leader of team
+ */
+void
+set_no_team_member(int i)
+{
+    gNoTeamMember = i;
+}
+
+/* if this returns nonzero, NPC will not be picked into the team */
+int
+query_no_team_member()
+{
+    return gNoTeamMember;
+}
+
+/* call this from create_monster() to add id strings of npcs to team with */
+void
+set_pick_up_team(string* str)
+{
+    if (!str)
+      return;
+    if (pointerp(str))
+      gProspective_team = str;
+    else if (stringp(str))
+      gProspective_team = ({ str });
+}
+
+public string *
+query_prospective_team()
+{
+    return gProspective_team + ({});
+}
+
+/* set the max team size (default 10), don't join anymore if team
+ * reaches this size.
+ */
+void
+set_max_team_size_auto_join(int i)
+{
+    gMax_team_size = i;
+}
+
+/* The corresponding query function.
+ */
+int
+query_max_team_size_auto_join()
+{
+    return gMax_team_size;
+}
+
+protected void
+add_new_to_team(object who)
+{
+    int i;
+    object *others;
+    string *prospective;
+
+    if (!who || environment(who) != environment(this_object()))
+      return;
+
+    if ((sizeof(this_object()->query_team_others()) + 1) >= gMax_team_size)
+      return;
+
+    if (sizeof(who->query_team_others()))
+        return; /* this should never happen */
+
+    if (this_object()->query_not_accept_member(who) || who->query_not_accept_member(this_object()))
+        return;
+
+    if (who->query_average_stat() > this_object()->query_average_stat() && !gNoTeamMember)
+    {
+        /* who is bigger than this_object() so he might become the leader instead */
+        prospective = who->query_prospective_team();
+        i = sizeof(prospective);
+        while(i--)
+            if (this_object()->id(prospective[i]))
+            {
+                others = this_object()->query_team_others();
+                i = sizeof(others);
+                while (i--)
+                {
+                    this_object()->team_leave(others[i]);
+                    who->team_join(others[i]);
+                }
+                who->team_join(this_object());
+                if(sizeof(others))
+                {
+                    tell_room(environment(this_object()), QCTNAME(who) + " became the leader of "+
+                        QTNAME(this_object())+"'s team.\n");
+                }
+                else
+                {
+                    tell_room(environment(this_object()), QCTNAME(this_object()) + " joined the team of " +
+                            QTNAME(who) + ".\n");
+                }
+                return;
+            }
+    }
+    if (this_object()->team_join(who))
+        tell_room(environment(this_object()), QCTNAME(who) + " joined the team of " +
+                QTNAME(this_object()) + ".\n");
+}
+
+/* Call this from init_living() */
+void
+init_team_pickup()
+{
+    int i;
+
+    if (interactive(this_player()) || !sizeof(gProspective_team) ||
+        this_object()->query_leader() || !environment(this_object()) || this_player()->query_no_team_member() ||
+        sizeof(this_player()->query_team_others()))
+      return;
+    
+    i = sizeof(gProspective_team);
+    
+    while(i--)
+      if (this_player()->id(gProspective_team[i]))
+      {
+          set_alarm(0.0, 0.0, (: add_new_to_team, this_player() :));
+          break;
+      }
+}

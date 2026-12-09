@@ -1,0 +1,213 @@
+/*
+ * Silme - Summon messenger spell.
+ *
+ * Arman Kharas, May 2018
+ */
+ 
+#pragma strict_types
+
+#include "/d/Genesis/specials/local.h"
+inherit SPELL_DIR + "summon";
+
+#include <macros.h>
+#include <tasks.h>
+#include <stdproperties.h>
+#include <flags.h>
+#include <ss_types.h>
+#include <files.h>
+#include "/d/Shire/sys/defs.h"
+#include "../herald.h"
+
+public string spell_failure_corruption_check();
+
+/*
+ * Function:    config_light_spell
+ * Description: Config function for light spells. Redefine this in your
+ *              own light spells to override the defaults.
+ * Arguments:   Same as config_spell
+ * Returns:     Same as config spell
+ */
+public void
+config_summon_spell()
+{
+    set_spell_name("ramar");
+    set_spell_desc("Call upon Manwe to summon a winged messenger");
+    set_spell_element(SS_ELEMENT_AIR,  10);
+    set_spell_form(SS_FORM_CONJURATION, 10);
+    set_spell_task(TASK_ROUTINE);
+    set_spell_fail(spell_failure_corruption_check);
+
+    set_ability_stats(STAT_WEIGHTING);
+
+    set_spell_class(SPELL_CLASS_1);
+
+    set_summon_file(HERALD_SPELLS_OBJ + "eagle");   
+    set_spell_object(HERALD_SPELLS_OBJ + "ramar_obj");
+}
+
+public string 
+spell_failure_corruption_check()
+{
+    // HERALD_DEBUG("Messenger fail message activated");
+    this_player()->spell_failure_corruption_check(query_spell_time());
+
+    return "You fail in your attempt to channel the powers of the Valar.\n";
+}
+
+/* 
+ * Function:    query_spell_guild_strength
+ * Description: This should be overridden by each implementation of
+ *              the spell to use elements like guild stat as part of
+ *              the guild strength calculation.
+ * Returns:     0-100 - scale of the person's strength in the guild.
+ *                      Should not exceed 100.
+ */
+public int
+query_spell_guild_strength()
+{
+    int corruption, level, base_str, str;
+
+    base_str = 40;
+    level = 3 * (this_player()->query_herald_level() + 1);
+    corruption = min(100, HERALD_CORRUPTION(this_player()));
+
+    str = max(0, min(100, (base_str + level - corruption)));
+
+    // HERALD_DEBUG("Messenger guild strength: " +str+ ", lvl: " +level+ 
+    //    ", corruption: " +corruption+ ".");
+
+    return str;
+}
+
+/*
+ * Function:    query_light_ingredients
+ * Description: This function defines what components are required for
+ *              this light spell.
+ */
+public string *
+query_summon_ingredients(object caster)
+{
+    return ({ });
+}
+
+/*
+ * Function:    query_spell_ingredients_description
+ * Description: Returns a string description of the ingredients. Can be used 
+ *              in messages to casters about what is actually required
+ *              for this spell.
+ */
+public string
+query_spell_ingredients_description()
+{
+    return "none";
+}
+
+/*
+ * Function:    query_spell_can_be_learned
+ * Description: Place restrictions on whether this spell can be used
+ *              by the guild member.
+ */
+public int
+query_spell_can_be_learned(object player)
+{
+    if (!objectp(player))
+    {
+        return 0;
+    }
+    
+    if (player->query_npc())
+    {
+        // npcs can always learn the spell.
+        return 1;
+    }
+
+    if (IS_MEMBER(player))
+    {
+        return 1;
+    }
+
+    return 0;
+}
+
+/*
+ * Function name: concentrate_msg
+ * Description:   Give messages indicating that spell concentration has begun
+ * Arguments:     1. (object)   The caster
+ *                2. (mixed *) The targets
+ *                3. (string)   The arguments passed to the "cast" command
+ */
+public void
+concentrate_msg(object caster, mixed * targets, string arg)
+{
+    string caster_message, watcher_message;
+
+    caster_message = "You close your eyes and channel Manwe, ruler of " +
+        "the sky and Lord of the Valar, and call upon one of his " +
+        "winged allies to aid you.\n";
+    watcher_message = QCTNAME(caster) + " closes " + HIS_HER(caster) +
+        " eyes in prayer to the Lord of the Sky.\n";
+
+        
+    caster->catch_tell(caster_message);
+    tell_room(environment(caster), watcher_message, ({ caster }), caster);
+
+    // Check shadow for chance of detection by Shadow forces
+    caster->check_herald_detection();
+
+    setuid();
+    seteuid(getuid());  
+}
+
+varargs public int 
+check_valid_action(object caster, mixed * targets, string arg, int execute : (: 0 :))
+{
+    if (!::check_valid_action(caster, targets, arg, execute))
+        return 0;
+
+    // We want to check corruption level here to see if we can channel
+
+    if (HERALD_CORRUPTION(caster) > 75)
+    {
+        caster->catch_tell("As a fallen Herald, you can no longer " +
+            "channel the powers of the Valar.\n");
+        return 0;
+    }
+
+    //  If set for singular spell focus and already have an active
+    //  maintained spell, spell can't be cast. 
+    if(QUERY_HERALD_MAINTAINING(TP) && 
+        (QUERY_HERALD_FOCUS(TP) == "singular"))
+    {
+        caster->catch_tell("You are currently channelling the " +
+            "blessings of another greater power, and cannot " +
+            "concentrate on another while singularly focused!\n");
+        return 0;
+    }
+
+    //  If set for dual spell focus and already have two active
+    //  maintained spells, spell can't be cast. 
+    if((QUERY_HERALD_MAINTAINING(TP) > 1) &&
+        (QUERY_HERALD_FOCUS(TP) == "dual"))
+    {
+        caster->catch_tell("You are currently channelling two " +
+            "blessings, and cannot concentrate on another while you " +
+            "are dual focused!\n");
+        return 0;
+    }
+
+    if (environment(caster)->query_prop(ROOM_I_INSIDE))
+    {
+	caster->catch_tell("You are unable to summon your messenger " +
+	    "from indoors.\n");
+	return 0;
+    }
+ 
+    if (environment(caster)->query_prop(ROOM_I_TYPE) == ROOM_UNDER_WATER)
+    {
+	caster->catch_tell("You are unable to summon your messenger " +
+	    "from underwater.\n");
+	return 0;
+    }
+
+    return 1;
+}
