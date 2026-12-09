@@ -98,6 +98,15 @@ class TestRepoLintRules(unittest.TestCase):
 
         self.assertEqual(len(self._run_rule("lib-numbering-sync", setup_bad)), 1)
 
+    def test_no_gdrive_refs(self):
+        def setup_bad(tmp):
+            with open(os.path.join(tmp, "README.md"), "w") as f:
+                f.write("See https://drive.google.com/drive/folders/abc123\n")
+            return {}
+
+        self.assertEqual(len(self._run_rule("no-gdrive-refs", setup_bad)), 1)
+        self.assertEqual(len(self._run_rule("no-gdrive-refs", lambda tmp: {})), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

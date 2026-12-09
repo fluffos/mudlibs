@@ -95,6 +95,8 @@ RULES: list[RuleSpec] = [
     RuleSpec("no-log-refs-in-meta", "repo", "AGENTS", "error", "meta.json english_description must describe game content, not boot.log/debug.log or QA narrative"),
     RuleSpec("no-local-paths-in-docs", "repo", "AGENTS", "error", "Root docs and meta.json must not leak machine-local /home/<user>/ or /Users/<user>/ paths"),
     RuleSpec("lib-numbering-sync", "repo", "AGENTS §13.8", "error", "scripts/lib_numbering.json must stay in sync with every libs/*/meta.json (run assemble_numbering.py)"),
+    RuleSpec("no-scratchpad-tracked", "repo", "security", "error", "scratchpad/ must never be tracked or pushed to git"),
+    RuleSpec("no-gdrive-refs", "repo", "security", "error", "Root docs and meta.json must not contain Google Drive URLs or rclone gdrive: paths"),
     # Targeted zero-hit / baseline runtime & compile checks
     RuleSpec("sefun-cat-unguarded", "targeted", "KB 06 §7.297, §7.388", "error", "Active sefun::cat() passing unguarded read_file() to write()/receive()/message()"),
     RuleSpec("sefun-read-file-arity", "targeted", "KB 06 §7.389", "error", "sefun::read_file() lacking varargs or <3 args (drops start_line/number_of_lines)"),
@@ -1325,6 +1327,30 @@ def run_repo_checks(col: LintCollector, metas: dict[str, dict], skip_ntfs: bool,
                         if str(m.get(k) or "") != str(ln[slug].get(k) or ""):
                             col.add("lib-numbering-sync", f"libs/{slug}/meta.json",
                                     f"{k}={m.get(k)!r} != lib_numbering.json {ln[slug].get(k)!r}")
+
+    if col.wants("no-scratchpad-tracked"):
+        try:
+            out = subprocess.check_output(["git", "ls-files", "scratchpad/"], cwd=REPO, text=True).strip()
+        except Exception:
+            out = ""
+        for p in out.splitlines():
+            if p.strip():
+                col.add("no-scratchpad-tracked", p.strip(), "scratchpad/ must remain local/gitignored and never be tracked")
+
+    if col.wants("no-gdrive-refs"):
+        gd_pat = re.compile(r"(?:drive\.google\.com|\bgdrive:)", re.I)
+        for doc in ("AGENTS.md", "README.md", "CONTRIBUTING.md", "TOOLKIT.md"):
+            dp = f"{REPO}/{doc}"
+            if os.path.isfile(dp):
+                with open(dp, encoding="utf-8", errors="replace") as fh:
+                    m_gd = gd_pat.search(fh.read())
+                if m_gd:
+                    col.add("no-gdrive-refs", doc, f"Google Drive reference {m_gd.group(0)!r}")
+        for slug, m in sorted(metas.items()):
+            desc = m.get("english_description") or ""
+            m_gd = gd_pat.search(desc)
+            if m_gd:
+                col.add("no-gdrive-refs", f"libs/{slug}/meta.json", f"Google Drive reference {m_gd.group(0)!r}")
 
 
 QUERY_TYPO_PAT = re.compile(
