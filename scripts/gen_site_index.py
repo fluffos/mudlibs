@@ -59,9 +59,9 @@ Outputs:
                      download until a visitor actually clicks Play.
   <out>/index.html   the site index (default: site/index.html)
   <out>/robots.txt   allow-all + sitemap pointer, for search crawlers.
-  <out>/sitemap.xml  the root index + every linked (non-noboot) lib's play
-                     page, so search engines can discover them without
-                     executing the index page's client-side search JS.
+  <out>/sitemap.xml  the root/collection hubs + every linked (non-noboot) lib's
+                     crawlable /<slug>/ landing hub, focusing crawl budget on
+                     rich hubs while keeping play.html discoverable from each hub.
   <out>/llms.txt     a concise, hand-readable-markdown overview for LLM
                      agents/crawlers, per the llms.txt convention
                      (llmstxt.org) -- what this site is, key facts, and
@@ -2397,12 +2397,14 @@ Sitemap: {SITE_URL}/sitemap.xml
 
 
 def render_sitemap_xml(status, commits=None):
-    """Root index + every linked (non-noboot) lib URL, with <lastmod>.
+    """Root/collection hubs + every linked (non-noboot) lib landing hub, with <lastmod>.
 
     lastmod comes from lib-commits.json (last commit touching that lib)
-    when available; the homepage / zh index / catalog feeds use the newest
+    when available; the homepage / zh index / curated hubs use the newest
     of those dates so crawlers see freshness without a Search Console
-    resubmit.
+    resubmit. Terminal /play.html pages are omitted from sitemap.xml so
+    crawl budget focuses on the rich /<slug>/ hubs rather than Soft-404-prone
+    or cannibalizing WASM terminal shells.
     """
     commits = commits or {}
     libs = status["libs"]
@@ -2435,8 +2437,9 @@ def render_sitemap_xml(status, commits=None):
     for slug in slugs:
         lm = lastmod_for(slug)
         esc = html.escape(slug)
+        # Emit rich /<slug>/ hubs only; terminal /play.html stays linked & accessible
+        # but is omitted here to focus crawl budget and avoid Soft 404 / SERP cannibalization.
         urls.append(url_el(f"{SITE_URL}/{esc}/", "monthly", lm))
-        urls.append(url_el(f"{SITE_URL}/{esc}/play.html", "monthly", lm))
     body = "\n".join(urls)
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

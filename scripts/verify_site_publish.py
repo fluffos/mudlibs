@@ -142,6 +142,9 @@ def main() -> int:
                 if el.tag.endswith("loc") and el.text and el.text.strip()
             ]
             for loc in locs:
+                if loc.endswith("/play.html"):
+                    missing.append(f"sitemap should omit thin terminal play page: {loc}")
+                    continue
                 path = sitemap_loc_to_path(loc)
                 if path is None:
                     missing.append(f"sitemap loc outside site origin: {loc}")
