@@ -49,8 +49,8 @@
 #ifndef VAMP_DEF
 #define VAMP_DEF
 
-#define ADD(xxx,yyy) add_action("xxx",yyy);
-#define ADA(xxx)     add_action("xxx",xxx);
+#define ADD(xxx,yyy) add_action(#xxx,yyy);
+#define ADA(xxx)     add_action(#xxx,xxx);
 #define C(xxx)       capitalize(xxx)
 #define P(str, ob)   present(str, ob)
 #define E(ob)        environment(ob)

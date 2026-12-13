@@ -11,7 +11,7 @@
  * Revision history:
  */
 
-inherit "/d/Gondor/common/lib/time.c";
+inherit "/d/Gondor/common/lib/time.lpc";
 #ifndef TIME
 #define TIME 1
 

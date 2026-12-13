@@ -27,7 +27,7 @@
 #define GSL_SHIP_DIR "/d/Calia/gsl_ships/"
 #define SHIP_DIR "/d/Calia/ships/"
 #define SIGN_TEXT SHIP_DIR+"sign_text"
-#define ENTER_WEST "/d/Calia/mountain/lower_tunnel/guard_room_W.c"
+#define ENTER_WEST "/d/Calia/mountain/lower_tunnel/guard_room_W.lpc"
 #define OBELISK_QUEST "/d/Calia/mountain/special/obelisk_quest.h"
 #define WOLF_QUEST "/d/Calia/mountain/special/wolf_quest.h"
 #define SPEAR_QUEST "/d/Calia/mountain/special/spear_quest.h"

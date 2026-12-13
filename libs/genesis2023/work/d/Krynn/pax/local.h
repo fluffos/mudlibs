@@ -49,7 +49,7 @@
 
 #define MAP             "/d/Krynn/pax/map"
 
-#define PAX_DRAC_BASE   "/d/Krynn/pax/std/draconian_base.c"
+#define PAX_DRAC_BASE   "/d/Krynn/pax/std/draconian_base.lpc"
 
 #define PAXMASTER       "/d/Krynn/pax/obj/master"
 #define PLAYEROBJ       "/d/Krynn/pax/obj/player_object"

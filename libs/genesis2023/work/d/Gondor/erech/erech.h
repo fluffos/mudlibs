@@ -19,7 +19,7 @@
 #define E_FIELD E_BASE + "field/"
 #define E_FARM E_BASE + "farm/"
 #define TO_ROHAN "/w/skippern/ship/plat1.c"
-#define TO_AMROTH "/d/Gondor/dol_amroth/other/outside/cross.c"
+#define TO_AMROTH "/d/Gondor/dol_amroth/other/outside/cross.lpc"
 
 /* ITEMS */
 #define E_OBJ E_BASE + "obj/"

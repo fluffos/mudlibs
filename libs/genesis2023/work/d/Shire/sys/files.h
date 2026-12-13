@@ -26,7 +26,7 @@
 #define ORC_FILE         "/d/Shire/orcmaker/orcmaker.h"
 
 /* Define important Shire files. */
-#define HERB_MASTER       "/d/Shire/common/herbs/herb_master.c"
+#define HERB_MASTER       "/d/Shire/common/herbs/herb_master.lpc"
 #define QUEST_MASTER      "/d/Shire/sys/global/quest_master"
 #ifdef  CLOCK
 #undef  CLOCK

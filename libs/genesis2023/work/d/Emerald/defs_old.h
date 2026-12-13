@@ -101,7 +101,7 @@
 #define SHIP_ROOM_BASE "/d/Emerald/lake/ship_room"
 #define INTRO_FILE        INHERIT_DIR + "intro_trig"
 #define DEBUGFILE "/d/Emerald/sys/debug.h"
-#define EMERALD_MONSTER "/d/Emerald/std/emerald_monster.c"
+#define EMERALD_MONSTER "/d/Emerald/std/emerald_monster.lpc"
 
 
 #define DO_I_TELL_RUMOURS "_do_i_tell_rumours"

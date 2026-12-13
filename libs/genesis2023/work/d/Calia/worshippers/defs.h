@@ -16,7 +16,7 @@
 #define ELEMENTAL_ROOM   WORSHIPDIR+"elemental_room"
 
 #define WOR_SPELLCASTING "/d/Calia/worshippers/spells/spellcasting" 
-#define WOR_MAGIC_OBJECT "/d/Calia/worshippers/spells/magic.object.c"
+#define WOR_MAGIC_OBJECT "/d/Calia/worshippers/spells/magic.object.lpc"
 #define COUNCIL_HEADER "/d/Calia/worshippers/specials/wcouncil.h"
 #define WORSHIP_HEADER "/d/Calia/worshippers/specials/worshipper.h"
 #define SPELLS_HEADER "/d/Calia/worshippers/spells/spells.h" 

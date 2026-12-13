@@ -6,8 +6,8 @@
 
 #define TP           this_player()
 #define TO           this_object()
-#define ADD(xxx,yyy) add_action("xxx",yyy);
-#define ADA(xxx)     add_action("xxx",xxx);
+#define ADD(xxx,yyy) add_action(#xxx,yyy);
+#define ADA(xxx)     add_action(#xxx,xxx);
 #define NF(xxx)      notify_fail(xxx);
 #define BS(xxx,nn)   break_string(xxx+"\n",nn)
 #define C(xxx)       capitalize(xxx)

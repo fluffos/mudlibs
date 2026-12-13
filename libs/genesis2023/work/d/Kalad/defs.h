@@ -33,7 +33,7 @@
 #define TP_N             TP->query_name()
 #define TO               this_object()
 #define PO               previous_object()
-#define AA(xx,yy)        add_action("xx","yy")
+#define AA(xx,yy)        add_action(#xx,#yy)
 #define E(obj)           environment(obj)
 #define P(str,ob)        present(str,ob)
 #define NF(xxx)          notify_fail(xxx)
@@ -45,7 +45,7 @@
 #define AINV(ob)         all_inventory(ob)
 #define DINV(ob)         deep_inventory(ob)
 #define FN(ob)           file_name(ob)
-#define ALARM(time,fun)  set_alarm(time,0.0,"fun") /* an easy alarm     */
+#define ALARM(time,fun)  set_alarm(time,0.0,#fun) /* an easy alarm     */
 
 #define RTILDE(str)      "/sys/global/filepath"->reduce_to_tilde_path(str)
 /* given a string such as "/d/Kalad/ashbless/obj", this macro will
@@ -188,42 +188,42 @@
 /****************************************************************************
  *   Path macros
  ****************************************************************************/
-#define KALAD(obj)   "/d/Kalad/obj"            /* Kalad General Directory   */
-#define COMMON(obj)  "/d/Kalad/common/obj"     /* Common directory          */
-#define OPEN(obj)    "/d/Kalad/open/obj"       /* Open directory            */
-#define CLONE(obj)   "/d/Kalad/clone/obj"      /* standard clones directory */
-#define STD(obj)     "/d/Kalad/std/obj"        /* standard inherits dir     */
+#define KALAD(obj)   "/d/Kalad/" #obj            /* Kalad General Directory   */
+#define COMMON(obj)  "/d/Kalad/common/" #obj     /* Common directory          */
+#define OPEN(obj)    "/d/Kalad/open/" #obj       /* Open directory            */
+#define CLONE(obj)   "/d/Kalad/clone/" #obj      /* standard clones directory */
+#define STD(obj)     "/d/Kalad/std/" #obj        /* standard inherits dir     */
 #define LOGS(obj)     KALAD(log/obj)           /* Kalad logs directory      */
 
-#define MARKET(obj)  "/d/Kalad/common/market/obj"     /* Market District    */
-#define PORT(obj)    "/d/Kalad/common/port/obj"       /* Port District      */
-#define SEWERS(obj)  "/d/Kalad/common/sewers/obj"     /* Sewers under city  */
-#define CENTRAL(obj) "/d/Kalad/common/central/obj"    /* Central district   */
-#define TRADE(obj)   "/d/Kalad/common/trade/obj"      /* Tradesmen's Dist   */
-#define NOBLE(obj)   "/d/Kalad/common/noble/obj"      /* Upper Class Dist   */
-#define CVAN(obj)    "/d/Kalad/common/caravan/obj"    /* Caravan District   */
+#define MARKET(obj)  "/d/Kalad/common/market/" #obj     /* Market District    */
+#define PORT(obj)    "/d/Kalad/common/port/" #obj       /* Port District      */
+#define SEWERS(obj)  "/d/Kalad/common/sewers/" #obj     /* Sewers under city  */
+#define CENTRAL(obj) "/d/Kalad/common/central/" #obj    /* Central district   */
+#define TRADE(obj)   "/d/Kalad/common/trade/" #obj      /* Tradesmen's Dist   */
+#define NOBLE(obj)   "/d/Kalad/common/noble/" #obj      /* Upper Class Dist   */
+#define CVAN(obj)    "/d/Kalad/common/caravan/" #obj    /* Caravan District   */
 
-#define CPASS(obj)   "/d/Kalad/common/wild/pass/obj" /* pass Ne of city     */
-#define WILD(obj)    "/d/Kalad/common/wild/obj"      /* Outside the city    */
-#define FARM(obj)    "/d/Kalad/common/wild/farm/obj"
-#define CANTHYR(obj) "/d/Kalad/common/canthyr/obj"   /* Empire of Canthyr   */
-#define RAUM(obj)    "/d/Kalad/common/raum/obj"      /* Land of Raumdor     */
-#define KALDORO(obj) "/d/Kalad/common/wild/pass/kaldoro/obj"
+#define CPASS(obj)   "/d/Kalad/common/wild/pass/" #obj /* pass Ne of city     */
+#define WILD(obj)    "/d/Kalad/common/wild/" #obj      /* Outside the city    */
+#define FARM(obj)    "/d/Kalad/common/wild/farm/" #obj
+#define CANTHYR(obj) "/d/Kalad/common/canthyr/" #obj   /* Empire of Canthyr   */
+#define RAUM(obj)    "/d/Kalad/common/raum/" #obj      /* Land of Raumdor     */
+#define KALDORO(obj) "/d/Kalad/common/wild/pass/kaldoro/" #obj
                                              /* farmlands area west of city */
 
-#define GUILDS(obj)  "/d/Kalad/common/guilds/obj"        /* Guilds dir      */
-#define ZINTRA(obj)  "/d/Kalad/common/sewers/zintra/obj" /* Zintra Guild    */
+#define GUILDS(obj)  "/d/Kalad/common/guilds/" #obj        /* Guilds dir      */
+#define ZINTRA(obj)  "/d/Kalad/common/sewers/zintra/" #obj /* Zintra Guild    */
 
-#define ASH(obj)     "/d/Kalad/ashbless/obj"        /* Ashbless's Directory */
-#define SANDY(obj)   "/d/Kalad/sandalphon/obj"      /* Sandy's Directory    */
+#define ASH(obj)     "/d/Kalad/ashbless/" #obj        /* Ashbless's Directory */
+#define SANDY(obj)   "/d/Kalad/sandalphon/" #obj      /* Sandy's Directory    */
 
 /*******************************************************
  *   Obsolete (only here for back compatability)
  *******************************************************/
-#define MRKT_PATH(obj)    "/d/Kalad/common/market/obj"
+#define MRKT_PATH(obj)    "/d/Kalad/common/market/" #obj
 #define MRKT_IN_NO_HEAR   "_mrkt_in_no_hear"
 /*   set this prop in: indoor rooms in market that can't hear outside events*/
-#define GUILD(obj)   "/d/Kalad/common/guild/obj"
+#define GUILD(obj)   "/d/Kalad/common/guild/" #obj
 
 
 /***************************************************
@@ -240,7 +240,7 @@
 
 #define KVOLUME     add_prop(OBJ_I_VOLUME, query_prop(OBJ_I_WEIGHT) / 5)
 /* or.. */
-#define KVOL(xxx)   add_prop(OBJ_I_VOLUME, ftoi(kalc_vol("xxx", \
+#define KVOL(xxx)   add_prop(OBJ_I_VOLUME, ftoi(kalc_vol(#xxx, \
                     query_prop(OBJ_I_WEIGHT))))
 
 

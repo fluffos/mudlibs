@@ -79,7 +79,7 @@ encourage_target(string str)
     if (i==0)
       return targ[1..];
     if (i<0)
-      return targ[-i..-i];
+      return targ[<i..<i];
     return targ[1..i];
 }
 

@@ -32,4 +32,4 @@
 #define EARLY_NIGHT             22..24  /*10pm-12am*/
 
 //Added base room for fields. Altrus, March 2005
-#define BASE_COMMON 	("/d/Shire/maggot/rooms/base_common.c")
+#define BASE_COMMON 	("/d/Shire/maggot/rooms/base_common.lpc")

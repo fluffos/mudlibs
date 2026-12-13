@@ -62,7 +62,7 @@
 
 /* SPECIAL OBJECTS */
 
-#define FRUIT "/d/Calia/std/fruit.c"
+#define FRUIT "/d/Calia/std/fruit.lpc"
 #define HAUNT "/d/Calia/gelan/specials/haunt_code.h"
 
 #define SEA_QUESTS "/d/Calia/sea/sea_quests.h"

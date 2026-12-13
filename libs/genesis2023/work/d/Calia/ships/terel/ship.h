@@ -7,9 +7,9 @@
 #define WATER2		WATER+"water2.c"
 #define WATER3		WATER+"water3.c"
 #define WATER4		WATER+"water4.c"
-#define WATER5		"/d/Terel/ships/n_bay.c"
-#define GELAN_PORT "/d/Calia/ships/terel/pier.c"
-#define TEREL_PORT "/d/Terel/n_port/pier4.c"
+#define WATER5		"/d/Terel/ships/n_bay.lpc"
+#define GELAN_PORT "/d/Calia/ships/terel/pier.lpc"
+#define TEREL_PORT "/d/Terel/n_port/pier4.lpc"
 #define TICKET		SHIPS+"ticket.c"
 #define PRICE		30
 	

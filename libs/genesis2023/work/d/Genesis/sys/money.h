@@ -9,7 +9,7 @@
    Specific gravities:  Copper: 8.9, Silver: 10.5, Gold: 19.3, Platinum: 21.4
 */
 
-#define MONEY_FN "/sys/global/money.c"
+#define MONEY_FN "/sys/global/money.lpc"
 
 #define MONEY_TYPES  ({ "copper", "silver", "gold", "platinum" })
 #define MONEY_VALUES ({ 1       ,  12     , 144   , 1728 })

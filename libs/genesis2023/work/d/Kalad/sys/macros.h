@@ -30,7 +30,7 @@
 #define BS(msg)          break_string(msg,70)
 #define TP_N             TP->query_name()
 #define PO               previous_object()
-#define AA(xx,yy)        add_action("xx","yy")
+#define AA(xx,yy)        add_action(#xx,#yy)
 #define E(obj)           environment(obj)
 #define P(str,ob)        present(str,ob)
 #define C(xxx)           capitalize(xxx)
@@ -38,6 +38,6 @@
 #define AINV(ob)         all_inventory(ob)
 #define DINV(ob)         deep_inventory(ob)
 #define FN(ob)           file_name(ob)
-#define ALARM(time,fun)  set_alarm(time,0.0,"fun") /* an easy alarm     */
+#define ALARM(time,fun)  set_alarm(time,0.0,#fun) /* an easy alarm     */
 
 #endif

@@ -75,7 +75,7 @@
 /* Portals */
 #define PORTAL1 "/d/Calia/gelan/rooms/fountain_statue_w"
 #define PORTAL2 "/d/Kalad/common/caravan/company/s1"
-#define PORTAL3 "/d/Ansalon/taman_busuk/neraka/outer/black/yard.c"
+#define PORTAL3 "/d/Ansalon/taman_busuk/neraka/outer/black/yard.lpc"
 
 /* Some useful defines */
 #define HIS_HER(xxx)     xxx->query_possessive()

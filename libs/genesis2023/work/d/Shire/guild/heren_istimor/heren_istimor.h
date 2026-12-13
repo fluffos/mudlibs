@@ -42,7 +42,7 @@
 
 
 //  Guild member defines
-#define MEMBER_TRACKER   "/d/Shire/guild/heren_istimor/tracker.c"
+#define MEMBER_TRACKER   "/d/Shire/guild/heren_istimor/tracker.lpc"
 #define MEMBER_SAVE      HEREN_ISTIMOR_DIR + "members"
 
 #define HEREN_ISTIMOR_HELP      HEREN_ISTIMOR_DIR + "help/"

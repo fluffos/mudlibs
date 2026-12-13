@@ -28,10 +28,10 @@
 #define REBEL_TEAM        "_argos_team_support_rebel"
  
 /* inter-area defines */
-#define NPC_INTRO_CODE     "/d/Calia/argos/metro/monsters/intro.c"
-#define REDUCE_OBJ_MOD     "/d/Calia/argos/specials/reduce_obj.c"
-#define TOEQUEST          "/d/Calia/argos/metro/rooms/toequest.c"
-#define WRONGSTATUE       "/d/Calia/argos/metro/rooms/wrong_statue.c"
+#define NPC_INTRO_CODE     "/d/Calia/argos/metro/monsters/intro.lpc"
+#define REDUCE_OBJ_MOD     "/d/Calia/argos/specials/reduce_obj.lpc"
+#define TOEQUEST          "/d/Calia/argos/metro/rooms/toequest.lpc"
+#define WRONGSTATUE       "/d/Calia/argos/metro/rooms/wrong_statue.lpc"
 #define STOLEN_CASSOCK    "_argos_stolen_cassock"
 #define ARGOS_GRAPES      "_argos_grapes"
 #define ARGOS_OLIVES      "_argos_olives"
@@ -44,6 +44,6 @@
 #define METRO_TOURS_DEF   "/d/Calia/argos/metro/tours.h"
 #define SHEEP_SHEARED     "_argos_sheep_sheared"
 #define KRETAN_SENTRY_H   "/d/Calia/argos/krcamp/rooms/sentry.h"
-#define KRETAN_SENTRY_MOD "/d/Calia/argos/krcamp/rooms/sentry.c"
+#define KRETAN_SENTRY_MOD "/d/Calia/argos/krcamp/rooms/sentry.lpc"
 #define ARGOS_NO_CLEANME  "_argos_no_cleanme_prop"
 #include "/d/Calia/abbrev.h"

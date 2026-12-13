@@ -7,7 +7,7 @@
 #define GUILD_TYPE "race"
 #define GUILD_STYLE "race"
 
-#define FANG_DIR(xxx) "/d/Kalad/common/guilds/red_fang/xxx"
+#define FANG_DIR(xxx) "/d/Kalad/common/guilds/red_fang/" #xxx
 
 #define FANG_SHADOW "/d/Kalad/common/guilds/red_fang/obj/fang_shadow"
 #define FANG_SOUL "/d/Kalad/common/guilds/red_fang/commands/fang_soul"

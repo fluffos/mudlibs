@@ -4,7 +4,7 @@
  * by Mayhem, April 1994
  */
 
-#define ORCMAKER  "/d/Shire/orcmaker/orcmaker.c"
+#define ORCMAKER  "/d/Shire/orcmaker/orcmaker.lpc"
 
 #define SLAVE            0
 #define GUARD            1

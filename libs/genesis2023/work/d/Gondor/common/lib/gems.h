@@ -11,7 +11,7 @@
 #ifndef GEM_DEFINITIONS
 #define GEM_DEFINITIONS
 #define STDGEM  ("/d/Gondor/common/obj/gems")
-#define GEM_FUNS   ("/d/Gondor/common/lib/gemtrade.c")
+#define GEM_FUNS   ("/d/Gondor/common/lib/gemtrade.lpc")
 
 #define GEM_OBS(ob)        ((int *)GEM_FUNS->what_gems(ob))
 

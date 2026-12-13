@@ -112,7 +112,7 @@ query_two_weapons(object liv)
 	  random(liv->query_knight_sublevel()));
     }
 
-    if (pr = 2)
+    if (pr == 2)
 	if (random(2))
 	    return ({ sup_wep, inf_wep });
 	else

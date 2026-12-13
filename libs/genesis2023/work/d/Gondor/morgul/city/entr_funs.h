@@ -122,7 +122,7 @@ read_runes(string str)
     if (TP->query_skill(SS_AWARENESS) < 45)
         return 0;
 
-    if (str != "rune" || str != "runes")
+    if (str != "rune" && str != "runes")
         return 0;
 
     exa_runes();

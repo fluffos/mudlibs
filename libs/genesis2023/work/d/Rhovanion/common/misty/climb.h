@@ -1,6 +1,6 @@
-#define ROOM_U        "/d/Rhovanion/common/misty/r1.c"
-#define ROOM_D        "/d/Rhovanion/common/misty/p18.c"
-#define ROOM_CLIMB    "/d/Rhovanion/common/misty/climb.c"
+#define ROOM_U        "/d/Rhovanion/common/misty/r1.lpc"
+#define ROOM_D        "/d/Rhovanion/common/misty/p18.lpc"
+#define ROOM_CLIMB    "/d/Rhovanion/common/misty/climb.lpc"
 #define DELAY         4  /* seconds delay between mesages */
 #define DAMAGE        10 /* coefficient for damage */
 

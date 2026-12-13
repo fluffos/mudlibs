@@ -30,20 +30,20 @@
 #define KARG_LANDING_DIR "/d/Earthsea/gont/beach/karg_landing/"
 #define KARG_ISLAND_DIR "/d/Earthsea/karg/island/"
 
-#define TELL_ROOM "/d/Earthsea/lib/room_tell.c"
-#define CLONE_HANDLER "/d/Earthsea/gont/beach/clone_handler.c"
+#define TELL_ROOM "/d/Earthsea/lib/room_tell.lpc"
+#define CLONE_HANDLER "/d/Earthsea/gont/beach/clone_handler.lpc"
 #define FIND_ROUTINE BEACH + "find_routine.c"
-#define TIDE "/d/Earthsea/gont/beach/tides.c"
+#define TIDE "/d/Earthsea/gont/beach/tides.lpc"
 
 /* Base Standard File Locations
  *------------------------------
  */
 
-#define ROCKY "/d/Earthsea/gont/beach/std/base_rooms/base_beach_rocky.c"
-#define SANDY "/d/Earthsea/gont/beach/std/base_rooms/base_beach_sandy.c"
-#define HERB  "/d/Earthsea/gont/beach/std/base_rooms/base_herb_room.c"
-#define PATH  "/d/Earthsea/gont/beach/std/base_rooms/base_path.c"
-#define CLIFFS_ROOM "/d/Earthsea/gont/beach/std/base_rooms/base_cliffs.c"
+#define ROCKY "/d/Earthsea/gont/beach/std/base_rooms/base_beach_rocky.lpc"
+#define SANDY "/d/Earthsea/gont/beach/std/base_rooms/base_beach_sandy.lpc"
+#define HERB  "/d/Earthsea/gont/beach/std/base_rooms/base_herb_room.lpc"
+#define PATH  "/d/Earthsea/gont/beach/std/base_rooms/base_path.lpc"
+#define CLIFFS_ROOM "/d/Earthsea/gont/beach/std/base_rooms/base_cliffs.lpc"
 
 /* Other Definitions
  *-------------------

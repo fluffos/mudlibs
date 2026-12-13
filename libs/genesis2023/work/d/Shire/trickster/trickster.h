@@ -62,7 +62,7 @@
 #define TRICKSTER_NEWS TRICK_HELP + "news"
 
 //  Guild member tracking defines
-#define  MEMBER_TRACKER  "/d/Shire/trickster/tracker.c"
+#define  MEMBER_TRACKER  "/d/Shire/trickster/tracker.lpc"
 #define  MEMBER_SAVE     TRICK_DIR + "members"
 #define HEX           TRICK_OBJECTS_DIR +"hex_shadow"
 #define HOTFOOT       TRICK_OBJECTS_DIR +"hot_foot"

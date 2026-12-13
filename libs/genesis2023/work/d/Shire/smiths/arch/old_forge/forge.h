@@ -14,7 +14,7 @@
 
 // user defined defines
 #define FORGE_NPC_NAME        "earior"
-#define FORGE_NPC_TITLE       "Head Smith of Imladris
+#define FORGE_NPC_TITLE       "Head Smith of Imladris"
 #define FORGE_NPC_RACE        "elf"
 #define FORGE_NPC_ADJ1        "grey-eyed"
 #define FORGE_NPC_ADJ2        "flaxen-haired"

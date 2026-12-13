@@ -51,7 +51,7 @@
 #define QUERY_HERALD_MAINTAINING(p) (HERALD_MANAGER->query_herald_maintained_spells(p))
 
 
-#define MEMBER_TRACKER              "/d/Shire/herald/tracker.c"
+#define MEMBER_TRACKER              "/d/Shire/herald/tracker.lpc"
 #define MEMBER_SAVE                 HERALD_DIRECTORY + "members"
 
 #define HERALD_DEBUG(x)	       find_player("arman")->catch_msg("[Herald] " + x + "\n")

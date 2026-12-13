@@ -208,7 +208,7 @@ parse_markers(string str)
         else if (words[sz-1] == "markers")
             marker = 2;
         if (marker)
-            words = words[0..-2];
+            words = words[0..<2];
     }
     sz = sizeof(words);
     if (sz == 0)

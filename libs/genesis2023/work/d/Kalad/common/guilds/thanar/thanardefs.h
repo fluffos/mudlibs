@@ -4,8 +4,8 @@
 #ifndef THANAR_DEFS
 #define THANAR_DEFS
 
-#define THANAR(obj) "/d/Kalad/common/guilds/thanar/obj"
-#define OLDTHANAR(obj) "/d/Kalad/common/caravan/thanar/obj"
+#define THANAR(obj) "/d/Kalad/common/guilds/thanar/" #obj
+#define OLDTHANAR(obj) "/d/Kalad/common/caravan/thanar/" #obj
 
 #define GUILD_NAME "Thanarian human race guild"
 #define GUILD_TYPE "race"

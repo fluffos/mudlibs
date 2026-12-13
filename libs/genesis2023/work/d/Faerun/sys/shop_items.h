@@ -13,7 +13,7 @@
 #define MONEY_PURSE     "/d/Faerun/obj/purse"
 #define OIL_FLASK       "/d/Shire/common/obj/oilflask"
 #define OIL_LAMP        "/d/Gondor/common/obj/oil_lamp"
-#define PIWAFWI         "//d/Faerun/guilds/drow/obj/piwafwi"
+#define PIWAFWI         "/d/Faerun/guilds/drow/obj/piwafwi"
 #define SACK            "/d/Shire/common/obj/sack"
 #define SWORD           "/d/Shire/common/weapon/shopsword"
 #define TORCH           "/d/Shire/common/obj/shoptorch"

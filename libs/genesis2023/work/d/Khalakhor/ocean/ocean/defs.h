@@ -76,7 +76,7 @@
 #define WASTELANDS_LANDING "/d/Khalakhor/n_speir/wastes/room/landing-30-2"
 #define WASTELANDS_ENTRY "/d/Khalakhor/ocean/room/sea-22-1-n"
 
-#define SPARKLE_CONNECTION "/d/Sparkle/area/sea/room/sparkle_sea-12-1-n.c"
+#define SPARKLE_CONNECTION "/d/Sparkle/area/sea/room/sparkle_sea-12-1-n.lpc"
 
 #define KHALAKHOR_MAX_BOATS_IN_ROOM 30
 #define SAILING_OPEN 1

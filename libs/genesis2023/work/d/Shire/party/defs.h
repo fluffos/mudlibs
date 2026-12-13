@@ -41,6 +41,6 @@
 
 
 #define READ(x)   this_player()->more(read_file(x , 1))
-#define HELP(x)   this_player()->more(read_file(PARTY_HELP + "x" ,1))
+#define HELP(x)   this_player()->more(read_file(PARTY_HELP + #x ,1))
 /* NO definitions beyond this line. */
 #endif _SHIRE_PARTY_DEFS_

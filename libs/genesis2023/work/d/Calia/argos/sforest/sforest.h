@@ -10,8 +10,8 @@
 
 // -------- Definitions for random herbs -------
 
-#define GONDOR(X) ("/d/Gondor/common/herbs/X")
-#define KALAD(X)   ("/d/Kalad/common/herbs/X")
+#define GONDOR(X) ("/d/Gondor/common/herbs/" #X)
+#define KALAD(X)   ("/d/Kalad/common/herbs/" #X)
 
 #define FOREST_HERBS ({ \
         GONDOR(dajla), KALAD(redeye), KALAD(darfern), KALAD(numbis), \

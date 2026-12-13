@@ -1,1 +1,1 @@
-inherit "/d/Calia/argos/specials/reduce_obj.c";
+inherit "/d/Calia/argos/specials/reduce_obj.lpc";

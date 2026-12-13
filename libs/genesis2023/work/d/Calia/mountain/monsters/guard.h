@@ -18,8 +18,8 @@
 
 #define OPEN_DOOR ({"open", "open the door", "to open the door", \
    "open door", "out"})
-#define EAST_EXIT	"/d/Calia/mountain/croad/croad24.c"
+#define EAST_EXIT	"/d/Calia/mountain/croad/croad24.lpc"
 #define WEST_EXIT "/d/Calia/mountain/road/road19"
 #define SOUTH_EXIT "/d/Calia/mountain/foothill/fh97"
 #define QUESTIONS ({"who is outside", "outside", "who's outside"})
-#define TRAINROOM "/d/Calia/palace/rooms/light/trainroom.c"
+#define TRAINROOM "/d/Calia/palace/rooms/light/trainroom.lpc"

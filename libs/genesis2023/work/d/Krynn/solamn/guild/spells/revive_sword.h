@@ -81,7 +81,7 @@ revive_target(string str)
     if (i==0)
       return r_no_target_message(); /*targ[1..]; can only cast on one person*/
     if (i<0)
-      return targ[-i..-i];
+      return targ[<i..<i];
     return targ[1..1]; /* actually targ[1..i], but we only want one person */
 }
 

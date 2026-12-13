@@ -7,7 +7,7 @@
 #define _SHIRE_HOBBITMAKER_DEFS
 
 
-#define HOBBITMAKER  "/d/Shire/waymeet/lib/waymeet_hobbitmaker.c"
+#define HOBBITMAKER  "/d/Shire/waymeet/lib/waymeet_hobbitmaker.lpc"
 
 
 #define CHILD      0  

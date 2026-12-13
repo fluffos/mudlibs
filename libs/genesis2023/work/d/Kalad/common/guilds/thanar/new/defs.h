@@ -1,6 +1,6 @@
 #include <stdproperties.h>
 
-#define THANAR(obj) "/d/Kalad/common/guilds/thanar/new/obj"
+#define THANAR(obj) "/d/Kalad/common/guilds/thanar/new/" #obj
 #define PRIVATE_BOARD THANAR(log/thanar_private)
 
 #define GUILD_NAME "Thanarian human race guild"

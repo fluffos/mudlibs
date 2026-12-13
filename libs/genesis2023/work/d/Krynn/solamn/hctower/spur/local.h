@@ -12,7 +12,7 @@
 
 /* Basic rooms! */
 #define SPURRM   "/d/Krynn/solamn/hctower/spur/room/std_spur_room"
-#define STD2HP   "/d/Krynn/solamn/hctower/spur/room/std_2hp.c"
+#define STD2HP   "/d/Krynn/solamn/hctower/spur/room/std_2hp.lpc"
 #define MAPPERRM "/d/Krynn/solamn/hctower/spur/mapper/map_room"
 
 /* Pathnames used: */

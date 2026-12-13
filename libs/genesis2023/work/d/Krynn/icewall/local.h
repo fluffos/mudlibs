@@ -20,8 +20,8 @@
 #define BASE            "/d/Krynn/icewall/castle/base/"
 #define PLAINS_O        "/d/Krynn/icewall/plains/obj/"
 #define PLAINS_L    "/d/Krynn/icewall/plains/living/"
-#define MIN_BASE    "/d/Krynn/common/monster/minotaur_base.c";
-#define MELT_BASE       "/d/Krynn/icewall/plains/obj/icy_objects_base.c";
+#define MIN_BASE    "/d/Krynn/common/monster/minotaur_base.lpc";
+#define MELT_BASE       "/d/Krynn/icewall/plains/obj/icy_objects_base.lpc";
 #define SPLAINS_L   "/d/Krynn/solamn/splains/living/"
 #define SPLAINS_O       "/d/Krynn/solamn/splains/obj/"
 #define LAKE_O      "/d/Krynn/solace/lake/obj/"

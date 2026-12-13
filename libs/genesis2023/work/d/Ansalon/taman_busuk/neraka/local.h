@@ -30,7 +30,7 @@
 #define INNER_BOARD         NLOG + "boards/inner"
 #define GUILD_BOARD         NLOG + "boards/guild"
 
-#define NERAKA_REPORT       "/d/Ansalon/taman_busuk/neraka/std/report.c"
+#define NERAKA_REPORT       "/d/Ansalon/taman_busuk/neraka/std/report.lpc"
 
 /* Base files */
 

@@ -33,12 +33,12 @@
 #define EARLY_NIGHT             22..24  /*10pm-12am*/
 
 //Added base room for fields. Altrus, March 2005
-#define BASE_COMMON 	("/d/Shire/maggot/rooms/base_common.c")
+#define BASE_COMMON 	("/d/Shire/maggot/rooms/base_common.lpc")
 //Added base room for yards, Altrus, March 2005
-#define BASE_YARD 		("/d/Shire/maggot/rooms/base_yard.c")
+#define BASE_YARD 		("/d/Shire/maggot/rooms/base_yard.lpc")
 //Added base room for forest, Altrus, March 2005
-#define BASE_FOREST 		("/d/Shire/maggot/rooms/base_forest.c")
+#define BASE_FOREST 		("/d/Shire/maggot/rooms/base_forest.lpc")
 //Added base room for house, Altrus, March 2005
-#define BASE_HOUSE 		("/d/Shire/maggot/rooms/base_maggothouse.c")
+#define BASE_HOUSE 		("/d/Shire/maggot/rooms/base_maggothouse.lpc")
 //Added base room for barn, Altrus, March 2005
-#define BASE_BARN 		("/d/Shire/maggot/rooms/base_barn.c")
+#define BASE_BARN 		("/d/Shire/maggot/rooms/base_barn.lpc")

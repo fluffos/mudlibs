@@ -26,10 +26,10 @@
 #define ROCK_DIR "/d/Shire/common/obj/"
 
 #define ANIMALMAKER "/d/Shire/eastroad/animalmaker"
-#define BASE_COMMON "/d/Shire/eastroad/western/base_common.c"
-#define EAST_ROAD "/d/Shire/eastroad/std/er_base.c"
+#define BASE_COMMON "/d/Shire/eastroad/western/base_common.lpc"
+#define EAST_ROAD "/d/Shire/eastroad/std/er_base.lpc"
 #define H_MAKER "/d/Shire/hobbitmaker/hobbitmaker.h"
-#define MILK_QUEST "/d/Shire/eastroad/milk_quest.c"
+#define MILK_QUEST "/d/Shire/eastroad/milk_quest.lpc"
 #define SANIMALMAKER "/d/Shire/eastroad/sanimalmaker"
-#define VILLAGE   "/d/Shire/eastroad/std/vill_base.c"
+#define VILLAGE   "/d/Shire/eastroad/std/vill_base.lpc"
 

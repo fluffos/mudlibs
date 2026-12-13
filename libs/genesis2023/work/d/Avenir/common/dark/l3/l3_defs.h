@@ -21,13 +21,13 @@
  
 /*-----[ File which contains source placement manipulation        ]---*/
 /*-----[ for imp quest                                            ]---*/
-# define SOURCE_PLACER "/d/Avenir/common/dark/l3/entry.c"
+# define SOURCE_PLACER "/d/Avenir/common/dark/l3/entry.lpc"
  
 /*-----[ Inheritable object for all rooms that can contain piece  ]---*/
 /*-----[ of source                                                ]---*/
-# define SOURCE_CHECKER "/d/Avenir/common/dark/l3/l3_so.c"
+# define SOURCE_CHECKER "/d/Avenir/common/dark/l3/l3_so.lpc"
 
-# define ALTAR		"/d/Avenir/common/dark/l3/altar.c"
+# define ALTAR		"/d/Avenir/common/dark/l3/altar.lpc"
  
 /*-----[ Total room of places where sources can be found          ]---*/
 # define ALL_SOURCES 4

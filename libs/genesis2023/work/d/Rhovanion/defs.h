@@ -38,6 +38,6 @@
 /*
  * This sorts lines of file in alphabetic order
  */
-#define SORT_FILE(file) ((int)"/d/Rhovanion/lib/sort_file.c"->sort_file(file))
+#define SORT_FILE(file) ((int)"/d/Rhovanion/lib/sort_file.lpc"->sort_file(file))
 
 #endif

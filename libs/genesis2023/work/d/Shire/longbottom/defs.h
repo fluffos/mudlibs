@@ -15,9 +15,9 @@
 /*
  * Base files
  */
-#define LB_BASE_ROAD    ("/d/Shire/longbottom/lib/base_road.c")
-#define BASE_SMIAL      ("/d/Shire/longbottom/lib/base_smial.c")
-#define BASE_COMMON     ("/d/Shire/longbottom/lib/base_common.c")
+#define LB_BASE_ROAD    ("/d/Shire/longbottom/lib/base_road.lpc")
+#define BASE_SMIAL      ("/d/Shire/longbottom/lib/base_smial.lpc")
+#define BASE_COMMON     ("/d/Shire/longbottom/lib/base_common.lpc")
 
 /*
  * Smial room defines

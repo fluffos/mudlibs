@@ -1,6 +1,6 @@
 //definitions for new Arnor files, Tigerlily, March 2005
 
-#define NEW_ARNOR_ROOM "/d/Gondor/arnor/new_arnor_room.c"
+#define NEW_ARNOR_ROOM "/d/Gondor/arnor/new_arnor_room.lpc"
 #define ARNOR "/d/Gondor/arnor/"
 #define ND (ARNOR + "north_downs/")
 #define ND_ROAD (ARNOR + "north_downs/road/")

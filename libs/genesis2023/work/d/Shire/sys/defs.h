@@ -116,7 +116,7 @@
                              == "Shire")
                              
 // Rivendell/Great Road elf travel route
-#define IS_ELF_GR_TRAVELLER "/d/Shire/std/elf_gr_patrol.c"                                 
+#define IS_ELF_GR_TRAVELLER "/d/Shire/std/elf_gr_patrol.lpc"                                 
                              
 // allows only rangers and ME wizards in certain areas.
 #define R_ALLOWED   IS_RANGER(TP) || IS_SHIRE_WIZARD(TP) || IS_GONDOR_WIZARD (TP)

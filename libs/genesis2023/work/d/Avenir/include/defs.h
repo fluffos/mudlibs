@@ -24,8 +24,8 @@
 #define AI		add_item
 #define ACI		add_cmd_item
 
-#define ADD(x,y)	add_action("x", y)
-#define ADA(x)		add_action("x", x)
+#define ADD(x,y)	add_action(#x, y)
+#define ADA(x)		add_action(#x, x)
 
 #define HAS_WATER	add_prop(OBJ_I_CONTAIN_WATER, 1);
 

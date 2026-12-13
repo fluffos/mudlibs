@@ -20,7 +20,7 @@
 
 #define SOULDESC(x)	(this_player()->add_prop(LIVE_S_SOULEXTRA, x))
 #define ADV_DUMMY	"ADVERB"
-#define BNTITLE(x)  (("/d/Gondor/guilds/bnumen/bnumen_soul.c")->query_internal_title(x))
+#define BNTITLE(x)  (("/d/Gondor/guilds/bnumen/bnumen_soul.lpc")->query_internal_title(x))
 
 /*
  * Language support

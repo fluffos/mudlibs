@@ -24,9 +24,9 @@
 #define LP_LAY_STYLE "fighter"
 
 /*      Dir aliases                     */
-#define KHIRAA_DIR(x) "/d/Kalad/common/guilds/khiraa/x"
-#define DK_DIR(x) "/d/Kalad/common/guilds/khiraa/dk/x"
-#define LP_DIR(x) "/d/Kalad/common/guilds/khiraa/lp/x"
+#define KHIRAA_DIR(x) "/d/Kalad/common/guilds/khiraa/" #x
+#define DK_DIR(x) "/d/Kalad/common/guilds/khiraa/dk/" #x
+#define LP_DIR(x) "/d/Kalad/common/guilds/khiraa/lp/" #x
 
 /*      Shadows and souls               */
 #define DK_SOUL "/d/Kalad/common/guilds/khiraa/dk/commands/dk_soul"

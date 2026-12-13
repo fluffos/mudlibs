@@ -70,7 +70,7 @@
     SECURITY->query_wiz_rank(x->query_real_name()))
     
 #define IS_JR(x)  (interactive(x) && \
-                    x->query_real_name()[-2..]=="jr")
+                    x->query_real_name()[<2..]=="jr")
 
 #define CORELIB_DIR                  ("/d/Genesis/specials/")
 
@@ -140,39 +140,39 @@
 
 #define ROOM_DIR                      "/d/Faerun/guilds/vampires/rooms/"
 
-#define PUZZLEBOX1_1  "/d/Faerun/highroad/rooms/beach03.c"
-#define PUZZLEBOX1_2  "/d/Faerun/highroad/farms/farm02/garden03.c"
-#define PUZZLEBOX1_3  "/d/Faerun/mere/rooms/me32.c"
+#define PUZZLEBOX1_1  "/d/Faerun/highroad/rooms/beach03.lpc"
+#define PUZZLEBOX1_2  "/d/Faerun/highroad/farms/farm02/garden03.lpc"
+#define PUZZLEBOX1_3  "/d/Faerun/mere/rooms/me32.lpc"
 
-#define PUZZLEBOX2_1  "/d/Raumdor/common/forest/nforest28.c"
-#define PUZZLEBOX2_2  "/d/Genesis/start/dwarf/lvl2/edge3.c"    
-#define PUZZLEBOX2_3  "/d/Raumdor/common/temple/temple13.c"
-#define PUZZLEBOX2_4  "/d/Ansalon/goodlund/nethosak/forest/room/forest6.c"
-#define PUZZLEBOX2_5  "/d/Terel/common/moor/forest/thicket.c"
+#define PUZZLEBOX2_1  "/d/Raumdor/common/forest/nforest28.lpc"
+#define PUZZLEBOX2_2  "/d/Genesis/start/dwarf/lvl2/edge3.lpc"    
+#define PUZZLEBOX2_3  "/d/Raumdor/common/temple/temple13.lpc"
+#define PUZZLEBOX2_4  "/d/Ansalon/goodlund/nethosak/forest/room/forest6.lpc"
+#define PUZZLEBOX2_5  "/d/Terel/common/moor/forest/thicket.lpc"
 
-#define PUZZLEBOX3_1  "/d/Terel/silver/forest_qz/forest_x17.c"
-#define PUZZLEBOX3_2  "/d/Krynn/wayreth/forest/forest32.c"
-#define PUZZLEBOX3_3  "/d/Gondor/ithilien/emyn-arnen/vrd8.c"
-#define PUZZLEBOX3_4  "/d/Gondor/ithilien/poros/manor/garden.c"
-#define PUZZLEBOX3_5  "/d/Calia/mountain/road/m33.c"
+#define PUZZLEBOX3_1  "/d/Terel/silver/forest_qz/forest_x17.lpc"
+#define PUZZLEBOX3_2  "/d/Krynn/wayreth/forest/forest32.lpc"
+#define PUZZLEBOX3_3  "/d/Gondor/ithilien/emyn-arnen/vrd8.lpc"
+#define PUZZLEBOX3_4  "/d/Gondor/ithilien/poros/manor/garden.lpc"
+#define PUZZLEBOX3_5  "/d/Calia/mountain/road/m33.lpc"
 
-#define PUZZLEBOX4_1  "/d/Kalad/common/trade/cliffside/house1.c"
-#define PUZZLEBOX4_2  "/d/Emerald/blackwall/delrimmon/lakeside/sw_cliff5.c"
-#define PUZZLEBOX4_3  "/d/Kalad/common/wild/pass/desert/oasis/o3.c"
-#define PUZZLEBOX4_4  "/d/Kalad/common/wild/pass/desert/camp/c21.c"
-#define PUZZLEBOX4_5  "/d/Earthsea/gont/beach/beach_rooms/beach09a.c"
+#define PUZZLEBOX4_1  "/d/Kalad/common/trade/cliffside/house1.lpc"
+#define PUZZLEBOX4_2  "/d/Emerald/blackwall/delrimmon/lakeside/sw_cliff5.lpc"
+#define PUZZLEBOX4_3  "/d/Kalad/common/wild/pass/desert/oasis/o3.lpc"
+#define PUZZLEBOX4_4  "/d/Kalad/common/wild/pass/desert/camp/c21.lpc"
+#define PUZZLEBOX4_5  "/d/Earthsea/gont/beach/beach_rooms/beach09a.lpc"
 
-#define PUZZLEBOX5_1  "/d/Krynn/solace/forest/toedecave.c"
-#define PUZZLEBOX5_2  "/d/Krynn/solace/graves/hole0.c"
-#define PUZZLEBOX5_3  "/d/Gondor/morgul/city/barrstr5.c"
-#define PUZZLEBOX5_4  "/d/Gondor/ithilien/nforest/slope4.c"
-#define PUZZLEBOX5_5  "/d/Shire/eastroad/eastern/erb15.c"
+#define PUZZLEBOX5_1  "/d/Krynn/solace/forest/toedecave.lpc"
+#define PUZZLEBOX5_2  "/d/Krynn/solace/graves/hole0.lpc"
+#define PUZZLEBOX5_3  "/d/Gondor/morgul/city/barrstr5.lpc"
+#define PUZZLEBOX5_4  "/d/Gondor/ithilien/nforest/slope4.lpc"
+#define PUZZLEBOX5_5  "/d/Shire/eastroad/eastern/erb15.lpc"
 
-#define PUZZLEBOX6_1  "/d/Faerun/underdark/dark_dom/rooms/tu28.c"
-#define PUZZLEBOX6_2  "/d/Gondor/mordor/ungol/lair/stunnel4.c"
-#define PUZZLEBOX6_3  "/d/Avenir/common/holm/jungle/lf7.c"
-#define PUZZLEBOX6_4  "/d/Calia/sea/sector_1_0_4/wr_14_6_4.c"
-#define PUZZLEBOX6_5  "/d/Calia/sea/sector_0_1_4/wr_7_15_4.c"
+#define PUZZLEBOX6_1  "/d/Faerun/underdark/dark_dom/rooms/tu28.lpc"
+#define PUZZLEBOX6_2  "/d/Gondor/mordor/ungol/lair/stunnel4.lpc"
+#define PUZZLEBOX6_3  "/d/Avenir/common/holm/jungle/lf7.lpc"
+#define PUZZLEBOX6_4  "/d/Calia/sea/sector_1_0_4/wr_14_6_4.lpc"
+#define PUZZLEBOX6_5  "/d/Calia/sea/sector_0_1_4/wr_7_15_4.lpc"
 
 
 #define NATIONPLACE_1  ""
@@ -222,38 +222,38 @@
 #define ANOMALITYPLACE_15 ""
 
 
-#define PUZZLEB1      "/d/Faerun/guilds/vampires/obj/vamp_puzzle_box1.c"
-#define PUZZLEB2      "/d/Faerun/guilds/vampires/obj/vamp_puzzle_box2.c"
-#define PUZZLEB3      "/d/Faerun/guilds/vampires/obj/vamp_puzzle_box3.c"
-#define PUZZLEB4      "/d/Faerun/guilds/vampires/obj/vamp_puzzle_box4.c"
-#define PUZZLEB5      "/d/Faerun/guilds/vampires/obj/vamp_puzzle_box5.c"
-#define PUZZLEB6      "/d/Faerun/guilds/vampires/obj/vamp_puzzle_box6.c"
+#define PUZZLEB1      "/d/Faerun/guilds/vampires/obj/vamp_puzzle_box1.lpc"
+#define PUZZLEB2      "/d/Faerun/guilds/vampires/obj/vamp_puzzle_box2.lpc"
+#define PUZZLEB3      "/d/Faerun/guilds/vampires/obj/vamp_puzzle_box3.lpc"
+#define PUZZLEB4      "/d/Faerun/guilds/vampires/obj/vamp_puzzle_box4.lpc"
+#define PUZZLEB5      "/d/Faerun/guilds/vampires/obj/vamp_puzzle_box5.lpc"
+#define PUZZLEB6      "/d/Faerun/guilds/vampires/obj/vamp_puzzle_box6.lpc"
 
-#define NATION_TARGET "/d/Faerun/guilds/vampires/npc/nation_target.c"
+#define NATION_TARGET "/d/Faerun/guilds/vampires/npc/nation_target.lpc"
 
-#define ANOMALITY     "/d/Faerun/guilds/vampires/obj/shimmering_haze.c"
+#define ANOMALITY     "/d/Faerun/guilds/vampires/obj/shimmering_haze.lpc"
 
-#define NATION_AGENT1 "/d/Faerun/guilds/vampires/npc/vamp1_tier3.c"
-#define NATION_AGENT2 "/d/Faerun/guilds/vampires/npc/vamp2_tier3.c"
-#define NATION_AGENT3 "/d/Faerun/guilds/vampires/npc/vamp3_tier3.c"
-#define NATION_AGENT4 "/d/Faerun/guilds/vampires/npc/vamp4_tier3.c"
-#define NATION_AGENT5 "/d/Faerun/guilds/vampires/npc/vamp5_tier3.c"
-#define NATION_AGENT6 "/d/Faerun/guilds/vampires/npc/vamp6_tier3.c"
-#define NATION_AGENT7 "/d/Faerun/guilds/vampires/npc/vamp7_tier3.c"
-#define NATION_AGENT8 "/d/Faerun/guilds/vampires/npc/vamp8_tier3.c"
-#define NATION_AGENT9 "/d/Faerun/guilds/vampires/npc/vamp9_tier3.c"
-#define NATION_AGENT10 "/d/Faerun/guilds/vampires/npc/vamp10_tier3.c"
+#define NATION_AGENT1 "/d/Faerun/guilds/vampires/npc/vamp1_tier3.lpc"
+#define NATION_AGENT2 "/d/Faerun/guilds/vampires/npc/vamp2_tier3.lpc"
+#define NATION_AGENT3 "/d/Faerun/guilds/vampires/npc/vamp3_tier3.lpc"
+#define NATION_AGENT4 "/d/Faerun/guilds/vampires/npc/vamp4_tier3.lpc"
+#define NATION_AGENT5 "/d/Faerun/guilds/vampires/npc/vamp5_tier3.lpc"
+#define NATION_AGENT6 "/d/Faerun/guilds/vampires/npc/vamp6_tier3.lpc"
+#define NATION_AGENT7 "/d/Faerun/guilds/vampires/npc/vamp7_tier3.lpc"
+#define NATION_AGENT8 "/d/Faerun/guilds/vampires/npc/vamp8_tier3.lpc"
+#define NATION_AGENT9 "/d/Faerun/guilds/vampires/npc/vamp9_tier3.lpc"
+#define NATION_AGENT10 "/d/Faerun/guilds/vampires/npc/vamp10_tier3.lpc"
 
-#define AGENT1_PLACE  "/d/Faerun/underdark/dark_dom/rooms/tu60.c"
-#define AGENT2_PLACE  "/d/Gondor/ithilien/emyn-arnen/house4.c"
-#define AGENT3_PLACE  "/d/Raumdor/common/dungeon/dungeon01.c"
-#define AGENT4_PLACE  "/d/Krynn/solamn/palanthas/shipping/fishmonger.c"
-#define AGENT5_PLACE  "/d/Calia/argos/metro/rooms/lib4.c"
-#define AGENT6_PLACE  "/d/Shire/downs/barrows/bar01_01.c"
-#define AGENT7_PLACE  "/d/Avenir/common/outpath/n2.c"
+#define AGENT1_PLACE  "/d/Faerun/underdark/dark_dom/rooms/tu60.lpc"
+#define AGENT2_PLACE  "/d/Gondor/ithilien/emyn-arnen/house4.lpc"
+#define AGENT3_PLACE  "/d/Raumdor/common/dungeon/dungeon01.lpc"
+#define AGENT4_PLACE  "/d/Krynn/solamn/palanthas/shipping/fishmonger.lpc"
+#define AGENT5_PLACE  "/d/Calia/argos/metro/rooms/lib4.lpc"
+#define AGENT6_PLACE  "/d/Shire/downs/barrows/bar01_01.lpc"
+#define AGENT7_PLACE  "/d/Avenir/common/outpath/n2.lpc"
 #define AGENT8_PLACE  "/d/Emerald/telberin/arts/auditorium.c"
-#define AGENT9_PLACE  "/d/Kalad/common/trade/wall/house1.c"
-#define AGENT10_PLACE  "/d/Cirath/tyr/warren/hut1.c"
+#define AGENT9_PLACE  "/d/Kalad/common/trade/wall/house1.lpc"
+#define AGENT10_PLACE  "/d/Cirath/tyr/warren/hut1.lpc"
 
 // Vamp puzzlebox spawntimer. 3 hours
 #define PUZZLESPAWN                  10800.0
@@ -274,14 +274,14 @@
 #define STRANGULATE_COOLDOWN_DURATION  111.0
 #define MESMERIZE_COOLDOWN_DURATION     60.0
 
-#define COFFIN_MANAGER   "/d/Faerun/guilds/vampires/master/coffin_manager.c"
+#define COFFIN_MANAGER   "/d/Faerun/guilds/vampires/master/coffin_manager.lpc"
 
 //#define COFFIN_MANAGER   "/d/Faerun/private/restrictlog/guilds/vampires/coffin_manager.c"
 
 
 
-#define SIRE_MANAGER     "/d/Faerun/guilds/vampires/master/sire_manager.c"
-#define THRALL_MANAGER   "/d/Faerun/guilds/vampires/master/thrall_manager.c"
+#define SIRE_MANAGER     "/d/Faerun/guilds/vampires/master/sire_manager.lpc"
+#define THRALL_MANAGER   "/d/Faerun/guilds/vampires/master/thrall_manager.lpc"
 
 #define TRAIL_LOSS_TIME                600
 
@@ -410,7 +410,7 @@
 // Approximately 4 months for idle out and guildkick for spawns
 #define VAMPIRESPAWN_MAX_COUNTDOWNTIMER  2900
 #define JOIN_VAMP_CUTSCENE_PARALYZE     (VAMPIRES_OBJ_DIR + "join_vamp_cutscene_paralyze")
-#define GLOBAL_UNDEAD_SHADOW             "/d/Genesis/specials/std/undead_shadow.c"
+#define GLOBAL_UNDEAD_SHADOW             "/d/Genesis/specials/std/undead_shadow.lpc"
 #define VAMP_TURN_ON                     "_vamp_turn_on"
 
 // World entry points

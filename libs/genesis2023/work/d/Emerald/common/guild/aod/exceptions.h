@@ -20,13 +20,13 @@
     "/d/Gondor/morgul/obj/elfdagger", \
     "/d/Terel/common/town/mansion/obj/chisel", \
     "/d/Terel/common/town/mansion/obj/mining_boots", \
-    "/d/Gondor/rohan/isengard/igard/arm/i_helmet.c", \
-    "/d/Gondor/rohan/isengard/igard/arm/i_platemail.c", \
-    "/d/Gondor/rohan/isengard/igard/arm/i_greaves.c", \
-    "/d/Gondor/rohan/isengard/igard/arm/i_chainmail.c", \
-    "/d/Gondor/rohan/isengard/igard/arm/i_bracers.c", \
-    "/d/Gondor/rohan/isengard/igard/arm/igard_ghelmet.c", \
-    "/d/Gondor/rohan/isengard/igard/arm/igard_gchainmail.c", \
+    "/d/Gondor/rohan/isengard/igard/arm/i_helmet.lpc", \
+    "/d/Gondor/rohan/isengard/igard/arm/i_platemail.lpc", \
+    "/d/Gondor/rohan/isengard/igard/arm/i_greaves.lpc", \
+    "/d/Gondor/rohan/isengard/igard/arm/i_chainmail.lpc", \
+    "/d/Gondor/rohan/isengard/igard/arm/i_bracers.lpc", \
+    "/d/Gondor/rohan/isengard/igard/arm/igard_ghelmet.lpc", \
+    "/d/Gondor/rohan/isengard/igard/arm/igard_gchainmail.lpc", \
     "/d/Gondor/rohan/isengard/arm/whhelm", \
     "/d/Gondor/rohan/isengard/arm/brigandine", \
     "/d/Gondor/clubs/anghoth/obj/ashuk_token", \

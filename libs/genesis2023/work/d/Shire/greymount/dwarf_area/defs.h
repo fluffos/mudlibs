@@ -54,7 +54,7 @@
 // Base files
  
 //Added base room for fields. Altrus, March 2005
-#define BASE_COMMON 	("/d/Shire/maggot/rooms/base_common.c")
+#define BASE_COMMON 	("/d/Shire/maggot/rooms/base_common.lpc")
 
 //Properties
 #define TSIT            "_sitting_at_table"

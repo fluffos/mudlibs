@@ -10,7 +10,7 @@
 #define WATER5		WATER+"water5.c"
 #define WATER6		WATER+"water6.c"
 #define WATER7		WATER+"water7.c"
-#define GELAN_PORT "/d/Calia/ships/sparkle/pier.c"
+#define GELAN_PORT "/d/Calia/ships/sparkle/pier.lpc"
 #define SPARKLE_PORT     "/d/Genesis/start/human/town/parrot"
 #define TICKET		SHIPS+"ticket.c"
 #define PRICE		30

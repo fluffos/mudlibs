@@ -6,8 +6,8 @@
 #define MAP MOUNTAINS_DIR + "mountains_map"
 
 
-#define SANCTION_LINK   "/d/Ansalon/taman_busuk/sanction/room/blue/r3.c"
-#define NERAKA_LINK     "/d/Ansalon/taman_busuk/neraka/outer/main/r8.c"
+#define SANCTION_LINK   "/d/Ansalon/taman_busuk/sanction/room/blue/r3.lpc"
+#define NERAKA_LINK     "/d/Ansalon/taman_busuk/neraka/outer/main/r8.lpc"
 #define CAVE_LINK MOUNTAINS_DIR + "cave_link"
 
 #define MOUNTAINS_OBJECT MOUNTAINS_DIR + "mountains_obj"

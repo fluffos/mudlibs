@@ -30,7 +30,7 @@
 #define TP_N             TP->query_name()
 #define TO               this_object()
 #define PO               previous_object()
-#define AA(xx,yy)        add_action("xx","yy")
+#define AA(xx,yy)        add_action(#xx,#yy)
 #define E(obj)           environment(obj)
 #define P(str,ob)        present(str,ob)
 #define NF(xxx)          notify_fail(xxx)
@@ -42,7 +42,7 @@
 #define AINV(ob)         all_inventory(ob)
 #define DINV(ob)         deep_inventory(ob)
 #define FN(ob)           file_name(ob)
-#define ALARM(time,fun)  set_alarm(time,0.0,"fun")
+#define ALARM(time,fun)  set_alarm(time,0.0,#fun)
 
 #define SMELL_CON        164
 

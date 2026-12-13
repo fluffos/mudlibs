@@ -60,7 +60,7 @@
     SECURITY->query_wiz_rank(x->query_real_name()))
     
 #define IS_JR(x)  (interactive(x) && \
-                    x->query_real_name()[-2..]=="jr")
+                    x->query_real_name()[<2..]=="jr")
 
 #define CORELIB_DIR                  ("/d/Genesis/specials/")
 

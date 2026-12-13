@@ -12,5 +12,5 @@
 #define BALIFOR     "/d/Ansalon/thorax"
 
 // #define PIER    "/d/Ansalon/silvanesti/kurinost/room/dock.c"
-#define PIER    "/d/Ansalon/silvanesti/new_kurinost/rooms/pier.c"
-#define PIER2   "/d/Ansalon/balifor/port_balifor/room/pier04.c"
+#define PIER    "/d/Ansalon/silvanesti/new_kurinost/rooms/pier.lpc"
+#define PIER2   "/d/Ansalon/balifor/port_balifor/room/pier04.lpc"

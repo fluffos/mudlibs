@@ -3,9 +3,9 @@
  */
 
 #define MORGUL_DEATH_SHADOW \
-    "/d/Gondor/guilds/morgulmage/morgul_death_sh.c"
+    "/d/Gondor/guilds/morgulmage/morgul_death_sh.lpc"
 #define MORGUL_CORPSE \
-    "/d/Gondor/guilds/morgulmage/obj/morgul_corpse.c"
+    "/d/Gondor/guilds/morgulmage/obj/morgul_corpse.lpc"
 
                                 /*Death causes.                           */
 #define DRAMALGOS_CS 0

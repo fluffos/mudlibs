@@ -19,7 +19,7 @@
 #define EARTHSEA_PROPS "/d/Earthsea/sys/properties.h"
 #define HERB_DIR "/d/Earthsea/herbs/herb_store_files/"
 #define HERB_OBJ "/d/Earthsea/herbs/obj/"
-#define HERB_SEARCH "/d/Earthsea/herbs/specials/hs.c"
+#define HERB_SEARCH "/d/Earthsea/herbs/specials/hs.lpc"
 #define HERB_FILES "/d/Earthsea/herbs/herb_files/"
 #define HERB_SETS "/d/Earthsea/herbs/herb_sets/"
 #define FOREST_HERB_SET "/d/Earthsea/herbs/herb_sets/forest_herbs.h"
@@ -54,25 +54,25 @@
 /********************************************************
   *  INHERITED OBJECTS
  ****************************************************/
-#define ROOM_TELL "/d/Earthsea/lib/room_tell.c"
-#define INTRO "/d/Earthsea/lib/intro.c"
-#define REMEMBER "/d/Earthsea/lib/remember.c"
-#define FEMALE_KARG "/d/Earthsea/gont/tenalders/npc/karg_f.c"
-#define BASIC_KARG "/d/Earthsea/gont/tenalders/npc/basic_karg.c"
+#define ROOM_TELL "/d/Earthsea/lib/room_tell.lpc"
+#define INTRO "/d/Earthsea/lib/intro.lpc"
+#define REMEMBER "/d/Earthsea/lib/remember.lpc"
+#define FEMALE_KARG "/d/Earthsea/gont/tenalders/npc/karg_f.lpc"
+#define BASIC_KARG "/d/Earthsea/gont/tenalders/npc/basic_karg.lpc"
 #define BASIC_GUARD "/d/Earthsea/gont/tenalders/npc/basic_guard.c"
-#define BASE_HERB_ROOM "/d/Earthsea/gont/tenalders/std/base_herb_room.c"
+#define BASE_HERB_ROOM "/d/Earthsea/gont/tenalders/std/base_herb_room.lpc"
 #define BASE_FOR_ROOM  "/d/Earthsea/gont/tenalders/std/\
 base_forest_room.c"
-#define CLIMB "/d/Earthsea/gont/tenalders/high_fall/climb.c"
-#define AMBUSH "/d/Earthsea/gont/tenalders/south_path/ambush.c"
+#define CLIMB "/d/Earthsea/gont/tenalders/high_fall/climb.lpc"
+#define AMBUSH "/d/Earthsea/gont/tenalders/south_path/ambush.lpc"
 #define QUEST_HANDLER_HEADER "/d/Earthsea/quest_handler/\
 quest_handler.h"
 #define GLOOMY "/d/Earthsea/gont/tenalders/south_path/\
 base_south_path"
 #define FARM "/d/Earthsea/gont/tenalders/south_path/\
 base_south_path_w.c"
-#define AUTO_TEAM "/d/Earthsea/gont/tenalders/npc/auto_teaming.c"
-#define CONTROL "/d/Earthsea/gont/tenalders/std/control_room.c"
+#define AUTO_TEAM "/d/Earthsea/gont/tenalders/npc/auto_teaming.lpc"
+#define CONTROL "/d/Earthsea/gont/tenalders/std/control_room.lpc"
 
 /***********************************************************
   *  SPECIAL ROOMS

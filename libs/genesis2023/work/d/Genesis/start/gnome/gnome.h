@@ -9,10 +9,10 @@
 #define OBJ_DIR   (BASE_DIR + "obj/")
 #define STUFF_DIR (BASE_DIR + "stuff/")
 
-#define LIB      "/d/Genesis/start/gnome/stuff/lib.c"
-#define TRANSACT "/d/Genesis/start/gnome/stuff/transact.c"
-#define CITIZEN  "/d/Genesis/start/gnome/stuff/citizen.c"
-#define MERCHANT "/d/Genesis/start/gnome/stuff/merchant.c"
+#define LIB      "/d/Genesis/start/gnome/stuff/lib.lpc"
+#define TRANSACT "/d/Genesis/start/gnome/stuff/transact.lpc"
+#define CITIZEN  "/d/Genesis/start/gnome/stuff/citizen.lpc"
+#define MERCHANT "/d/Genesis/start/gnome/stuff/merchant.lpc"
 
 #define GUARD_POOL      (STUFF_DIR + "guard_pool")
 #define GUARD_OBJECT    (STUFF_DIR + "guard")

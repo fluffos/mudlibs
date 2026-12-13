@@ -8,7 +8,7 @@
 #define GUILD_STYLE "race"
 
 #define GUILDMASTERS ({ "damaris" })
-#define FANG_DIR(xxx) "/d/Kalad/common/guilds/red_fang/xxx"
+#define FANG_DIR(xxx) "/d/Kalad/common/guilds/red_fang/" #xxx
 #define AK_DEBUG(x)   find_player("arman")->catch_msg("[RF] " + x + "\n")
 
 #define MEMBERS     FANG_DIR(obj/master)
