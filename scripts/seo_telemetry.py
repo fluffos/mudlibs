@@ -39,6 +39,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 SITE = "https://mudlibs.fluffos.info"
+INDEXNOW_KEY = "7e4c9a1b5f2d8e0a3c6b9d1e4f7a2c8e"
 UA = "mudlibs-seo-telemetry/1.0 (+https://mudlibs.fluffos.info/; museum health check)"
 SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
@@ -53,6 +54,7 @@ HARD_PATHS = [
     "/llm.txt",
     "/games.json",
     "/robots.txt",
+    f"/{INDEXNOW_KEY}.txt",
     "/sitemap.xml",
     "/lima/",
     "/lima/info.html",
@@ -211,6 +213,11 @@ def check_hard_paths() -> list[Check]:
             if "Disallow: /" in text and "Allow: /" not in text:
                 ok = False
                 detail += " robots_disallows_all"
+
+        if ok and path == f"/{INDEXNOW_KEY}.txt":
+            if body.decode("utf-8", errors="replace").strip() != INDEXNOW_KEY:
+                ok = False
+                detail += " indexnow_key_mismatch"
 
         if ok and path == "/games.json":
             try:

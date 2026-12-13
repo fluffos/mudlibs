@@ -259,3 +259,56 @@ jobs:
               -m "publish $GITHUB_SHA (run $GITHUB_RUN_ID, $GITHUB_WORKFLOW)"
           git push --quiet origin pages-state
           echo "pages-state advanced to $GITHUB_SHA"
+
+      - name: Ping IndexNow
+        continue-on-error: true
+        run: |
+          python3 - <<'PYEOF'
+          import json
+          import time
+          import urllib.error
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          host = "mudlibs.fluffos.info"
+          key = "7e4c9a1b5f2d8e0a3c6b9d1e4f7a2c8e"
+          key_url = f"https://{host}/{key}.txt"
+          key_ok = False
+          for attempt in range(3):
+              try:
+                  with urllib.request.urlopen(key_url, timeout=15) as r:
+                      if r.status == 200 and r.read().decode("utf-8", "replace").strip() == key:
+                          key_ok = True
+                          break
+              except Exception as exc:
+                  print(f"key check attempt {attempt + 1}/3: {exc}")
+              time.sleep(10)
+          if not key_ok:
+              print(f"warning: {key_url} did not verify cleanly; skipping IndexNow ping")
+              raise SystemExit(0)
+
+          with urllib.request.urlopen(f"https://{host}/sitemap.xml", timeout=20) as r:
+              root = ET.fromstring(r.read())
+          urls = [
+              el.text.strip()
+              for el in root.iter()
+              if el.tag.endswith("loc") and el.text and el.text.strip()
+          ]
+          payload = json.dumps({
+              "host": host,
+              "key": key,
+              "keyLocation": key_url,
+              "urlList": urls,
+          }).encode("utf-8")
+          req = urllib.request.Request(
+              "https://api.indexnow.org/IndexNow",
+              data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  print(f"IndexNow HTTP {resp.status} for {len(urls)} URLs")
+          except urllib.error.HTTPError as e:
+              print(f"IndexNow HTTP {e.code} for {len(urls)} URLs: {e.read().decode('utf-8', 'replace')}")
+          PYEOF

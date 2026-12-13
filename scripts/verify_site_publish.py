@@ -36,6 +36,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 SITE_ORIGIN = "https://mudlibs.fluffos.info"
+INDEXNOW_KEY = "7e4c9a1b5f2d8e0a3c6b9d1e4f7a2c8e"
 
 
 def is_redirect_stub(p: Path) -> bool:
@@ -163,6 +164,7 @@ def main() -> int:
         "llms.txt",
         "games.json",
         "robots.txt",
+        f"{INDEXNOW_KEY}.txt",
         "assets/pico.min.css",
         "favicon.ico",
         "og-image.png",
@@ -171,6 +173,10 @@ def main() -> int:
     ):
         if not (site / required).is_file():
             missing.append(f"required publish path missing: {required}")
+
+    key_file = site / f"{INDEXNOW_KEY}.txt"
+    if key_file.is_file() and key_file.read_text(encoding="utf-8") != INDEXNOW_KEY:
+        missing.append(f"{INDEXNOW_KEY}.txt content mismatch")
 
     # --- 5. lean homepage JSON-LD + prerendered cards (Astro SSR) ----------
     index_html = site / "index.html"
@@ -183,6 +189,8 @@ def main() -> int:
             )
         if "CollectionPage" not in text:
             missing.append("index.html missing CollectionPage JSON-LD")
+        if "FAQPage" not in text or 'class="faq"' not in text:
+            missing.append("index.html missing FAQPage JSON-LD or visible FAQ section")
         if 'property="og:image"' not in text and "property='og:image'" not in text:
             missing.append("index.html missing og:image")
         if 'href="/favicon.ico"' not in text:
@@ -202,6 +210,8 @@ def main() -> int:
         zh_text = zh_html.read_text(encoding="utf-8", errors="replace")
         if "googletagmanager.com/gtag/js?id=G-" not in zh_text:
             missing.append("zh/index.html missing Google Tag (gtag.js)")
+        if "FAQPage" not in zh_text or 'class="faq"' not in zh_text:
+            missing.append("zh/index.html missing FAQPage JSON-LD or visible FAQ section")
 
     for col_rel, must_href in (
         ("english/index.html", 'href="/discworld/play.html"'),
@@ -214,6 +224,8 @@ def main() -> int:
             col_text = col_path.read_text(encoding="utf-8", errors="replace")
             if "googletagmanager.com/gtag/js?id=G-" not in col_text:
                 missing.append(f"{col_rel} missing Google Tag (gtag.js)")
+            if "FAQPage" not in col_text or 'class="faq"' not in col_text:
+                missing.append(f"{col_rel} missing FAQPage JSON-LD or visible FAQ section")
             if must_href not in col_text:
                 missing.append(f"{col_rel} missing curated link {must_href}")
 

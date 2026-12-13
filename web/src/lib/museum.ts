@@ -32,6 +32,7 @@ export type MuseumIndex = {
   h1: string;
   intro_html: string;
   stats_html: string;
+  faq_html?: string;
   footer_html: string;
   lang_switch_href: string;
   lang_switch_label: string;

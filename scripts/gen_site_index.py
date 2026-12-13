@@ -90,6 +90,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 REPO_URL = "https://github.com/fluffos/mudlibs"
 SITE_URL = "https://mudlibs.fluffos.info"
+INDEXNOW_KEY = "7e4c9a1b5f2d8e0a3c6b9d1e4f7a2c8e"
 GA_MEASUREMENT_ID = "G-DZL36HE5PY"
 OG_IMAGE_URL = f"{SITE_URL}/og-image.png"
 FAVICON_ICO_URL = f"{SITE_URL}/favicon.ico"
@@ -919,7 +920,149 @@ def build_jsonld(status, lang, ui, numbers, canonical_url=None):
             },
         ],
     }
-    return json.dumps(doc, ensure_ascii=False).replace("</", "<\/")
+    return json.dumps(doc, ensure_ascii=False).replace("</", "<\\/")
+
+
+FAQ_HEADINGS = {
+    "index_en": "Frequently Asked Questions",
+    "index_zh": "常见问题 (FAQ)",
+    "english": "English LPMud & MUD Museum FAQ",
+    "wuxia": "中文武侠 / 仙侠 MUD 常见问题",
+}
+
+FAQ_ITEMS = {
+    "index_en": [
+        (
+            "Can I play these classic LPMuds directly in a browser without telnet?",
+            "Yes. Every playable mudlib here runs client-side in your browser on the FluffOS WebAssembly LPMud driver with an xterm.js terminal and automatic Zip archive unpacking — no telnet client, local server, or installation required.",
+            'Yes. Every playable mudlib here runs client-side in your browser on the <a href="https://github.com/fluffos/fluffos">FluffOS</a> WebAssembly LPMud driver with an xterm.js terminal and automatic archive unpacking — no telnet client, local server, or installation required.',
+        ),
+        (
+            "Which classic English and Chinese mudlibs are included?",
+            "The catalog preserves 280+ bootable worlds, including landmark English codebases on the Classic English Mudlibs guide (LPmud 2.4.5, Dead Souls 3.8.6, Discworld, Lima, TMI-2, Nightmare, Skylib) and Chinese wuxia and xianxia lineages on the Chinese Wuxia Classics guide (东方故事Ⅱ ES2, 侠客行 XKX, 泥潭 NT, 风云Ⅳ, 书剑天下).",
+            'The catalog preserves 280+ bootable worlds, including landmark English codebases on the <a href="/english/">Classic English Mudlibs</a> guide (LPmud 2.4.5, Dead Souls 3.8.6, Discworld, Lima, TMI-2, Nightmare, Skylib) and Chinese wuxia and xianxia lineages on the <a href="/wuxia/">Chinese Wuxia Classics</a> guide (东方故事Ⅱ, 侠客行, 泥潭, 风云Ⅳ, 书剑天下).',
+        ),
+        (
+            "How do pre-seeded wizard/admin accounts and browser saves work?",
+            "Most restored mudlibs list a pre-seeded admin or wizard account (marked with a key icon, commonly fluffos / Mud@2026) on the game card and landing page so you can explore builder commands right away. Game progress stays in browser IndexedDB storage and can be exported anytime.",
+            "Most restored mudlibs list a pre-seeded admin or wizard account (marked with 🔑, commonly <code>fluffos</code> / <code>Mud@2026</code>) on the game card and landing page so you can explore builder commands right away. Game progress stays in browser IndexedDB storage and can be exported anytime.",
+        ),
+        (
+            "Can I download a mudlib's source code or build my own LPMud game?",
+            "Yes. Every game hub links a standalone trimmed source ZIP and an llms.txt runbook for native FluffOS execution. For LPC language specs, efuns, and driver docs to build or modernize a mudlib, visit the FluffOS developer documentation.",
+            'Yes. Every game hub links a standalone trimmed source ZIP and an <code>llms.txt</code> runbook for native FluffOS execution. For LPC language specs, efuns, and driver docs to build or modernize a mudlib, visit <a href="https://www.fluffos.info/">www.fluffos.info</a>.',
+        ),
+    ],
+    "index_zh": [
+        (
+            "不需要安装 Telnet 或 MUSHclient，可以直接在浏览器玩吗？",
+            "可以。本站将 FluffOS LPMud 驱动编译为 WebAssembly，直接在浏览器内解压并启动完整游戏引擎，配合网页终端即可注册、登录、练功、探索，支持键盘与手机触屏输入。",
+            '可以。本站将 <a href="https://github.com/fluffos/fluffos">FluffOS</a> LPMud 驱动编译为 WebAssembly，直接在浏览器内解压并启动完整游戏引擎，配合网页终端即可注册、登录、练功、探索，支持键盘与手机触屏输入。',
+        ),
+        (
+            "主要收录了哪些中文武侠、仙侠和经典英文 Mudlib？",
+            "主要涵盖东方故事Ⅱ（ES2）、侠客行（XKX）、泥潭（NT）、风云Ⅳ、书剑天下、笑傲江湖、西游记、三国志等中文经典合集，以及 LPmud 2.4.5、Dead Souls、Discworld、Lima 等经典英文 mudlib 合集。",
+            '主要涵盖 <a href="/wuxia/">中文武侠 / 仙侠经典合集</a>（东方故事Ⅱ、侠客行、泥潭、风云Ⅳ、书剑天下、笑傲江湖、西游记等），以及 <a href="/english/">经典英文 Mudlib 合集</a>（LPmud 2.4.5、Dead Souls、Discworld、Lima 等）。',
+        ),
+        (
+            "预置巫师（管理员）账号怎么用？游戏存档保存在哪里？",
+            "大多数游戏卡片与详情页上标注了 🔑 预置管理员账号（常见为 fluffos / Mud@2026，部分版本按游戏流程注册或自动授予巫师权限），方便直接体验全部地图与管理指令。存档保存在浏览器的 IndexedDB 中，也可随时导出保存。",
+            "大多数游戏卡片与详情页上标注了 🔑 预置管理员账号（常见为 <code>fluffos</code> / <code>Mud@2026</code>，部分版本按原流程注册或自动授予巫师权限），方便直接体验全部地图与管理指令。存档保存在浏览器的 IndexedDB 中，也可随时导出保存。",
+        ),
+        (
+            "可以下载独立源码 ZIP 或用 FluffOS 本地架站与二次开发吗？",
+            "每个可玩游戏详情页都提供裁剪打包好的同源源码 ZIP 和 llms.txt 启动说明。如果你想学习 LPC 语法、efun 函数或将旧 MudOS 代码升级到最新驱动，可查阅 FluffOS 游戏开发文档。",
+            '每个可玩游戏详情页都提供裁剪打包好的同源源码 ZIP 和 <code>llms.txt</code> 启动说明。如果你想学习 LPC 语法、efun 函数或将旧 MudOS 代码升级到最新驱动，可查阅 <a href="https://www.fluffos.info/zh-CN/">www.fluffos.info 中文开发文档</a>。',
+        ),
+    ],
+    "english": [
+        (
+            "Which English mudlib should I try first?",
+            "Play Dead Souls 3.8.6 for an approachable stock RPG codebase with built-in tutorials and creator tools, Discworld MUD for a vast 1991 fantasy world set in Ankh-Morpork, LPmud 2.4.5 for authentic pre-MudOS LPMud history, or Lima for a modern natural-language parser mudlib.",
+            'Play <a href="/ds386/">Dead Souls 3.8.6</a> for an approachable stock codebase with tutorials and builder tools, <a href="/discworld/">Discworld</a> for a rich fantasy world since 1991, <a href="/lpmud245/">LPmud 2.4.5</a> for original 1990s LPMud history, or <a href="/lima/">Lima</a> for a modern natural-language parser framework.',
+        ),
+        (
+            "Do I need a desktop MUD client or telnet setup to play?",
+            "No. Clicking Play Now opens a browser-based terminal running FluffOS WebAssembly with persistent local IndexedDB saves and a pre-seeded admin login where noted.",
+            "No. Clicking <b>▶ Play Now</b> opens a browser-based terminal running FluffOS WebAssembly with persistent local IndexedDB saves and a pre-seeded admin login where noted.",
+        ),
+        (
+            "How do I run these English mudlibs natively for game development?",
+            "Download the standalone source ZIP from any game's hub page or read its llms.txt runbook, then compile or run the native FluffOS LPMud driver using the documentation at www.fluffos.info.",
+            'Download the standalone source ZIP from any game\'s hub page or read its <code>llms.txt</code> runbook, then build or run the native FluffOS LPMud driver using the docs at <a href="https://www.fluffos.info/">www.fluffos.info</a>.',
+        ),
+    ],
+    "wuxia": [
+        (
+            "最经典的中文武侠 MUD 应该先玩哪几款？",
+            "想追本溯源推荐中文 MUD 鼻祖东方故事Ⅱ（ES2）；喜欢金庸群侠与门派修炼推荐侠客行（XKX2001 / XKX100）、书剑天下与笑傲江湖；喜欢现代高完成度系统推荐泥潭 7（NT7）和风云Ⅳ（FY2005）。",
+            '想追本溯源推荐中文 MUD 鼻祖 <a href="/es2/">东方故事Ⅱ</a>；喜欢金庸门派修炼推荐 <a href="/xkx2001/">侠客行 2001</a>、<a href="/bxsj/">书剑天下</a> 与 <a href="/xajh4gkb/">笑傲江湖</a>；喜欢高完成度长期版本推荐 <a href="/nt7/">王者归来（泥潭 7）</a> 与 <a href="/fy2005/">风云Ⅳ</a>。',
+        ),
+        (
+            "这些二十年前的老 Mudlib 为什么能在现代浏览器直接跑？",
+            "本项目（fluffos/mudlibs）对历史存档逐一做了 GBK 到 UTF-8 转码、编码错误修复与现代 FluffOS 驱动兼容改造，并在每款游戏的详情页与 NOTES.md 中记录了具体修改。",
+            "本项目对历史存档逐一做了 GBK 到 UTF-8 转码、语法与编码缺陷修复以及现代 FluffOS 驱动兼容改造，并在每款游戏详情页的 <code>NOTES.md</code> 中完整记录了修复内容。",
+        ),
+        (
+            "如何本地架设服务端或学习 LPC 游戏开发？",
+            "可在任意游戏详情页下载打包好的源码 ZIP 或查看其 llms.txt 启动指南；LPC 语言教程、efun 参考、MudOS 迁移与 FluffOS 驱动编译文档请访问 FluffOS 开发文档站。",
+            '可在任意游戏详情页下载打包好的源码 ZIP 或查看其 <code>llms.txt</code> 启动指南；LPC 语言教程、efun 参考与 MudOS 迁移文档请访问 <a href="https://www.fluffos.info/zh-CN/">www.fluffos.info</a>。',
+        ),
+    ],
+}
+
+
+def render_faq_section(key, *, heading_id="faq-heading"):
+    """Render visible player FAQ section + matching schema.org FAQPage node."""
+    title = FAQ_HEADINGS[key]
+    items = FAQ_ITEMS[key]
+    cards = []
+    main_entity = []
+    for q_text, a_plain, a_html in items:
+        cards.append(
+            f'<article class="faq-item">'
+            f"<h3>{html.escape(q_text)}</h3>"
+            f"<p>{a_html}</p>"
+            f"</article>"
+        )
+        main_entity.append(
+            {
+                "@type": "Question",
+                "name": q_text,
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": a_plain,
+                },
+            }
+        )
+    faq_html = (
+        f'<section class="faq" aria-labelledby="{html.escape(heading_id)}">\n'
+        f'  <h2 id="{html.escape(heading_id)}">{html.escape(title)}</h2>\n'
+        f'  <div class="faq-grid">{"".join(cards)}</div>\n'
+        f"</section>"
+    )
+    faq_ld = {"@type": "FAQPage", "mainEntity": main_entity}
+    return faq_html, faq_ld
+
+
+def append_jsonld_nodes(jsonld_str, extra_nodes):
+    """Append schema.org nodes to a serialized JSON-LD document."""
+    nodes = [n for n in extra_nodes if n]
+    if not nodes:
+        return jsonld_str
+    try:
+        graph = json.loads(jsonld_str)
+    except Exception:
+        graph = {"@context": "https://schema.org", "@graph": []}
+    if "@graph" in graph:
+        graph["@graph"].extend(nodes)
+    else:
+        node = {k: v for k, v in graph.items() if k != "@context"}
+        graph = {
+            "@context": graph.get("@context", "https://schema.org"),
+            "@graph": [node, *nodes],
+        }
+    return json.dumps(graph, ensure_ascii=False).replace("</", "<\\/")
 
 
 
@@ -1697,26 +1840,20 @@ def render_index(status, commits, lang="zh", canonical_url=None, stars=None):
 
     jsonld = build_jsonld(status, lang, ui, numbers, canonical_url=canonical_url)
 
+    faq_key = "index_zh" if lang == "zh" else "index_en"
+    index_faq_html, index_faq_ld = render_faq_section(faq_key)
+    extra_nodes = [index_faq_ld]
+
     if lang == "zh":
         index_crumb_html, index_crumb_ld = render_breadcrumbs([
             ("Home", f"{SITE_URL}/"),
             ("中文", None),
         ])
         if index_crumb_ld:
-            import json as _json
-            try:
-                graph = _json.loads(jsonld)
-            except Exception:
-                graph = {"@context": "https://schema.org", "@graph": []}
-            if "@graph" in graph:
-                graph["@graph"].append(index_crumb_ld)
-            else:
-                node = {k: v for k, v in graph.items() if k != "@context"}
-                graph = {"@context": graph.get("@context", "https://schema.org"),
-                         "@graph": [node, index_crumb_ld]}
-            jsonld = _json.dumps(graph, ensure_ascii=False).replace("</", "<\/")
+            extra_nodes.append(index_crumb_ld)
     else:
         index_crumb_html = ""
+    jsonld = append_jsonld_nodes(jsonld, extra_nodes)
 
     catalog_url = f"/assets/catalog-{lang}.json"
     brand = brand_head_tags()
@@ -1844,6 +1981,15 @@ def render_index(status, commits, lang="zh", canonical_url=None, stars=None):
   /* meta links must stay clickable above the stretched .play overlay */
   .meta a {{ position: relative; z-index: 2; }}
   .upstream-behind {{ position: relative; z-index: 1; color: var(--warn); font-weight: 600; }}
+  .faq { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--pico-muted-border-color); }
+  .faq h2 { font-size: 18px; margin: 0 0 14px; color: var(--fg); }
+  .faq-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .faq-item {
+    background: var(--pico-card-background-color); border: 1px solid var(--pico-card-border-color);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .faq-item h3 { font-size: 15px; margin: 0 0 6px; color: var(--fg); }
+  .faq-item p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--pico-muted-color); }
   body > footer {{ margin-top: 36px; color: var(--pico-muted-color); font-size: 12px; }}
   .catalog-status {
     grid-column: 1 / -1; color: var(--pico-muted-color); font-size: 14px;
@@ -1918,6 +2064,7 @@ def render_index(status, commits, lang="zh", canonical_url=None, stars=None):
 {noscript_items}
     </ul>
   </noscript>
+  {index_faq_html}
 </main>
 <footer>
 {FOOTER[lang]}
@@ -2283,6 +2430,7 @@ def render_collection_page(kind, status, commits, stars=None):
                 f'<div class="c-grid">{"".join(card_html)}</div></section>'
             )
 
+    faq_html, faq_ld = render_faq_section(kind)
     crumb_html, crumb_ld = render_breadcrumbs(crumb_items)
     graph = [
         {
@@ -2296,6 +2444,7 @@ def render_collection_page(kind, status, commits, stars=None):
     ]
     if crumb_ld:
         graph.append(crumb_ld)
+    graph.append(faq_ld)
     jsonld = json.dumps(
         {"@context": "https://schema.org", "@graph": graph},
         ensure_ascii=False,
@@ -2363,6 +2512,12 @@ def render_collection_page(kind, status, commits, stars=None):
   .c-actions {{ margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12.5px; }}
   .play-btn-sm {{ display: inline-block; background: var(--pico-primary); color: var(--pico-primary-inverse); font-weight: 700; padding: 4px 11px; border-radius: 6px; text-decoration: none; }}
   .play-btn-sm:hover {{ opacity: .9; }}
+  .faq {{ margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--pico-muted-border-color); }}
+  .faq h2 {{ font-size: 18px; margin: 0 0 14px; color: var(--fg); }}
+  .faq-grid {{ display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }}
+  .faq-item {{ background: var(--pico-card-background-color); border: 1px solid var(--pico-card-border-color); border-radius: 10px; padding: 14px 16px; }}
+  .faq-item h3 {{ font-size: 15px; margin: 0 0 6px; color: var(--fg); }}
+  .faq-item p {{ margin: 0; font-size: 13px; line-height: 1.55; color: var(--pico-muted-color); }}
   body > footer {{ margin-top: 38px; font-size: 12px; color: var(--pico-muted-color); }}
 {THEME_STYLE_BLOCK}
 </style>
@@ -2378,6 +2533,7 @@ def render_collection_page(kind, status, commits, stars=None):
 </header>
 <main>
 {"".join(sections_html)}
+{faq_html}
 </main>
 <footer>
 {FOOTER[lang]}
@@ -2555,6 +2711,7 @@ This project (fluffos/mudlibs) extracts, restores, and documents LPC mudlib arch
 ## Docs
 
 - [Project README]({REPO_URL}/blob/main/README.md)
+- [FluffOS game development docs](https://www.fluffos.info/) — LPC language, efuns, driver builds, and mudlib authoring
 - [FluffOS driver](https://github.com/fluffos/fluffos)
 """
 
@@ -2635,6 +2792,9 @@ def export_astro_museum_data(status, commits, stars, dest: Path):
                 f"收藏了 {n_total} 个 LPC MUD(泥潭)游戏库,其中 {n_play} 款可在"
                 f"浏览器内通过 WebAssembly 完整游玩,无需安装、无需服务器。")
         jsonld = build_jsonld(status, lang, ui, numbers, canonical_url=canonical)
+        faq_key = "index_zh" if lang == "zh" else "index_en"
+        faq_html, faq_ld = render_faq_section(faq_key)
+        extra_nodes = [faq_ld]
         crumb_html = ""
         if lang == "zh":
             crumb_html, crumb_ld = render_breadcrumbs([
@@ -2642,20 +2802,8 @@ def export_astro_museum_data(status, commits, stars, dest: Path):
                 ("中文", None),
             ])
             if crumb_ld:
-                import json as _json
-                try:
-                    graph = _json.loads(jsonld)
-                except Exception:
-                    graph = {"@context": "https://schema.org", "@graph": []}
-                if "@graph" in graph:
-                    graph["@graph"].append(crumb_ld)
-                else:
-                    node = {k: v for k, v in graph.items() if k != "@context"}
-                    graph = {
-                        "@context": graph.get("@context", "https://schema.org"),
-                        "@graph": [node, crumb_ld],
-                    }
-                jsonld = _json.dumps(graph, ensure_ascii=False).replace("</", "<\/")
+                extra_nodes.append(crumb_ld)
+        jsonld = append_jsonld_nodes(jsonld, extra_nodes)
         clusters = []
         for cl in catalog["clusters"]:
             clusters.append({
@@ -2686,6 +2834,7 @@ def export_astro_museum_data(status, commits, stars, dest: Path):
             "intro_html": INTRO[lang].format(n_total=n_total),
             "stats_html": STATS[lang].format(
                 n_play=n_play, n_lim=n_lim, n_no=n_no),
+            "faq_html": faq_html,
             "footer_html": FOOTER[lang],
             "lang_switch_href": ui["lang_switch_href"],
             "lang_switch_label": ui["lang_switch_label"],
@@ -2947,6 +3096,7 @@ def main():
     print(f"per-lib landing pages + llms.txt: {n_landing} written under {out_dir}/<slug>/ ({n_redirects} renamed-slug redirects)")
 
     (out_dir / "robots.txt").write_text(render_robots_txt(), encoding="utf-8")
+    (out_dir / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (out_dir / "sitemap.xml").write_text(render_sitemap_xml(status, commits),
                                           encoding="utf-8")
     llms_txt = render_llms_txt(status)
