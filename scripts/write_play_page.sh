@@ -142,7 +142,7 @@ EOF
 # they need no per-lib patching here.)
 GAME_NAME=$(sed -n 's/^# *//p' "$LIB/README.md" 2>/dev/null | head -1)
 [ -n "$GAME_NAME" ] || GAME_NAME=$SLUG
-export SLUG GAME_NAME CUSTOM_DRIVER_DIR LIB
+export SLUG GAME_NAME CUSTOM_DRIVER_DIR LIB SELF_DIR
 python3 - "$SHELL_PAGE" "$OUT/play.html" <<'PYEOF'
 import html as _html
 import json
@@ -168,17 +168,12 @@ if lib_dir:
         except Exception:
             meta = {}
 
-primary_name = re.sub(r'\s*\(' + re.escape(slug) + r'\)\s*$', '', raw_name).strip() or raw_name
+sys.path.insert(0, os.environ['SELF_DIR'])
+from gen_site_index import build_bilingual_title, display_name
+
+primary_name = display_name(slug, raw_name)
 name_en = (meta.get('english_name') or '').strip()
-if name_en and name_en != primary_name:
-    if name_en.lower() in primary_name.lower() or primary_name.lower() in name_en.lower():
-        display_title = name_en
-    elif len(f'{name_en} ({primary_name})') <= 52:
-        display_title = f'{name_en} ({primary_name})'
-    else:
-        display_title = name_en
-else:
-    display_title = name_en or primary_name
+display_title = build_bilingual_title(primary_name, name_en)
 
 crumb_name = name_en or primary_name
 raw_desc = re.sub(r'\s+', ' ', (meta.get('english_description') or '').strip())

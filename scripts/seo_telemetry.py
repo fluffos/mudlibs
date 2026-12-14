@@ -67,6 +67,8 @@ HARD_PATHS = [
     "/tmi2.html",
     "/ds386/",
     "/fy2005/",
+    "/wmkj/",
+    "/wmkj/play.html",
 ]
 
 # Soft sample: pick N sitemap <loc>s and HEAD/GET them. Failures here
@@ -299,6 +301,25 @@ def check_hard_paths() -> list[Check]:
                     if 'id="bootDesc"' not in html:
                         ok = False
                         detail += " missing_bootDesc"
+                expected_cjk_tokens = {
+                    "/fy2005/": "风云",
+                    "/wmkj/": "未明空间",
+                    "/wmkj/play.html": "未明空间",
+                }
+                cjk_needle = expected_cjk_tokens.get(path)
+                if cjk_needle:
+                    m_t = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
+                    m_d = re.search(
+                        r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)["\']',
+                        html,
+                        re.S | re.I,
+                    )
+                    if not m_t or cjk_needle not in m_t.group(1):
+                        ok = False
+                        detail += f" missing_cjk_title_{cjk_needle}"
+                    if not m_d or cjk_needle not in m_d.group(1):
+                        ok = False
+                        detail += f" missing_cjk_desc_{cjk_needle}"
                 # Per-lib hubs and aliases (not collections, redirect stubs, or play.html)
                 # must use root-relative links so /<slug> and /<slug>.html work.
                 is_redirect_stub = path.endswith("/info.html") or path == "/xiyangzaixian3/"

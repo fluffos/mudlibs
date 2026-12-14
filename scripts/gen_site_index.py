@@ -291,6 +291,78 @@ def page_title_parts(slug, info):
     return primary, en
 
 
+_CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+
+def _strip_ascii_parens(text: str) -> str:
+    """Drop ASCII-only parentheticals and trailing ASCII tags from a CJK title."""
+    out = re.sub(r"\s*[\(（][^()（）\u4e00-\u9fff]*[\)）]", "", text)
+    out = re.sub(r"\s*[—–]\s*[A-Za-z0-9_.\- ]+$", "", out)
+    return re.sub(r"\s+", " ", out).strip()
+
+
+def _compact_cjk_title(cjk_part: str, max_len: int = 16) -> str:
+    """Shorten a CJK title cleanly without dropping its Chinese characters."""
+    if len(cjk_part) <= max_len:
+        return cjk_part
+    stripped = re.sub(r"\s*[（(][^（）()]*[）)]\s*$", "", cjk_part).strip()
+    if stripped and _CJK_RE.search(stripped) and len(stripped) <= max_len:
+        return stripped
+    first_seg = re.split(r"\s*[—–/]\s*", stripped or cjk_part, maxsplit=1)[0].strip()
+    if first_seg and _CJK_RE.search(first_seg) and len(first_seg) <= max_len:
+        return first_seg
+    return (stripped or cjk_part)[:max_len].rstrip(" ·—-（(")
+
+
+def build_bilingual_title(primary_title: str, name_en: str) -> str:
+    """Build a concise page title that preserves CJK names when present."""
+    primary_title = (primary_title or "").strip()
+    name_en = (name_en or "").strip()
+    if not name_en or name_en == primary_title:
+        return primary_title
+
+    has_cjk_primary = bool(_CJK_RE.search(primary_title))
+    has_cjk_en = bool(_CJK_RE.search(name_en))
+    if not (has_cjk_primary and not has_cjk_en):
+        if name_en.lower() in primary_title.lower() or primary_title.lower() in name_en.lower():
+            return name_en
+        bilingual = f"{name_en} ({primary_title})"
+        return bilingual if len(bilingual) <= 58 else name_en
+
+    cjk_clean = _strip_ascii_parens(primary_title)
+    if not _CJK_RE.search(cjk_clean):
+        cjk_clean = primary_title
+
+    cand = f"{name_en} ({cjk_clean})"
+    if len(cand) <= 56:
+        return cand
+
+    en_base = name_en
+    if name_en.endswith(")"):
+        stripped_en = re.sub(r"\s*\([^)]*\)\s*$", "", name_en).strip()
+        if len(stripped_en) >= 4:
+            en_base = stripped_en
+
+    cand = f"{en_base} ({cjk_clean})"
+    if len(cand) <= 60:
+        return cand
+
+    cjk_short = _compact_cjk_title(cjk_clean, 16)
+    cand = f"{en_base} ({cjk_short})"
+    if len(cand) <= 60:
+        return cand
+
+    budget = max(14, 60 - len(cjk_short) - 3)
+    en_trim = en_base
+    if len(en_trim) > budget:
+        cut = en_trim[:budget]
+        sp = cut.rfind(" ")
+        if sp >= 10:
+            cut = cut[:sp]
+        en_trim = cut.rstrip(" ,;:-—–")
+    return f"{en_trim} ({cjk_short})"
+
+
 
 def render_breadcrumbs(items, aria_label="Breadcrumb"):
     """Build a visible breadcrumb trail + schema.org BreadcrumbList.
@@ -1447,9 +1519,11 @@ def render_lib_page(slug, info, commits, stars=None, page="landing", siblings=No
     landing_url = f"{SITE_URL}/{slug}/"
     play_url = f"{SITE_URL}/{slug}/play.html"
     canonical_url = landing_url
+    full_title = build_bilingual_title(primary_title, name_en)
+    full_title_esc = html.escape(full_title)
     raw_desc = (desc_en or primary_desc or info["name"]).strip()
     meta_raw = (
-        f"Play {h1_title} free in your browser (FluffOS WebAssembly) "
+        f"Play {full_title} free in your browser (FluffOS WebAssembly) "
         f"or download the source ZIP. {raw_desc}"
     )
     meta_desc_attr = html.escape(_trim_desc(meta_raw, 160))
@@ -1483,16 +1557,6 @@ def render_lib_page(slug, info, commits, stars=None, page="landing", siblings=No
         },
     }
     jsonld_doc = {k: v for k, v in jsonld_doc.items() if v is not None}
-
-    if name_en and name_en != primary_title:
-        if name_en.lower() in primary_title.lower() or primary_title.lower() in name_en.lower():
-            full_title = h1_title
-        else:
-            bilingual = f"{name_en} ({primary_title})"
-            full_title = bilingual if len(bilingual) <= 52 else h1_title
-    else:
-        full_title = h1_title
-    full_title_esc = html.escape(full_title)
 
     # Visible trail + BreadcrumbList JSON-LD. Landing: Home → Name.
     # Info: Home → Name → Info (Name links back to the hub).

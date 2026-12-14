@@ -37,6 +37,21 @@ from urllib.parse import urlparse
 
 SITE_ORIGIN = "https://mudlibs.fluffos.info"
 INDEXNOW_KEY = "7e4c9a1b5f2d8e0a3c6b9d1e4f7a2c8e"
+_CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+
+def check_cjk_title_and_desc(missing: list[str], label: str, text: str) -> None:
+    """Verify that a CJK mudlib page preserves Chinese characters in title and meta description."""
+    m_title = re.search(r"<title>(.*?)</title>", text, re.S | re.I)
+    if not m_title or not _CJK_RE.search(m_title.group(1)):
+        missing.append(f"{label} <title> dropped CJK game name")
+    m_desc = re.search(
+        r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)["\']',
+        text,
+        re.S | re.I,
+    )
+    if not m_desc or not _CJK_RE.search(m_desc.group(1)):
+        missing.append(f"{label} meta description dropped CJK game name")
 
 
 def is_redirect_stub(p: Path) -> bool:
@@ -229,6 +244,14 @@ def main() -> int:
             if must_href not in col_text:
                 missing.append(f"{col_rel} missing curated link {must_href}")
 
+    cjk_slugs: set[str] = set()
+    games_json = site / "games.json"
+    if games_json.is_file():
+        games_doc = json.loads(games_json.read_text(encoding="utf-8", errors="replace"))
+        for g_entry in games_doc.get("games") or []:
+            if _CJK_RE.search(g_entry.get("name") or ""):
+                cjk_slugs.add(g_entry["slug"])
+
     # Check all staged per-lib hubs, root aliases, and play pages for gtag.js
     # and root-relative links (/<slug>.html and extensionless /<slug> sit at /
     # depth on GitHub Pages, so relative play.html / llms.txt / <slug>.zip 404).
@@ -245,6 +268,8 @@ def main() -> int:
             if not html_path.is_file():
                 continue
             hub_text = html_path.read_text(encoding="utf-8", errors="replace")
+            if label == f"{slug}/index.html" and slug in cjk_slugs:
+                check_cjk_title_and_desc(missing, label, hub_text)
             if "googletagmanager.com/gtag/js?id=G-" not in hub_text:
                 missing.append(f"{label} missing Google Tag (gtag.js)")
             if f'href="/{slug}/play.html"' not in hub_text:
@@ -263,6 +288,8 @@ def main() -> int:
         play_path = site / slug / "play.html"
         if play_path.is_file():
             play_text = play_path.read_text(encoding="utf-8", errors="replace")
+            if slug in cjk_slugs:
+                check_cjk_title_and_desc(missing, f"{slug}/play.html", play_text)
             if "googletagmanager.com/gtag/js?id=G-" not in play_text:
                 missing.append(f"{slug}/play.html missing Google Tag (gtag.js)")
             if ">Driver crashed</h2>" in play_text:
