@@ -908,3 +908,16 @@ pristine + build-debug，归档端口 40246。`scripts/play_login.py`（port 492
 
 - 修复 `/d/mine2/sandy/rooms/sandy18.lpc:39-40` 中 `::init()` 缺失 `;` 及 `add_action"south","south";` 缺失括号引发的 `syntax error, unexpected L_DEFINED_NAME` 编译阻断（保留原 LF 行尾与 `KEEP` 状态）。
 - 验证：`lpcc_eval.py --at /d/zzeval.lpc` 实测 `/d/mine2/sandy/rooms/sandy18` 由 `--head` 编译报错转为干净加载 `PASS`；`scripts/lint.py`（新增规则 #113 `malformed-super-call`，共 113 条）与 `play_boot.sh`+`play_stop.sh` 启停正常且 `ZERO_DRIVERS`。
+
+## Wave 6 全库告警清零与菱形继承/重定义修复（2026-12-15）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`）：`play_survey.py --relogin` `in`（`6` 步、`saved=1`、`in:0`，仅含 `/daemon/save/monsters_unique.db` 缺档提示）、`sweep` `1,745` 动词（`timeout 1501s`，`0` findings）、`combat` `0`、`walk` `1` 房/`0` find；`0` `replace_program`。
+- 修复 `15` 个可编译文件全部 `421` 条实告警（保持原 LF 行尾）：
+  - `d/laerad/dojo/obj/shield.lpc`：移除对 `/d/common/obj/armour/mshield` 的重复继承，仅保留 `sheath_inherit` 并在类内补全 `set_item_bonus("shieldMiss",25)`、`armor_prof`/`block_chance` 方法与 `is_metal()`。
+  - `d/mine2/rooms/mine3.lpc`：移除冗余 `inherit ROOM;`，改为 `::create();`。
+  - `d/mine2/rooms/mine22.lpc`：移除对 `/d/mine2/mine.lpc` 的菱形双继承（仅继承 `/std/pier.lpc`），以不冲突的 `mine_chance`/`set_mine_chance`/`query_mine_chance`/`mine_snap` 内联采矿功能。
+  - `d/atoyatl/tecqumin/obj/table.lpc`：移除对 `/std/bag_logic` 的重复继承（`MONSTER` 已继承 `CONTAINER`），内联表格所需的 `item_allowed`/`actually_get`/`get_from`/`put_into`。
+  - `d/atoyatl/tecqumin/mons/hunt_mon.lpc:4`：移除与 `/std/monster.lpc:46` 重名的全局 `path` 变量（同时消除 `orchevid.lpc` 告警）。
+  - `cmds/mortal/room.lpc`：补回 `protected void initiate() { exits::initiate(); senses::initiate(); }` 并清理 `4` 个未使用局部变量（`fn`、`test`、`id`、`ob`）。
+  - 清理 `orchevid.lpc`、`d/deku/{keep/forest,open/old}/dforest7.lpc`、`d/hm_quest/old_hm_quest/mon/{qAssassin,qBard,qFighter,qFighter-Thief,qThief}.lpc`、`d/shadowgate/masters/bard.lpc` 中的未使用局部变量。
+- 验证：`lpcc` 复扫 `41,420` 编译 / `3,095` 失败（`2,562` error 文件），非 error 文件 **`0` real warnings**；`lpc_audit_removed_locals.py HEAD` `0 to look at`；修改后 `play_survey.py --relogin` 实测 `in:0`、`saved=1`。

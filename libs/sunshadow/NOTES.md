@@ -1171,3 +1171,12 @@ pristine + build-debug（归档端口 `40232`，测试端口 `49232`）。
 
 - 修复 `/d/mine2/sandy/rooms/sandy18.lpc:39-40` 中 `::init()` 缺失 `;` 及 `add_action"south","south";` 缺失括号引发的 `syntax error, unexpected L_DEFINED_NAME` 编译阻断（保留原 LF 行尾与 `KEEP` 状态）。
 - 验证：`lpcc_eval.py --at /d/zzeval.lpc` 实测 `/d/mine2/sandy/rooms/sandy18` 由 `--head` 编译报错转为干净加载 `PASS`；`scripts/lint.py`（新增规则 #113 `malformed-super-call`，共 113 条）与 `play_boot.sh`+`play_stop.sh`（端口 `47633`）启停正常且 `ZERO_DRIVERS`。
+
+## Wave 6 全库告警清零与接口类型对齐（2026-12-15）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`）：`play_survey.py --relogin` `in`（`8` 步、`saved=1`、`in:0`）、`sweep` `1,963` 动词（`timeout 1501s`，`0` findings）、`combat` `0`、`walk` `1` 房/`0` find；`0` `replace_program`。
+- 修复 `26` 个可编译文件全部 `333` 条实告警（保持原 LF 行尾）：
+  - 菱形/重复继承与全局/钩子冲突（同 `shadowgate`）：修复 `d/laerad/dojo/obj/shield.lpc`（补全 `shieldMiss`/`armor_prof`/`block_chance`/`is_metal()`）、`d/mine2/rooms/mine3.lpc`、`d/mine2/rooms/mine22.lpc`（内联非冲突采矿函数）、`d/atoyatl/tecqumin/mons/hunt_mon.lpc:4`（删除重名 `path`，连带消除 `orchevid.lpc`）、`cmds/mortal/room.lpc`（补全 `initiate()` + 清理 `4` 个未使用局部变量）。
+  - 返回值类型契约对齐：将 `d/hm_quest/old_hm_quest/mon/` 下 `10` 个文件（`qBard`、`qCleric`、`qDruid`、`qFighter-Mage-Thief`、`qFighter-Mage`、`qFighter-Psion`、`qMage-Thief`、`qMage`、`qPsion-Thief`、`qPsion`）的 `set_paralyzed` 返回值由 `int` 改为 `void` 以匹配 `/std/living/combat.lpc:333`（相应 `return 1;` 改为 `return;`）。
+  - 清理其余 `12` 个可编译文件中的未使用局部变量（`orchevid.lpc`、`d/deku/{keep/forest,open/old}/dforest7.lpc`、`d/deku/hhouse/rooms/brr2.lpc`、`qAssassin`/`qBard`/`qFighter`/`qFighter-Thief`/`qThief`、`cmds/creator/old/{_unmove,_unref}`、`cmds/system/old/_move`）。
+- 验证：`lpcc` 复扫 `36,860` 编译 / `4,136` 失败（`2,556` error 文件），非 error 文件 **`0` real warnings**；`lpc_audit_removed_locals.py HEAD` `0 to look at`；修改后 `play_survey.py --relogin` 实测 `in:0`、`saved=1`。

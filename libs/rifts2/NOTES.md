@@ -733,3 +733,11 @@ pristine + build-debug，port 40255。
 ## 错误与个人日志目录补全（2026-11-15，KB 06 §7.384）
 
 `scripts/wasm_keep_dirs.txt` 补齐 `log/errors` 与 `log/personal`。`lpcc_eval.py` `/log/personal/zztest` 修前 FAIL → 修后 `ZZRES=1` PASS（`/log/errors/zztest` 同 `ZZRES=1` PASS）；`play_boot.sh` clean。
+
+## 深度复测与实时命令漏洞修复（2026-12-15，Wave 6）
+
+- 深度实测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`）：`play_survey.py --relogin`（`in`，`7` 步，`saved=1`，`in:0`），`walk`（`1` 房 / `0` find），`combat`（`0` find）。`play_sweep_many` 扫出 `143` 动词下 `6` 条 `console` 运行时报错：`cmds/mortal/_keep`（`Bad argument 1 to EFUN call_other()`）与 `cmds/mortal/_yell`（`Bad argument 1 to capitalize()`）。
+- 修复 `3` 个文件（保持原 LF 行尾）：
+  - `cmds/mortal/_keep.lpc:29-30`：补回 `return notify_fail(...)`，防止查无目标物品时 `ob == 0` 仍落入 `ob->query_property("KEEP")`。
+  - `cmds/mortal/_yell.lpc:31-33` 与同源文件 `cmds/mortal/_whisper.lpc:37-41`：参考 `_say.lpc:28-30`，在调用 `capitalize(lang)` / `translate()` 前增加 `!stringp(lang)` 防护。
+- 验证：`lpcc` 全库扫描 `577` 编译 / `19` 失败（`7` error 文件），非 error 文件 **`0` real warnings**；修改后复测 `play_survey.py --relogin` `in:0`（`7` 步、`saved=1`），`play_sweep_many` `143` 动词降至 `9` 条 `needed-escape`、`0` console / `0` screen / `0` drop。

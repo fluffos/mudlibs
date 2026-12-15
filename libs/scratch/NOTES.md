@@ -93,3 +93,7 @@ Logs this boot:
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40280。`scripts/play_login.py` 连线进入 `The echo chamber` 并执行 `look`/回显（无建角流程的极简回显骨架库），驱动 stdout 与 `debug.log` 均 0 错误/警告。本轮无新编程缺陷。
+
+## Wave 6 深度复测与编译器复扫（2026-12-15）
+
+- 复测 `play_survey.py --relogin`（第 5 步 `stuck`，回显 `%O` 极简骨架，符合设计；`0` 启动/控制台报错）与 `lpcc` 全库扫描（`4` 编译 / `0` 失败 / `0` 诊断、`0` `replace_program`）。本轮无需修改代码。

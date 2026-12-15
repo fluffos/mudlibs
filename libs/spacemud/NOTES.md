@@ -734,3 +734,9 @@ not an `.lpc` file; KB 03 §4.5). `scripts/lpc_case_paths.py --convert --apply s
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug（`fluffos-lima` 驱动），归档端口 40259。`scripts/play_login.py` 注册并执行 `look`/`quit`，驱动 stdout 与 `debug.log` 无新增错误/警告。本轮无新编程缺陷。
+
+## Wave 6 邮件系统 `trim_spaces` 修复与全扫验证（2026-12-15，`fluffos-lima`）
+
+- 基线以 `$HOME/src/fluffos-lima/build-debug/src/{driver,lpcc}` 实测：登录注册 `21` 步 / 重登 `3` 步均 `0` 报错，`combat` `5` 候选/`2` 战/`0` find，`walk` `2` 房/`3` 步/`0` find；但 `mail` 命令及 `lpcc` 在 `obj/secure/mailers/mailer.lpc:174,179` 因 `Undefined variable 'trim_spaces'` 报错并触发第 179 行 functional 级联错误。经排查，`fluffos-lima` 内置了 `trim()` efun（本库 `std/grid_server.lpc` 与 `std/modules/m_react.lpc` 已直接使用 `( : trim:)`）。
+- 修复 `obj/secure/mailers/mailer.lpc:174,179`（保持 LF 行尾）：将两处 `( : trim_spaces:)` 改为 `( : trim:)`。
+- 验证：`fluffos-lima lpcc` 复扫 `1,381` 编译 / `20` 失败（error 文件 `11 → 10`，`mailer.lpc` 干净编译），**`0` real warnings**；修改后 `play_sweep_lib.py spacemud --shapes quick` 实测 `162` 动词 `632` 行共 `39` findings（`38 needed-escape` + `1 stuck-reconnect` 在 `news` 订阅提示），`mail` 正常进入提示并可退出，**`0` console / `0` screen**。

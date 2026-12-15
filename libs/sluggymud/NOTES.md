@@ -593,3 +593,9 @@ pristine + build-debug，归档端口 40250。`scripts/mudclient.py` 验证裸�
 ## 运行期日志目录补全（2026-11-15，KB 06 §7.384）
 
 `scripts/wasm_keep_dirs.txt` 原有 0 条记录；补齐 `core/log`、`public/log`、`secure/log`。修前 `lpcc_eval.py` 错误处理器写 `/public/log/log` 直接报错 `"No such file or directory"`，修后 `/public/log/zztest` 与 `/core/log/zztest` 均 `ZZRES=1` PASS；`play_boot.sh` clean。
+
+## Wave 6 深度复测与告警清零（2026-12-15）
+
+- 复测 `play_survey.py --relogin`（第 5 步 `stuck`，回显 `Beg your pardon?`，裸引擎无账号设计），`lpcc` 全库扫描 `158` 编译 / `41` 失败（均为 `core/sefun/tests/compiler/*` 故意失败测试样本）。
+- 修复 `public/cmds/tests.lpc`（保持 LF 行尾）：`recurse()` 与 `main()` 中的两个 `leaks` 局部变量仅在 `#if defined(__DEBUGMALLOC_EXTENSIONS__) && defined(__CHECK_MEMORY__)` 分支中使用，将其声明移入相同预处理条件块内（不破坏 debugmalloc 检查）。
+- 验证：`lpcc` 复扫非 error 文件 **`0` real warnings**（`2 → 0`）；`lpc_audit_removed_locals.py HEAD` `0 to look at`。
