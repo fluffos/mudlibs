@@ -585,3 +585,10 @@ pristine + build-debug，归档端口 40271。`scripts/play_login.py` 注册/连
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`205` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
 - `play_sweep_many.py --probe combat`：`0` 错误。
+## 编译警告清零（2026-12-15，Cycle 3）
+
+- 同步清理 `dw_fluffos_v1` 遗留全部 `6` 条可编译警告（`1,898` 个可编译文件，保留原 LF 行尾）：
+  - `net/daemon/nhttp.lpc`：将自有映射 `Sockets` 及其引用重命名为 `HttpSockets`。
+  - `std/room/controller/topography/area.lpc`：将未使用的局部变量 `ac`、`*coord_q`、`room` 纳入既有 `#if 0` 条件块。
+  - `w/pinkfish/quarto.lpc`：显式重写 `query_dynamic_auto_load()` 与 `init_dynamic_arg()` 委托调用 `basic::`。
+- 验证：`lpc_warnings.py --list 3 dw_fluffos_v1` 可编译文件警告 `6 -> 0`（`1,898` 通过）。

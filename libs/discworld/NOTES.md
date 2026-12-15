@@ -1093,3 +1093,10 @@ pristine + build-debug（归档端口 `40206`，测试端口 `49206`）。`scrip
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
 - 注册/重登/漫游零报错，`cmds/` 156/156 全加载通过。
+## 编译警告清零（2026-12-15，Cycle 3）
+
+- 清理 `discworld` 遗留全部 `6` 条可编译警告（`1,900` 个可编译文件，保留原 LF 行尾）：
+  - `net/daemon/nhttp.lpc`：将自有映射 `Sockets` 及其引用重命名为 `HttpSockets`，避免与继承自 `server.lpc` 的 `Sockets` 冲突。
+  - `std/room/controller/topography/area.lpc`：将未使用的局部变量 `ac`、`*coord_q`、`room` 纳入既有 `#if 0` 条件块。
+  - `w/pinkfish/quarto.lpc`：显式重写 `query_dynamic_auto_load()` 与 `init_dynamic_arg()` 委托调用 `basic::`，消除多继承二义性警告。
+- 验证：`lpc_warnings.py --list 3 discworld` 可编译文件警告 `6 -> 0`（`1,900` 通过）；`play_survey.py discworld` 启动登录 `in` 正常。

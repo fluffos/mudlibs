@@ -1346,3 +1346,7 @@ pristine + build-debug，归档端口 40028。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-12-03，Pass 3 Wave 16 巫师命令复测）
 
 - Pass 3 巫师命令实测：389 个巫师/管理命令实测无任何运行期/编译期报错（0 runtime/compile）。
+## 编译警告清零（2026-12-15，Cycle 3）
+
+- `u/workroom.lpc`：删去与 `/clone/newitem/newitems.lpc` 重叠的冗余 `inherit "/clone/newitem/newitemname.lpc";`，并将房间自用的 `tianfu1`/`tianfu2` 重命名为 `work_tianfu1`/`work_tianfu2`（二进制模式保持原 `CRLF` 行尾），消除 `45` 条全局变量重声明警告。
+- 验证：`lpc_warnings.py --list 3 zhonghua2` 可编译文件警告 `45 -> 0`（`11,637` 通过）。

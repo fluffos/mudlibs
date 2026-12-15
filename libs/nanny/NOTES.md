@@ -52,3 +52,10 @@
 ### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 9：全指令实时压测 + 实机战斗探针）
 
 - `play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat`（`2` 目标）实机扫测均 `0` 控制台/屏幕运行错误。
+## 多继承钻石冲突与编译警告清零（2026-12-15，Cycle 3）
+
+- 解开 `std/rfc/{basic_lock,door,box}.lpc` 的 `/std/stationary` 菱形多继承冲突（保留原 LF 行尾）：
+  - `std/rfc/basic_lock.lpc`：移除 `inherit "/std/stationary";`，补充宿主函数前向原型（含 `eval()`），将 `reset()`/`do_cmd()` 拆分命名为 `reset_lock()`/`do_lock_cmd()`。
+  - `std/rfc/door.lpc`：改为显式继承 `basic_lock` 与 `/std/stationary`，并在 `reset()`/`do_cmd()` 显式委托双方。
+  - `std/rfc/box.lpc`：保留 `basic_lock` + `simple_container` 继承并显式委托 `reset()` 与 `do_cmd()`，同时修复原 `box` 因二义性导致开锁指令与重置被 `simple_container` 覆盖的问题。
+- 验证：`lpcc --batch` 四文件全过，`lpc_warnings.py --list 3 nanny` 可编译文件警告 `34 -> 0`（`542` 通过）；`play_survey.py nanny` 启动登录 `in` 正常。

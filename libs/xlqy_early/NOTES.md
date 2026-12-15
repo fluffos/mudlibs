@@ -1381,3 +1381,7 @@ pristine + build-debug，port 40076。`scripts/play_login.py` 注册。
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 注释 `include/mudlib.h` `#define GB_AND_BIG5`（走自带 `#else encoding("gb", ob)` 路径并令 `convertd` 零开销直通 UTF-8），浏览器访客连线后直达游戏标题与登录提示。
+## 编译警告清零（2026-12-15，Cycle 3）
+
+- `d/kaifeng/npc/backup/colors.h`：补充 `KAIFENG_COLORS_H` 防重复包含守卫（保留原 LF 行尾），消除 `backup/yin.lpc` 同时引入多个任务片段时 `color_code` 重复声明的警告。
+- 验证：`lpcc` 编译 `/d/kaifeng/npc/backup/yin.lpc` 零错误零警告；`lpc_warnings.py --list 3 xlqy_early` 可编译文件警告 `1 -> 0`（`9,122` 通过）。

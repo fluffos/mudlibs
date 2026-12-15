@@ -29,3 +29,12 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
   - 核心闭包与关键字端口：`d/Genesis/cmd/double.lpc:618,620` 转写 `&wde_for_itr`/`&wde_for_npc` 为 FluffOS `(: ... :)` 消除登录必现的 `Yikes, baaad soul: /d/Genesis/cmd/double`；`d/Genesis/ateam/aob/magic_hunter/item_database.lpc`（全档 `667` 行）将剩余 `&operator` / `@` / `reduce` / `&not() @ &->` 组合子与保留字冲突局部变量 `new` 全部转写为 FluffOS 闭包与 `is_new`/`new_items`，消除 `item_database_handler.lpc` 全馆启动级联 `Bad argument 1 to call_other()`。
 - 验证：上述 `15` 份改动文件经 `lpcc` 逐一编译全部 `rc=0`；复测实机登录 `in`（控制台行 `3212 → 2146`，首登错误 `188 → 38`，重登错误 `64 → 11`），`combat`（`226 → 97`）与 `walk`（`204 → 77`）均 `0` 崩溃且 `item_database`/`bknife`/`double` 编译错清零。
 - 遗留 backlog：`lpc_warnings` 全树（含 `d/Roke`、`d/Cirath` 等大量未移植 CDlib 历史领域）仍有 `44,833` 份文件待专项 CDlib 移植，本次暂缓全树清扫。
+## 2026-12-15 缺失运行目录、CDlib 闭包与可选登录模块保护（Cycle 3）
+
+- `scripts/wasm_keep_dirs.txt`：运行 `scripts/lpc_keep_log_dirs.py --apply genesis2023` 补全 `19` 个静态写入 `log/*` 目录，并补入实机预加载/登录缺失的 `8` 个目录（`d/Ansalon/guild/dragonarmy/log`、`d/Ansalon/guild/neidar/{data,log}`、`d/Gondor/common/mordor/log`、`d/Krynn/solamn/vin/knight/log`、`d/Sparkle/clubs/actors/var`、`d/Terel/dabaay/log`、`syslog/log/enter`），`genesis2023` 目录清单增至 `79` 条。
+- CDlib 语法与闭包迁移（保留原 `LF` 行尾）：
+  - `d/Genesis/lib/craftsman.lpc`：将 `&operator`/`@` 组合子与 `&craftsman_set_attribute(, ...)` 改写为 FluffOS `(: ... :)`，将 `set_alarm` 函数指针改用函数名字符串 `"craftsman_timeout_selection"` 消除无副作用告警，并将两处函数变量直接调用 `attrs(...)` 改为 `evaluate(attrs, ...)`。
+  - `d/Genesis/obj/input_object.lpc`：同步将 `&process_input(, func)`、`(: timeout_input, func :)` 与 `func(...)` 改为 FluffOS `(: ... :)`、`"timeout_input"` 与 `evaluate(func, ...)`。
+  - `d/Ansalon/taman_busuk/neraka/admin/admin.lpc`：`filter(users(), &tn_filter(,subdir,basedir))` 改写为 `(: tn_filter($1, $(subdir), $(basedir)) :)`。
+- `d/Genesis/race/generic.lpc`：在 `WEBSTATS_CENTRAL->player_login()` 与 `(EVENT_DIR + "event_dispatcher")->player_login()` 前增加 `file_size(... + ".lpc") > 0` 保护，避免因归档未附带扩展模块在登录时刷屏报错。
+- 验证：`lpcc --batch` 四文件全通过（0 错误）；`play_survey.py --relogin genesis2023`（`17` 步 `in`，`saved=1`）与 `walk`（`71` 房 / `62` 步 `done`）实测通过，原 `invited.o`、`knight/log/admin.o.tmp`、`neidar/log/admin.o.tmp`、`ENTER.*`、`craftsman.lpc`、`admin.lpc`、`webstats`、`event_dispatcher` 等错误均已清除。

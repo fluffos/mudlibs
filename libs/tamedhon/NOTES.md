@@ -42,3 +42,9 @@
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 13 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：无实机运行时错误。
+## 编译警告清零（2026-12-15，Cycle 3）
+
+- 清理 `tamedhon` 遗留全部 `3` 条可编译警告（保留原 LF 行尾）：
+  - `secure/config.h:30`：重定义 `MUDNAME` 前补充 `#undef MUDNAME`。
+  - `secure/master.lpc:37` 与 `secure/master/fileaccess.lpc:23`：将注释中路径通配符 `/*.ep`、`/d/*` 的误触发 `/*` 隔开，消除 `/* found in comment` 警告。
+- 验证：`lpc_warnings.py --list 3 tamedhon` 可编译文件警告 `3 -> 0`（`28` 通过）。

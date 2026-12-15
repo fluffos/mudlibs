@@ -48,3 +48,11 @@
 ### 2026-12-01 深度功能测试（Readiness Pass 2 Wave 11：全指令实时压测 + 实机战斗探针）
 
 - `play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat`（`2` 目标）实机扫测均 `0` 控制台/屏幕运行错误。
+## 编译警告清零（2026-12-15，Cycle 3）
+
+- 清理 `osb` 遗留全部 `17` 条可编译警告（保留原 LF 行尾）：
+  - `sys/properties.h` 与 `neu/sys/properties.h`：为各自覆写的 `7` 个宏（`P_RESET_INTERVAL`、`P_IS_NPC`、`P_FD_*`）在 `#define` 前补充 `#undef`。
+  - `sys/coordinates.h`：闭合第 `39` 行未闭合的块注释 `/*`。
+  - `d/silvere/npc/phinney.lpc`：闭合第 `4` 行未闭合的注释，恢复 `#include <moving.h>` 与 `<npc.h>` 生效并消除嵌套注释警告。
+  - `obj/tool/roommaker/fileparse.lpc`：将外层块注释内第 `77–78` 行嵌套 `/*` 改为 `//` 行注释。
+- 验证：`lpc_warnings.py --list 3 osb` 可编译文件警告 `17 -> 0`（`56` 通过）。

@@ -34,3 +34,7 @@
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 13 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：无实机运行时错误。
+## 编译警告清零（2026-12-15，Cycle 3）
+
+- `include/time.h:5`：清理注释块内多余的嵌套 `/*`（保留原 LF 行尾）。
+- 验证：`lpc_warnings.py --list 3 swlpc` 可编译文件警告 `1 -> 0`（`44` 通过）。

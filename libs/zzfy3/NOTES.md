@@ -675,3 +675,7 @@ pristine + build-debug（归档端口 40120，临时测试端口 49652）。`scr
 ## 深度功能测试（2026-12-03，Pass 3 Wave 16 巫师命令复测）
 
 - Pass 3 巫师命令实测：568 个巫师/管理命令实测无任何运行期/编译期报错（0 runtime/compile）。
+## 编译警告清零（2026-12-15，Cycle 3）
+
+- `d/city/npc/yg/yaoguai.lpc`：删除已继承自 `/d/dntg/yunlou/npc/yaoguai.lpc` 的重复全局变量 `int yaoguai_type = 0;`（保持原 `CRLF` 行尾），消除全部 `11` 条重声明警告。
+- 验证：`lpc_warnings.py --list 3 zzfy3` 可编译文件警告 `11 -> 0`（`8,977` 通过）。

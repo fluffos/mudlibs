@@ -27,6 +27,7 @@
 #ifdef TESTMUD
 #define MUDHOST "127.0.0.1"  
 #define UDPSERV "127.0.0.1"
+#undef MUDNAME
 #define MUDNAME "TD-TEST@"+__HOST_NAME__
 
 #else 
