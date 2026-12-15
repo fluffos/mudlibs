@@ -49,7 +49,7 @@
 
 //sonstige:
 
-#define TELLSD(x,y,z) tell_room("/d/dschungel/trintrasil/sdschungel/room/x", "\n");\
+#define TELLSD(x,y,z) tell_room("/d/dschungel/trintrasil/sdschungel/room/" #x, "\n");\
                       tell_room("/d/dschungel/trintrasil/sdschungel/room/x",\
                       break_string(y,78,z));\
                       tell_room("/d/dschungel/trintrasil/sdschungel/room/x", "\n");
@@ -62,12 +62,12 @@
 #define Z1 write("\n");
 #define S say("\n\n");
 #define S1 say("\n");	
-#define H(x) tell_room("/d/dschungel/trintrasil/hoehle/room/x", "\n\n");
-#define H1(x) tell_room("/d/dschungel/trintrasil/hoehle/room/x", "\n");
-#define F(x) tell_room("/d/dschungel/trintrasil/fluss/room/x", "\n\n");
-#define F1(x) tell_room("/d/dschungel/trintrasil/fluss/room/x", "\n");
-#define SD(x) tell_room("/d/dschungel/trintrasil/sdschungel/room/x", "\n\n");
-#define SD1(x) tell_room("/d/dschungel/trintrasil/sdschungel/room/x", "\n");
+#define H(x) tell_room("/d/dschungel/trintrasil/hoehle/room/" #x, "\n\n");
+#define H1(x) tell_room("/d/dschungel/trintrasil/hoehle/room/" #x, "\n");
+#define F(x) tell_room("/d/dschungel/trintrasil/fluss/room/" #x, "\n\n");
+#define F1(x) tell_room("/d/dschungel/trintrasil/fluss/room/" #x, "\n");
+#define SD(x) tell_room("/d/dschungel/trintrasil/sdschungel/room/" #x, "\n\n");
+#define SD1(x) tell_room("/d/dschungel/trintrasil/sdschungel/room/" #x, "\n");
 
 
 //define fuer details die die wschlange abfragen

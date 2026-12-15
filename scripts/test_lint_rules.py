@@ -155,6 +155,38 @@ class TestFileLintRules(unittest.TestCase):
         self.assertEqual(len(bad), 1)
         self.assertEqual(bad[0][0], "query-method-typo")
 
+    def test_dead_u_exits_refinements(self):
+        # Missing /u/ path is flagged
+        bad = self._run_file_rule(
+            "dead-u-exits",
+            "sje",
+            "d/suzhou/testmatou1.lpc",
+            b'set("exits", (["south": "/u/beyond/suzhou/yunhe"]));\n',
+        )
+        self.assertEqual(len(bad), 1)
+        self.assertEqual(bad[0][0], "dead-u-exits")
+
+        # strsrch(file_name(...)) exclusion check is exempt
+        ok_excl = self._run_file_rule(
+            "dead-u-exits",
+            "hhsj",
+            "feature/quest.lpc",
+            b'if (strsrch(file_name(room), "/u/beyond/") != 0) return 0;\n',
+        )
+        self.assertEqual(ok_excl, [])
+
+        # Existing /u/ target file in work tree is exempt
+        ok_exist = self._run_file_rule(
+            "dead-u-exits",
+            "sjsh",
+            "d/lanling/beijiao1.lpc",
+            b'set("exits", (["south": "/u/calvin/\xe5\x85\xb0\xe9\x99\xb5/\xe5\x9c\xb0\xe5\x8c\xba/\xe5\x8c\x97\xe9\x83\x8a2"]));\n',
+            extra_files={
+                "u/calvin/\u5170\u9675/\u5730\u533a/\u5317\u90ca2.lpc": b"// room\n",
+            },
+        )
+        self.assertEqual(ok_exist, [])
+
 
 if __name__ == "__main__":
     unittest.main()

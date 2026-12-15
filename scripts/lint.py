@@ -956,7 +956,7 @@ UNGUARDED_GD_HOF = re.compile(rb"\b(?:map_array|map|filter_array|filter|sort_arr
 UNGUARDED_GD_FOREACH = re.compile(rb"\bforeach\s*\([^;\n()]*?\bin\s+(?:efun::)?get_dir\s*\(")
 GD_GUARD_CTX = re.compile(rb"\b(?:file_size|pointerp|arrayp|directory_exists|is_directory|catch)\b|\|\|\s*\(\s*\{\s*\}\s*\)")
 DEAD_U_EXITS_RE = re.compile(
-    r'"(/u/(?:calvin/兰陵|fly/doublesword/houdian|beyond/|tianlin/阿修罗界|g/gold/dock|xinyue/sunrise_room|mei/(?:workroom|tianying/elou)|b/bigcat/|f/faceoff/|r/rence/|onskyer/niulang/|skinys/yihua/))'
+    r'"(/u/(?:calvin/兰陵|fly/doublesword/houdian|beyond/|tianlin/阿修罗界|g/gold/dock|xinyue/sunrise_room|mei/(?:workroom|tianying/elou)|b/bigcat/|f/faceoff/|r/rence/|onskyer/niulang/|skinys/yihua/)[^"\n]*)"'
 )
 EFUN_NAME_TYPO_RE = re.compile(
     rb"\b(?:arryp|objecpt|funtionp|strinp|destrcut|destuct|sizof|sizoef|enviroment|nnotify_fail|prevous_object|this_palyer|this_obect|call_othre|load_obejct|find_obejct|clone_obejct)\s*\("
@@ -1843,11 +1843,27 @@ def check_file_worker(task: tuple[str, dict]) -> list[tuple[str, str, str]]:
 
     if want("dead-u-exits") and b"/u/" in b:
         txt = b.decode("utf-8", "replace")
+        work = f"{REPO}/libs/{slug}/work"
+        hit = False
         for ln_no, line in enumerate(txt.splitlines(), 1):
             code_part = line.split("//", 1)[0]
-            dm = DEAD_U_EXITS_RE.search(code_part)
-            if dm:
-                hits.append(("dead-u-exits", f"{path}:{ln_no}", f"migrated/dead wizard path `{dm.group(1)}`"))
+            if re.search(r"\bstrsrch\s*\(\s*file_name\s*\(", code_part):
+                continue
+            for dm in DEAD_U_EXITS_RE.finditer(code_part):
+                target = dm.group(1)
+                rel_u = target.lstrip("/")
+                stem = rel_u[:-4] if rel_u.endswith(".lpc") else (rel_u[:-2] if rel_u.endswith(".c") else rel_u)
+                if (
+                    os.path.isdir(os.path.join(work, rel_u.rstrip("/")))
+                    or os.path.isfile(os.path.join(work, rel_u))
+                    or os.path.isfile(os.path.join(work, stem + ".lpc"))
+                    or os.path.isfile(os.path.join(work, stem + ".c"))
+                ):
+                    continue
+                hits.append(("dead-u-exits", f"{path}:{ln_no}", f"migrated/dead wizard path `{target}`"))
+                hit = True
+                break
+            if hit:
                 break
 
     if want("cond-assign") and (b"if" in b or b"while" in b):

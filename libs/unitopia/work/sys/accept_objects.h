@@ -22,11 +22,11 @@
 #include "apps.h"
 
 #define AO_CALL(x)   	    lambda(({'a,'b, 'c, 'd}),\
-				({#'call_other, this_object(), "x", 'a, 'b, 'c,'d}))
+				({#'call_other, this_object(), #x, 'a, 'b, 'c,'d}))
 #define AO_MASTER_CALL(master,fun)\
 			    CLOSURE_CONTAINER->do_bind(unbound_lambda(\
 				({'a,'b, 'c, 'd}),\
-				({#'call_other, (master), "fun", 'a, 'b, 'c,'d})))
+				({#'call_other, (master), #fun, 'a, 'b, 'c,'d})))
 #define AO_ACCEPT	    CLOSURE_CONTAINER->do_bind(unbound_lambda(\
 				({'a,'b, 'c, 'd}),\
 				({#'call_other, 'c,"accept", 'a, 'b, 'c, 'd})))

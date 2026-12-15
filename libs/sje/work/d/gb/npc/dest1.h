@@ -12,7 +12,7 @@ mapping *dest = ({
       "/d/suzhou/qsgdao6",
       "/d/suzhou/northgate",
       "/d/suzhou/beidajie2",
-      "/u/beyond/suzhou/beidiajie1",
+      "/d/suzhou/beidajie1",
     }) ]),
 
   ([ "name": "caixiangjing",
@@ -56,7 +56,7 @@ mapping *dest = ({
       "/d/suzhou/qsgdao4",
       "/d/suzhou/qsgdao5",
       "/d/suzhou/hanshansi",
-      "/u/beyond/zhengdian",
+      "/d/suzhou/zhengdian",
     }) ]),
 
 });

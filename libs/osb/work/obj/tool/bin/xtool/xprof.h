@@ -22,8 +22,8 @@ __query_xprof_data__() { return __data__; }
   __ec__[__level__]=get_eval_cost(); \
   __xec__[__level__]=EC1; __ec__[__level__+1]=0; \
   __level__++; __re__ = :: func args; __level__--; \
-  if(!(__dt__=__data__["func"])) { \
-    __dt__=__data__["func"]=({0,0,0,0,0}); \
+  if(!(__dt__=__data__[#func])) { \
+    __dt__=__data__[#func]=({0,0,0,0,0}); \
     __xtm__[__level__]+=TM2; __xec__[__level__]+=EC2; \
   } \
   __ec__[__level__]-=get_eval_cost()+__xec__[__level__]; \
