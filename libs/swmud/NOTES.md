@@ -808,3 +808,9 @@ not an `.lpc` file; KB 03 §4.5). `scripts/lpc_case_paths.py --convert --apply s
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug（`fluffos-lima` 驱动），归档端口 40227。`scripts/play_login.py` 注册并执行 `look`/`quit`，驱动 stdout 与 `debug.log` 无新增错误/警告。本轮无新编程缺陷。
+
+## 2026-12-14 `fluffos-lima` 深度测试与 `sneak` 空出口崩溃修复（Wave 2）
+
+- 使用专用 `fluffos-lima` 驱动与 `lpcc` 巡检：`sweep` 跑满 `265` 动词（`0` 崩溃）、`combat`/`walk` 正常，`lpc_warnings.py --list 3 swmud` 确认 `1,741` 份可编译文件保持 `0` 真实编译告警；同时在 `sweep` 发现 `sneak me` 对不存在方向调用 `load_object(query_exit_destination(direction))` 与 `room->is_room()` 触发 runtime 报错。
+- 修复 `cmds/race/sneak.lpc` 的 `do_sneak_wrd()`：加载前先校验 `query_exit_destination(direction)` 返回有效对象或字符串并判空 `room`，无效方向给出正常提示 `"You cannot sneak <dir>."`。
+- 验证：`fluffos-lima` 重启实测 `look`/`sneak me` 返回提示且无 runtime error，`lpc_warnings` 保持 `0` 真实编译告警。

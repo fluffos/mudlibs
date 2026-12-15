@@ -825,3 +825,7 @@ pristine + build-debug，归档端口 40244。`scripts/mudplay.py`（port 49244�
 
 - `std/board/board_more.lpc` 的 `more(string arg, int start, string name)` 在 `start == 0` 分支直接执行 `lines = explode(arg, "\n");`，传入 `0`（如空公告/缺失文件）时抛出 `*Bad argument 1 to explode()`。已改为 `lines = stringp(arg) ? explode(arg, "\n") : ({});`，空文本按 `numlines == 0` 正常结束并清理分页器对象。
 - 验证：`lpcc_eval.py` 修前 `--head` 抛出 `*Bad argument 1 to explode()` → 修后 `more(0)` 与 `more("line1\nline2")`（各自新建实例）均 `e0=0 e1=0 PASS`；`play_boot.sh` + `play_stop.sh`（port 47209）实机启动通过。
+
+## 2026-12-14 深度测试与告警复核（Wave 2）
+
+- 运行 `play_survey.py --relogin`（停留于波兰语新建角色入口 `aby stworzyc nowa postac, wpisz 'nowa'`，需连贯响应 `nowa` 与波兰语密码首尾字母校验规则）及 `scripts/lpc_warnings.py --list 3 arkadia`：可编译文件保持 `0` 真实编译告警（`77` 份历史错误文件未动），无冗余 `replace_program`，并清理遗留未跟踪运行文件 `work/GAME_START.40244`。

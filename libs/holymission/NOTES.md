@@ -914,3 +914,10 @@ pristine + build-debug，归档端口 40260。`scripts/play_login.py`（port 492
 ## 运行期目录补全（2026-11-15，KB 06 §7.384）
 
 `scripts/wasm_keep_dirs.txt` 补齐 `banish`、`banish2`、`guild/thieves`、`log/log`。`lpcc_eval.py` `/banish2/zztest` 修前 FAIL（No such file or directory）→ 修后 `ZZRES=1` PASS；`play_boot.sh` 重启 clean。
+
+## 2026-12-14 深度测试与真实编译告警清零（Wave 2）
+
+- 巡检 `play_survey.py --relogin`（`in` 10 步 / `in:0`）、`play_sweep_many.py`（`sweep`/`combat`/`walk` `0` 发现）与 `scripts/lpc_warnings.py --list 3 holymission`：启动期缺失巫师城堡目标room（`players/{mangla,redsexy,matt}/castle.lpc`）属内容缺失未动；全馆 `20,586` 份可编译文件仅检出 `2` 条真实告警：
+  - `players/sauron/bin/po.lpc:123` 删除未使用局部变量 `j`（保留原 CRLF 行尾）。
+  - `obj/monsoul.lpc:707` 将裸调用 `query_immortal()` 改为 `this_object()->query_immortal()`，消除其连带给 `obj/shut.lpc:25` 造成的 `Called function 'query_immortal' not compiled with type testing.` 告警。
+- 复测 `lpc_warnings.py --list 3 holymission` 确认全馆可编译文件达 `0` 真实编译告警（`3,072` 处传统 `replace_program` 留存记录）。

@@ -210,3 +210,7 @@ pristine + build-debug，port 40282。
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40282。`scripts/play_login.py` 连线进入 `The Void` 并执行 `look`（无建角流程的目录占位骨架库），驱动 stdout 与 `debug.log` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 2026-12-14 深度测试与编译告警复核（Wave 2）
+
+- 执行 `scripts/lpc_warnings.py --list 3 sagenwelt` 与 `play_survey.py`：全馆 `34/34` 文件全部无报错、无告警干净编译；实机为尚未建世界/无账号体系的骨架提示（`There is no game world yet.`），未作源码改动。

@@ -933,3 +933,8 @@ pristine + build-debug，归档端口 40257。`scripts/play_login.py`（port 492
 pristine + build-debug 实测发现，`config.h` 启用 `#define LOG_LOCAL_CHANS 1`，玩家发送频道消息（如 `newbie hello`）时 `/secure/daemon/chat.lpc` 的 `LogIt()` 写入 `/log/chan/newbie`，因 `scripts/wasm_keep_dirs.txt` 缺少 `log/chan` 与 `log/errors` 等目录，触发 `*Wrong permissions for opening file /log/chan/newbie for append. "No such file or directory"`（`master.lpc` 捕获后向终端双次输出 `A runtime error occurred.` 且驱动 stdout 无报错）。
 
 已在 `scripts/wasm_keep_dirs.txt` 为本馆补齐 `log/archive`、`log/chan`、`log/chan/archive`、`log/errors`、`log/errors/archive`、`log/law/*`、`log/secure` 与 `secure/log/*`。修后 pristine + build-debug 重测 `newbie hello`：正常回显 `Testchan <newbie> hello`，`/log/chan/newbie` 正常落盘，`log/runtime` 与 `log/player_errors` 均为 0 字节。
+
+## 2026-12-14 深度测试与 `trace` 编译告警清零（Wave 2）
+
+- 巡检 `play_survey.py --relogin`（`in` 11 步 / `in:0`）、`play_sweep_many.py`（`sweep` `203` 动词 `0` 崩溃，仅 `sleep` 会触发重连；`combat`/`walk` `0` 发现）与 `scripts/lpc_warnings.py --list 3 riftsds`：可编译文件 `2,722` 份仅 `1` 条真实告警 `/secure/cmds/creators/trace.lpc:16`。
+- 修复 `secure/cmds/creators/trace.lpc:7,10`：将 `int x` 声明下沉入 `#if efun_defined(trace)` 块内，消除禁用 `trace()` 时的未使用局部变量告警；复测 `lpc_warnings.py --list 3 riftsds` 达 `0` 真实编译告警。

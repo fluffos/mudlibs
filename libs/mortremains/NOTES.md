@@ -1033,3 +1033,12 @@ pristine + build-debug（归档端口 `40231`，测试端口 `49231`）。`scrip
 
 - 修复 `/d/attic/Prime/Dagaard/dilligaf/monster/lordsoth.lpc`（共 `1` 个文件） 中因硬换行截断的键值/映射键字符串字面量（如 `present("li yua\nnji")`、`query_skill("\nforce")`、`query_skill("\nxuanfeng-leg")`、`query("family/fa\nmily_name")`、`set("\ngender")`/`"nicknam\ne"`、`"night\nlight"`/`"no\nbump"`/`"left\nclaw"`、`"\ntime"`/`"\nparry"` 等；英文多词属性恢复空格，其余去除误插换行，保留原有 CRLF/LF 行尾）。
 - 验证：`lpc_format_changed.py --apply` 对全批 `168` 份已跟踪文件确认零盲区（保持未格式化文件 `KEEP`）；`lpcc_eval.py` 差分实测跨系代表加载与读取通过（`sje` `hong1` `nickname` 由 `0` 恢复为 `"九指神丐"`，`dtxywzxzb` `zuixing2`/`nitan3` `xuanfeng-leg` 干净加载 `PASS`）；`scripts/lint.py`（新增规则 #96 `newline-in-key-string`）通过 `10/10` `HEAD` 正例、全库 `--all --jobs 8` 与 `--fast` 均 `0` 错误 `0` 告警；`check_ntfs_paths.py` 零问题；`10` 馆代表（`sje`/`pd`/`dtxywzxzb`/`nitan3`/`kxkj`/`shadowgate`/`bmxkx2001`/`yszz`/`hy3`/`mortremains`，端口 `47651..47660`）全部通过 `play_boot.sh`+`play_stop.sh` 且 `ZERO_DRIVERS`。
+
+## 2026-12-14 深度测试、移动 `_go`/主机名 `_hostname` 修复与告警清零（Wave 2）
+
+- 巡检基线：`play_survey --relogin` `in/0err`；`sweep`/`walk` 在全部方向移动（`/cmds/std/_go.lpc:107` 将 `mapping tmp` 传入 `replace_string` 编译失败）与 `hostname`（`/cmds/std/_hostname.lpc:16` 未连接 I3 时对 `0` 调用 `keys()` 崩溃）触发实机报错；`lpc_warnings` 在 `7,087` 份可编译文件中检出 `10` 条多重继承冲突告警（`adm/AFD/{,attic/,old/}living.lpc`）。
+- 修复：
+  - `cmds/std/_go.lpc:33,106` 将 `tmp` 改声明为 `mixed tmp;` 并以 `stringp(tmp)` 保护 `replace_string()`。
+  - `cmds/std/_hostname.lpc:14-27` 对 `I3_DAEMON->query_mudlist()` 补充 `mapp(list)` 与 `idx != -1` 守卫，不可用时回退 `"localhost"`。
+  - 在 `adm/AFD/{living,attic/living,old/living}.lpc` 显式转发 `alignment::query_align`/`query_alignment`/`set_alignment` 及 `magic::cast_spell`，保持与 FluffOS 默认选取一致并消除歧义告警。
+- 复测：`play_walk` 由卡死起始室转为干净漫游 `14` 间房 / `42` 步（`0` 发现）；登录实测 `go me`/`east`/`west`/`hostname`/`hostname me` 全部正常且控制台 `0` 报错；`lpc_warnings` 确认全馆可编译文件达 `0` 真实编译告警。

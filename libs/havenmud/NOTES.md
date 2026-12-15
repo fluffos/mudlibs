@@ -1035,3 +1035,9 @@ IIPS `save_letter` 空箱索引（KB 06 §7.379，2026-11-10）。
 ## 深度功能测试（§10.7，2026-11-15，重测）
 
 pristine + build-debug（归档端口 `40249`，测试端口 `49249`）。`scripts/play_login.py` 完成注册与基础游戏内命令验证（`rc=0`、`out_errs=0`、`log_hits=[]`），无未捕获 runtime error 或新增可修警告。本轮无新编程缺陷。
+
+## 2026-12-14 深度测试、`natural_herb_ob.lpc` 与 `replace_program` 清理（Wave 2）
+
+- 巡检 `play_survey.py --relogin`（`in` 9 步 / `in:0`）、`play_sweep_many.py`（`sweep` 268 动词仅分页/escaped-exit，超时 1500s 无崩溃；`combat`/`walk` `0` 发现）与 `scripts/lpc_warnings.py --list 3 havenmud`：可编译文件 `101` 条真实告警全部集中于单份遗留文件 `realms/zalbar/oldfiles/projects/obj/natural_herb_ob.lpc:5`（同时 `inherit LIB_BURN;` 与 `LIB_MEAL;`）。
+- 对照线上的 `std/spells/obj/natural_herb_ob.lpc` 移除 `inherit LIB_BURN;` 与无用的燃烧属性调用 `SetRadiantLight`/`SetHeat`/`SetMaxFuel`；执行 `lpc_drop_replace_program.py --apply havenmud` 移除 `55` 处冗余 `replace_program(X);`（保留 `17` 份无法编译的 `std/tower` 示例）。
+- 复测 `lpc_warnings.py --list 3 havenmud` 确认可编译文件已达 `0` 真实编译告警。

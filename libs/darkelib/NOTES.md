@@ -978,3 +978,10 @@ pristine + build-debug，port 40258。
 `adm/simul_efun/log_file.lpc` 写入 `/log/*` 时无自动 `mkdir`，且 `scripts/wasm_keep_dirs.txt` 缺少 `log/errors`、`log/personal`、`d/khojem/log`（`boatswain.lpc`）、`wizards/duridian/logs`（`lich.lpc`）与 `wizards/nevin/logs`（`chemoch.lpc`）。`lpcc_eval.py` 实测写入 `/log/errors/test` 抛出 `*Wrong permissions ... No such file or directory`。
 
 已在 `scripts/wasm_keep_dirs.txt` 补齐上述 5 个运行目录（排除测试玩家临时目录）；修后 `lpcc_eval.py` 写入 `/log/errors/test` 与 `/d/khojem/log/test` 返回 `ZZT ok` `PASS`，pristine 冷启目录校验通过。
+
+## 2026-12-14 深度测试、真实告警清零与 `replace_program` 清理（Wave 2）
+
+- 巡检 `play_survey.py --relogin`（停于 `std/user/more.lpc` 分页 `Unrecognized command.`）与 `scripts/lpc_warnings.py --list 3 darkelib`：全馆 `6,636` 份可编译文件共检出 `2` 条真实编译告警：
+  - 移除 `d/damned/guilds/cleric_new/cl_cbt.lpc:9` 与 `d/damned/guilds/cleric_new/meditate.lpc:10` 中未使用的局部变量 `object ob;`。
+  - 执行 `scripts/lpc_drop_replace_program.py --apply darkelib` 移除全馆 `160` 处冗余 `replace_program(X);`（`0` 处残留）。
+- 复测 `lpc_warnings.py --list 3 darkelib` 确认全馆可编译文件已达 `0` 真实编译告警。
