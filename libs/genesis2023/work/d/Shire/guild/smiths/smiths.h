@@ -205,6 +205,7 @@ IS_UNION(object pl)
     return 1;
 }
 
+int
 IS_MAGE(object pl)
 {
     if (pl->query_guild_name_occ() != MAGE_GUILD_NAME)
@@ -240,6 +241,7 @@ remove_smith_guild_member(object member)
 
 
 // checks players to see if they are advanced smiths
+int
 check_player()
 {
     if (TP->query_stat(SS_CRAFT)>=50 || this_player()->query_wiz_level())

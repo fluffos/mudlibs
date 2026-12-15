@@ -10,9 +10,11 @@
 #pragma strict_types
 
 inherit "/d/Emerald/telberin/npc/telberin_elf";
-inherit "/d/Genesis/ship/captain";
 
 #include <cmdparse.h>
+#include <composite.h>
+#include <filter_funs.h>
+#include <money.h>
 #include <ss_types.h>
 #include <macros.h>
 #include <stdproperties.h>
@@ -21,13 +23,265 @@ inherit "/d/Genesis/ship/captain";
 
 #define TICKET  "/d/Emerald/telberin/dock/ferry_ticket"
 #define PRICE   10
+#define LIVE_I_KILLED_CAPTAIN "_live_i_killed_captain"
 
 /* prototypes */
 public void        arm_me();
 public string      rillian_answer();
+public void        create_captain();
 
 /* global variables */
 nosave object    Ship;
+nosave string    ticket;
+nosave int       ticket_price;
+nosave int       newbie_stats;
+
+public void
+create_telberin_elf()
+{
+    ticket_price = 30;
+    newbie_stats = 15;
+    create_captain();
+}
+
+public int
+query_ride_for_free(object player)
+{
+    return (player->query_average_stat() < newbie_stats);
+}
+
+public void
+set_ticket(string file)
+{
+    ticket = file;
+}
+
+public string
+query_ticket()
+{
+    return ticket;
+}
+
+public void
+set_price(int i)
+{
+    ticket_price = i;
+}
+
+public int
+query_price()
+{
+    return ticket_price;
+}
+
+public void
+set_newbie_stats(int stats)
+{
+    newbie_stats = stats;
+}
+
+public int
+query_newbie_stats()
+{
+    return newbie_stats;
+}
+
+public int
+buy(string str)
+{
+    object obj, steed, *tmp, *targets;
+    string what, from = "", for_whom = "";
+    int    index, size;
+
+    if (!str || !query_ticket())
+    {
+        notify_fail("Buy what [for whom] [from whom]?\n");
+        return 0;
+    }
+
+    if (sscanf(str, "%s for %s from %s", what, for_whom, from) != 3)
+    {
+        if (sscanf(str, "%s for %s", what, for_whom) != 2)
+        {
+            if (sscanf(str, "%s from %s", what, from) != 2)
+            {
+                what = str;
+            }
+        }
+    }
+
+    if ((what != "ticket") && (what != "tickets"))
+    {
+        notify_fail("I have no such thing for sale.\n");
+        return 0;
+    }
+
+    if (strlen(from) &&
+        (!sizeof(tmp = FIND_STR_IN_OBJECT(from, environment(this_player()))) ||
+         this_object() != tmp[0]))
+    {
+        notify_fail("Buy " + what + " from whom?\n");
+        return 0;
+    }
+
+    if (this_player()->query_prop(LIVE_I_KILLED_CAPTAIN))
+    {
+        notify_fail("I refuse to sell tickets to people killing my brethren!\n");
+        return 0;
+    }
+
+    if (strlen(for_whom))
+    {
+        targets = PARSE_THIS(for_whom, "[the] %l");
+        if ((for_whom == "me") || (for_whom == "team") || (for_whom == "all"))
+        {
+            targets += ({ this_player() });
+        }
+        targets = FILTER_PLAYERS(targets);
+        if (!sizeof(targets))
+        {
+            notify_fail("Buy " + what + " for whom?\n");
+            return 0;
+        }
+    }
+    else
+    {
+        targets = ({ this_player() });
+    }
+
+    if (sizeof(tmp = filter(targets, (: query_ride_for_free($1) :))))
+    {
+        if (member_array(this_player(), tmp) > -1)
+        {
+            write("You're so small and tiny that I'll let you ride for free. " +
+                "You can board without a ticket.\n");
+            tmp -= ({ this_player() });
+            targets -= ({ this_player() });
+        }
+        if (size = sizeof(tmp))
+        {
+            write(FO_COMPOSITE_LIVE(tmp, this_player()) + " " +
+                ((size == 1) ? "is" : "are") +
+                " so small and tiny no ticket is required for " +
+                ((size == 1) ? tmp[0]->query_objective() : "them") +
+                " to board.\n");
+        }
+        targets -= tmp;
+    }
+    if (!(size = sizeof(targets)))
+    {
+        return 1;
+    }
+
+    if (!MONEY_ADD(this_player(), (-ticket_price * size)))
+    {
+        write("You cannot afford " +
+            ((size == 1) ? "the ticket" : (LANG_NUM2WORD(size) + " tickets")) + ".\n");
+        return 1;
+    }
+
+    if ((size > 1) || (targets[0] != this_player()))
+    {
+        write("You buy a ticket for " + FO_COMPOSITE_LIVE(targets, this_player()) + ".\n");
+    }
+
+    for (index = 0; index < size; index++)
+    {
+        if (!objectp(obj = clone_object(ticket)))
+        {
+            write(query_The_name(this_player()) +
+                " seems to be out of tickets. You get your money refunded.\n");
+            MONEY_ADD(this_player(), ticket_price);
+            continue;
+        }
+
+        if (obj->move(targets[index]))
+        {
+            tell_object(targets[index], "You drop the " + obj->short() +
+                " on the ground.\n");
+            tell_room(environment(), QCTNAME(this_player()) + " drops " +
+                LANG_ASHORT(obj) + " on the ground.\n", targets[index]);
+            obj->move(environment(), 1);
+        }
+        else
+        {
+            tell_object(targets[index], "You get " + LANG_ASHORT(obj) +
+                " from " + query_the_name(targets[index]) + ".\n");
+        }
+    }
+
+    tmp = ({ });
+    for (index = 0; index < size; index++)
+    {
+        steed = targets[index]->query_prop(LIVE_O_STEED);
+        if (!objectp(steed) ||
+            (member_array(steed, tmp) > -1))
+        {
+            continue;
+        }
+        if (!MONEY_ADD(this_player(), -ticket_price))
+        {
+            write("You cannot afford a ticket for " +
+                steed->query_the_name(this_player()) + ".\n");
+            continue;
+        }
+
+        if (!objectp(obj = clone_object(ticket)))
+        {
+            write(query_The_name(this_player()) +
+                " seems to be out of tickets. You get your money refunded.\n");
+            MONEY_ADD(this_player(), ticket_price);
+            continue;
+        }
+
+        if (obj->move(targets[index]))
+        {
+            tell_object(targets[index], "You drop " + LANG_THESHORT(obj) +
+                " for your " + steed->query_nonmet_name() + " on the ground.\n");
+            tell_room(environment(), QCTNAME(this_player()) + " drops " +
+                LANG_ASHORT(obj) + " on the ground.\n", targets[index]);
+            obj->move(environment(), 1);
+        }
+        else
+        {
+            tell_object(targets[index], "You get " + LANG_ASHORT(obj) +
+                " from " + query_the_name(targets[index]) + " for your " +
+                steed->query_nonmet_name() + ".\n");
+        }
+        tmp += ({ steed });
+    }
+    if (sizeof(tmp))
+    {
+        write("You buy a ticket for " + FO_COMPOSITE_LIVE(tmp, this_player()) +
+            " as well.\n");
+    }
+    size += sizeof(tmp);
+    say(QCTNAME(this_player()) + " buys " +
+        ((size == 1) ? "a ticket" : (LANG_NUM2WORD(size) + " tickets")) + ".\n");
+
+    return 1;
+}
+
+public void
+init_living()
+{
+    ::init_living();
+
+    if (ticket)
+    {
+        add_action("buy", "buy");
+    }
+}
+
+public int
+second_life(object killer)
+{
+    if (killer && living(killer))
+    {
+        killer->add_prop(LIVE_I_KILLED_CAPTAIN, 1);
+    }
+    return ::second_life(killer);
+}
 
 /*
  * Function name: set_ship

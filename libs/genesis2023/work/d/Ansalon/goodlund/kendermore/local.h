@@ -16,9 +16,9 @@
 #define NORMAL_BOARD   KLOG + "boards/normal"
 
 #define KENDERMORE_OUT KPATH + "/std/o_room_base"
-#define KENDERMORE_IN  KPATH + "/std/i_room_base.c"
-#define STREET_DESC    KPATH + "/std/look_out_base.c"
-#define QEXITS         KPATH + "/std/qexits.c"
+#define KENDERMORE_IN  KPATH + "/std/i_room_base"
+#define STREET_DESC    KPATH + "/std/look_out_base"
+#define QEXITS         KPATH + "/std/qexits"
 #define KMASTER        "/d/Ansalon/guild/society/room/vote_room"
 
 /* Key defines */

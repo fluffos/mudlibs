@@ -49,8 +49,8 @@
 #define START_SINGING (TP->add_prop("_live_i_am_singing", 1))
 #define STOP_SINGING  (TP->remove_prop("_live_i_am_singing", 1))
 #define IS_SINGING    (TP->query_prop("_live_i_am_singing"))
-#define BUILDING_BASE (NOLGLD_DIR + "base_guild_house.c")
-#define COMMON_INFO   (NOLGLD_DIR + "common.c")
+#define BUILDING_BASE (NOLGLD_DIR + "base_guild_house")
+#define COMMON_INFO   (NOLGLD_DIR + "common")
 #define LOG_SIZE       25000
 #define WRITE_NAME(o)  sprintf("%-11s", capitalize((o)->query_real_name()))
 // The guild object id

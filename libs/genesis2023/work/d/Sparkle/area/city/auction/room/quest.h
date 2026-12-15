@@ -165,7 +165,7 @@ public int stand(string text)
         if (objectp(Auctioneer) &&
             !TP->query_prop(AUCTIONEER_NO_GREET))
         {
-            set_alarm(2.0,0.0,&Auctioneer->react_stand(TP));
+            set_alarm(2.0, 0.0, (: $(Auctioneer)->react_stand($(TP)) :));
         }
         return 1;
     }
@@ -222,30 +222,31 @@ public int call(string text)
     
     switch (Number_of_calls)
     {
-        case 0:
-        int asking_price=Auction_price+5;
-        string short=all_inventory(Fake_item)[0]->query_short();
-        switch (random(4))
-        {
-            case 0:
-                TP->command("$say Very rare "+short+"!  A steal at " +
-                asking_price + " platinum!");
+        case 0: {
+            int asking_price=Auction_price+5;
+            string item_short=all_inventory(Fake_item)[0]->query_short();
+            switch (random(4))
+            {
+                case 0:
+                    TP->command("$say Very rare "+item_short+"!  A steal at " +
+                    asking_price + " platinum!");
+                break;
+                case 1:
+                    TP->command("$say You can't get any better " +
+                    "price for any "+item_short+" than "+ asking_price +
+                    " platinum!");
+                break;
+                case 2:
+                    TP->command("$say "+asking_price+" platinum for "+
+                    "this "+item_short+" is quite the deal!");
+                break;
+                default:
+                    TP->command("$say I want "+asking_price+" platinum for "+
+                    "this very valuable "+item_short+"!");
+                break;
+            }
             break;
-            case 1:
-                TP->command("$say You can't get any better " +
-                "price for any "+short+" than "+ asking_price +
-                " platinum!");
-            break;
-            case 2:
-                TP->command("$say "+asking_price+" platinum for "+
-                "this "+short+" is quite the deal!");
-            break;
-            default:
-                TP->command("$say I want "+asking_price+" platinum for "+
-                "this very valuable "+short+"!");
-            break;
-        }    
-        break;
+        }
         case 1:
         TP->command("$say Going once!");
         break;

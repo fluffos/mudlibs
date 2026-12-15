@@ -118,13 +118,13 @@ emote_hook(string emote, object actor, string adverb) \
     if (pointerp((t = gNpc_emotes[emote]))) \
     { \
     f = t[1]; \
-    set_alarm(t[0], 0.0, (: f, actor, adverb :)); \
+    set_alarm(t[0], 0.0, (: evaluate($(f), $(actor), $(adverb)) :)); \
     } \
     else \
     if (pointerp((t = gNpc_adverbs[adverb]))) \
     { \
         f = t[1]; \
-        set_alarm(t[0], 0.0, (: f, actor, emote :)); \
+        set_alarm(t[0], 0.0, (: evaluate($(f), $(actor), $(emote)) :)); \
     } \
 }
 

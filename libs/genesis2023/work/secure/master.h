@@ -27,7 +27,7 @@ public int query_start_time();
  * /secure/master/fob.c
  */
 protected void remove_all_applications(string wname);
-protected string add_wizard_to_domain(string dname, string wname, string cmder);
+protected int add_wizard_to_domain(string dname, string wname, string cmder);
 protected int do_change_rank(string wname, int rank, string cmder);
 
 /*

@@ -31,6 +31,8 @@
 
 // set the same as CONDITIONS_EXT_CHALLENGING in std_boat_defs.h
 #define HIGH_SEAS_DIFFICULTY       76
+#define IMPOSSIBLE_SEAS_DIFFICULTY 91
+#define KHALAKHOR_MAX_BOATS_IN_ROOM 30
 
 #define DEFAULT_BLOCK_MSG          "You feel lost...\n"
 
@@ -39,11 +41,6 @@
 #define TO this_object()
 #define NF0(x) { notify_fail(x); return 0; }
 #endif
-
-#define NORMAL_DIFFICULTY          0
-#define TRICKY_DIFFICULTY          30
-#define ROUGH_SEAS_DIFFICULTY      51
-#define HIGH_SEAS_DIFFICULTY       76
 
 #define BAILE_ASHLAGH_LANDING "/d/Khalakhor/se_speir/lohrayn/ashlagh/room/pier-mariners"
 #define BAILE_ASHLAGH_ENTRY "/d/Khalakhor/ocean/room/sea-30-29-b"
