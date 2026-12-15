@@ -16,3 +16,5 @@ class war {
     class team enemy;
     string * neutrals;
 }
+
+#endif /* s_war_h */

@@ -595,3 +595,9 @@ pristine + build-debug，归档端口 40274。`scripts/play_login.py` 注册并�
 
 - 将 `/d/bwdh/sjsz/obj/obj/unique/`（`11` 份）与 `/d/bwdh/sjsz/obj/obj/weapon/`（`8` 份）共 `19` 份神兵的 `#include "/clone/unique/special_weapon.h"` 改为本馆实际路径 `#include "/d/bwdh/sjsz/obj/obj/unique/special_weapon.h"`，并注释其中 `12` 份武器基类不存在的 `// ::create();`（保留原 LF 行尾与 `KEEP` 状态）。
 - 验证：`lpc_format_changed.py` `19/19` `0` 重排；`lpcc --batch` 全批 `19/19` 零错零告警 `PASS`；`lpcc_eval.py` 差分实测 `4/4` 代表武器由 `--head` 编译报错转为干净加载 `PASS`；`scripts/lint.py`（新增规则 #138 `pkuxkx-sjsz-special-weapon`，共 138 条）`--changed HEAD` 与 `--fast` 零错零告警；`check_ntfs_paths.py` 零问题；`play_boot.sh`+`play_stop.sh`（端口 `47891`）通过且 `ZERO_DRIVERS`。
+
+## 2026-12-14 深度测试与全馆剩余真实告警清零（Wave 1）
+
+- 运行 `play_survey.py --relogin`、`play_sweep_many.py`（`sweep`/`combat`/`walk`）与 `scripts/lpc_warnings.py --list 3 pkuxkx`：可编译文件（`21,401` 份）共发现 `/u/chui/baby/train.lpc:9-12` 的 `3` 条未使用局部变量告警（`where`、`fam`、`i`），实机登录与漫游均无崩溃。
+- 清理 `u/chui/baby/train.lpc:9-12` 未使用的 `where`、`fam`、`i` 声明；经 `lpc_warnings.py --list 3 pkuxkx` 与 `lpc_audit_removed_locals.py` 复测确认全馆可编译文件达 `0` 真实编译告警。
+- 遗留记录：`lpc_drop_replace_program.py pkuxkx` 检测到全馆仍有 `2,630` 处传统 `replace_program(ROOM);`（另有 `8` 处与 `song_room` 等继承链相关保留），本轮实机均未报错，留待后续专项决定是否批量裁剪。

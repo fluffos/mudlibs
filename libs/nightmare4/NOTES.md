@@ -707,3 +707,10 @@ pristine + build-debug，port 40234。`scripts/play_login.py` 注册。
 
 - **流程**：名/确认/密码×2/性别/显示名/email/真名 → `pick human` → news pager → Ylsrim 中央集市；`look`/`score`/`i`；`quit`「Please come back another time!」。
 - 驱动 stdout 无 `*Error`/`Wrong permissions`/`Could not open`。本轮无新编程缺陷。
+
+## 2026-12-14 深度测试与编译告警/残缺头文件清理（Wave 1）
+
+- 巡检 `play_survey.py --relogin`、`play_sweep_many.py`（`sweep`/`combat`/`walk`）与 `scripts/lpc_warnings.py --list 3 nightmare4`：实机登录与漫游均无崩溃；全馆 `565` 份可编译文件发现 `1` 条真实告警与 `5` 份编译失败文件。
+- 修复 `/secure/cmds/creators/memcheck.lpc:12,16`：`ret` 仅在 `#ifdef __DEBUGMALLOC__` 内使用，下沉声明至 `#ifdef` 保护块内，消除非 Debug 构建 `Unused local variable 'ret'` 告警。
+- 修复 `/include/war.h:19` 补齐缺失的 `#endif /* s_war_h */`，并删除 `/daemon/war.lpc:100` 末尾多余 `#endif`（`bugs.lpc` 历史未完工草稿、`remote.lpc` 未启用旧协议服务端及 `/daemon/tmp/A_WEARON.lpc` 维持不动）。
+- 复测 `scripts/lpc_warnings.py --list 3 nightmare4` 确认可编译文件（`566` 份）达 `0` 真实编译告警，`/include/war.h` 与 `/daemon/war.lpc` 编译无报错。

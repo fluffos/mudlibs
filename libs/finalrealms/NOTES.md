@@ -928,3 +928,12 @@ pristine + build-debug，归档端口 40216。`scripts/play_login.py`（port 492
 
 - `global/more_string.lpc` 的 `more_string(mixed str, ...)` 仅检测 `if (!pointerp(str)) the_bit = explode(str,"\n");`，传入 `0`（如 `read_file()` 读不到缺失帮助/说明文件）时会触发 `*Bad argument 1 to explode() Expected: string Got: 0.`，且传入数组时也从未赋值 `the_bit`。已改为显式区分 `stringp(str)`、`pointerp(str)`，其余情况提示 `Empty String.` 并返回 `0`。
 - 验证：`lpcc_eval.py --at /secure/zzeval.lpc` 修前 `--head` 抛出 `*Bad argument 1 to explode()` → 修后 `more_string(0)` `e0=0` 返回 `0` 且 `PASS`；`play_boot.sh` + `play_stop.sh`（port 47207）实机启动通过。
+
+## 2026-12-14 深度测试与真实编译告警清零（Wave 1）
+
+- 运行 `play_survey.py --relogin`、`play_sweep_many.py`（`sweep`/`combat`/`walk`）与 `scripts/lpc_warnings.py --list 3 finalrealms`：实机巡检 `0` 报错，可编译文件检出 `8` 条真实编译告警：
+  - 种族继承重复声明：`baseobs/races/{chicken,duck,penguin}.lpc` 删除与 `std/races/bird.lpc` 重复的 `string *inedible;`；`baseobs/races/frog.lpc` 删除与 `std/races/amphibian.lpc` 重复的 `string *descs` 初始化。
+  - 无用局部变量与死代码：移除 `std/commands/focus.lpc:35` `int skill;`、`std/spells/examples/bless.lpc:28` `int resist_value;`、`std/spells/examples/pacify.lpc:53` `object* ob;`，以及 `std/commands/turn.lpc:27` `return` 后孤立字符串语句 `"
+
+";`。
+- 复测 `scripts/lpc_warnings.py --list 3 finalrealms` 确认全馆可编译文件已达 `0` 真实编译告警。

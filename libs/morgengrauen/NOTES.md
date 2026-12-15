@@ -334,3 +334,8 @@ pristine + build-debug，port 40283。
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40283。`scripts/play_login.py` 注册/连线并验证入世界，驱动 stdout 与新增 `debug.log` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 2026-12-14 深度测试与 LDMud 移植现状记录（Wave 1）
+
+- 运行 `play_survey.py --relogin`（`in/0err`）、`play_sweep_many.py`（`sweep`/`combat`/`walk` 均 `done`、`0` 发现）与 `scripts/lpc_warnings.py --list 3 morgengrauen`：实机入口可正常进入，全树扫描 `28` 份可编译 / `635` 份 LDMud 语法失败文件，可编译文件中仅 `/d/seher/haeuser/tools/liste.lpc:20,25` 存在 `2` 条连带于 LDMud 二维 mapping 语法 `megamap[ow[i],HP_ROOMS]` 的告警。
+- 决定暂不动 `liste.lpc`，将德语 LDMud `635` 份文件整体语法移植列入专项 backlog。

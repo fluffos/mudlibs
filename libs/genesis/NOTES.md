@@ -910,3 +910,7 @@ pristine + build-debug，归档端口 40213。`scripts/play_login.py`（port 492
 
 - `obj/more.lpc` 与 `std/board/board_more.lpc` 的 `more(string arg, int start, string name)` 在 `start == 0` 分支均直接执行 `lines = explode(arg, "\n");`，传入 `0` 时抛出 `*Bad argument 1 to explode()`。两文件均已改为 `lines = stringp(arg) ? explode(arg, "\n") : ({});`。
 - 验证：`lpcc_eval.py` 修前 `--head` 两文件均抛出 `*Bad argument 1 to explode()` → 修后 `more(0)` 与 `more("line1\nline2")`（各自新建实例）四项均为 `0` 且 `PASS`；`play_boot.sh` + `play_stop.sh`（port 47210）实机启动通过。
+
+## 2026-12-14 深度测试与编译告警复核（Wave 1）
+
+- 执行 `play_survey.py --relogin`、`play_sweep_many.py`（`sweep`/`combat`/`walk`）与 `scripts/lpc_warnings.py --list 3 genesis`：可编译文件（`183` 份）保持 `0` 真实编译告警，实机登录与探测无报错（`0` 发现），未作源码改动。

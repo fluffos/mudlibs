@@ -691,3 +691,9 @@ pristine + build-debug，归档端口 40214。`scripts/play_login.py`（port 492
 
 - 将 `/adm/daemons/network/pingd.lpc`（第 `22`/`125` 行）与 `/adm/daemons/network/pingtcp.lpc`（第 `23`/`109` 行）中触发 `Illegal to declare nosave function.` 编译告警的 `nosave int strip_callout(int num)` 修正为 `protected int strip_callout(int num)`（保留原 LF 行尾与 `KEEP`）。
 - 验证：`lpcc_eval.py` 实测两份对象均由 `--head` 告警转为零警告干净加载 `PASS`；`scripts/lint.py`（`ping-strip-callout-nosave` 扩展覆盖 `submodule-patch` 馆）与 `play_boot.sh`+`play_stop.sh`（端口 `47653`）均通过且 `ZERO_DRIVERS`。
+
+## 2026-12-14 深度测试、`replace_program` 清理与房间生成器修复（Wave 1）
+
+- 巡检基线：`play_survey.py --relogin` 与 `play_walk` 在带有 `create_door()`（会绑定 `(: look_door, dir :)`）的 `/d/snow/school1.lpc` 与 `/d/snow/mstreet3.lpc` 触发 `cannot replace a program with function references, ignored.` 实机警告；`scripts/lpc_warnings.py --list 3 es2` 可编译文件为 `0` 真实告警。
+- 执行 `scripts/lpc_drop_replace_program.py --apply es2` 移除全馆 `432` 份文件中与自身 `inherit` 重合的冗余 `replace_program(X);`（涵盖 `school1.lpc`、`mstreet3.lpc`、全馆 `47` 间 `create_door` 房间、`11` 份闭包对象与 `9` 份布告栏，`0` 处残留）；并同步移除 `obj/roommaker.lpc:145` 模板生成的 `replace_program(ROOM);`。
+- 复测：`play_survey.py --relogin` 两次均 `in:0`，`play_walk`（`20` 间房 / `50` 步）`0` 告警与 `0` 发现，`scripts/lpc_warnings.py --list 3 es2` 可编译文件保持 `0` 真实告警。

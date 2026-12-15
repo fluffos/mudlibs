@@ -885,3 +885,9 @@ pristine + build-debug，归档端口 40239。`scripts/mudplay.py`（port 49239�
 
 - 修复 `/d/erosmia/ekravia/object/chain_fw.lpc:30,62` 两处缺陷（此前因 `meta.json` 标记 `submodule-patch` 而在 §6.44 漏扫）：第 `30` 行将误用的 `LONG` 闭合为与第 `27` 行 `@CLONG` 匹配的 `CLONG`（消除 `End of file in text block`），并将第 `62` 行 `nnotify_fail(` 修正为 `notify_fail(`（保留原 LF 行尾）。
 - 验证：`lpcc_eval.py --at /d/zzeval.lpc` 实测 `/d/erosmia/ekravia/object/chain_fw` 由 `--head` `End of file in text block` 转为干净加载 `PASS`；`lpc_format_changed.py` 保持 `KEEP`；`scripts/lint.py`（规则 #101 `unclosed-heredoc` 与规则 #108 `efun-name-typo`）与 `play_boot.sh`+`play_stop.sh`（端口 `47596`）均通过且 `ZERO_DRIVERS`。
+
+## 2026-12-14 深度测试与告警清零巡检（Wave 1）
+
+- 运行 `play_survey.py --relogin`（`in/0err`、`in:0`）、`play_sweep_many.py`（`--probe sweep --shapes quick`、`--probe combat`、`--probe walk`）与 `scripts/lpc_warnings.py --list 3 es1`：可编译文件真实编译告警为 `0`（`6,741` 份可编译 / `66` 份历史目录损坏文件未动），无实机崩溃或运行时报错。
+- 执行 `scripts/lpc_drop_replace_program.py --apply es1`，移除馆内剩余 `9` 处冗余 `replace_program(SHOP);` 调用（`0` 处残留）。
+- 复测 `scripts/lpc_warnings.py --list 3 es1` 确认可编译文件保持 `0` 真实告警。
