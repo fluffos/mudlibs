@@ -1153,3 +1153,10 @@ pristine + build-debug，port 40240。注册走到种族选择菜单，驱动 st
   - 删除 `moon_forcea.lpc`、`tmr/batogiya_dtl/npc/xipi.lpc`、`tmr/dead_forest/npc/yang-oldman.lpc`、`tmr/duli_port/npc/li-qian-jun.lpc` 与 `u/m/morral/{mindkill,mk}.lpc` 中 `10` 处未使用局部变量，并清理 `u/a/alickyuen/www/npc/backup/man.lpc` 中 `2` 处无效语句（`lpc_audit_removed_locals.py HEAD` 审计 `0 to look at`）。
   - 统一 `tmr/duli_port/npc/yakasi.lpc` 与 `tmr/whale_forest/npc/kate.lpc` 的 `varargs int accept_fight(object ob)` 原型，并在 `open/world1/tmr/` 下 `35` 个多重继承 `NPC` 档案末尾补显式消歧转发 `int accept_fight(object ob) { return <mixin>::accept_fight(ob); }`。
 - **复核与延后项**：`lpc_warnings.py --list 3 dreamofseven` 显示 `29,500` 份可编 / `343` 份报错（`225` 错误文件含 `359` 条级联提示），报错文件之外真实警告 **`0`**；全库 `14,632` 处 `replace_program()`（外加 `22` 处不可删）登记为后续批量治理项。
+## 清理冗余 `replace_program()` 调用（2026-12-15，Cycle 4）
+
+- 按 KB 06 §7.86 / §7.100 对全馆执行 `replace_program()` 清零（`14,655` 处调用与模板）：
+  - 运行 `scripts/lpc_drop_replace_program.py --apply dreamofseven` 字节无损移除 `14,632` 个房间与留言板中的冗余 `replace_program(X);`（保留原 CRLF/LF 行尾）。
+  - 手动清理 `21` 间 `inherit MOBROOM;` 房间的 `replace_program(ROOM);`（`open/world1/cominging/area/bnorth{,1,2}.lpc`、`open/world1/world2/lichi_town_2/map_*.lpc` 与 `open/world2/lichi_town_2/map_*.lpc` 合计 `21` 份，消除原本将 `MOBROOM` 退化为普通 `ROOM` 导致刷怪逻辑失效的问题）。
+  - 更新部屋生成模板 `cmds/adm/fixdir.lpc`（删除第 `29` 行模板内的 `replace_program(ROOM);`）与 `obj/roommaker.lpc`（第 `146` 行删除生成的 `replace_program(ROOM);`）。
+- 验证：`scripts/lpc_drop_replace_program.py dreamofseven` 返回 `0 call(s) in 0 file(s); 0 left`；`lpcc --batch` 抽检 `5` 份文件全部 `PASS`；`play_survey.py --relogin dreamofseven`（`9` 步 `in`，`saved=2`，`in:0`）与 `walk`（`19` 房、`50` 步、`0` 发现）通过。

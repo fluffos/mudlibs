@@ -38,3 +38,10 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
   - `d/Ansalon/taman_busuk/neraka/admin/admin.lpc`：`filter(users(), &tn_filter(,subdir,basedir))` 改写为 `(: tn_filter($1, $(subdir), $(basedir)) :)`。
 - `d/Genesis/race/generic.lpc`：在 `WEBSTATS_CENTRAL->player_login()` 与 `(EVENT_DIR + "event_dispatcher")->player_login()` 前增加 `file_size(... + ".lpc") > 0` 保护，避免因归档未附带扩展模块在登录时刷屏报错。
 - 验证：`lpcc --batch` 四文件全通过（0 错误）；`play_survey.py --relogin genesis2023`（`17` 步 `in`，`saved=1`）与 `walk`（`71` 房 / `62` 步 `done`）实测通过，原 `invited.o`、`knight/log/admin.o.tmp`、`neidar/log/admin.o.tmp`、`ENTER.*`、`craftsman.lpc`、`admin.lpc`、`webstats`、`event_dispatcher` 等错误均已清除。
+## 2026-12-15 运行期报错与 CDlib 语法修复（Cycle 4）
+
+- 修复三份导致登录/预加载期报错与 `area_handler`/`armourer` 无法编译的问题（保留原 `LF` 行尾）：
+  - `std/act/action.lpc`：`monster_act`/`monster_cact`/`monster_act_left`/`monster_cact_left`、`query_act()`/`query_cact()` 与 `monster_do_act()` 内局部 `act` 由 `string*`/`string` 改为 `mixed*`/`mixed`，支持以函数指针作为 VBFC 动作而不触发 `*Trying to put function in string`。
+  - `d/Emerald/telberin/mercantile/armoury/armourer.lpc`：将 `add_ask()` 中 `4` 处 CDlib `&command("say ...")` 与第 `100` 行 `add_act(do_act, 0)` 改写为 FluffOS `(: ... :)` 函数指针。
+  - `d/Krynn/common/area/area_handler.lpc`：将 `enter_map()` 与 `create_room()` 中与保留字冲突的局部变量 `*new` 重命名为 `*new_coords`，并拆分第 `273` 行 `string *str1 = 0, *str2 = 0;` 以兼容 FluffOS 指针变量声明语法。
+- 验证：`lpcc --batch` 3/3 编译 `PASS`；`play_survey.py --relogin genesis2023`（`17` 步 `in`，`saved=1`）与 `walk`（`85/85` 房、`52` 步 `done`）实测确认 `armourer.lpc`、`area_handler.lpc` 编译错与 `*Trying to put function in string` 均已消除；下游新露出的 `/d/Avenir/smis/smis_room.lpc` 待后续轮次处理。

@@ -805,3 +805,7 @@ pristine + build-debug（归档端口 40188，临时测试端口 49513）。`scr
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+## 清理可编译警告（2026-12-15，Cycle 4）
+
+- `u/gigi/test/gigicook.lpc:47`：修复 `if (menu_list) arg == menu_list[0];` 误写比较为赋值 `if (menu_list) arg = menu_list[0];`（保留原 LF 行尾）。
+- 验证：`lpc_warnings.py --list 3 wdxtym` 验证全馆 `43,286` 个可编译文件真实警告清零（`1 -> 0`）。
