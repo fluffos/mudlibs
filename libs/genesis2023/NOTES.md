@@ -45,3 +45,18 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
   - `d/Emerald/telberin/mercantile/armoury/armourer.lpc`：将 `add_ask()` 中 `4` 处 CDlib `&command("say ...")` 与第 `100` 行 `add_act(do_act, 0)` 改写为 FluffOS `(: ... :)` 函数指针。
   - `d/Krynn/common/area/area_handler.lpc`：将 `enter_map()` 与 `create_room()` 中与保留字冲突的局部变量 `*new` 重命名为 `*new_coords`，并拆分第 `273` 行 `string *str1 = 0, *str2 = 0;` 以兼容 FluffOS 指针变量声明语法。
 - 验证：`lpcc --batch` 3/3 编译 `PASS`；`play_survey.py --relogin genesis2023`（`17` 步 `in`，`saved=1`）与 `walk`（`85/85` 房、`52` 步 `done`）实测确认 `armourer.lpc`、`area_handler.lpc` 编译错与 `*Trying to put function in string` 均已消除；下游新露出的 `/d/Avenir/smis/smis_room.lpc` 待后续轮次处理。
+## 2026-12-15 登录/移动运行期报错清扫、SMIS 编译恢复与运行目录补齐（Cycle 5）
+
+- 补全缺失运行目录：`scripts/wasm_keep_dirs.txt` 为 `genesis2023` 块新增 `5` 个实机/编译验证触发的缺失目录（`d/Avenir/smisdata`、`d/Avenir/smisdata/statserv`、`d/Genesis/gsl_ships/log`、`d/Krynn/solamn/hctower/spur/tree`、`d/Sparkle/area/city/auction/data`，清单增至 `84` 条），消除 `pier_log`（`29` 次/次启动）、`sponsor_tree`、`auctionsettings.o` 与 `statserv/current.o` 写入失败。
+- 核心登录与移动期运行错修复（保留原 `LF` 行尾；ISO-8859-1 编码的 `item_database.lpc` 以二进制字节模式编辑）：
+  - `std/living/move.lpc`：在 `msgout`/`msgin` 与队形跟随判断中改用 `this_object()->query_name()`/`query_nonmet_name()`/`query_prop()`，避免 NPC 在预加载/alarm 无 `this_player()` 时触发 `~25` 次 `*Bad argument 1 to EFUN call_other()`。
+  - `d/Genesis/ateam/aob/magic_hunter/item_database.lpc`：`investigate()` 第 `559`/`567` 行改为 `mixed check = f[0];` 与 `evaluate(check, ob);`，消除 `39` 次 `*Trying to put int in function`。
+  - `d/Genesis/login/ghost_player.lpc:675`：补 `if (this_object()) destruct();` 守卫，消除新玩家进入游戏时的 `*Bad argument 1 to destruct()`。
+  - `d/Genesis/sys/global/unique.lpc:122`：补 `this_interactive() &&` 空指针守卫，消除预加载无交互玩家时的 `2` 次 `call_other()` 报错。
+- `/d/Avenir/` 编译阻断与权限报错修复（保留原 `LF` 行尾）：
+  - `d/Avenir/common/outpath/mon/merchant.lpc:30,73`：补 `private void make_bearer();` 前向原型并将 `set_alarm(..., "make_bearer")` 改为 `(: make_bearer :)`，消除 `apply() with insufficient permission`。
+  - `d/Avenir/smis/manip.lpc`：将与 FluffOS `ref` 关键字冲突的参数重命名为 `mod_ref`。
+  - `d/Avenir/smis/module.lpc`：将 CDlib `>>()`/`<<()` 改写为 `public void create()`/`remove_object()`（补 `destruct();`），并将第 `317` 行 `SMIS_MANIP->find_smis_module_available` 改写为类型安全的 `filter(map(..., (: ... :)), (: objectp($1) :))`，一并打通 `statserv.lpc`、`placer_mod.lpc` 与 `quest_mod.lpc`。
+  - `d/Avenir/smis/smis_room.lpc`：改写 `&transport_command(...)` 与 `&operator(!=)` 为 FluffOS `(: ... :)` 闭包。
+  - `d/Avenir/smis/modules/statserv.lpc:354-355`：修复残缺闭包 `(: (WIZ_MORTAL) != (SECURITY($1)) :)->query_wiz_rank` 为 `mail_receivers = filter(mail_receivers, (: SECURITY->query_wiz_rank($1) != WIZ_MORTAL :));`。
+- 验证：在带完整目录表的干净临时树上 `lpcc --batch` 编译 `11/11` 全部 `PASS`；`play_survey.py --relogin genesis2023` 启动控制台行由 `2117 -> 1783`（`item_database:559` `39->0`、`pier_log` `29->0`、`move.lpc` `~25->0`、`ghost_player` `1->0`、`unique` `2->0`、`smis_room`/`merchant make_bearer`/`statserv` 均清零），`walk`（`107/107` 房、`57` 步）与 `combat`（`5` 目标、`150` 行、`75` 步）均 `done` 零崩溃；下游新露出的 `quest_handler.lpc`、`axe_low.lpc`、`sponsor_tree.lpc:39` 与 `trigaction.lpc:111` 留待下轮清理。
