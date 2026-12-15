@@ -1045,3 +1045,13 @@ pristine + build-debug，port 40241。西语注册进入 `Plano Inmaterial`，`l
 
 - `global/more_string.lpc` 的 `more_string(mixed str, ...)` 仅检测 `if (!pointerp(str)) the_bit = explode(str,"\n");`，传入 `0`（如 `read_file()` 读不到缺失文件）时会触发 `*Bad argument 1 to explode() Expected: string Got: 0.`，且传入数组时也未赋值 `the_bit`。已改为显式区分 `stringp(str)`、`pointerp(str)`，其余情况提示 `Empty String.` 并返回 `0`。
 - 验证：`lpcc_eval.py --at /secure/zzeval.lpc` 修前 `--head` 抛出 `*Bad argument 1 to explode()` → 修后 `more_string(0)` `e0=0` 返回 `0` 且 `PASS`；`play_boot.sh` + `play_stop.sh`（port 47208）实机启动通过。
+
+## 2026-12-15 五轮深度联调、西语登录解锁与 `205` 处警告清零（Wave 5，35/47）
+
+- **登录解锁与实机联调（`scripts/play_login.py`）**：
+  - 基线 `play_survey.py` 卡在西语取名与性别选择（`Nombre demasiado corto` / `Elige hombre o mujer (h/m):`）。在 `scripts/play_login.py` 增补西语 `{gender}`（`hombre o mujer|\(h/m\)` → `h`）、`{name}` 与 `NOT_GAME` 规则后，复测 `play_survey.py --relogin` 稳定建角入世界并重登（`7` 步、`saved=1`、`in:0`），`sweep` `31` 动词仅余 `1` 例 `stuck-reconnect`（`regresar`，`0` console/`screen`/`closed`/`needed-escape`），`combat` `0` 候选、`walk` `1` 室均 `0` 异常。
+- **编译修复（`136` 份 `.lpc`）**：
+  - 清除 `8` 处继承重复全局变量声明（`baseobs/races/{chicken,duck,frog,penguin}.lpc` 与 `d/ss/daggerford/{olddagger/,}smithy{,2}.lpc`）。
+  - 为 `7` 处浮点截断补全 `to_int()`（`d/gremios/guerreros/defensoresdegaia.lpc`、`std/antiguo/guilds/warriors/{slicerdrow,slicerelfo}.lpc`、`d/gremios/oldcomandos/go_berserk.lpc`、`std/antiguo/commands/go_berserk.lpc`）并删去 `/std/antiguo/commands/turn.lpc:27` 无效表达式 `"\n\n";`。
+  - 经 `lpc_warnings.py --fix` 批量清理可编文件内机械警告（含 `round 1` `223` 处未使用局部变量与 `4` 处 `protected` 修饰符，审计 `lpc_audit_removed_locals.py HEAD` 共 `294` 处 `0 to look at`）。
+- **复核**：`lpc_warnings.py --list 3 ninetears` 复扫得 `12,422` 份可编 / `9,909` 份报错（`4,351` 错误文件），报错文件之外真实警告 **`0`**；`replace_program` `0` 处。

@@ -110,3 +110,8 @@ Logs this boot:
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40281。`scripts/play_login.py` 注册/连线并验证入世界，驱动 stdout 与新增 `debug.log` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 2026-12-15 五轮深度联调与全量编译扫描（Wave 5，38/47）
+
+- **实机联调**：`play_survey.py` 免登录直入练习场（`0` 步、`saved=0` 为预期无存盘架构）；`sweep` `0` 动词、`combat` `0` 候选、`walk` `1` 室 `0` 步均 `0` 异常。
+- **编译复核**：`lpc_warnings.py` 扫描得 `6` 份可编 / `0` 份报错 / **`0` 条诊断**，`0` 处 `replace_program()`。本轮无需改码。

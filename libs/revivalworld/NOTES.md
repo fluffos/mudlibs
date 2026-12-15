@@ -948,3 +948,8 @@ README 里记载的"开机预载持续 2-3 分钟"配套的既有设计。
 ## 深度功能测试（§10.7，2026-11-14，分布式预载复测）
 
 pristine + build-debug，port 40238。启动并跟踪分布式预载进度，驱动 stdout 无 `*Error`/`Wrong permissions`/`Could not open`/`执行时段错误`（需等待完整预载完成后登录，见 2026-11-10 记录）。本轮无新编程缺陷。
+
+## 2026-12-15 五轮深度联调与 `replace_program` 清理（Wave 5，39/47）
+
+- **实机联调**：`play_sweep_many.py`（`login_session` `steps=45`）可稳定入游戏完成 `sweep` `174` 动词（`8` 项 `needed-escape`，`0` console/`screen`/`closed`/`stuck`）与 `combat` `1` 候选（`board-of-player` `0` 异常）；`walk` `3` 室 `6` 步记录 `1` 例 `screen`（系「巫師神殿 正北殿」房间描述含「找不到」正文文本，非运行错误）。`play_survey.py`（`steps=30`）仍在第 `6` 步返回 `stuck`（`什么？`），待有需要时调整预载后探测时序。
+- **修复与复核（`6` 份 `.lpc`）**：通过 `scripts/lpc_drop_replace_program.py --apply revivalworld` 移除 `6` 处冗余 `replace_program()`（剩余 `0`）；`lpc_warnings.py --list 3 revivalworld` 显示 `788` 份可编 / `27` 份报错（`28` 错误文件），有效警告 **`0`**。

@@ -1037,3 +1037,15 @@ pristine + build-debug（归档端口 `40236`，测试端口 `49236`）。`scrip
 
 - `adm/simul_efun/file.lpc` 中的 `cat()` 未对其 `read_file()` 返回值判空（存在前置 `seteuid()`、`file_size()` 上限、`SECURITY_D->valid_read()` 或局部变量赋值，因而绕过了早期的裸体正则），缺失文件、目录或不可读时返回 `0` 并送入 `write()` / `receive()`；已通过 `scripts/lpc_fix_cat_unchecked.py --apply` 补全 `|| ""` 保护。
 - 验证：`lpcc_eval.py` 缺失文件/目录 `cat()` 探针加载通过（`ZZT e1=0 e2=0`，无非字符串送入 `receive_message()`），`scripts/lpc_fix_cat_unchecked.py` 幂等复扫剩余 0。
+
+## 2026-12-15 五轮深度联调、任务精灵防死循环与 `call_other(0)` 修复（Wave 5，40/47）
+
+- **实机故障与根因**：基线 `sweep`（`163` 动词）与 `combat`（`3` 候选 `2` 战）分别命中 `3` 次与 `2` 次后台定时器并发 `Bad argument 1 to EFUN call_other()` 运行时报错。经 `lpcc_eval` 复现定位两条根因：
+  1. `/kungfu/class/generate/chinese.lpc:78` 的 `from_wudang()` 佩戴已裁剪的 `/d/wudang/obj/greyrobe` 导致 `carry_object()` 返回 `0`；
+  2. 本库仅保留 `d/{death,pk,register}`，当 `quest/shen`/`search`/`judge` 通过 `/adm/daemons/npcd.lpc:place_npc()` 随机选址时进入无上限 `for (;;)` 重试死循环并刷写日志，最终耗尽评估上限抛出 `*Too long evaluation. Execution aborted.`。
+- **修复（`86` 份 `.lpc`）**：
+  - `/kungfu/class/generate/chinese.lpc:78` 改佩存在的 `/clone/cloth/cloth`。
+  - `/adm/daemons/npcd.lpc:place_npc()` 补充 `kp` 判空并将无上限循环改为最多 `20` 次重试（选不到有效房间则直接返回，不再刷写 `log`）。
+  - `/clone/quest/{judge,search,shen}.lpc` 在 `NPC_D->place_npc()` 后检查 `environment()`，未落地则调用 `cancel_quest()` 退出（加 `objectp(this_object())` 守卫防止重复析构）。
+  - 移除全库 `81` 处冗余 `replace_program()`（剩余 `0`）。
+- **复核**：`lpc_warnings.py --list 3 revive` 显示 `1,102` 份可编 / `70` 份报错（`8` 错误文件），有效警告 **`0`**；`lpcc_eval.py revive probe_revive.lpc` 连跑 `explore`/`supply`/`search`/`shen`/`judge` 各 `15` 轮及 `punishd`/`storyd`/`eventd`/`natured` 均 `DONE`/`OK` 且 `PASS`；改后重测 `play_survey.py --relogin`（`10` 步、`saved=2`、`in:0`）与 `combat`（`3` 候选、`2` 战、**`0` 异常**）。

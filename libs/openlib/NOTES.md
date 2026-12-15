@@ -681,3 +681,8 @@ The driver's `crypt()` raises (`Error in crypt(), check your salt`) for a key ov
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40245。`scripts/play_login.py`（port 49245）注册/连线并验证入世界与 `look`/`score`/`i`/`quit`，驱动 stdout 与 `log/` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 2026-12-15 五轮深度联调与全量编译扫描（Wave 5，37/47）
+
+- **实机联调**：`play_survey.py --relogin` 稳定入世界（`7` 步、`saved=2`、`in:0`）；`sweep` `0` 动词、`combat` `0` 候选、`walk` `3` 室 `8` 步均 `0` 异常。
+- **编译复核**：`lpc_warnings.py` 扫描得 `237` 份可编 / `6` 份报错（`5` 错误文件），有效警告 **`0`**；`replace_program` 仅留 `obj/inherit/{room,shop}.lpc` 基类 `2` 处（不可删，剩余 `0` 可消项）。本轮无需改码。

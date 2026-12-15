@@ -40,7 +40,7 @@ RULES = [
     (r"(?i)(e-?mail|email|电子邮件|電子郵件|邮箱|信箱|邮件地址|郵件地址)", "{email}"),
     (r"(?im)^[^\n]*(gbk|big5)[^\n]*utf-?8[^\n]*[:：]\s*$|^[^\n]*utf-?8[^\n]*(gbk|big5)[^\n]*[:：]\s*$", "utf-8"),            # the xkx family's encoding menu: "Select 国标码 GBK or 国际码 utf-8 (GBK/utf-8):"
     (r"(?i)\(gb/big5\)|\(big5/gb\)|\(gbk?/big5\)", "gb"),                    # the older xkx family menu: "Select 国标码 GB or 大五码 BIG5 (gb/big5):"
-    (r"(?i)(gender|sex|male or female|\(m\)ale|\bmale\b.*\bfemale\b|男.*女|性别|扮演男性)", "{gender}"),
+    (r"(?i)(gender|sex|male or female|\(m\)ale|\bmale\b.*\bfemale\b|男.*女|性别|扮演男性|hombre o mujer|\(h/m\))", "{gender}"),
     (r"(?i)(real ?name|your name in real|真实姓名)", "Test User"),
     (r"中文姓氏|您的姓氏|请输入.{0,6}姓[：:]?\s*$", "测"),                       # nitan: "您的中文姓氏(不要超过两个汉字)：" and then the given name
     (r"(?i)(chinese name|中文名字|中文姓名|您的中文名)", "测试"),
@@ -70,7 +70,7 @@ RULES = [
     (r"选择一种人物类型[^\n]*\(\s*([A-Z])\s*[-－–]+\s*[A-Z]\s*\)|\(\s*([A-Z])\s*[-－–]+\s*[A-Z]\s*\)\s*中选择", "{first_letter}"),    # xbtxiii: "你只能在(A--L)中选择一种人物类型:"
     (r"(?is)(select|choose|enter)\s+a\s+(height|weight|age)[^\n]*:\s*\n.*\d+\s+to\s+\d+\s*(ft|feet|cm|kg|years)", "{range_mid}"),                          # nirvlp312: "please select a height within race limits: human & custom, 4 to 7 ft."
     (r"(?i)(请选择|请输入.{0,10}(数字|号码|编号)|choose|select|pick).{0,60}[:：﹕?？﹖\)]\s*$", "1"),
-    (r"(?i)(what is|enter|give|type|input|tell me).{0,40}(your )?(character )?(name|id|handle)|(by )?what (is your |do you wish )?name|name do you|known\s*\?|login\s*:|name\s*:|name\?|名字|使用者代号|用户名|道号|ID\s*[:：]|帐号|账号|new\)|名[稱称]\s*\(Name\)", "{name}"),
+    (r"(?i)(what is|enter|give|type|input|tell me).{0,40}(your )?(character )?(name|id|handle)|(by )?what (is your |do you wish )?name|name do you|known\s*\?|login\s*:|name\s*:|name\?|名字|使用者代号|用户名|道号|ID\s*[:：]|帐号|账号|new\)|名[稱称]\s*\(Name\)|cual sera tu nombre|tu nombre|escribelo otra vez|\bnombre\b", "{name}"),
 ]
 
 # the BIG5 libs print the same prompts in traditional characters (`請設定您的密碼`, `您的使用者代號`): every simplified character below that a pattern uses also matches its traditional one
@@ -141,7 +141,7 @@ MENU_DONE = re.compile(r"(?i)(?:^|\s)\[?(\d+)\]?\s*[-.):]\s*(?:done|finish|finis
 LOADING = re.compile(r"\d{3} - (?:载入|載入) |(?:载入|載入)中")
 PATIENCE = re.compile(r"(?i)(may|will) pause|please wait|wait \d+ seconds|请稍候|请等待|一会儿|terms and conditions CAREFULLY|载入中|載入中|\d{3} - (?:载入|載入) ")      # Discworld: the licence screen is a timed pause before its y/n
 GAME = re.compile(r"(?i)(exit|obvious|you are|you see|north|south|east|west|here|room|出口|这里|你|inventory|hp|health)")
-NOT_GAME = re.compile(r"(?i)(password|passwd|passkey|passwort|name\s*:|login|密码|\(y/n\)|e-?mail|gender|press (?:enter|return|any)|\[return\]|\(return\)|return (?:to|key)|英文名字|名字\s*[:：]|代号|道号|帐号|账号|用户名)")
+NOT_GAME = re.compile(r"(?i)(password|passwd|passkey|passwort|name\s*:|login|密码|\(y/n\)|e-?mail|gender|press (?:enter|return|any)|\[return\]|\(return\)|return (?:to|key)|英文名字|名字\s*[:：]|代号|道号|帐号|账号|用户名|nombre|\(s/n\)|\(h/m\))")
 
 
 CN_NUM = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
@@ -318,6 +318,8 @@ def run(args):
         if reply is not None:
             if reply == "{gender}" and re.search(r"(?i)\bmale\b", low) and re.search(r"(?i)\bfemale\b", low):
                 reply = "male"                                  # Dead Souls, rifts: "pretend to be male, female, neutral, or none", "Gender: "
+            elif reply == "{gender}" and re.search(r"(?i)\(h/m\)|hombre o mujer", low):
+                reply = "h"
             reply = reply.replace("{first_of_race}", first_option(low, "race|species")).replace("{first_of_class}", first_option(low, "class|profession|guild|vocation"))
             for k, v in mapping.items():
                 reply = reply.replace("{" + k + "}", v)

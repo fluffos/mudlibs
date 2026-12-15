@@ -406,3 +406,10 @@ pristine + build-debug，归档端口 40277。`scripts/mudplay.py` 走完注册�
 ## 运行期目录补全（2026-11-15，KB 06 §7.384）
 
 `scripts/wasm_keep_dirs.txt` 补齐 `closed/log`、`log/log`、`log/open`、`pa/log`、`pa/log/ip_data/names`、`pfiles/misc`、`pfiles/suicide2`、`room/housing/log`。`lpcc_eval.py` `/pfiles/suicide2/zztest` 修前 FAIL → 修后 `ZZRES=1` PASS；`play_boot.sh` 重启 clean。
+
+## 2026-12-15 五轮深度联调、漫游缺头修复与 `replace_program` 清理（Wave 5，36/47）
+
+- **实机故障修复（`/open/info/room.lpc`）**：
+  - 基线 `walk` 漫游至第 `13` 室触发 `1` 例 `console` / `1` 例 `screen` 编译报错（`/open/info/room.lpc` 引用了缺失的 `/players/zeus/closed/all.h` 及 `HIW`/`NORM`/`TP->QN` 宏）。改为 `#include "/sys/ansi.h"`、修正 `get_dir()` 接收变量 `string *test;` 并将 `4` 处 `TP->QN` 替换为 `this_player()->query_name()`。
+  - 通过 `scripts/lpc_drop_replace_program.py --apply nirvlp312` 移除全库 `4` 处冗余 `replace_program()`（共改 `5` 份 `.lpc`，剩余 `0`）。
+- **复核**：`lpc_warnings.py --list 3 nirvlp312` 显示 `2,221` 份可编 / `1,386` 份报错（`886` 错误文件），报错文件之外真实警告 **`0`**（`/open/info/room.lpc` 已完全通过）；改后重测 `play_survey.py --relogin`（`14` 步、`saved=1`、`in:0`）与 `walk`（`14` 室、`50` 步、**`0` 异常**）。

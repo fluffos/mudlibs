@@ -451,3 +451,8 @@ pristine + build-debug，port 40242。
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40242。`scripts/play_login.py` 注册/连线并验证入世界，驱动 stdout 与新增 `debug.log` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 2026-12-15 五轮深度联调与全量编译扫描（Wave 5，34/47）
+
+- **实机联调**：`play_survey.py --relogin` 稳定入世界（`7` 步、`saved=2`、`in:0`）；`sweep` `0` 动词、`combat` `0` 候选、`walk` `4` 室 `12` 步均 `0` 异常。
+- **编译复核**：`lpc_warnings.py` 扫描得 `127` 份可编 / `1` 份不通过（`0` 条诊断，有效警告 **`0`**），`0` 处 `replace_program()`。本轮无需改码。
