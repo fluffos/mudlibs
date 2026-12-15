@@ -765,3 +765,9 @@ pristine + build-debug，port 40218。`scripts/play_login.py` 注册并执行 `l
 
 - 将 `/adm/daemons/network/pingd.lpc`（第 `26`/`129` 行）与 `/adm/daemons/network/pingtcp.lpc`（第 `27`/`113` 行）中触发 `Illegal to declare nosave function.` 编译告警的 `nosave int strip_callout(int num)` 修正为 `protected int strip_callout(int num)`（保留原 LF 行尾与 `KEEP`）。
 - 验证：`lpcc_eval.py` 实测两份对象均由 `--head` 告警转为零警告干净加载 `PASS`；`scripts/lint.py`（`ping-strip-callout-nosave` 扩展覆盖 `submodule-patch` 馆）与 `play_boot.sh`+`play_stop.sh`（端口 `47651`）均通过且 `ZERO_DRIVERS`。
+
+## 2026-12-15 四轮深度联调与全量编译扫描（Wave 4，30/47）
+
+- **实机联调**：`play_survey.py --relogin` 稳定入世界（`7` 步、`in:0`）；`sweep` `100` 动词 `4` 项 `needed-escape`（`0` console/`screen`/`closed`/`stuck`）；`combat` `3` 候选（`check_in`/`board`/`girl`）`2` 战 `0` 异常；`walk` `16` 室 `50` 步 `0` 异常。
+- **修复（`88` 份 `.lpc`）**：移除全库 `88` 处冗余 `replace_program()`（剩余 `0`）。
+- **复核**：`lpc_warnings.py --list 3 demonangel` 显示 `699` 份可编 / `13` 份报错（`10` 错误文件），有效警告 **`0`**；改后重跑 `play_survey.py --relogin` 仍稳定入世界（`7` 步、`in:0`、`0` 报错）。

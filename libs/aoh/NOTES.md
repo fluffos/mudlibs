@@ -5003,3 +5003,8 @@ pristine + build-debug（归档端口 `40285`，测试端口 `49285`）。`scrip
 ## 运行期目录补全（2026-11-15，KB 06 §7.384）
 
 `scripts/wasm_keep_dirs.txt` 补齐 `log/adm`、`mail/spool`、`p/guilds/madmonks/log`、`save/daemons`、`secure/banish`、`secure/mummy`。`lpcc_eval.py` `/save/daemons/zztest` 修前 FAIL → 修后 `ZZRES=1` PASS；`play_boot.sh` 重启 clean。
+
+## 2026-12-15 四轮深度联调与全量编译扫描（Wave 4，28/47）
+
+- **实机联调**：`play_survey.py --relogin` 稳定入世界（`3` 步、`in:0`）；`sweep` `0` 动词 `0` 异常、`combat` `2` 候选（`nets`/`timetable`）`2` 战 `0` 异常、`walk` `16` 室 `50` 步 `0` 异常。
+- **编译复核**：`lpc_warnings.py` 扫描得 `260` 份可编 / `2,393` 份报错（`868` 错误文件），可编文件有效警告 **`0`**；`replace_program` 仅留 `players/mateese/micro/b/base.lpc` 中 `1` 处宏形式 `replace_program(rc)`（已延后）。本轮无需改码。

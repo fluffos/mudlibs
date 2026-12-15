@@ -1143,3 +1143,13 @@ pristine + build-debug，port 40240。注册走到种族选择菜单，驱动 st
 
 - 将 `/adm/daemons/network/pingd.lpc`（第 `22`/`125` 行）与 `/adm/daemons/network/pingtcp.lpc`（第 `23`/`109` 行）中触发 `Illegal to declare nosave function.` 编译告警的 `nosave int strip_callout(int num)` 修正为 `protected int strip_callout(int num)`（保留原 LF 行尾与 `KEEP`）。
 - 验证：`lpcc_eval.py` 实测两份对象均由 `--head` 告警转为零警告干净加载 `PASS`；`scripts/lint.py`（`ping-strip-callout-nosave` 扩展覆盖 `submodule-patch` 馆）与 `play_boot.sh`+`play_stop.sh`（端口 `47652`）均通过且 `ZERO_DRIVERS`。
+
+## 2026-12-15 四轮深度联调、种族菜单解锁与 `65` 处警告清零（Wave 4，32/47）
+
+- **登录解锁与实机联调（`scripts/play_login.py`）**：
+  - 基线 `play_survey.py` 卡在第 `12` 步种族选单（`你希望扮演角色的种族` / `希望扮演的种族`）。在 `scripts/play_login.py` `{human_or_first}` 规则增配 `|扮演角色的种族|希望扮演的种族` 后，重测 `play_survey.py --relogin` 稳定入世界（`9` 步、`2` 次 `in:0`）、`sweep` `130` 动词 `17` 项 `needed-escape`（`0` console/`screen`/`closed`/`stuck`）、`combat` `4` 候选 `2` 战 `0` 异常、`walk` `19` 室 `50` 步 `0` 异常。
+- **编译修复（`49` 份 `.lpc`，清理 `65` 处实编警告）**：
+  - 清除 `std/force.lpc`、`daemon/skill.es/{celestial,fonxanforce,gouyee,iceforce,serpentforce,snowshade-force}.lpc`、`daemon/skill/moon_forcea.lpc` 与 `open/world1/tmr/dead_forest/npc/yang-oldman.lpc` 中 `16` 处 BIG5 残留反斜杠。
+  - 删除 `moon_forcea.lpc`、`tmr/batogiya_dtl/npc/xipi.lpc`、`tmr/dead_forest/npc/yang-oldman.lpc`、`tmr/duli_port/npc/li-qian-jun.lpc` 与 `u/m/morral/{mindkill,mk}.lpc` 中 `10` 处未使用局部变量，并清理 `u/a/alickyuen/www/npc/backup/man.lpc` 中 `2` 处无效语句（`lpc_audit_removed_locals.py HEAD` 审计 `0 to look at`）。
+  - 统一 `tmr/duli_port/npc/yakasi.lpc` 与 `tmr/whale_forest/npc/kate.lpc` 的 `varargs int accept_fight(object ob)` 原型，并在 `open/world1/tmr/` 下 `35` 个多重继承 `NPC` 档案末尾补显式消歧转发 `int accept_fight(object ob) { return <mixin>::accept_fight(ob); }`。
+- **复核与延后项**：`lpc_warnings.py --list 3 dreamofseven` 显示 `29,500` 份可编 / `343` 份报错（`225` 错误文件含 `359` 条级联提示），报错文件之外真实警告 **`0`**；全库 `14,632` 处 `replace_program()`（外加 `22` 处不可删）登记为后续批量治理项。

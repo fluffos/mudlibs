@@ -1171,3 +1171,11 @@ pristine + build-debug，归档端口 40233。`scripts/play_login.py` 注册进�
 
 - 将 `/cmds/std/checkskill.lpc:99` 对齐多空格写法 `mixed   *value;` 改为 `mixed   value;`（保留原 LF 行尾），消除 `replace_string(temp, "$N", value)` 处的 `Bad argument 3 to efun replace_string()` 编译阻断，并收紧规则 #133 `nitan-checkskill-mixed-array` 为任意空白正则匹配。
 - 验证：`lpc_format_changed.py` `0` 重排；`lpcc --batch` 与 `lpcc_eval.py` 由 `--head` `FAIL` 转为零错零告警 `PASS`；`scripts/lint.py` `--changed HEAD` 与 `--fast`（`165` 条规则）零错零告警；`play_boot.sh`+`play_stop.sh zhyx`（端口 `48081`）通过且 `ZERO_DRIVERS`。
+
+## 2026-12-15 四轮深度联调与全量编译扫描（Wave 4，25/47）
+
+- **实机联调**：`play_survey.py --relogin` 稳定入世界（`11` 步、`in:0`）；`sweep` `291` 动词耗时 `1500s` 超时仅余 `12` 例 `needed-escape` 交互提示（`0` console/`screen`/`closed`/`stuck`）；`combat` `3` 候选（`paizi`/`shui sheng`/`di yun`）`2` 战 `0` 异常；`walk` `1` 室 `4` 步 `0` 异常。
+- **编译与修复（`779` 份 `.lpc`）**：
+  - 清理 `/u/yuchang/ring.lpc` 未使用局部变量 `ob` 及无效表达式 `weapon;`。
+  - 通过 `scripts/lpc_drop_replace_program.py --apply zhyx` 移除全库 `778` 处冗余 `replace_program()`（剩余 `0`）。
+- **复核**：`lpc_warnings.py --list 3 zhyx` 显示 `15,451` 份可编 / `119` 份报错（`68` 错误文件），编译器有效警告 **`0`**；改后重跑 `play_survey.py --relogin` 仍稳定入世界（`11` 步、`in:0`、`0` 报错）。

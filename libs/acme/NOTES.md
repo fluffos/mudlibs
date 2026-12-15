@@ -259,3 +259,8 @@ load. Do not invent rooms.
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40278。`scripts/play_login.py` 注册/连线并验证入世界，驱动 stdout 与新增 `debug.log` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 2026-12-15 四轮深度联调与全量编译扫描（Wave 4，26/47）
+
+- **实机联调**：`play_survey.py --relogin` 稳定入世界（`3` 步、`in:0`）；`sweep` `0` 动词 `0` 异常、`combat` `2` 候选（`you`/`workshop`）`0` 异常、`walk` `2` 室 `4` 步 `0` 异常。
+- **编译复核**：`lpc_warnings.py` 扫描得 `34` 份可编 / `118` 份报错（`118` 错误文件），有效警告 **`0`**，`0` 处 `replace_program()`；既有 `118` 份无法编译文件仍属 LDMud 框架待移植遗留（见上文）。本轮无需改码。

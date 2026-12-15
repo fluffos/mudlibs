@@ -202,8 +202,10 @@ def scan(lib, skips=()):
 
 def drop_fragment_artifacts(work, rows):
     """A file the lib's simul_efun.lpc `#include`s (adm/simul_efun/object.lpc with its `efun::destruct`) is compiled here as an
-    object of its own, where master's valid_override() refuses `efun::name()` (`Invalid simulated efunction override`, and the call
-    then reads as `Expression has no side effects`).  Compiled as the part of simul_efun it is, it has neither: drop both."""
+    object of its own, where master's valid_override() refuses `efun::name()` (`Invalid simulated efunction override`, the call
+    then reads as `Expression has no side effects`, and an `if (a == b) efun::name(...);` wrapper emits a Bison lookahead cascade
+    `Value of conditional expression is unused` on the override line or the following line).  Compiled inside simul_efun it has
+    none of these: drop them."""
     frag = {r[0] for r in rows if r[4] == "Invalid simulated efunction override"}
     if not frag:
         return rows
@@ -221,8 +223,12 @@ def drop_fragment_artifacts(work, rows):
                     if os.path.basename(m.group(1)) in names:
                         included.add(os.path.basename(m.group(1)))
     gone = {(r[0], r[1]) for r in rows if r[4] == "Invalid simulated efunction override" and os.path.basename(r[0]) in included}
-    return [r for r in rows if not ((r[0], r[1]) in gone and (r[4] == "Invalid simulated efunction override"
-                                                          or r[4].startswith("Expression has no side effects")))]
+    return [r for r in rows if not (
+        ((r[0], r[1]) in gone and (r[4] == "Invalid simulated efunction override"
+                                  or r[4].startswith("Expression has no side effects")
+                                  or r[4] == "Value of conditional expression is unused"))
+        or (r[4] == "Value of conditional expression is unused" and (r[0], r[1] - 1) in gone)
+    )]
 
 
 def kind(msg):

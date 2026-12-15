@@ -700,3 +700,9 @@ pristine + build-debug，归档端口 40265。`scripts/play_login.py`（port 492
 pristine + build-debug 实测发现，`config.h` 启用 `#define LOG_LOCAL_CHANS 1`，玩家发送频道消息（如 `newbie hello`）时 `/secure/daemon/chat.lpc` 的 `LogIt()` 写入 `/log/chan/newbie`，因 `scripts/wasm_keep_dirs.txt` 缺少 `log/chan` 与 `log/errors` 等目录，触发 `*Wrong permissions for opening file /log/chan/newbie for append. "No such file or directory"`（`master.lpc` 捕获后向终端双次输出 `A runtime error occurred.` 且驱动 stdout 无报错）。
 
 已在 `scripts/wasm_keep_dirs.txt` 为本馆补齐 `log/archive`、`log/chan`、`log/chan/archive`、`log/errors`、`log/errors/archive`、`log/law/*`、`log/secure` 与 `secure/log/*`。修后 pristine + build-debug 重测 `newbie hello`：正常回显 `Testchan <newbie> hello`，`/log/chan/newbie` 正常落盘，`log/runtime` 与 `log/player_errors` 均为 0 字节。
+
+## 2026-12-15 四轮深度联调与全量编译扫描（Wave 4，29/47）
+
+- **实机联调**：`play_survey.py --relogin` 稳定入世界（`27` 步、`2` 次 `in:0`）；`sweep` `204` 动词共 `23` 项（均 `needed-escape`、`1` 处 `sleep` 触发 `stuck-reconnect`，`0` console/`screen`/`closed`）；`combat` `0` 候选 `0` 异常；`walk` `1` 室 `2` 步 `0` 异常。
+- **编译修复（`1` 份 `.lpc`）**：修正 `/secure/cmds/creators/trace.lpc` 将 `int x;` 移入 `#if efun_defined(trace)` 分支内，消除未使用局部变量警告；`replace_program` 干跑 `0` 处。
+- **复核**：`lpcc --batch` 加载 `/secure/cmds/creators/trace.lpc` `PASS`，`lpc_warnings.py --list 3 brassring` 显示 `3,763` 份可编 / `54` 份报错（`4` 错误文件），有效警告 **`0`**。

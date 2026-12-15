@@ -614,3 +614,12 @@ The timer or prompt named a function one letter off the one the file defines (`i
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40266。`scripts/play_login.py` 注册/连线并验证入世界与 `look`/`score`/`i`/`quit`，驱动 stdout 与 `log/` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 2026-12-15 四轮深度联调、故障修复与扫描脚本联改（Wave 4，31/47）
+
+- **实机发现与修复（`2` 份 `.lpc`）**：
+  - 基线 `sweep` `52` 动词在 `reply` 上命中 `3` 例 `screen` 运行时报错（`Bad argument 1 to find_player()`）：`/cmds/std/reply.lpc` 在 `who = tp->query("reply")` 后缺少 `!stringp(who)` 守卫，已补 `if (!stringp(who)) return (notify_fail(...));`。
+  - 修复 `/adm/simul_efun/overrides.lpc:47` 将条件表达式内误写的 `ob = master()` 修正为 `ob == master()`。
+- **扫描工具修正（`scripts/lpc_warnings.py`）**：
+  - `overrides.lpc` 由 `/adm/obj/simul_efun.lpc` `#include` 引入（直接编译 `/adm/obj/simul_efun.lpc` `PASS` 且 `0` 错误 `0` 警告）；在单文件批量扫描下，第 `52` 行 `if (name == privs) efun::set_privs(...)` 因 `valid_override()` 拒收会在 `}` 所在第 `53` 行产生级联 `Value of conditional expression is unused`。扩展 `drop_fragment_artifacts()` 一并滤除被 `#include` 片段于覆盖行 `L`/`L+1` 的该级联假阳性。
+- **复核与遗留**：改后重测 `play_survey.py --relogin` 入世界（`8` 步、`in:0`）、`sweep` `52` 动词 **`0` `screen`/`console`/`crash`**（仅余 `4` 次 `relogin` `stuck-reconnect`）；`combat` `2` 候选 `0` 异常、`walk` `9` 室 `46` 步 `0` 异常；`lpc_warnings.py --list 3 dock9` 返回 `0`（`208` 份可编 / `13` 份报错、**`0` 警告**；`/www/` 下 `10` 份嵌 HTML 的 `.lpc` 模板语法错延后）。
