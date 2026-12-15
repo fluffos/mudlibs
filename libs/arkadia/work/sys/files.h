@@ -31,7 +31,7 @@
 #define WIZ_CMD_ARCH       ("/cmd/wiz/arch")
 #define WIZ_CMD_KEEPER     ("/cmd/wiz/keeper")
 
-#define JUNIOR_TOOL        ("/cmd/wiz/junior_tool)
+#define JUNIOR_TOOL        ("/cmd/wiz/junior_tool")
 #define JUNIOR_SHADOW      ("/cmd/wiz/junior_shadow")
 #define MBS_SOUL           ("/cmd/wiz/mbs")
 

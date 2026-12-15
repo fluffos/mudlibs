@@ -271,7 +271,7 @@ int check_material(object me,object material)
 	}
 	if (material->query("tolerance")>tolerance)
 	tolerance=material->query("tolerance");
-	if (material->qeury("inappropriate_temp")>tolerance)
+	if (material->query("inappropriate_temp")>tolerance)
 	{
 		if (material->query("level")>0)
 		{
@@ -364,7 +364,7 @@ int CalcMaterial(object me,object ob,int lv)
 }
 int finish(object me,object material,mapping product)
 {
-	int bonus=random(100),extra_sk,smith=0,error=material->query("error"),err=material->qeury("inappropriate_temp"),suc=0,obstacle=5;
+	int bonus=random(100),extra_sk,smith=0,error=material->query("error"),err=material->query("inappropriate_temp"),suc=0,obstacle=5;
 	int lv,material_lv=material->query("level")>0?material->query("level"):1,smith_lv=1+me->query_skill("smithing",1)/15;
 	object obj;
 	if (F_PRO->pro_class(me)=="smith")

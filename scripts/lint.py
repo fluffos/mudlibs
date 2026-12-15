@@ -1425,6 +1425,8 @@ def check_file_worker(task: tuple[str, dict]) -> list[tuple[str, str, str]]:
         mk = code_mask(b, heredoc=True)
         for m in QUERY_TYPO_PAT.finditer(b):
             if mk[m.start(1)]:
+                if m.group(1) == b"query_tmp" and re.match(rb"\s*\)", b[m.end():]):
+                    continue
                 ln = b.count(b"\n", 0, m.start(1)) + 1
                 hits.append(("query-method-typo", f"{path}:{ln}", f"misspelled query method `->{m.group(1).decode('latin-1')}()`"))
                 break

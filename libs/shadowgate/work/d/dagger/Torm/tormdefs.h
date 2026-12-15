@@ -1,4 +1,4 @@
-#define TOW "/d/dagger/Torm/towers/
+#define TOW "/d/dagger/Torm/towers/"
 #define TCITY "/d/dagger/Torm/city/"
 #define TSP "/d/dagger/Torm/special/"
 #define OBJ "/d/dagger/Torm/obj/"

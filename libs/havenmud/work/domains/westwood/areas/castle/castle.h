@@ -3,4 +3,4 @@
 #define C_OBJ     C_DIR + "/obj/"
 #define C_NPC     C_DIR + "/npc/"
 #define C_ROOM    C_DIR + "/room/"
-#define V_ROOM    VIRTUAL + "/westwood/
+#define V_ROOM    VIRTUAL + "/westwood/"

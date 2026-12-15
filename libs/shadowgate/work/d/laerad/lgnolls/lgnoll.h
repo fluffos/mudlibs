@@ -10,5 +10,5 @@
 //Inherits for shared room descriptions
 #define entryt STORAGE"entryt.lpc"
 #define common_ground STORAGE"common_ground.lpc"
-#define center STORAGE"ccenter.c
+#define center STORAGE"ccenter.lpc"
 

@@ -108,5 +108,53 @@ class TestRepoLintRules(unittest.TestCase):
         self.assertEqual(len(self._run_rule("no-gdrive-refs", lambda tmp: {})), 0)
 
 
+class TestFileLintRules(unittest.TestCase):
+    def _run_file_rule(self, rule: str, slug: str, rel: str, content: bytes, extra_files: dict[str, bytes] | None = None):
+        with tempfile.TemporaryDirectory() as tmp:
+            orig_repo = lint.REPO
+            try:
+                lint.REPO = tmp
+                rel_clean = rel.lstrip("/")
+                path = f"libs/{slug}/work/{rel_clean}"
+                full = os.path.join(tmp, path)
+                os.makedirs(os.path.dirname(full), exist_ok=True)
+                with open(full, "wb") as f:
+                    f.write(content)
+                for erel, econtent in (extra_files or {}).items():
+                    efull = os.path.join(tmp, f"libs/{slug}/work/{erel.lstrip('/')}")
+                    os.makedirs(os.path.dirname(efull), exist_ok=True)
+                    with open(efull, "wb") as f:
+                        f.write(econtent)
+                ctx = {
+                    "slug": slug,
+                    "rel": "/" + rel_clean,
+                    "is_wiz": False,
+                    "active": True,
+                    "selected": {rule},
+                    "has_embed_h": False,
+                    "sefun_wraps_rf": False,
+                }
+                return lint.check_file_worker((path, ctx))
+            finally:
+                lint.REPO = orig_repo
+
+    def test_query_tmp_zero_arg_exempt(self):
+        ok = self._run_file_rule(
+            "query-method-typo",
+            "pd",
+            "d/citrin/rooms/72.lpc",
+            b'int f() { return "/d/citrin/rooms/shack1"->query_tmp(); }\n',
+        )
+        self.assertEqual(ok, [])
+        bad = self._run_file_rule(
+            "query-method-typo",
+            "dreamofseven",
+            "open/hing.lpc",
+            b'void g(object ob) { if (ob->query_tmp("SKYCITY/hatred")) return; }\n',
+        )
+        self.assertEqual(len(bad), 1)
+        self.assertEqual(bad[0][0], "query-method-typo")
+
+
 if __name__ == "__main__":
     unittest.main()
