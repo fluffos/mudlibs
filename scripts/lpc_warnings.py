@@ -166,21 +166,42 @@ def batch_compile(lib, objs):
     return "".join(out)
 
 
+def mudlib_root(lib):
+    """Return the active mudlib root directory from config.fluffos (handling `mudlib_subdir: lib`)."""
+    cfg = os.path.join(lib, "config.fluffos")
+    if os.path.isfile(cfg):
+        with open(cfg, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                m = re.match(r"^\s*mudlib directory\s*:\s*(.+?)\s*$", line)
+                if m:
+                    p = m.group(1)
+                    if os.path.isdir(p):
+                        return os.path.normpath(p)
+                    rel = re.sub(r"^.*?/libs/[^/]+/", "", p)
+                    cand = os.path.normpath(os.path.join(lib, rel))
+                    if os.path.isdir(cand):
+                        return cand
+    return os.path.join(lib, "work")
+
+
 def scan(lib, skips=()):
-    work = os.path.join(lib, "work")
-    objs = []
-    for dp, dn, fn in os.walk(work):
-        rel = os.path.relpath(dp, work)
+    root = mudlib_root(lib)
+    seen_objs, objs = set(), []
+    for dp, dn, fn in os.walk(root):
+        rel = os.path.relpath(dp, root)
         if rel == "log" or rel.startswith("log" + os.sep):
             continue
         for f in fn:
-            if f.endswith(".lpc"):
-                objs.append("/" + os.path.join("" if rel == "." else rel, f[:-4]).replace(os.sep, "/"))
+            if f.endswith((".lpc", ".c")):
+                ext = ".lpc" if f.endswith(".lpc") else ".c"
+                o = "/" + os.path.join("" if rel == "." else rel, f[:-len(ext)]).replace(os.sep, "/")
+                if o in seen_objs:
+                    continue
+                seen_objs.add(o)
+                if skips and any(re.search(x, o + ext) or re.search(x, o + ".lpc") for x in skips):
+                    continue
+                objs.append(o)
     objs.sort()
-    if skips:
-        # a --skip pattern also keeps the object out of the compile: a lib that carries dated backup copies of itself
-        # (wdxtym: 22,795 rooms under /backup/) spends its whole scan there otherwise, and the diagnostics were dropped anyway
-        objs = [o for o in objs if not any(re.search(x, o + ".lpc") for x in skips)]
     raw = batch_compile(lib, objs)
     seen, rows = set(), []
     for m in DIAG.finditer(raw):
@@ -194,7 +215,7 @@ def scan(lib, skips=()):
             continue
         seen.add(key)
         rows.append((f, int(ln), int(col or 0), sev, msg))
-    rows = drop_fragment_artifacts(work, rows)
+    rows = drop_fragment_artifacts(root, rows)
     npass = len(re.findall(r"^PASS ", raw, re.M))
     nfail = len(re.findall(r"^FAIL ", raw, re.M))
     return rows, npass, nfail, raw
@@ -214,7 +235,7 @@ def drop_fragment_artifacts(work, rows):
     pat = re.compile(r'^[ \t]*#[ \t]*include[ \t]+"([^"]+)"', re.M)
     for dp, dn, fn in os.walk(work):
         for f in fn:
-            if f.endswith((".lpc", ".h")):
+            if f.endswith((".lpc", ".c", ".h")):
                 try:
                     txt = open(os.path.join(dp, f), "rb").read().decode("latin-1")
                 except OSError:
@@ -276,7 +297,7 @@ def external_callers(work, names):
         if rel == "log" or rel.startswith("log" + os.sep):
             continue
         for f in fn:
-            if not f.endswith((".lpc", ".h")):
+            if not f.endswith((".lpc", ".c", ".h")):
                 continue
             path = os.path.join(dp, f)
             with open(path, "rb") as fh:
@@ -843,7 +864,8 @@ def main():
     a.skip = list(a.skip) + list(DEMO_FILES)
     dest = a.tree or f"{_SCRATCH}/lpcw-{a.slug}"
     lib = build_tree(a.slug, dest)
-    work = os.path.join(REPO, "libs", a.slug, "work")
+    rel_root = os.path.relpath(mudlib_root(lib), lib)
+    work = os.path.join(REPO, "libs", a.slug, rel_root)
     public = set(x for x in a.public.split(",") if x)
     sync_changes(a.slug, lib)
     rows, npass, nfail, raw = scan(lib, a.skip)

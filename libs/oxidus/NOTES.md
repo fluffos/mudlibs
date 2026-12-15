@@ -663,3 +663,9 @@ Bugs behind the warnings:
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40256。`scripts/mudplay.py`（port 49256，账户+角色双层选单注册流）建号进场并执行 `look`/`score`/`who`/`quit`，驱动 stdout 0 错误/警告。本轮无新编程缺陷。
+
+## 阶段 B 解锁自动化登录与全库体检（2026-12-15）
+
+- pin `d420cf85eeb57aa0512e6075fa2bc3c25b60541c` 已位于上游 HEAD（6 份本地补丁全部干净适用）。
+- **自动化登录解锁**：`scripts/play_login.py` 增补账户名提示规则，并将空账户菜单 `"n. Create a new character"` 规则提至 `PRIORITY` 且用负向前瞻 `(?!.*\n\s*1\.)` 避免抢占已有角色重连，现已自动完成首次登录与 `--relogin` 进场（7 步进场、`saved=2`、`in:0`）。
+- **验证**：`lpc_warnings.py` 全库扫描 506 个文件编译零警告（6 个既有不可编译文件、0 条诊断）；`sweep`（75 动词，6 条 `needed-escape`，0 console/0 screen）、`combat`（2 候选/0 发现）、`walk`（16 房/50 步/0 发现）全通过。

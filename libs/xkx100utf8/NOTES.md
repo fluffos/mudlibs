@@ -224,3 +224,9 @@ pristine + build-debug，port 40275（`work/` 子模块需先 init）。
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40275。`scripts/play_login.py` 注册/连线并验证入世界与 `look`/`score`/`i`/`quit`，驱动 stdout 与 `log/` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 阶段 B 上游 PR、`log/nosave` 目录与全库复测（2026-12-15）
+
+- **上游 PR 与变基**：实机 `sweep` 在无技能角色执行 `abandon` 时因 `!mapp(me->query_skills())` 缺失触发零索引错误，且 `news` 指令指向废弃房间 `/u/qingyun/workroom` 并泄漏未用对象。上游合并 PR [`fluffos/xkx100#11`](https://github.com/fluffos/xkx100/pull/11)，pin 由 `87232ba8` 推进至 `201537c77bdeedc7425b4d5d989e05af5d07fdc2`（+2 提交）。
+- **keep 目录**：战斗探针写入 `KILLRECORD` 时缺少 `log/nosave/`，已将该目录补入 `scripts/wasm_keep_dirs.txt`（重测 `combat` 由 2 处写入失败降至 0）。
+- **验证**：`lpc_warnings.py` 全库扫描 12,184 个可编译文件（8 个既有报错文件、0 条非 error 警告）；`play_survey.py --relogin` 13 步进场（`saved=2`、`in:0`）；`153` 动词扫描与 `combat`（3 候选/2 场）、`walk`（19 房/50 步）全部 0 console/0 screen/0 crash。

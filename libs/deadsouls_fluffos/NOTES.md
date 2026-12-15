@@ -577,3 +577,8 @@ overlay：`sizeof(statinfo) < 3` 与 `SetSource`→`SetTitle` 顺序。详见 ds
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40207。`scripts/play_login.py` 注册/连线并验证入世界，驱动 stdout 与新增 `debug.log` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 阶段 B 上游 PR 与全库体检（2026-12-15）
+
+- **修复与变基**：实机动词扫描在 `telnet` 无参调用触发 `Cannot execute function for: Undefined`（`cmd()` 缺少无参守卫）及初版补漏后 `lpcc` 缺前向声明；上游合并 PR [`fluffos/dead-souls#20`](https://github.com/fluffos/dead-souls/pull/20)（`6620a188`）与 [`fluffos/dead-souls#21`](https://github.com/fluffos/dead-souls/pull/21)（`7911149f`，在 `lib/secure/cmds/players/telnet.lpc` 为 `GetHelp()` 补前向声明），pin 推进至 `7911149f6ec95f293d784138a12d7890686f2225`（0 本地补丁）。
+- **验证**：修复 `scripts/lpc_warnings.py` 遵循 `mudlib_subdir` 后重扫全库，2,403 个文件可编译（7 个既有缺头文件/故意禁载/未定义 `trace` 报错，0 非 error 编译警告）；`play_survey.py --relogin` 12 步进场（`saved=2`、`in:0`）；`202` 动词扫描（包含 `telnet`）与 `combat`/`walk` 均 0 console/0 screen 错误。

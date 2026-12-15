@@ -670,3 +670,8 @@ The code of this lib writes logs into 5 subdirectories of `log/`: `log/adm` (`li
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40208。`scripts/play_login.py`（port 49208）注册/连线并验证入世界与 `look`/`score`/`i`/`quit`，驱动 stdout 与 `log/` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 阶段 B 全库体检（2026-12-15）
+
+- pin `d249a7e830dd5f7904a270ef0db6b26873d63283` 已位于上游 HEAD。
+- 修复 `scripts/lpc_warnings.py` 遵循 `mudlib_subdir` 后重扫全库，799 个可编译文件（23 个既有报错文件、0 条非 error 编译警告）；`play_survey.py --relogin` 10 步进场（`saved=2`、`in:0`），`sweep`（165 动词，0 console 错误；4 条 `screen` 命中共为 `_who.lpc` 新手头衔 `"null null"` 误报）、`combat`、`walk`（1 房）均无异常。

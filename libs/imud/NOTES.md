@@ -304,3 +304,8 @@ this lib (live I3).
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40209。`scripts/play_login.py` 连线成功并建立 `ROUTER SOCKET: 1`（仅含 `mudlist` 指令的极简骨架库），驱动 stdout 与 `debug.log` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 阶段 B 全库体检（2026-12-15）
+
+- pin `ba915a20cf02a05be0ec1cfabe32c87dd5e000eb` 已位于上游 HEAD。
+- `lpc_warnings.py` 全库扫描 15 个可编译文件（8 个既有报错文件、0 条非 error 警告）；`play_survey.py` 按预期在第 5 步止于极简 I3 路由壳提示（`What?`）。

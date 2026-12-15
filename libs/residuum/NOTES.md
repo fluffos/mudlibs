@@ -600,3 +600,9 @@ base as `"/std/object.c"`; the builder now rewrites such `.c` path strings in th
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40237。`scripts/mudplay.py` 注册 `qa37`/`qachar`（`human` → `download warrior` → `done`）进入 Origin Point，执行 `look`/`northeast`/`southwest`/`score`/`quit`，驱动 stdout 0 错误/警告。本轮无新编程缺陷。
+
+## 阶段 B 上游同步与自动化登录解锁（2026-12-15）
+
+- **上游同步**：通过 `scripts/rebase_upstreams.py` 将 pin 由 `7410fe05` 推进至上游最新 `8002922f33d045d3be9ab0f4023ceffb7a9e855c`（+2 提交，5 份本地补丁全部干净适用）。
+- **自动化登录解锁**：`scripts/play_login.py` 的 `first_option()` 增加对 `"option available to your account is <X>"` 句式的解析，解锁 `human` 单选种族提示。
+- **验证**：修复 `scripts/lpc_warnings.py` 遵循 `mudlib_subdir` 并扫描 `.c`/`.h` 后重扫全库，678 个文件可编译（4 个既有报错文件、0 条非 error 编译警告）；`play_survey.py --relogin` 11 步进场（`saved=1`、`in:0`），`sweep`、`combat`、`walk`（1 房）均 0 发现。

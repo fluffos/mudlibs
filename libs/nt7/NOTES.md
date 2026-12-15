@@ -638,3 +638,8 @@ pristine + build-debug，port 40211（`work/` 子模块需先 `git submodule upd
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40211。`scripts/mudplay.py` 走完纯字母 ID `qant` 双密码注册（`reg` → `choose 1` → `washto 20 20 20 20`）进入古村世界之树，执行 `look`/`east`/`west`/`quit`，驱动 stdout 0 错误/警告。本轮无新编程缺陷。
+
+## 阶段 B 全库体检（2026-12-15）
+
+- pin `9d882fd95b55fc1664c657371c7ab2dee801c45b` 已位于上游 HEAD。
+- `lpc_warnings.py` 全库扫描 29,502 个可编译文件（419 个既有报错文件、0 条非 error 警告；另计 5,098 处 `replace_program` 调用留待后续专项清理）。`play_survey.py` 按预期在第 20 步止于注册邮箱/生命之谷多指令投胎流（此前已由 `mudplay.py` 实测进场）。

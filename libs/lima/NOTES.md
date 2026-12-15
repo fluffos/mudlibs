@@ -935,3 +935,8 @@ pristine + build-debug，port 40212。`scripts/play_login.py` 注册并执行 `l
 - `limalib/lima` 改用 git-flow（删去 `master`，`main` 为 `1.1a4` 稳定线，`develop` 为默认开发线，当前至 `1.1a5`）；`meta.json` `upstream.branch` 由 `master` 改为 `develop`，pin 由 `98431aa0` 升至 `f1d782dd`（+7 提交）。
 - 补丁更新：上游 `af92109c` 已修 `lib/std/race/troll.c` 的 `@LONG` heredoc，删去 `patches/0002-troll-split-heredoc-start-marker.patch`；上游 `2269b7fe` 删去 `lib/WWW/cgi/mudinfo.c`，从 `patches/0005-daemons-secure-obj-fix-compile-warnings.patch` 移出该文件的 hunk；其余 7 份补丁对 `f1d782dd` 全部干净应用。
 - 复测：`~/src/fluffos-lima/build-debug/src/lpcc` 编译改动的 `std/race/troll`、`domains/std/monster/greeter`、`secure/simul_efun/misc` 全通过；`play_boot.sh` + `play_login.py`（port 49212）及 `wasm_client.js`（`~/src/fluffos-lima/build-wasm/src`）均正常进入游戏并运行 `look`/`version`。
+
+## 阶段 B 全库体检（2026-12-15）
+
+- pin `f1d782dd3d576f1e10a02dccc82f81604b672e10` 已位于上游 `develop` HEAD（7 份本地补丁全部干净适用）。
+- 修复 `scripts/lpc_warnings.py` 遵循 `mudlib_subdir` 并扫描 `.c`/`.h` 后，`fluffos-lima` `lpcc` 全库扫描 1,158 个可编译文件（15 个既有报错文件、0 条非 error 警告）；`PLAY_DRIVER=$HOME/src/fluffos-lima/build-debug/src/driver` 下 `sweep`（116 动词、0 console/0 screen）、`combat`（5 候选/2 场、0 发现）、`walk`（2 房/3 步、0 发现）均无驱动或运行时报错。

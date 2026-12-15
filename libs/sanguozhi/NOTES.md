@@ -961,3 +961,8 @@ pristine + build-debug（归档端口 `40210`，测试端口 `49210`）。
 
 - **修复（KB 06 §7.383）**：新建角色流程在 `sgdomain/modules/m_setgift` 销毁菜单时抛出 `apply() with insufficient permission ... function: remove, origin: call_other, needs: public, has: protected`。原因是 `std/menu.lpc:66` 将 `remove()` 设为 `protected void remove()`，而 `secure/simul_efun/overrides.lpc:59` 通过 `catch(ob->remove(arg))` 跨对象调用销毁方法。已改为 `void remove()`，上游 PR [`fluffos/sanguozhi#9`](https://github.com/fluffos/sanguozhi/pull/9) 已合并，pin 推进至 `80d7a95080865adcd053bbee2f5c03d2a94fd499`（同步更新 `libs/sanguozhi/meta.json` 与 `libs/sanguozhi/work`）。
 - **验证**：`format-corpus.mjs --check`（0 errors）、`lpcc --batch libs/sanguozhi/config.fluffos std/menu.lpc`（PASS，0 警告）、`check_ntfs_paths.py` clean；`play_boot.sh` + `play_login.py` 完整注册并执行 `look`/`quit` cleanly（`rc=0`、`errs=[]`）。
+
+## 阶段 B 全库体检（2026-12-15）
+
+- pin `80d7a95080865adcd053bbee2f5c03d2a94fd499` 已位于上游 HEAD。
+- `lpc_warnings.py` 全库扫描 3,358 个可编译文件（200 个既有报错文件、0 条非 error 编译警告；仅剩 1 处 `lpc_drop_replace_program.py` 已跳过待定）；`play_survey.py --relogin` 18 步进场（`saved=3`、`in:0`），`sweep`（164 动词，0 console 错误）、`combat`（2 候选/2 场/0 发现）、`walk`（19 房/50 步/0 发现）全通过。

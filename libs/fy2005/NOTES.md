@@ -662,3 +662,8 @@ functionally re-tested live on this lib.
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40013。`scripts/mudplay.py` 选 `1`（utf-8）以 `fluffos`/`Mud@2026` 登录入巫师休息室，执行 `look`/`score`/`north`/`south`/`quit`，驱动 stdout 0 错误/警告。本轮无新编程缺陷。
+
+## 阶段 B 全库体检（2026-12-15）
+
+- pin `8dfe6d5a282cdb02e25d92602dd1f0e14a9afa31` 已位于上游 HEAD（5 份本地补丁全部干净适用）。
+- `lpc_warnings.py` 全库扫描 12,232 个可编译文件仅 1 处既有不可编译文件、0 条编译警告；`play_survey.py` 按预期在第 4 步止于数字图像验证码（`校验未曾通过。`），此前已通过 `mudplay.py` 管理员登录实测。

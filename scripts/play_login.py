@@ -48,6 +48,7 @@ RULES = [
     (r"(?i)(中小学|小学生|学生或|未成年|under ?age|or younger|还有好多工作|工作.{0,6}没有做完)[^\n]{0,30}(\(yes/no\)|\(y/n\)|[?？﹖])\s*$", "no"),          # mhsj, sjcs ...: "您是否是中小学学生或年龄更小？(yes/no)": not a pupil
     (r"(?i)(同意|接受|满意|agree|accept|satisfied)[^\n]{0,30}[?？﹖:：﹕]\s*$", "y"),
     (r"(?i)(同意|接受|满意|agree|accept|satisfied)[^\n]{0,30}[?？﹖]?\s*[\(\[（［][^\n]{1,20}[\)\]）］]\s*$", "y"),                  # xiyouji family: "您同意这组天赋数值吗？[n]", jinyongwenzi: "(y 或 n)"
+    (r"(?i)(?:login as which account\?|you must select an account\s*:)\s*$", "{name}"),                                         # oxidus: account prompt (before banner "create" matches yes/no)
     (r"(?i)(do you want|would you like|are you sure|create (a )?(new )?(character|player)|new (character|player)\?|确定吗|\(y/n\)|\[y/n\]|\(yes/no\)|yes or no|'yes' or 'no'|y\(es\) or n\(o\)|y or n|y/n)", "y"),
     (r"(?i)\(s/n\)|\[s/n\]", "s"),                                    # Spanish: "No entiendo... (s/n)"
     (r"(?i)\(default:\s*[^)\n]*\)\s*[:：]?\s*$", ""),                                                  # foundation1/2: "Please choose a display name (default: sweepzq):"
@@ -132,6 +133,7 @@ PRIORITY = [
     (r"(?i)Type 'left' or 'right' to continue", "right", "prio_lima_hand"),                                            # swmud: dominant hand
     (r"(?i)Type 'imperial', 'rebel' or 'neutral' to continue", "neutral", "prio_lima_team"),                           # swmud: team
     (r"(?is)Pick a skill or type the word help for help on skills\s*$", "{brass_skill}", "prio_brass_skill"),             # brassring: 6 primary, 4 secondary and 4 minor skill slots, one skill name per line, a picked one leaves the list
+    (r"(?is)Character select:(?!.*\n\s*1\.)[\s\S]*\bn\.\s*Create a new character[\s\S]*Selection:\s*$", "n", "prio_oxidus_char"),  # oxidus: empty account character menu (relogin with "1. Name" falls through to "1")
 ]
 BRASS_SKILLS = ["bargaining", "blade attack", "fishing", "concealment", "conjuring", "detection", "faith", "healing", "knife attack", "knife defense", "magic attack", "magic defense", "melee attack", "melee defense"]
 PRIO_LIMIT = {"prio_lima_attr": 16, "prio_lima_menu": 6, "prio_lima_play": 6, "prio_merentha_answer": 12, "prio_brass_skill": 30}        # a priority rule answers at most this often (3 by default; a use is counted twice, so the number is twice the answers): swmud's point-buy takes one line per attribute, brassring's skill picker 14
@@ -216,6 +218,9 @@ def tail(buf, n=500):
 
 def first_option(text, kind):
     """a race / class prompt usually lists the choices: pick the first plausible word of the list that follows the keyword"""
+    m = re.search(r"(?i)option available to your account is\s+([A-Za-z][A-Za-z_-]+)", text)
+    if m:
+        return m.group(1)
     m = re.search(r"(?i)(?:" + kind + r")[^\n]{0,80}[:\n]\s*([A-Za-z][A-Za-z_-]{2,})", text)
     if m:
         return m.group(1)
