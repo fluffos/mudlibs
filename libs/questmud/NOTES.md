@@ -857,3 +857,18 @@ pristine + build-debug，归档端口 40247。`scripts/play_login.py`（port 492
 ## 运行期目录补全（2026-11-15，KB 06 §7.384）
 
 `scripts/wasm_keep_dirs.txt` 补齐 `log`、`log/castle`、`wizards/gheldor/{log,save}`、`wizards/proge/armoury`（注：`secure/master.lpc` `valid_write()` 按设计拦截非向导对 `/log/` 子目录的写入）。`play_boot.sh` 重启 clean。
+
+## 深度功能测试（§10.7，2026-12-15）— Wave 3 全量修复（7 类命令 + `uptime` 与 16 处警告清零）
+
+- 自动化探针初测：`play_survey.py --relogin` 启动期与 `who`/`uptime` 报 3 次 `*Division by zero`；`play_sweep_many.py` 117 个动词扫出 `36` 条控制台报错（`calc`、`combat`/`defence`、`guilds`/`skills`、`leader`、`look2`、`sshout`、`uptime`、`who`），`combat`/`walk` `0` 崩溃。
+- 运行期/编译期修复（共 8 个核心文件，`lpcc` 全部 `PASS`）：
+  1. `daemons/guildrank_d.lpc`：在 `query_highest_rank()` 对 `max_sc == 0` 跳过除法避免 `*Division by zero`；在 `query_leader(guild)` 增加 `pointerp(leaders[guild])` 守卫修复 `leader <非公会名>` `*Value being indexed is zero.`（注：第 438 行 `.lpc` 后缀定长切片仍保持原样留作后续专题，避免加载无关公会目录文件）。
+  2. `daemons/alpha.lpc`：`new_ob` 由 `string` 改为 `string *new_ob;`，恢复 `guilds`/`skills` 命令。
+  3. `cmds/std/_calc.lpc`：`kalat` 由 `string *` 改为 `mixed *`；过滤后空串直接退出，`catch(laske)` 后检查数值类型防止 `tarkista(0.0)` / `to_int("")` 触发 `*Bad left type to -`；`laske()` 的 `while` 循环加长度停滞保护。
+  4. `daemons/combat.lpc`：补齐 `calculate_damage`、`deceive_hit`、`do_parry`、`check_hit_through`、`check_riposte`、`parry_chance`/`dodge_chance`（及 `varargs`）、`special_skills(mixed *dam)`、`do_bleeding`、`varargs get_critical_text`、`display_hits` 前置原型与签名，`dest_dir` 改为 `string *`，`direction` 改为 `mixed`，恢复 `combat`/`defence` 命令。
+  5. `cmds/std/_look2.lpc`：补齐 `get_env_color`/`get_weight_msg`/`scan_res` 前置原型，将 `look_at()` 的 `item` 改为 `mixed item;`，恢复 `look2`。
+  6. `daemons/leader_d.lpc`：`reset()` 读档后及 `query_leader()`/`query_leaderi()` 中使用 `mapp(leaders)` 守卫（FluffOS efun 为 `mapp` 而非 `mappingp`）。
+  7. `cmds/std/_sshout.lpc`：修复第 10 行缺 `{`、未声明 `u`/`i`、`for` 条件误写赋值及尾部残余重复代码。
+  8. `cmds/std/_uptime.lpc`：适配 FluffOS `mapping rusage()`（原 LDMud `rusage()[1]/rusage()[0]` 均为 0 导致 `*Division by zero`），改为 `mapp(ru) && ru["utime"]` 守卫下的 `to_float(ru["stime"]) / to_float(ru["utime"])`。
+- 编译警告清零（11 个文件共 16 处 → `0` 条真实警告）：清理 `wizards/yodin/areas/island/virtual_map.lpc` 4 处 `\~` 转义、`wizards/celtron/cemetary/virtual_map.lpc` `check_rooms` `varargs`、`castle/sh/daemons/copier.lpc` 与 `wizards/astarel/kk.lpc` 未用 `path` 及空 `if/else`、`cmds/wiz/{_cp,_rn}.lpc`/`wizards/astarel/_cp.lpc`/`wizards/bulut/{_rn,cp}.lpc` 未用 `path`、以及 `balrog`/`kuaffel` 测试文件中未用 `string *tmp;`。
+- 复测：`lpcc` 全库可编译文件（10,581+ 个）`0` 条真实警告且本次修改的 19 个 `.lpc` 全部通过；`play_survey.py --relogin` 7 步 `in:0`（0 启动错误）；`play_sweep_many.py` 117 动词控制台报错 **`36 → 0`**（`needed-escape` `43 → 7`，`0` 崩溃）。

@@ -272,3 +272,9 @@ python3 scripts/mudclient.py 127.0.0.1 40276 --timeout 70 --idle 8 \
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug（归档端口 40276，临时测试端口 49740）。`scripts/mudclient.py` 选语系 `2` 注册矮人角色并登入成功，触发初始踏印 `geo:minxiong（初識）`，驱动 stdout 与 `debug.log` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 深度功能测试（§10.7，2026-12-15）— Wave 3 消除 `std/bag.lpc` 菱形继承警告
+
+- 自动化探针：`play_survey.py` 11 步到达游戏提示符 `'什麼？\n> '`（叙事型 MUD，无传统无参 `look`）。
+- 修复 `std/bag.lpc` 全部 39 条菱形继承警告：原同时 `inherit "/std/item.lpc";` 与 `"/std/container.lpc";` 导致 `/std/object.lpc` 的 9 个全局变量重声明、30 个函数触发 `inherited from both` 警告，且全库没有任何文件继承/加载 `/std/bag.lpc`。改为仅继承 `/std/container.lpc` 与 `/std/interactive.lpc`，在 `bag.lpc` 内补上本地 `bag_weight`/`bag_value` 与 `set_weight`/`set_value`/`query_value` 接口，保留 `query_weight()` 将自身重量与 `container::query_weight()` 相加的行为。
+- 复测：`lpcc` 全库扫描（237 个可编译文件）`std/bag.lpc` 编译通过且 `0` 警告，`formosasaga` 全库可编译文件 `0` 条真实警告（仅无法编译的测试文件 `/tests/test_efuns.lpc:223` 保留 1 条次生提示）。

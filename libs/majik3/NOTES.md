@@ -507,3 +507,9 @@ A statement `new(PATH)->move(...);` / `carry_object(ARMOR_D("x"))->wear();` whos
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，port 40252。进入游戏提示符 `> `，驱动 stdout 与 `debug.log` 无错误/警告。本轮无新编程缺陷。
+
+## 深度功能测试（§10.7，2026-12-15）— Wave 3 准备度与浮点截断修复
+
+- 自动化探针：`play_survey.py --relogin` 10 步入场（`in:0`）；`play_sweep_many.py` `sweep`/`combat`/`walk` 全部 `0` 崩溃、`0` 控制台报错。
+- 修复 `inherit/monster.lpc:391-392`：原 `maximum_stats[i] = (current_stats[i] *= modifiers[i]);` 将浮点倍率 `modifiers[i]` 直接隐式截断为整型后再相乘，触发 FluffOS #1303 警告；改为 `current_stats[i] = to_int(current_stats[i] * modifiers[i]); maximum_stats[i] = current_stats[i];`。
+- 复测：`lpcc` 全库扫描（1,372 个可编译文件）`0` 条真实编译警告；修改后重跑 `play_survey.py --relogin` 仍 `in:0`（10 步、`0` 错误）。

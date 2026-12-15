@@ -625,3 +625,11 @@ pristine + build-debug，port 40254。`scripts/play_login.py` 注册并执行 `l
 
 - 修复 `/d/citrin/rooms/shack1.lpc`、`/d/guildbak/illuminati/new/newhall.lpc`、`/d/guildbak/illuminati/prayer.lpc`、`/d/guilds/illuminati/prayer.lpc`、`/wizards/wraith/coders/fun/hproom.lpc` 等共 `6` 个文件 中因硬换行截断的键值/映射键字符串字面量（如 `present("li yua\nnji")`、`query_skill("\nforce")`、`query_skill("\nxuanfeng-leg")`、`query("family/fa\nmily_name")`、`set("\ngender")`/`"nicknam\ne"`、`"night\nlight"`/`"no\nbump"`/`"left\nclaw"`、`"\ntime"`/`"\nparry"` 等；英文多词属性恢复空格，其余去除误插换行，保留原有 CRLF/LF 行尾）。
 - 验证：`lpc_format_changed.py --apply` 对全批 `168` 份已跟踪文件确认零盲区（保持未格式化文件 `KEEP`）；`lpcc_eval.py` 差分实测跨系代表加载与读取通过（`sje` `hong1` `nickname` 由 `0` 恢复为 `"九指神丐"`，`dtxywzxzb` `zuixing2`/`nitan3` `xuanfeng-leg` 干净加载 `PASS`）；`scripts/lint.py`（新增规则 #96 `newline-in-key-string`）通过 `10/10` `HEAD` 正例、全库 `--all --jobs 8` 与 `--fast` 均 `0` 错误 `0` 告警；`check_ntfs_paths.py` 零问题；`10` 馆代表（`sje`/`pd`/`dtxywzxzb`/`nitan3`/`kxkj`/`shadowgate`/`bmxkx2001`/`yszz`/`hy3`/`mortremains`，端口 `47651..47660`）全部通过 `play_boot.sh`+`play_stop.sh` 且 `ZERO_DRIVERS`。
+
+## 深度功能测试（§10.7，2026-12-15）— Wave 3 浮点截断与全库警告清理
+
+- 自动化探针：`play_survey.py --relogin` 10 步入场（`in:0`）；`play_sweep_many.py` `sweep`（712 动词 / 10 `needed-escape` / 超时 `1502s`）、`combat`、`walk` 全部 `0` 崩溃、`0` 控制台报错。
+- 警告清理：
+  - `scripts/lpc_fix_float_trunc.py pd --apply` 显式化 185 处浮点截断为整数（FluffOS #1303/#1426）；并手工将 `/cmds/skills/bak/_snap.lpc` 与 `/wizards/nulvect/bin/_snap.lpc` 中的 `int mod` 改为 `float mod`（两文件 `lpcc` 单独编译均 `PASS`、`0` 警告）。
+  - `scripts/lpc_warnings.py pd --fix` 完成 3 轮机械清理：去掉 1 处函数 `nosave`、20 处无意义转义、4 处非 void 函数的裸 `return`、3 处未用局部变量；`scripts/lpc_audit_removed_locals.py HEAD` 审计 45 个已删声明全部安全（0 可疑）。
+- 复测与待办：`lpcc` 全库可编译文件保持 `16,784` 个零退步，可编译文件真实警告由 642 条降至约 429 条，浮点截断在可编译文件中清零；修改后重跑 `play_survey.py --relogin pd` 仍为 10 步 `in:0`（0 错误）。剩余约 429 条主要为 `d/`、`wizards/` 与 `include/domains/` 遗留的非机械类（宏重定义、全局变量重声明、继承返回类型与双继承冲突等），留待后续专题清理。

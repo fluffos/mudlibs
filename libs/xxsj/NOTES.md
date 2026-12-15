@@ -183,3 +183,8 @@ real clean run, not a dead log. Cosmetic only: config
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40279。`scripts/play_login.py` 注册/连线并验证入世界，驱动 stdout 与新增 `debug.log` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 深度功能测试（§10.7，2026-12-15）— Wave 3 准备度复测
+
+- 自动化探针：`play_survey.py --relogin` 4 步入场（`in:0`）；`play_sweep_many.py` `sweep`/`combat`/`walk`（1 房 / 1 步）全部 `0` 崩溃、`0` 控制台报错。
+- 编译警告：`lpcc` 全库扫描 `25/25` 文件全部通过，`0` 错误、`0` 警告；本轮无需代码改动。

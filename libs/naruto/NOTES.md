@@ -772,3 +772,9 @@ issues encountered.
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40235。**修复 `adm/obj/master.lpc` `connect(int port)` 缺少 `default:` 分支（KB 03 §5.3）**：原 `switch (port)` 仅匹配 `MUD_PORT`（40235）与 `HTTP_PORT`，导致非常规端口（49235）与 WASM（`port=0`）均返回 `0` 并拒收连接。将 `case HTTP_PORT:` 置于前、`case MUD_PORT:` 与 `default:` 合并。验证：`lpc_format_changed.py` 保留原格式、`lpcc --batch libs/naruto/config.fluffos adm/obj/master.lpc` PASS（0 警告），`play_boot.sh`（port 49235）+ `play_login.py` 与 `wasm_client.js`（`port=0`）均顺利连线并正常注册入场，stdout 0 错误/警告。
+
+## 深度功能测试（§10.7，2026-12-15）— Wave 3 准备度与清理 `replace_program`
+
+- 自动化探针：`play_survey.py --relogin` 8 步入场（`in:0`）；`play_sweep_many.py` `sweep`（85 动词 / 6 `needed-escape`）、`combat`（7 目标 / 2 `needed-escape`）、`walk`（5 房 / 12 步）全部 `0` 崩溃、`0` 控制台报错。
+- 清理 `replace_program`：`scripts/lpc_drop_replace_program.py --apply naruto` 移除 22 个文件中的 22 处冗余 `replace_program` 调用（保留 2 处）。
+- 复测：`lpcc` 全库扫描（2,847 个可编译文件 / 48 个巫师沙盒及文档文件）`0` 条真实编译警告。

@@ -666,3 +666,8 @@ pristine + build-debug，port 40286。
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40286。`scripts/play_login.py` 注册/连线并验证入世界与 `look`/`score`/`i`/`quit`，驱动 stdout 与 `log/` 均 0 错误/警告。本轮无新编程缺陷。
+
+## 深度功能测试（§10.7，2026-12-15）— Wave 3 准备度复测
+
+- 自动化探针：`play_survey.py --relogin` 3 步入场（`in:0`）；`play_sweep_many.py` `sweep`/`combat`（3 目标、`needed-escape` 2）/ `walk`（8 房 / 26 步）全部 `0` 崩溃、`0` 控制台报错。
+- 编译警告：`lpcc` 全库扫描（1,224 个可编译文件 / 2 个预留不可编译文件）`0` 条真实编译警告，`0` 个可移除 `replace_program`（保留 `ROOM_FILE` 宏内 59 处）；本轮无需代码改动。

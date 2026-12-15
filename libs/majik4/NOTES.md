@@ -586,3 +586,8 @@ Hand fixes; no warnings left in compiling files (the 4 files that did not compil
 ## 深度功能测试（§10.7，2026-11-14）
 
 pristine + build-debug，归档端口 40253。`scripts/mudplay.py` 文字终端登录 `fluffos`/`Mud2026x` 并选 `race human`，执行 `look`/`score`/`quit`（Normal exit），驱动 stdout 0 错误/警告。本轮无新编程缺陷。
+
+## 深度功能测试（§10.7，2026-12-15）— Wave 3 准备度复测
+
+- 自动化探针：`play_survey.py` 停在无图形 MCP 客户端文字模式的选种族前 `'You are nowhere.'` 提示符（需送入 `race human`，见上文文字终端说明）。
+- 编译警告：`lpcc` 全库扫描（225 个可编译文件 / 4 个 `/doc/example/` 不可编译示例）`0` 条真实编译警告；本轮无需代码改动。
