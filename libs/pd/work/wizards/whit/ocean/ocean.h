@@ -17,6 +17,7 @@
 #define SHIP_UPGRADES "/wizards/whit/ocean/ship/shipgrades"
 #define SHIP_COMBAT "/wizards/whit/ocean/ship/shipcombat"
 #define SHIP_DESCRIBE "/wizards/whit/ocean/ship/shipdescribe"
+#undef DIR_BOATS
 #define DIR_BOATS "/wizards/whit/ocean/save/"
 
 #define ZERO ({ 34, 31 })

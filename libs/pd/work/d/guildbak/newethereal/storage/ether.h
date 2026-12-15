@@ -1,5 +1,6 @@
 #ifndef K_ETHER_H
 #define K_ETHER_H
+#undef ROOMS
 #define ROOMS "/wizards/evolution/ethereal/room/"
 #define MOB "/wizards/evolution/ethereal/mob/"
 #define OBJ "/wizards/evolution/ethereal/item/"

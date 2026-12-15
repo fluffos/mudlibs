@@ -39,6 +39,7 @@
 
 #undef ROOM
 #define ROOM "/std/guild/guild"
+#undef ROOMS
 #define ROOMS "/d/guilds/"
 #define ALL "/d/guilds/"
 #define SCORPIO "/d/guilds/scorpio/"

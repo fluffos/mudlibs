@@ -1,5 +1,6 @@
 #ifndef K_ETHER_H
 #define K_ETHER_H
+#undef ROOMS
 #define ROOMS "/d/guilds/newethereal/ethereal/room/"
 #define MOB "/d/guilds/newethereal/ethereal/mob/"
 #define OBJ "/d/guilds/newethereal/ethereal/item/"

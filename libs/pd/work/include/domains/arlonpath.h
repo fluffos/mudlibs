@@ -5,6 +5,7 @@
 #define MOBS ARLONPATH+"mobs/"
 #define ITEMS ARLONPATH+"items/"
 #define WEAPONS ARLONPATH+"weapons/"
+#undef ARMOUR
 #define ARMOUR ARLONPATH+"armour/"
 #define FARM1 ARLONPATH+"farm1/"
 #define FARM2 ARLONPATH+"farm2/"

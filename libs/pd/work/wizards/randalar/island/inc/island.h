@@ -5,6 +5,7 @@
 #define MON  PATH"/mon"
 #define WEAP PATH"/weap"
 #define ROOMS PATH"/room"
+#undef BEACH
 #define BEACH ROOMS"/beach"
 #define ALAB ROOMS"/alab"
 #define JUNG ROOMS"/jungle"

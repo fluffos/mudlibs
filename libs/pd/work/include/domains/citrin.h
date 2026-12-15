@@ -8,6 +8,7 @@
 #define HIVE "/d/citrin/rooms/hive/"
 #define TUNNEL "/d/citrin/tunnels/"
 #define ISLANDROOM "/d/citrin/inherits/island"
+#undef ROOMS
 #define ROOMS "/d/citrin/rooms/"
 #define SWAMP "/d/citrin/rooms/swamp/"
 #define DEN "/d/citrin/rooms/den/"
@@ -16,7 +17,9 @@
 
 //  Regular Room Stuff
 #define ARM "/d/citrin/arm/"
+#undef MON
 #define MON "/d/citrin/mon/"
+#undef OBJ
 #define OBJ "/d/citrin/obj/"
 #define WEP "/d/citrin/wep/"
 
@@ -25,6 +28,7 @@
 #define SWAMPSER "/d/citrin/swampserver"
 #define SERVER2 "/d/citrin/server2"
 #define LAKESER "/d/citrin/lake"
+#undef SERVER
 #define SERVER "/d/citrin/server"
 
 #endif

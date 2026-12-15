@@ -669,3 +669,9 @@ pristine + build-debug，归档端口 40256。`scripts/mudplay.py`（port 49256�
 - pin `d420cf85eeb57aa0512e6075fa2bc3c25b60541c` 已位于上游 HEAD（6 份本地补丁全部干净适用）。
 - **自动化登录解锁**：`scripts/play_login.py` 增补账户名提示规则，并将空账户菜单 `"n. Create a new character"` 规则提至 `PRIORITY` 且用负向前瞻 `(?!.*\n\s*1\.)` 避免抢占已有角色重连，现已自动完成首次登录与 `--relogin` 进场（7 步进场、`saved=2`、`in:0`）。
 - **验证**：`lpc_warnings.py` 全库扫描 506 个文件编译零警告（6 个既有不可编译文件、0 条诊断）；`sweep`（75 动词，6 条 `needed-escape`，0 console/0 screen）、`combat`（2 候选/0 发现）、`walk`（16 房/50 步/0 发现）全通过。
+
+## 浏览器 WASM 升级为 playable（2026-12-15，FluffOS v2026.1202.0）
+
+- 站点已发布的 FluffOS `v2026.1202.0` WASM 已包含 `promise_all` / `promise_race` / `promise_cancel`，仅缺后续 PR `fluffos/fluffos#1530`（`f1a615c3`）新增的 `promise_info()`，导致 `std/ext/clean.lpc:121` 编译失败。
+- 新增目录补丁 `patches/0007-WASM-promise-info-guard.patch` 在 `#ifndef __WASM__` 中隔离 `promise_info()` 检查（保留原生行为零改动），并在 `scripts/wasm_keep_dirs.txt` 补回 `oxidus	log`。
+- 更新 `meta.json` 为 `wasm_status: "playable"`，并经 `scripts/wasm_client.js`（`v2026.1202.0`）实测建号登录进 Village Square of Olum、移动与退出全无错误，原生 `lpcc` 与 `play_survey.py --relogin` 复测通过。

@@ -633,3 +633,16 @@ pristine + build-debug，port 40254。`scripts/play_login.py` 注册并执行 `l
   - `scripts/lpc_fix_float_trunc.py pd --apply` 显式化 185 处浮点截断为整数（FluffOS #1303/#1426）；并手工将 `/cmds/skills/bak/_snap.lpc` 与 `/wizards/nulvect/bin/_snap.lpc` 中的 `int mod` 改为 `float mod`（两文件 `lpcc` 单独编译均 `PASS`、`0` 警告）。
   - `scripts/lpc_warnings.py pd --fix` 完成 3 轮机械清理：去掉 1 处函数 `nosave`、20 处无意义转义、4 处非 void 函数的裸 `return`、3 处未用局部变量；`scripts/lpc_audit_removed_locals.py HEAD` 审计 45 个已删声明全部安全（0 可疑）。
 - 复测与待办：`lpcc` 全库可编译文件保持 `16,784` 个零退步，可编译文件真实警告由 642 条降至约 429 条，浮点截断在可编译文件中清零；修改后重跑 `play_survey.py --relogin pd` 仍为 10 步 `in:0`（0 错误）。剩余约 429 条主要为 `d/`、`wizards/` 与 `include/domains/` 遗留的非机械类（宏重定义、全局变量重声明、继承返回类型与双继承冲突等），留待后续专题清理。
+
+## 全库可编译警告清零与真实缺陷修复（2026-12-15）
+
+- **真实运行时/逻辑缺陷（19 份）**：
+  - `d/builders/valleyman/farm/room/house1.lpc` 与 `d/lodos/farm/room/house1.lpc` 将误作分组表达式的 `("dining table", "table")` 修正为数组 `({ "dining table", "table" })`；
+  - `d/saahr/rooms/town12_8.lpc` 两处递减循环条件由 `i--; i >= 0` 修为 `i > 0; i--`；
+  - `d/tombar/rooms/15.lpc`（`rt == 0` → `rt = 0`）、`d/nopk/tirun/times/newsroom.lpc`（`s == "..."` → `s = "..."`）、`std/living/bak/vitalstest.lpc`（`s * 3 / 4` → `s = s * 3 / 4`）、`cmds/guild/_commands.lpc`（`"Your position is: " + pos2;` → `out += ...`）、`cmds/oldskills/_lockpick.lpc` 与 `cmds/skills/bak/_lockpick.lpc`（去掉空分号 `if (!l);` 补 `return 0;`）；
+  - `wizards/inferno/bank_vault.lpc`、`wizards/ironman/workroom.lpc`、`wizards/stormbringer/item/wingmail.lpc`、`wizards/wiz/stuff/kshadow.lpc` 修复返回字符串字面量的伪函数指针 `(: "fn" :)` → `(: fn :)` 并补前向声明；
+  - `d/events/dragonaug2008/mobs/{finaldragon,guidedragon}.lpc` 与 `daemon/daemon/bboard_d.lpc` 统一 `?:` 三元类型；`wizards/ironman/test.lpc` 与 `wizards/nulvect/bin/_newls.lpc` 去掉 `class` 后多余分号；`d/{quests,old/quests.bak}/halloween/daemons/halloween_d.lpc`、`daemon/tmp/network.lpc`、`wizards/nulvect/std/armour.lpc` 清理空分支/死表达式。
+- **双继承冲突（171 条）**：`wizards/{hepualahaole,hepbak}/marsh/room/sab/server.lpc` 删除重复前半段 `inherit DESERT;`（一举清除 146 条）；`std/weather/{lava,weather}.lpc` 与 `d/events/dragonaug2008/{,saves/CRAPPY_RESETTING_VERSION.}drag_d.lpc` 去除冗余 `inherit DAEMON;` 并补 `query_prevent_shadow()`；10 份 `user*` 副本同步补上 `mixed *query_autoload() { return autoload::query_autoload(); }`，3 份 `guildeq` 物件显式委托 `guildeq::query_auto_load()`。
+- **返回类型不匹配与原型一致化**：`std/object.lpc` 将 `query_auto_load()` 改为 `mixed`（匹配 `std/user/autoload.lpc`，解决 25 个文件）；同步统一 14 份 `die()`、9 份 `set_id()`、8 份 `use_exit()`（含 `d/events/dragonaug2008/rooms/py/{icebase,maze/19}.lpc` 补传 `(tp, dir)`）、`wizards/{whit/weather,wiz/ring,wiz/workingring}.lpc`（`add_action` `add` → `cmd_add`）、`d/arena/bet.lpc`（`query_arena` → `query_arena_fighters`）、`d/waterworld/trivia/quessalaz.lpc`（`check_up`）、`std/test/living/vitals.lpc`、其余 `heart_beat`/`init`/`move_player` 签名。
+- **宏重定义与全局变量重声明**：`include/std/teststd.h` 及 48 份域名/巫师头文件在覆写前显式补 `#undef`（共 113 条）；`wizards/venenum/guildeq/guildarm.lpc` 删去重复 `string guild;`（消除 17 条），`wizards/luna/pie.lpc` 删去重复 `int slices = 0;`，并将与父类重名的自有变量在保留原行尾前提下重命名。
+- **验证**：`LPCC=$HOME/src/fluffos/build/src/lpcc python3 scripts/lpc_warnings.py --list 3 pd` 全库可编译文件升至 `16,786` 个（+2，零退步），可编译文件真实警告清零（`429 → 0`，仅未编译碎片 `wizards/nulvect/fixed/overrides.lpc` 的 5 条例外不变）；`play_survey.py --relogin pd` 10 步入场（`saved=1`、`in:0`），`walk`（1 房、0 发现）通过。

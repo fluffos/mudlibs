@@ -402,6 +402,7 @@ classes it's found.
 | 164 | `lima` | Lima | `gh repo clone limalib/lima (HEAD ffed9c588ee5, 2026-09-03); mudlib root is the repo's lib/ directory. Catalog playable tree was first cloned from archived fluffos/lima dbcef2a (2026-08-24).` | 40212 | WASM playable |
 | 165 | `es2` | 东方故事Ⅱ | `git clone https://github.com/mudchina/es2 (commit ae8adf6, cloned 2026-08-25)` | 40214 | WASM playable |
 | 166 | `genesis` | Genesis | `git clone https://github.com/genesismud/mudlib (commit 92ce6844, cloned 2026-08-25)` | 40213 | WASM playable |
+| 166-1 | `genesis2023` | Genesis (2023) | `git clone https://github.com/zizuph/genesis_mud (commit 14be2a8fb, cloned 2026-12-09)` | 40405 | WASM playable |
 | 167 | `realms` | RealmsMUD core-lib | `git clone https://github.com/realms-mud/core-lib (commit bdc812a4b2b417e8c0c527c9e30a1e6224506faa, cloned 2026-08-25; GMCP research/skills/traits messages backported 2026-09-12)` | 40215 | noboot |
 | 168 | `finalrealms` | Final Realms | `git clone https://github.com/quixadhal/fr (commit 16308bd, cloned 2026-08-25)` | 40216 | WASM playable |
 | 169 | `nitan3` | 泥潭三 / 《終極魔界》 (nitan3) | `git clone https://github.com/mudchina/nitan3 (commit 6f6d92f, cloned 2026-08-25)` | 40217 | WASM playable |
@@ -420,7 +421,7 @@ classes it's found.
 | 184 | `dtxy` | 大唐西游 | `git clone https://github.com/MudRen/dtxy (commit 6d3c609, cloned 2026-08-26)` | — | pending |
 | 185 | `dshakkard` | ds-hakkard | `git clone https://github.com/hakkard-dev-team/ds-hakkard (commit 06cb87d3cf026ec393cb40969ab14e2426df7f7b, cloned 2026-08-26)` | 40230 | WASM playable |
 | 186 | `wllz3` | 武林列传Ⅲ | `wllz.rar` | 40322 | WASM playable |
-| 187 | `tmi3` | TMI-3 | `https://github.com/fluffos/mudlib-archives/releases/download/v1.0.0/tmi-3-0.1a.tar.gz` | 40392 | WASM playable |
+| 187 | `tmi3` | TMI-3 | `tmi3-a01a.tar.gz (https://sourceforge.net/projects/tmi-3/)` | 40392 | WASM playable |
 | 188 | `yhlib` | 炎黄2003 | `git clone https://github.com/MudRen/YHLib` | 40393 | WASM playable |
 | 189 | `cistoms` | CISTOMS | `archives/cistoms-cvs.zip (SourceForge CVS snapshot)` | 40394 | WASM playable |
 | 190 | `fadingsummer` | Lore of the Fading Summer | `archives/fadingsummer-0.2.tgz (SourceForge fadingsummer 0.2)` | 40395 | WASM playable |
@@ -493,7 +494,7 @@ classes it's found.
 | 951 | `majik4` | Majik 4 | `git clone https://github.com/tleino/majik4 (commit b24efafe0b53c5b3433f421751e29442cee1262b, cloned 2026-08-28); mudlib root is the repo's lib/ directory -- bin/, COPYING, doc/, README.1st, TODO, and template/ at the repo top level were not part of the mudlib and were not converted` | 40253 | WASM playable |
 | 952 | `pd` | Primal Darkness-II | `gh repo clone ehershey/pd (cloned 2026-08-28); mudlib root at libraries/beta-ii/, FMud (Flash client) and bin/ (driver binaries/scripts) excluded` | 40254 | WASM playable |
 | 953 | `rifts2` | RiftsMUD2 | `git clone https://github.com/tsathoqqua/RiftsMUD2 (cloned 2026-08-28); mudlib root is the repo's mudlib/ directory -- build/, docker-compose.yml, Dockerfile, local_options/local_options.h, and mud.sh at the repo top level were not part of the mudlib and were not converted` | 40255 | WASM playable |
-| 954 | `oxidus` | Oxidus | `gh repo clone gesslar/oxidus-mudlib (submodule-patch; auto_rebase enabled)` | 40256 | WASM limited |
+| 954 | `oxidus` | Oxidus | `gh repo clone gesslar/oxidus-mudlib (submodule-patch; auto_rebase enabled)` | 40256 | WASM playable |
 | 955 | `riftsds` | Rifts DS | `git clone https://github.com/grav1tyzero/rifts-ds (cloned 2026-08-30); mudlib root is the repo's lib/ directory -- bin/, extra/, fluffos-2.23-ds03/ (bundled driver source), win32/, and top-level docs/license/batch files were not part of the mudlib and were not converted` | 40257 | WASM playable |
 | 956 | `darkelib` | DarkeLIB | `gh repo clone thraeq/DarkeLIB (cloned 2026-08-30); mudlib root is the repo's mudlib/ directory -- Dockerfile, docker-compose.yml, local_options.fluffos, local_options.v22.2b14, mud.sh, and README.md at the repo top level were not part of the mudlib and were not converted` | 40258 | WASM playable |
 | 957 | `spacemud` | Spacemud | `gh repo clone limalib/spacemud (HEAD f4428ee, cloned 2026-08-30); mudlib root is the repo's lib/ directory -- adm/, bin/, resources/, CODE_OF_CONDUCT.md, LICENSE, README.md, and SECURITY.md at the repo top level were not part of the mudlib and were not converted` | 40259 | WASM playable |

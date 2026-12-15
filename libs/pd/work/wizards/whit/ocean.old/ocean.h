@@ -1,3 +1,4 @@
+#undef OCEAN_D
 #define OCEAN_D "/wizards/whit/ocean/ocean"
 #define BLOCK_LAND              -1
 #define BLOCK_FAST_CURRENTS     -2

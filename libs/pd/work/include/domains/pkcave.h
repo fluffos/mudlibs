@@ -4,5 +4,6 @@
 #define ITEMS "/wizards/shinkoro/pkcave/items/"
 #define MOB "/wizards/shinkoro/pkcave/mobs/"
 #define ARM "/wizards/shinkoro/pkcave/armour/"
+#undef WEAPON
 #define WEAPON "/wizards/shinkoro/pkcave/weapons/"
 #endif

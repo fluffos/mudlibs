@@ -1,6 +1,6 @@
 int noInvis, doFollow, isInvincible;
 string micName;
-object owner, following;
+object owner, follow_target;
 
 void init() {
   ::init();
@@ -20,12 +20,12 @@ varargs void toggle_follow(int i) {
 
 void set_follow(object ob) {
   if(!ob) return;
-  following = ob;
+  follow_target = ob;
   doFollow = 1;
   set_heart_beat(1);
 }
 
-object query_follow() { return following; }
+object query_follow() { return follow_target; }
 
 int is_invincible() { return isInvincible; }
 int query_override_invincible() { return isInvincible; }
@@ -41,17 +41,17 @@ void set_invincible(int i) { isInvincible = i; }
 
 void heart_beat() {
   ::heart_beat();
-  if(!doFollow || !following || !this_object()) return;
-  if(following->is_room()) {
-    if(environment(this_object()) != following)
-      if(!this_object()->move(following) && owner) {
+  if(!doFollow || !follow_target || !this_object()) return;
+  if(follow_target->is_room()) {
+    if(environment(this_object()) != follow_target)
+      if(!this_object()->move(follow_target) && owner) {
         this_object()->receive_message("move", "You have moved to "+file_name(environment(this_object())));
         this_object()->receive_message("move", environment(this_object())->describe_living_contents());
       }
   }
-  else if (environment(following)) {
-    if(!environment(this_object()) || !present(following, environment(this_object()))) {
-      if(!this_object()->move(environment(following)) && owner) {
+  else if (environment(follow_target)) {
+    if(!environment(this_object()) || !present(follow_target, environment(this_object()))) {
+      if(!this_object()->move(environment(follow_target)) && owner) {
         if(!this_object()) return;
         this_object()->receive_message("move", "You have moved to "+file_name(environment(this_object())));
         this_object()->receive_message("move", environment(this_object())->describe_living_contents());

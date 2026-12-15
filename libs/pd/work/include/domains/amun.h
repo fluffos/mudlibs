@@ -1,9 +1,12 @@
 #ifndef __AMUN_H_
 #define __AMUN_H_
 
+#undef ROOMS
 #define ROOMS "/d/inferi_island/hamenstomb/rooms/"
 #define MON "/d/inferi_island/hamenstomb/mobs/"
+#undef WEP
 #define WEP "/d/inferi_island/hamenstomb/weapons/"
+#undef ARM
 #define ARM "/d/inferi_island/hamenstomb/armour/"
 
 #define MARSHROOM "/d/inferi_island/marshes/rooms/"
