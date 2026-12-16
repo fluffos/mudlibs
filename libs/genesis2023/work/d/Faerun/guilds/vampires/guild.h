@@ -390,7 +390,7 @@
 #define SW                   shadow_who
 #define POSS(obj)            obj->query_possessive()
 #define WATCHERS(obj)        (filter(filter(all_inventory(environment((obj))), \
-                             (: $1->can_see_in_room() :)), &(obj)->check_seen()) \
+                             (: $1->can_see_in_room() :)), (: $((obj))->check_seen($1) :)) \
                              - ({ (obj) }))
 
 #define STRANGULATE_ABILITY  (VAMPIRES_GUILD_DIR + "specials/strangulate")

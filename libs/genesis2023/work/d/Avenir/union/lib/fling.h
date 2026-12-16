@@ -360,7 +360,7 @@ do_fling(object me, object enemy, object knife)
     if (!pointerp(hitres) || (sizeof(hitres) < 4))
 	hitres = ({ 0, "body", 0, 0, 0 });
 
-    string hitloc = (hitres[1] ?: "");
+    string hitloc = (hitres[1] ? hitres[1] : "");
     int pdam = hitres[0];
 
     CDB("hitres[0] (% hurt) = "+ hitres[0]);
@@ -391,6 +391,7 @@ do_fling(object me, object enemy, object knife)
     switch(pdam)
     {
     case -2:
+    {
 	object dummy = one_of_list(enemy->query_weapon(-1));
 
 	ME("Your "+ kn +" flies straight at "+ QTNAME(enemy) +
@@ -413,7 +414,9 @@ do_fling(object me, object enemy, object knife)
 		(: enemy_pickup, enemy, knife :));
 	}
 	return;
+    }
     case -1:
+    {
 	object *worn = enemy->query_armour(-1);
 
 	if (sizeof(worn))
@@ -445,6 +448,7 @@ do_fling(object me, object enemy, object knife)
 	      0.0, (: enemy_pickup, enemy, knife :));
 	}
 	return;
+    }
     case 0..4:
 	ME("The "+ kn +" grazes along "+ QTPNAME(enemy) +" "+ hitloc +".");
 	TW("The "+ kn +" grazes along "+ QTPNAME(enemy) +" "+ hitloc +".");

@@ -80,7 +80,7 @@ dget(string str)
 	    continue;
 
 	/* Attempt to move items. */
-	stuff = filter(stuff, not @ &->move(TP));
+	stuff = filter(stuff, (: !$1->move($(TP)) :));
 
 	/* See if we moved anything. */
 	if (!sizeof(stuff))

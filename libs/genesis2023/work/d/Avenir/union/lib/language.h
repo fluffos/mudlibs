@@ -195,7 +195,7 @@ usay(string str)
     tmp[2] = implode(map(explode(str, " "), replace), " ");
 
     /* Tell the people. */
-    map(oblist, &usay_to(/* obj */, tmp[1], tmp[2], str));
+    map(oblist, (: usay_to($1, $(tmp[1]), $(tmp[2]), $(str)) :));
 
     return 1;
 }
@@ -348,10 +348,10 @@ us_to(string str)
 	multi += ", including you,";
 
     map(oblist,
-      &usto_target(/* obj */, tmp[1], multi, str));
+      (: usto_target($1, $(tmp[1]), $(multi), $(str)) :));
 
     map(others,
-      &usto_onlooker(/* obj */, oblist, tmp[1], str));
+      (: usto_onlooker($1, $(oblist), $(tmp[1]), $(str)) :));
 
     return 1;
 }

@@ -1663,7 +1663,7 @@ upledge_emote(string arg)
     // significantly.
 
     // don't mess with them if they already have the prop set
-    oblist = filter(oblist, not @ &->query_prop(LIVE_I_NO_CORPSE));
+    oblist = filter(oblist, (: !$1->query_prop(LIVE_I_NO_CORPSE) :));
     oblist->add_prop("_union_s_protector", tp->query_real_name());
     oblist->add_prop(LIVE_I_NO_CORPSE, u_protectee_died);
 
