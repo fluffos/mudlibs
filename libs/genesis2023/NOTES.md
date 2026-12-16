@@ -248,4 +248,18 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
   - Sweep B（对新解锁 NPC 补全 `MONEY_MAKE_(CC|SC|GC|PC)(random(...))->move(...)` 零金币守卫）：`7/7` 份基线通过候选全数保持 **`7`** 份 `PASS`（`0` 回退，含 `gateguard*`、`brix_ganger_*`、`jemsdad`/`jemsmom`）。
 - **验证**：`lpcc --batch` 验证全数 **`58/58`** 修改 `.lpc` `PASS`（`0 FAIL`）；`1,239` 份领域基类扫描维持 **`1,177 PASS / 62 FAIL`**（`0` 回归）；`play_survey.py genesis2023 --relogin --port 47100` 通过（`in`、`17` 步、`boot_errors=1711`、`play_errors=30`、`saved=1`、`relogin=in:2` 仅 `#pragma` 告警），`play_walk_probe.py --port 47120`（`57` 条仅告警、`0` 运行期错）与 `play_combat_probe.py --port 47220`（`61` 条仅告警、`0` 运行期错）均零报错完赛。
 
+## 2026-12-16 补充 `atan2`、迁改 `/std/act`、解耦 `deep`/`outside`/`furnace` 与 Riverstead NPC 并清扫 `293` 份菱形/闭包（Cycle 21）
+
+- **定向核心兼容、动作默认参数、混入库解耦与海上/营地基类修复（`18` 份 `.lpc`，全部保持原 LF/CRLF 行尾）**：
+  - `secure/simul_efun.lpc:305`：补充 CDlib 兼容 `float atan2(float y, float x)`，配合迁改 `d/Avenir/common/sea/avenir_sea_base.lpc:386`、`d/Khalakhor/ocean/sea-base.lpc:484,501,505,730` 与 `d/Khalakhor/ocean/ocean/sea-base.lpc:401` 的 `&block_map_room`/`&exit_map_cmd` 闭包（`3` 份海上基类及下游 `avenir_sea-c.lpc` 均转为 `PASS`）。
+  - `std/act/{action,asking,attack}.lpc`：将 `monster_do_act`、`set_default_answer` 与 `set_aggressive` 共 `3` 处 `: (: ... :)` 默认参数迁改为 `varargs` + `undefinedp()`。
+  - `3` 份 Isengard 房间混入库解耦并清理闭包：`d/Gondor/rohan/isengard/igard/lib/{deep_funcs,outside_funcs,furnace_funcs}.lpc` 移除冗余 `inherit "/d/Gondor/std/room.lpc";`（`furnace_funcs.lpc` 并移除 `igard_funcs.c`），显式限定 `TO->add_prop`/`TO->add_item`/`TO->add_cmd_item`，并将 `furnace_funcs.lpc` 内 `6` 处 `&...()` 闭包迁改为 `(: ... :)`。
+  - `8` 份 Riverstead NPC 消除 `init_attack` 菱形 `nomask` 冲突并迁改 `&long_desc()`：`d/Gondor/pelargir/riverstead/npc/{ncamp_human,ncamp_monster}.lpc` 移除冗余 `/std/act/{domove,action,attack}`、`grub.lpc` 移除冗余 `/std/act/{domove,action}`、`{ncamp_human_male,ncamp_human_female,ncamp_orc,tower_human,tower_orc}.lpc` 迁改 `set_long((: long_desc :))`（`8/8` 及 `orc_spy.lpc` 全数 `PASS`）。
+- **四项严格不相交且经 `lpcc` 门控的清扫迁移（`293` 份 `.lpc`，含 Step 1 共 `311` 份脚本审计 `issues=0` 并完成人工 diff 抽检）**：
+  - Sweep D（Gondor 菱形基础房间移除 + 同趟 `&` 闭包迁改：限定基线明确报 `item_expiration_break` `nomask` 冲突者）：`400` 份候选中净转绿 **`213`** 份（`39` 份 `d/Gondor/guilds/rangers/tasks/` 与 `174` 份 `d/Gondor/rohan/isengard/`，含 `furnace{1..3}_room.lpc`、`deep/`、`exterior/`；其余 `187` 份回退，主因 `orcden_funcs.lpc` 待补 `TO->clone_npcs` `106`、`@`/其他闭包 `42`、`erech/` 缺 `terrain_types.h` `28`）。
+  - Sweep C（`200` 份非 Cycle-20 基线报错的 `/lib/keep` 候选）：`0` 份命中基线 `query_keep*` `nomask` 门控。
+  - Sweep A（复扫因 `ncamp_human`/`ncamp_monster`/`atan2`/`std/act` 等解耦解锁及新增 `&` 闭包候选）：`250` 份基线失败候选中净转绿 **`80`** 份（全数 `40` 份 `riverstead/room/`、`36` 份 `tolfalas/`、`2` 份 `lebennin/sroad/`、`1` 份 `isengard/`、`1` 份 `monks/catacombs/`；`170` 份回退）。
+  - Sweep B（`83` 份剩余未守卫 `MONEY_MAKE_*(random(...))->move(...)` 候选基线均仍 FAIL）：`0` 份。
+- **验证**：`lpcc --batch` 验证全数 **`311/311`** 修改 `.lpc` `PASS`（`0 FAIL`）；`1,239` 份领域基类扫描维持 **`1,177 PASS / 62 FAIL`**（`0` 回归）；`play_survey.py genesis2023 --relogin --port 47100` 通过（`in`、`17` 步、`boot_errors=1702`、`play_errors=29`、`saved=1`、`relogin=in:1` 仅 `#pragma` 告警），`play_walk_probe.py --port 47120`（`53` 条仅告警、`0` 运行期错）与 `play_combat_probe.py --port 47220`（`111` 条仅告警、`0` 运行期错）均零报错完赛。
+
 
