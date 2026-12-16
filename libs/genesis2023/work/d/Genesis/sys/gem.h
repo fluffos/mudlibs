@@ -34,7 +34,7 @@
  * FILTER_GEMS(array) - Validate all items in an array to see whether they are
  *                      Genesis gem objects. See the remark at IS_GEM_OBJECT.
  */
-#define FILTER_GEMS(array) filter((array), &operator(==)(GEM_OBJ_DIR, ) @ &extract(, 0, 19) @ file_name)
+#define FILTER_GEMS(array) filter((array), (: IS_GEM_OBJECT($1) :))
 
 /*
  * QUERY_GEM_NAMES(rarity)

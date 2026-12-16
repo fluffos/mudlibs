@@ -73,3 +73,19 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
 - **高频运行期报错清零（`26` 份源码，全部保持原 `LF` / `UTF-8`）**：
   - 修复 `sponsor_tree.lpc:39`（`12->0`）、`std/act/trigaction.lpc:88`（`4->0`）、`d/Genesis/lib/commodity.lpc:91`（`4->0` 并解锁 8 份 Krynn 装备）、`d/Krynn/std/room.lpc:110`（`3->0`）、`d/Raumdor/std/room.lpc:37`（`2->0`）、`std/room/description.lpc:158`（`2->0`）、`std/armour.lpc:189`（`2->0`）、`rat.lpc:202`（`2->0`）、`clock.lpc:86`（`2->0`）、`admin.lpc`（`2->0`）、`coffin.lpc`（`prev_count--` -> `prev_count++` 与 `TP` 守卫）、`idleness.lpc:11`、`alley.lpc`、`new_outside_base.lpc:40`、`std/heap.lpc:315`、`mirkwood/master.lpc:487`、`cabinet.lpc:105,116`、`arch_room.lpc`、`aod/obj/master.lpc:818`、`loaf.lpc:21-23`、`jadestone_holm.lpc:583`、`boat.lpc:142-145`、`da_monster.lpc`、`database.lpc` & `item_recovery_lib.lpc` 及 `stable_master.lpc:324,369`。
 - **验证**：`lpcc --batch` 验证 `37/37` 核心/修补对象（`description.lpc` 经宿主 `/std/room.lpc` 编译）与 `1,121/1,121` 清理后 `/lib/keep` 文件 **`0 FAIL`**；`play_survey.py --relogin --port 47100 genesis2023` 通过（`in`、`17` 步、`boot_errors=1736`、`play_errors=35`、`saved=1`、**`relogin=in:1`**（`0` 运行期错，仅 `1` 条 `#pragma` 告警），总控制台行 `7,556`、未捕获运行期错仅剩 `15` 条且定向错全部清零）；`walk`（`111` 发现、`61` 步、`done` 零报错）与 `combat`（`5` 目标、`62` 发现、`79` 步、`done` 零战斗报错）均顺利完赛。剩余 `/d/Genesis/obj/deposit.lpc`、`/lib/wearable_item.lpc:336`、`/d/Genesis/sys/global/unique.lpc:76` 及 `/d/Terel/std/monster.lpc` 留待 Cycle 7。
+
+## 2026-12-16 Cycle 6 遗留编译阻断与运行期报错清零（Cycle 7）
+
+- **编译阻断与 CDlib 语法修复（`12` 份源码，保留原 `LF` / `UTF-8`）**：
+  - `d/Genesis/sys/gem.h:37` & `d/Genesis/obj/deposit.lpc:150-151,919`：改写 `FILTER_GEMS` 与 `deposit` 闭包为 FluffOS `(: ... :)` 并消除 `foreach (string gem_file ...)` 重复局部声明，`deposit.lpc` 编过且在 `combat` 探针彻底清零。
+  - `d/Genesis/specials/guilds/souls/spell_manager_soul.lpc:476-477,498`：改写 `&` 闭包为 `(: $1->query_spell_effect_name() == $(effect_name) :)`。
+  - `d/Genesis/specials/new/data/data_handler.lpc:16,42,53,74,104`：修正 `[-1]` -> `[<1]` 与 `public status` -> `public int`。
+  - `secure/report_central.lpc:106,770,772,925`：修正 `[-1]` -> `[<1]` 与 `foreach` 重复变量声明。
+  - `d/Gondor/common/guild/council.lpc:205-245`：为 6 个 getter 补全 `string` 返回类型（打通 `rtoken.lpc`）。
+  - `d/Avenir/union/obj/band.lpc:15,252`：移除冗余 `inherit "/lib/keep";` 并改 `container::long` -> `::long`（打通 `case.lpc`）。
+  - `d/Terel/include/log_asks.lpc:12-33`：以 `#if 0` 包裹未实现的 `log_asks`，打通 `d/Terel/std/monster.lpc` 与 `d/Terel/silver/caravan/wagon_base.lpc`。
+  - `d/Ansalon/goodlund/nethosak/city/npc/rat.lpc:14`：移除冗余 `inherit "/std/combat/unarmed";`（打通 `pier2.lpc`）。
+  - `d/Shire/common/obj/{herb_list,herb_pouch}.lpc` & `d/Faerun/obj/herb_list.lpc`：改写 `&check_herb` 闭包、补全 `;` 并移除 `herb_pouch.lpc` 冗余 `/lib/keep`。
+- **运行期与尾索引修复（`9` 份源码）**：
+  - `lib/wearable_item.lpc`（`check_slot`/`wear_me` 空 `this_player()`/`wearer` 守卫）、`d/Genesis/sys/global/unique.lpc`（`[<1]` 与 `pointerp`/`sizeof` 守卫）、`std/herb.lpc`（`parts[<1]`）、`std/living/inventory.lpc:249,266`（`query_combat_object()` 守卫）、`std/weapon.lpc`（`invoke_wf` + `evaluate(func, wield_func)`）、`d/Krynn/std/draconian.lpc:298`（`TP &&`）、`d/Rhovanion/common/npcs/goblins/rat_gob.lpc:122`（`!objectp(from)`）、`d/Earthsea/events/room_tells.lpc:11-12`（`objectp($1)`）及 `d/Krynn/solamn/palan/ship/pier.lpc:43-50`（`find_living("aridor")` 与目标空指针守卫）。
+- **验证**：`lpcc --batch` 验证 `26/26` 目标全部 `PASS`（`0 FAIL`）；`play_survey.py --relogin --port 47100 genesis2023` 通过（`in`、`17` 步、`boot_errors=1788`、`play_errors=23`、`saved=1`、`relogin=in:8` 仅 `#pragma` 告警、零运行期报错），总未捕获运行期错由 `15` 条降至 `4` 条（仅既有缺失 `/d/Ravenloft` 的 `chisel_man`/`bridge` 与 `recruiter#196` `move.lpc:73-74`）；`walk`（`53` 告警、`61` 步、`done` 零报错）与 `combat`（`5` 目标、`112` 告警、`77` 步、`done` 零报错，`/d/Genesis/obj/deposit.lpc` 清零）均顺利完赛。

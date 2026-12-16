@@ -606,3 +606,8 @@ pristine + build-debug，归档端口 40237。`scripts/mudplay.py` 注册 `qa37`
 - **上游同步**：通过 `scripts/rebase_upstreams.py` 将 pin 由 `7410fe05` 推进至上游最新 `8002922f33d045d3be9ab0f4023ceffb7a9e855c`（+2 提交，5 份本地补丁全部干净适用）。
 - **自动化登录解锁**：`scripts/play_login.py` 的 `first_option()` 增加对 `"option available to your account is <X>"` 句式的解析，解锁 `human` 单选种族提示。
 - **验证**：修复 `scripts/lpc_warnings.py` 遵循 `mudlib_subdir` 并扫描 `.c`/`.h` 后重扫全库，678 个文件可编译（4 个既有报错文件、0 条非 error 编译警告）；`play_survey.py --relogin` 11 步进场（`saved=1`、`in:0`），`sweep`、`combat`、`walk`（1 房）均 0 发现。
+
+## 阶段 B 上游同步与验证（2026-12-16）
+
+- **上游同步**：通过 `scripts/rebase_upstreams.py` 将 pin 由 `8002922f33d0` 推进至上游最新 `ef8d004190a0ea39f07c5763e9858cc0b12ba088`（`+1` 提交：`add new start of daemon/craft`，`5` 份本地补丁全部干净适用），并刷新 `scripts/lib_numbering.json` 与 `scripts/upstream_status.json`。
+- **验证**：`lpc_warnings.py --list 3 residuum` 全库编译 `679` 个文件（`5` 个既有报错、`0` 条非 error 编译警告）；`play_survey.py --relogin --port 47200 residuum` 11 步进场（`boot_errors=0`、`play_errors=0`、`saved=1`、`relogin=in:0`）。
