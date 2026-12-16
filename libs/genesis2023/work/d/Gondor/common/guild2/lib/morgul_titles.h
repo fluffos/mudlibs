@@ -3,7 +3,7 @@
                                   "Beleg na Nazgul, Heru na Minas Morgul"})
 #define MORGUL_AS_FEMALE_NAZGUL_TITLES  ({  \
                                   "Nazgul", \
-                                  "Beleg na Nazgul, Híril na Minas Morgul"})
+                                  "Beleg na Nazgul, HÃ­ril na Minas Morgul"})
 #define MORGUL_AS_SAGE_TITLES   ({"Istarkano na Morgul",   \
                                   "Taristar na Morgul",    \
                                   "Istar na Morgul",       \
@@ -12,17 +12,17 @@
 /* This must be the size of the MORGUL_AS_<gender>_TITLES array. */
 #define MORGUL_I_NUM_TITLES     25
 
-#define MORGUL_AS_MALE_TITLES   ({"Turmorëdur",               \
-                                  "Oraturmorëdur",            \
-                                  "Tarturmorëdur",            \
+#define MORGUL_AS_MALE_TITLES   ({"TurmorÃ«dur",               \
+                                  "OraturmorÃ«dur",            \
+                                  "TarturmorÃ«dur",            \
                                   "Tultano na Morgul",        \
                                   "Oratultano na Morgul",     \
-                                  "Morëtultano na Morgul",    \
+                                  "MorÃ«tultano na Morgul",    \
                                   "Landatultano na Morgul",   \
                                   "Turtultano na Morgul",     \
                                   "Gulno na Morgul",          \
                                   "Oragulno na Morgul",       \
-                                  "Morëgulno na Morgul",      \
+                                  "MorÃ«gulno na Morgul",      \
                                   "Landagulno na Morgul",     \
                                   "Turgulno na Morgul",       \
                                   "Moristar na Morgul",       \
@@ -31,36 +31,36 @@
                                   "Curu Moristar na Morgul",  \
                                   "Beleg Moristar na Morgul", \
                                   "Gwath na Morgul",          \
-                                  "Morë Gwath na Morgul",     \
+                                  "MorÃ« Gwath na Morgul",     \
                                   "Heru Gwath na Morgul",     \
                                   "Kanogurth na Morgul",      \
                                   "Beleg Kanogurth na Morgul",\
                                   "Heru Kanogurth na Morgul", \
                                   "Tarkano na Morgul"   })
 
-#define MORGUL_AS_FEMALE_TITLES ({"Turmorëdur",               \
-                                  "Oraturmorëdur",            \
-                                  "Táriturmorëdur",           \
+#define MORGUL_AS_FEMALE_TITLES ({"TurmorÃ«dur",               \
+                                  "OraturmorÃ«dur",            \
+                                  "TÃ¡riturmorÃ«dur",           \
                                   "Tultano na Morgul",        \
                                   "Oratultano na Morgul",     \
-                                  "Morëtultano na Morgul",    \
+                                  "MorÃ«tultano na Morgul",    \
                                   "Landatultano na Morgul",   \
                                   "Turtultano na Morgul",     \
                                   "Gulno na Morgul",          \
                                   "Oragulno na Morgul",       \
-                                  "Morëgulno na Morgul",      \
+                                  "MorÃ«gulno na Morgul",      \
                                   "Landagulno na Morgul",     \
                                   "Turgulno na Morgul",       \
                                   "Moristar na Morgul",       \
                                   "Ora Moristar na Morgul",   \
-                                  "Tári Moristar na Morgul",  \
+                                  "TÃ¡ri Moristar na Morgul",  \
                                   "Curu Moristar na Morgul",  \
                                   "Beleg Moristar na Morgul", \
                                   "Gwath na Morgul",          \
-                                  "Morë Gwath na Morgul",     \
-                                  "Híril Gwath na Morgul",    \
+                                  "MorÃ« Gwath na Morgul",     \
+                                  "HÃ­ril Gwath na Morgul",    \
                                   "Kanogurth na Morgul",      \
                                   "Beleg Kanogurth na Morgul",\
-                                  "Híril Kanogurth na Morgul",\
-                                  "Tárikano na Morgul"   })
+                                  "HÃ­ril Kanogurth na Morgul",\
+                                  "TÃ¡rikano na Morgul"   })
 

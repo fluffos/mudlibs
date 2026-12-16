@@ -95,76 +95,76 @@
     "Sharbtur Dushburz-ob", \
     "Sharbtur Burz Dushburz-ob", \
     "Sharbtur Shum Dushburz-ob", \
-    "Fûthal Dushburz-ob", \
-    "Fûthal Burz Dushburz-ob", \
-    "Fûthal Shum Dushburz-ob", \
-    "Fûthal Mâr Dushburz-ob", \
-    "Fûthal Bûbhosh Dushburz-ob", \
+    "FÃ»thal Dushburz-ob", \
+    "FÃ»thal Burz Dushburz-ob", \
+    "FÃ»thal Shum Dushburz-ob", \
+    "FÃ»thal MÃ¢r Dushburz-ob", \
+    "FÃ»thal BÃ»bhosh Dushburz-ob", \
     "Thrakal Dushburz-ob", \
-    "Thrakalskût Dushburz-ob", \
+    "ThrakalskÃ»t Dushburz-ob", \
     "Thrakalsharpat Dushburz-ob", \
-    "Thrakalûkilba Dushburz-ob", \
-    "Thrakalûfurtun Dushburz-ob", \
-    "Dushatâr Dushburz-ob", \
-    "Dushatârzi Dushburz-ob", \
-    "Dushatârshum Dushburz-ob", \
-    "Dushatârumâr Dushburz-ob", \
-    "Dushatârgoth Dushburz-ob", \
-    "Gûl Dushburz-ob", \
-    "Gûlzi Dushburz-ob", \
-    "Gûlgoth Dushburz-ob", \
-    "Magajâlat Dushburz-ob", \
-    "Magajâlat Zi Dushburz-ob", \
-    "Magajâlat Goth Dushburz-ob", \
+    "ThrakalÃ»kilba Dushburz-ob", \
+    "ThrakalÃ»furtun Dushburz-ob", \
+    "DushatÃ¢r Dushburz-ob", \
+    "DushatÃ¢rzi Dushburz-ob", \
+    "DushatÃ¢rshum Dushburz-ob", \
+    "DushatÃ¢rumÃ¢r Dushburz-ob", \
+    "DushatÃ¢rgoth Dushburz-ob", \
+    "GÃ»l Dushburz-ob", \
+    "GÃ»lzi Dushburz-ob", \
+    "GÃ»lgoth Dushburz-ob", \
+    "MagajÃ¢lat Dushburz-ob", \
+    "MagajÃ¢lat Zi Dushburz-ob", \
+    "MagajÃ¢lat Goth Dushburz-ob", \
     "Mog Krithob Dushgoi-ghaara", \
     "Dushdurub Dushburz-ob", \
-    "Nazgûl", \
-    "Mabrotnogatal Dushgoi-ob, Nazgûl Goth-ob" })
+    "NazgÃ»l", \
+    "Mabrotnogatal Dushgoi-ob, NazgÃ»l Goth-ob" })
 
 // Adunaic titles
 #define MORGUL_ADUNAIC_TITLES    ({ \
-    "Azûlbên 'nDâursaphdim", \
-    "Dulgî Azûlbên 'nDâursaphdim", \
-    "Abrazân Azûlbên 'nDâursaphdim", \
-    "Nakhabêth 'nDâursaphdim", \
-    "Dulgî Nakhabêth 'nDâursaphdim", \
-    "Abrazân Nakhabêth 'nDâursaphdim", \
-    "Bawîba Nakhabêth 'nDâursaphdim", \
-    "Nakhabêth 'nBâ-azar 'nDâursaphdim", \
-    "Sapthân 'nDâursaphdim", \
-    "Dulgî Sapthân 'nDâursaphdim", \
-    "Abrazân Sapthân 'nDâursaphdim", \
-    "Nîlusapthân 'nDâursaphdim", \
-    "Sapthân 'nAzûlsakal 'nDâursaphdim", \
-    "Zigûr 'nDâursaphdim", \
-    "Dulgî Zigûr 'nDâursaphdim", \
-    "Abrazân Zigûr 'nDâursaphdim", \
-    "Zigûr 'nZôrurud 'nDâursaphdim", \
-    "Zigûr 'nAbâr 'nDâursaphdim", \
-    "Ugrud 'nDâursaphdim", \
-    "Dulgî Ugrud 'nDâursaphdim", \
-    "Bâr Ugrud 'nDâursaphdim", \
-    "Agânakhôr 'nDâursaphdim", \
-    "Dulgî Agânakhôr 'nDâursaphdim", \
-    "Bâr Agânakhôr 'nDâursaphdim", \
-    "Izindubêth 'nDâursaphdim", \
-    "Bâragath 'nDâursaphdim", \
-    "Umnâlagath", \
-    "Ar-Dâursaphdim, Bâr 'nUmnâlagathi" })
+    "AzÃ»lbÃªn 'nDÃ¢ursaphdim", \
+    "DulgÃ® AzÃ»lbÃªn 'nDÃ¢ursaphdim", \
+    "AbrazÃ¢n AzÃ»lbÃªn 'nDÃ¢ursaphdim", \
+    "NakhabÃªth 'nDÃ¢ursaphdim", \
+    "DulgÃ® NakhabÃªth 'nDÃ¢ursaphdim", \
+    "AbrazÃ¢n NakhabÃªth 'nDÃ¢ursaphdim", \
+    "BawÃ®ba NakhabÃªth 'nDÃ¢ursaphdim", \
+    "NakhabÃªth 'nBÃ¢-azar 'nDÃ¢ursaphdim", \
+    "SapthÃ¢n 'nDÃ¢ursaphdim", \
+    "DulgÃ® SapthÃ¢n 'nDÃ¢ursaphdim", \
+    "AbrazÃ¢n SapthÃ¢n 'nDÃ¢ursaphdim", \
+    "NÃ®lusapthÃ¢n 'nDÃ¢ursaphdim", \
+    "SapthÃ¢n 'nAzÃ»lsakal 'nDÃ¢ursaphdim", \
+    "ZigÃ»r 'nDÃ¢ursaphdim", \
+    "DulgÃ® ZigÃ»r 'nDÃ¢ursaphdim", \
+    "AbrazÃ¢n ZigÃ»r 'nDÃ¢ursaphdim", \
+    "ZigÃ»r 'nZÃ´rurud 'nDÃ¢ursaphdim", \
+    "ZigÃ»r 'nAbÃ¢r 'nDÃ¢ursaphdim", \
+    "Ugrud 'nDÃ¢ursaphdim", \
+    "DulgÃ® Ugrud 'nDÃ¢ursaphdim", \
+    "BÃ¢r Ugrud 'nDÃ¢ursaphdim", \
+    "AgÃ¢nakhÃ´r 'nDÃ¢ursaphdim", \
+    "DulgÃ® AgÃ¢nakhÃ´r 'nDÃ¢ursaphdim", \
+    "BÃ¢r AgÃ¢nakhÃ´r 'nDÃ¢ursaphdim", \
+    "IzindubÃªth 'nDÃ¢ursaphdim", \
+    "BÃ¢ragath 'nDÃ¢ursaphdim", \
+    "UmnÃ¢lagath", \
+    "Ar-DÃ¢ursaphdim, BÃ¢r 'nUmnÃ¢lagathi" })
     
 // Quenya titles
 #define MORGUL_QUENYA_MALE_TITLES   ({ \
-    "Turmorëdur",               \
-    "Oraturmorëdur",            \
-    "Tarturmorëdur",            \
+    "TurmorÃ«dur",               \
+    "OraturmorÃ«dur",            \
+    "TarturmorÃ«dur",            \
     "Tultano na Morgul",        \
     "Oratultano na Morgul",     \
-    "Morëtultano na Morgul",    \
+    "MorÃ«tultano na Morgul",    \
     "Landatultano na Morgul",   \
     "Turtultano na Morgul",     \
     "Gulno na Morgul",          \
     "Oragulno na Morgul",       \
-    "Morëgulno na Morgul",      \
+    "MorÃ«gulno na Morgul",      \
     "Landagulno na Morgul",     \
     "Turgulno na Morgul",       \
     "Moristar na Morgul",       \
@@ -173,7 +173,7 @@
     "Curu Moristar na Morgul",  \
     "Beleg Moristar na Morgul", \
     "Gwath na Morgul",          \
-    "Morë Gwath na Morgul",     \
+    "MorÃ« Gwath na Morgul",     \
     "Heru Gwath na Morgul",     \
     "Kanogurth na Morgul",      \
     "Beleg Kanogurth na Morgul",\
@@ -184,33 +184,33 @@
     "Beleg na Nazgul, Heru na Minas Morgul" })
 
 #define MORGUL_QUENYA_FEMALE_TITLES   ({ \
-    "Turmorëdur",               \
-    "Oraturmorëdur",            \
-    "Táriturmorëdur",           \
+    "TurmorÃ«dur",               \
+    "OraturmorÃ«dur",            \
+    "TÃ¡riturmorÃ«dur",           \
     "Tultano na Morgul",        \
     "Oratultano na Morgul",     \
-    "Morëtultano na Morgul",    \
+    "MorÃ«tultano na Morgul",    \
     "Landatultano na Morgul",   \
     "Turtultano na Morgul",     \
     "Gulno na Morgul",          \
     "Oragulno na Morgul",       \
-    "Morëgulno na Morgul",      \
+    "MorÃ«gulno na Morgul",      \
     "Landagulno na Morgul",     \
     "Turgulno na Morgul",       \
     "Moristar na Morgul",       \
     "Ora Moristar na Morgul",   \
-    "Tári Moristar na Morgul",  \
+    "TÃ¡ri Moristar na Morgul",  \
     "Curu Moristar na Morgul",  \
     "Beleg Moristar na Morgul", \
     "Gwath na Morgul",          \
-    "Morë Gwath na Morgul",     \
-    "Híril Gwath na Morgul",    \
+    "MorÃ« Gwath na Morgul",     \
+    "HÃ­ril Gwath na Morgul",    \
     "Kanogurth na Morgul",      \
     "Beleg Kanogurth na Morgul",\
-    "Híril Kanogurth na Morgul",\
-    "Tárikano na Morgul", \
+    "HÃ­ril Kanogurth na Morgul",\
+    "TÃ¡rikano na Morgul", \
     "Istarkano na Morgul", \
     "Nazgul", \
-    "Beleg na Nazgul, Híril na Minas Morgul" })
+    "Beleg na Nazgul, HÃ­ril na Minas Morgul" })
 
 #endif
