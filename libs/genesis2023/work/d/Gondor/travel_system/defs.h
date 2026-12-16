@@ -7,7 +7,7 @@
 #ifndef ARDA_TRAVEL_DEFINES
 
 #define TRAVEL_SYSTEM_PATH        "/d/Gondor/travel_system/"
-#define DEFS_LOCATIONS            "/d/Gondor/travel_system/sys/locations.h")
+#define DEFS_LOCATIONS            "/d/Gondor/travel_system/sys/locations.h"
 #define DEFS_PATHS                "/d/Gondor/travel_system/sys/paths.h"
 #define DEFS_TRAVEL               "/d/Gondor/travel_system/sys/travel.h"
 
