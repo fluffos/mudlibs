@@ -49,7 +49,7 @@
  * and such to create money of a specific type.
  */
 #define MONEY_MAKE_HERE(num, ctype) \
-    MONEY_MAKE((num), (ctype))->move(this_object(), 1)
+    ((int)MONEY_FN->make_coins_to((ctype), (num), this_object(), 1))
 
 /*
  * MONEY_MOVE moves a certain amount of coins from 'from' to 'to'. You
@@ -197,10 +197,12 @@
  * The argument 'num' is the number of coins that should created.
  * Note that you must have set the euid of the object before making money.
  */
-#define MONEY_MAKE_HERE_CC(num)    MONEY_MAKE((num), "copper")->move(this_object(), 1)
-#define MONEY_MAKE_HERE_SC(num)    MONEY_MAKE((num), "silver")->move(this_object(), 1)
-#define MONEY_MAKE_HERE_GC(num)    MONEY_MAKE((num), "gold")->move(this_object(), 1)
-#define MONEY_MAKE_HERE_PC(num)    MONEY_MAKE((num), "platinum")->move(this_object(), 1)
+#define MONEY_MAKE_HERE_CC(num)    MONEY_MAKE_HERE((num), "copper")
+#define MONEY_MAKE_HERE_SC(num)    MONEY_MAKE_HERE((num), "silver")
+#define MONEY_MAKE_HERE_GC(num)    MONEY_MAKE_HERE((num), "gold")
+#define MONEY_MAKE_HERE_PC(num)    MONEY_MAKE_HERE((num), "platinum")
+#define MONEY_MAKE_TO(num, ctype, dest, force) \
+    ((int)MONEY_FN->make_coins_to((ctype), (num), (dest), (force)))
 
 /*
  * These macros will try to move a certain amount of coins of the type

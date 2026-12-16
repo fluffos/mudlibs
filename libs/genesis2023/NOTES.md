@@ -209,4 +209,16 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
   - Sweep C（扩展 `&operator(!)` 与双空槽二元 `&operator`、`@` 组合、`&` 闭包与二参数 `notify_fail`，并优化 `rewrite_at_chains` 跳过非 `@` 词元重复扫描）：`154` 份基线失败候选中净转绿 **`6`** 份（`148` 份回退）。
 - **验证**：`lpcc --batch` 验证全数 **`72/72`** 目标（`71` 份修改 `.lpc` + 连带转绿的 `WoC.lpc`）`PASS`（`0 FAIL`）；`1,239` 份领域基类扫描可编译率由 `1,159 -> 1,168 PASS`（**`+9`**，`71 FAIL`，`0` 回归）；`play_survey.py genesis2023 --relogin --port 47100` 通过（`in`、`17` 步、`boot_errors=1694`、`play_errors=29`、`saved=1`、`relogin=in:4` 仅 `#pragma` 告警），`play_walk_probe.py genesis2023 --port 47120`（`55` 仅告警、`0` 运行期错）与 `play_combat_probe.py genesis2023 --port 47220`（`57` 条发现中仅 `1` 条既有 `/d/Avenir/common/holm/jadestone/jadestone_holm.lpc:197` 运行期错，`0` 本轮新增报错）均完赛。
 
+## 2026-12-16 修复零金币调用崩溃（`MONEY_MAKE_*`）、`+6` 领域基类与 `244` 份闭包/金币守卫迁移（Cycle 18）
+
+- **定向零金币崩溃修复、`+6` 领域基类与默认参数迁移（`20` 份修改文件：`19` `.lpc` + `sys/money.h`，全部保持原 LF/CRLF 行尾）**：
+  - 核心零金币安全（`3` 份文件）：`sys/global/money.lpc`（将 `make_coins()` 守卫 `!num` 收紧为 `num <= 0`，新增 `public varargs int make_coins_to(string str, int num, object dest, int force)`）；`sys/money.h`（将 `MONEY_MAKE_HERE*` 统一委派至 `make_coins_to`，新增 `MONEY_MAKE_TO` 宏）；`d/Avenir/common/holm/jadestone/jadestone_holm.lpc:197`（改用 `MONEY_FN->make_coins_to("gold", random(25), this_object())`，消除实机战斗探针 `*Bad argument 1 to EFUN call_other()` 崩溃）。
+  - 活跃僧侣线解锁（`1` 份文件）：`d/Sparkle/guilds/monks/monastery/sys/libs_player.lpc:253,327`（将 `&oShadow->remove_shadow ()` / `&oOldShadow->remove_shadow ()` 迁为 `(: call_other, ..., "remove_shadow" :)`；下游 `shadow_base{,_combat}.lpc` 在 `monastery/sys/libs_*.lpc` 触发菱形继承 `nomask` 冲突 `#__307..#__312`，留待 Cycle 19 处理）。
+  - `6` 份领域基类阻断修复（均由 `FAIL -> PASS`）：`d/Raumdor/std/test_fighter.lpc`（`create_monster -> create_npc`）；`d/Emerald/lib/train.lpc`（补充默认 `public int sk_hook_learn_known(string skill)`）；`d/Shire/moria/lib/act_attack.lpc`（修正 `agressive_attack -> aggressive_attack`、`TP -> this_player()` 并显式 `this_object()->...` 调用）；`d/Kalad/std/{kalad_object,ko,old/kalad_object}.lpc`（将 `ls(..., "F")` 替换为 `TP->command("ls -F " + ...)`）。
+  - `10` 份跨对象 `: (: ... :)` 默认参数迁移（改用 `varargs` + `undefinedp()` 并同步更新前置原型）：`lib/unique.lpc`、`d/Earthsea/lib/unique_temp.lpc`、`d/Shire/abandoned/healers/lib/{lib,parse,tell}.lpc`、`d/Shire/common/lib/parse.lpc` 与 `d/Genesis/guilds/monks/lib{,.bk}/{monklib,votelib}.lpc`。
+- **两项严格 `lpcc` 门控的闭包与金币守卫清扫（`244` 份 `.lpc`，脚本审计 `issues=0` 并完成人工 diff 抽检）**：
+  - Sweep A（跳过已测集、所有调用点的新增 `&` 闭包迁改）：`254` 份基线失败候选中净转绿 **`112`** 份（`142` 份回退）。
+  - Sweep B（`MONEY_MAKE_(CC|SC|GC|PC)(random(...))->move(...)` -> `MONEY_FN->make_coins_to(...)` 零金币守卫清扫）：`132/132` 份基线通过候选全数保持 **`132`** 份 `PASS`（`0` 回退）。
+- **验证**：`lpcc --batch` 验证全数 **`263/263`** 修改 `.lpc`（另含 `sys/money.h` 及连带通过的 `monks/lib{,.bk}/{voting,test}.lpc`）`PASS`（`0 FAIL`）；`1,239` 份领域基类扫描可编译率由 `1,168 -> 1,174 PASS`（**`+6`**，`65 FAIL`，`0` 回归）；`play_survey.py genesis2023 --relogin --port 47100` 通过（`in`、`17` 步、`boot_errors=1770`、`play_errors=40`、`saved=1`、`relogin=in:1` 仅 `#pragma` 告警），`play_walk_probe.py --port 47120`（`111` 条仅告警、`0` 运行期错）与 `play_combat_probe.py --port 47220`（`109` 条仅告警、`0` 运行期错，既有 `jadestone_holm.lpc:197` 崩溃已消除）均完赛。
+
 
