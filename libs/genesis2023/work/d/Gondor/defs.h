@@ -198,7 +198,10 @@
 #define GONDOR_MASTER    (GONDOR_DIR + "workroom") 
 #define CLOCK            (OBJ_DIR + "clock")
 
-#define TERRAIN_TYPES    "/d/Gondor/sys/terrain_types.h"
+#define TERRAIN_TYPES    "/sys/terrain.h"
+#ifndef ROOM_I_TERRAIN_TYPE
+#define ROOM_I_TERRAIN_TYPE "_room_i_terrain_type"
+#endif
 
 #define TELL_FUNCS       (LIB_DIR + "tell_funcs")
 #define ISEN_MASTER      (ISEN_DIR + "master")

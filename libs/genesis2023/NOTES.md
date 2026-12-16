@@ -262,4 +262,18 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
   - Sweep B（`83` 份剩余未守卫 `MONEY_MAKE_*(random(...))->move(...)` 候选基线均仍 FAIL）：`0` 份。
 - **验证**：`lpcc --batch` 验证全数 **`311/311`** 修改 `.lpc` `PASS`（`0 FAIL`）；`1,239` 份领域基类扫描维持 **`1,177 PASS / 62 FAIL`**（`0` 回归）；`play_survey.py genesis2023 --relogin --port 47100` 通过（`in`、`17` 步、`boot_errors=1702`、`play_errors=29`、`saved=1`、`relogin=in:1` 仅 `#pragma` 告警），`play_walk_probe.py --port 47120`（`53` 条仅告警、`0` 运行期错）与 `play_combat_probe.py --port 47220`（`111` 条仅告警、`0` 运行期错）均零报错完赛。
 
+## 2026-12-16 打通 `TERRAIN_TYPES`/花园混入、`clone_npcs`、Isengard 城门及 NPC 基类并清扫 `486` 份菱形/闭包（Cycle 22）
+
+- **定向地形头文件、花园/Isengard 混入库与 NPC 菱形及保留字修复（`27` 份文件：`26` 份 `.lpc` + `1` 份 `.h`，全部保持原 LF/CRLF 行尾）**：
+  - `d/Gondor/defs.h:201`：将缺失的 `TERRAIN_TYPES` 指向 `/sys/terrain.h` 并补充 `#ifndef ROOM_I_TERRAIN_TYPE` 默认定义，一次解除 `d/Gondor/erech/` 与 `d/Gondor/dol_amroth/hillside/` 共 `87` 份文件头文件阻断（全数 `TERRAIN_*` 宏经交叉校验 `0` 缺失）。
+  - `d/Gondor/dol_amroth/lib/garden.lpc`：移除冗余 `inherit "/d/Gondor/std/room";` 并显式限定 `6` 处 `TO->add_item(...)`，解锁 `dol_amroth/hillside/*/garden*.lpc`。
+  - `5` 份 Isengard 房间混入库修复：`d/Gondor/rohan/isengard/igard/lib/{orcden_funcs,prison_funcs,warg_funcs}.lpc` 对全部 `clone_npcs(...)`（共 `10` 处）显式限定 `TO->clone_npcs(...)`；`{gate_funcs,igate_funcs}.lpc` 调整 `#include "../igard_defs.h"` 次序并改由 `inherit IGARD_LIB + "igard_funcs.c";` 线性承接 `::init()`。
+  - `20` 份 Isengard NPC 解耦与闭包迁移：`{igard_monster,igard_prisoner,outside_monster}.lpc` 移除冗余 `/std/act/{domove,action,attack}`、迁改 `&ob->remove_object()` 与 `not @ objectp @ &->query_worn()` 并避让 FluffOS 保留字 `object new -> object new_ob`；另 `17` 份衍生 NPC（`igard_ambush_uruk`、`igard_orc*`、`igard_uruk*`、`igard_teen_*`、`igard_young_*`、`outside_orc*`）统一迁改 `set_long((: long_desc :))`。
+- **四项严格不相交且经 `lpcc` 门控的清扫迁移（`486` 份 `.lpc`，含 Step 1 共 `513` 份脚本审计 `issues=0` 并完成人工 diff 抽检）**：
+  - Sweep D（Gondor 菱形房间去除 + 同趟 `&` 闭包迁改）：`417` 份基线报 `item_expiration_break` 候选中净转绿 **`401`** 份（`377` 份 `d/Gondor/rohan/` 含城门及深窟房间 + `24` 份 `d/Gondor/erech/` `vale` 房间；剩余 `16` 份回退，主因 `9` 份 `dome*`、`i_quest_orc`/`i_quest_prisoner` 闭包及 `igard_ent` 徒手战 `cr_*` 冲突）。
+  - Sweep C（合并 `/lib/keep` 去重与 `&` 闭包迁改，复扫 Cycle 20 基线失败候选）：`155` 份符合基线 `query_keep*` `nomask` 门控候选中净转绿 **`25`** 份（`130` 份回退）。
+  - Sweep A（复扫上述解耦批次解锁及行会 `&` 闭包候选）：`248` 份基线失败候选中净转绿 **`60`** 份（`23` 份 `Gondor/erech`、`16` 份 `Gondor/tolfalas`、`5` 份 `Gondor/guilds`、`4` 份 `Sparkle/guilds`、`3` 份 `Gondor/dol_amroth`、`3` 份 `Gondor/rohan`、`2` 份 `Krynn/guilds`、`2` 份 `Shire/bree`、`1` 份 `Calia/sea`、`1` 份 `Khalakhor/guilds`；`188` 份回退）。
+  - Sweep B（`83` 份剩余未守卫 `MONEY_MAKE_*(random(...))->move(...)` 候选基线均仍 FAIL）：`0` 份。
+- **验证**：`lpcc --batch` 验证全数 **`512/512`** 修改 `.lpc` `PASS`（`0 FAIL`）；`1,239` 份领域基类扫描维持 **`1,177 PASS / 62 FAIL`**（`0` 回归）；`play_survey.py genesis2023 --relogin --port 47100` 通过（`in`、`17` 步、`boot_errors=1702`、`play_errors=32`、`saved=1`、`relogin=in:1` 仅 `#pragma` 告警），`play_walk_probe.py --port 47120`（`107` 条仅告警、`0` 运行期错）与 `play_combat_probe.py --port 47220`（`48` 条仅告警、`0` 运行期错）均零报错完赛。
+
 
