@@ -276,4 +276,20 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
   - Sweep B（`83` 份剩余未守卫 `MONEY_MAKE_*(random(...))->move(...)` 候选基线均仍 FAIL）：`0` 份。
 - **验证**：`lpcc --batch` 验证全数 **`512/512`** 修改 `.lpc` `PASS`（`0 FAIL`）；`1,239` 份领域基类扫描维持 **`1,177 PASS / 62 FAIL`**（`0` 回归）；`play_survey.py genesis2023 --relogin --port 47100` 通过（`in`、`17` 步、`boot_errors=1702`、`play_errors=32`、`saved=1`、`relogin=in:1` 仅 `#pragma` 告警），`play_walk_probe.py --port 47120`（`107` 条仅告警、`0` 运行期错）与 `play_combat_probe.py --port 47220`（`48` 条仅告警、`0` 运行期错）均零报错完赛。
 
+## 2026-12-16 解锁僧侣/`actions`/Morgul/Erech/`cave_base` 并推进 `@` 与 `53` 份清扫迁移（Cycle 23）
+
+- **定向默认参数、组合闭包与混入/NPC 基类解耦（`6` 份 `.lpc`，全部保持原 LF/CRLF 行尾）**：
+  - `d/Sparkle/guilds/monks/monastery/sys/libs_player.lpc:374,771`：将 `m_is_monk` 与 `m_is_punished`（`ALLONES` 默认值）的 `: (: ... :)` 默认参数迁改为 `varargs` + `undefinedp()`。
+  - `d/Krynn/std/act/actions.lpc:17,94`：将 `action_assist` 与 `action_introduce` 的 `: (: 0 :)` 默认参数迁改为 `varargs`。
+  - `d/Gondor/morgul/npc/ithil_monster.lpc`：迁改 `&ob->remove_object()`（L531、L862）与 `not @ objectp @ &->query_worn()`（L653），并将 `check_weapons`/`check_armours` 内 `33` 处代码态保留字 `new` 重命名为 `new_ob`（解锁下游 `ithil_{orc,soldier,wraith}.lpc` 与 `d/Gondor/guilds/morgulmage/npc/npc_mage.lpc` 全数 `PASS`；`4` 份 `guild2` 兄弟 NPC 尚有无关阻断已回退）。
+  - `d/Gondor/erech/lib/npc.lpc` 与 `d/Gondor/erech/npc/farmer.lpc`：移除冗余 `/std/monster` 与 `/std/act/{action,chat,domove}` 继承（`erech/lib/npc.lpc` 显式限定 `TO->query_attack()`）。
+  - `d/Shire/greymount/dwarf_area/rooms/cave_base.lpc`：移除冗余 `inherit "/std/room";` 并将 `10` 处 `add_item(` 显式限定为 `this_object()->add_item(`。
+- **五项严格不相交且经 `lpcc` 门控的清扫迁移（`53` 份 `.lpc`，含 Step 1 共 `59` 份脚本审计 `issues=0` 并完成人工 diff 抽检）**：
+  - Sweep D（定向房间/NPC 菱形去重、`greymount` `void long_desc()` -> `string` 与 `&` 闭包迁改）：`41` 份基线失败候选中净转绿 **`31`** 份（`24` 份 `d/Shire/greymount`、`3` 份 `d/Gondor/erech` [`ghost`、`ghost2`、`morthec`]、`2` 份 `d/Gondor/rohan` [`cavern`、`lev3_cell3s`]、`2` 份 `d/Khalakhor/guilds` [`kneelrm` 菱形]；`10` 份回退）。
+  - Sweep E（`@` 组合链与 `&operator` 迁改）：`128` 份基线失败候选中净转绿 **`2`** 份（`d/Gondor/common/guild2/npc/{npc_mage,pharazon_new}.lpc`；`126` 份回退，主因语法/缺失 `guild.h`/保留字 `L_NEW`）。
+  - Sweep C（合并 `/lib/keep` 去重与 `@`/`&operator`/`&` 闭包迁改）：`143` 份符合基线 `query_keep*` `nomask` 门控候选中净转绿 **`9`** 份（`2` 份 `Emerald/blackwall`、`2` 份 `Shire/common`、`2` 份 `Shire/moria`、`2` 份 `Shire/open`、`1` 份 `Avenir/common/bazaar/Obj/purse.lpc`；`134` 份回退）。
+  - Sweep A（复扫上述解耦解锁 `&` 闭包候选）：`170` 份基线失败候选中净转绿 **`11`** 份（`6` 份 `Sparkle/guilds` [`monks/monastery`]、`4` 份 `Gondor/common`、`1` 份 `Gondor/morgul`；`159` 份回退）。
+  - Sweep B（`83` 份剩余未守卫 `MONEY_MAKE_*(random(...))->move(...)` 候选基线均仍 FAIL）：`0` 份。
+- **验证**：`lpcc --batch` 验证全数 **`59/59`** 修改 `.lpc` `PASS`（`0 FAIL`；剩余真 `&` 闭包文件降至 `797`，`@` 降至 `179`，`/lib/keep` 降至 `635`）；`1,239` 份领域基类扫描维持 **`1,177 PASS / 62 FAIL`**（`0` 回归）；`play_survey.py genesis2023 --relogin --port 47100` 通过（`in`、`17` 步、`boot_errors=1700`、`play_errors=29`、`saved=1`、`relogin=in:2` 仅 `#pragma` 告警），`play_walk_probe.py --port 47120`（`55` 条仅告警、`0` 运行期错）与 `play_combat_probe.py --port 47220`（`52` 条仅告警、`0` 运行期错）均零报错完赛。
+
 
