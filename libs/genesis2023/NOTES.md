@@ -89,3 +89,20 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
 - **运行期与尾索引修复（`9` 份源码）**：
   - `lib/wearable_item.lpc`（`check_slot`/`wear_me` 空 `this_player()`/`wearer` 守卫）、`d/Genesis/sys/global/unique.lpc`（`[<1]` 与 `pointerp`/`sizeof` 守卫）、`std/herb.lpc`（`parts[<1]`）、`std/living/inventory.lpc:249,266`（`query_combat_object()` 守卫）、`std/weapon.lpc`（`invoke_wf` + `evaluate(func, wield_func)`）、`d/Krynn/std/draconian.lpc:298`（`TP &&`）、`d/Rhovanion/common/npcs/goblins/rat_gob.lpc:122`（`!objectp(from)`）、`d/Earthsea/events/room_tells.lpc:11-12`（`objectp($1)`）及 `d/Krynn/solamn/palan/ship/pier.lpc:43-50`（`find_living("aridor")` 与目标空指针守卫）。
 - **验证**：`lpcc --batch` 验证 `26/26` 目标全部 `PASS`（`0 FAIL`）；`play_survey.py --relogin --port 47100 genesis2023` 通过（`in`、`17` 步、`boot_errors=1788`、`play_errors=23`、`saved=1`、`relogin=in:8` 仅 `#pragma` 告警、零运行期报错），总未捕获运行期错由 `15` 条降至 `4` 条（仅既有缺失 `/d/Ravenloft` 的 `chisel_man`/`bridge` 与 `recruiter#196` `move.lpc:73-74`）；`walk`（`53` 告警、`61` 步、`done` 零报错）与 `combat`（`5` 目标、`112` 告警、`77` 步、`done` 零报错，`/d/Genesis/obj/deposit.lpc` 清零）均顺利完赛。
+
+## 2026-12-16 预加载/核心/药草袋清零与四项 `lpcc` 批量兼容清扫（Cycle 8）
+
+- **启动/运行期与核心修补（`10` 份 `.lpc` + `wasm_keep_dirs`，保留原 `LF` / `UTF-8`）**：
+  - `d/Terel/silver/npc/{chisel_man,body_guard}.lpc`：移除因继承 `caravan_member.c` 导致的冗余 `inherit STDMONSTER;`，同时在 `scripts/wasm_keep_dirs.txt` 为 `genesis2023` 新增 `d/Terel/silver/log`（`85 -> 86`），打通银道商队刷新并消除 `road02.lpc:30` `caravan_clones` 日志权限报错。
+  - `d/Krynn/solamn/palan/ship/pier.lpc:45,53`：为 `merchant`/`cleric->move_living("", str)` 补 `stringp(str)` 守卫，消除 `recruiter#196` `move.lpc:73-74` 报错。
+  - `d/Krynn/common/npcs/wand_cl_morgion.lpc:58`、`d/Gondor/std/monster.lpc:132-143`、`d/Ansalon/estwilde/plains/10f.lpc:19,32`、`d/Krynn/common/armours/hide_boots.lpc:18,122`（移除冗余 `/lib/keep` 并改 `!pointerp(hitres)`）及 `d/Krynn/icewall/admin/dragonadmin.lpc:360`（补 `if (TP)`）。
+  - `cmd/wiz/normal.lpc`（补 `#include <state_desc.h>`、`SS_STAT_DESC -> SD_STAT_DESC`、`:)->` 与 `&ob->remove_object()` 改写为 `(: ... :)` 闭包）与 `cmd/wiz/normal/files.lpc:1300`（`&wildmatch("*.c")` 改写为支持 `.c`/`.lpc` 的 `(: ... :)` 闭包）。
+- **药草袋/`:)->`/`/lib/item_expiration`/`[-1]` 修复（`16` 份 `.lpc`）**：
+  - 清通上轮遗留全部 `5` 份药草容器（`d/Faerun/obj/{herb_pouch,herbp}.lpc`、`d/Shire/common/obj/herb_sack.lpc`、`d/Shire/herald/herbbag.lpc`、`d/Shire/open/pouch.lpc`）与 `d/Faerun/highroad/bridge/arm/rc_gauntlets.lpc:92,99`（`:)->` 闭包）。
+  - 移除 `9/10` 份 `/lib/item_expiration` 冗余继承（`dhwand`、`{blue,green}_ioun_stone`、`{crystalline_skull,kesoit_mask,spectral_war_fan}`、`{dragon_eye,black_dragon_eye,gkeep_spellbook}`，仅 `spectral_phial.lpc` 因另有预存报错回退）并修复 `d/Ansalon/guild/new_pot/rituals/obj/gem_dust.lpc:72` `[-1] -> [<1]`。
+- **四项严格 `lpcc` 门控的 CDlib 批量清扫（`190` 份 `.lpc` 由 `FAIL -> PASS`）**：
+  - 冗余 `inherit "/std/combat/unarmed";`：`1,023` 候选经基线与复测门控净转绿 **`165`** 份。
+  - 冗余 `inherit "/lib/wearable_item";`（含并存 `/lib/keep`）：`274` 候选净转绿 **`12`** 份。
+  - `status` 返回/变量声明改 `int`：`78` 基线失败候选净转绿 **`11`** 份。
+  - 剩余冗余 `inherit "/lib/keep";`：`635` 候选净转绿 **`2`** 份（`cloak.lpc` 与 `d/Shire/cypress/thalandrone/objects/pouch.lpc`，并为后者 `L34-36` `MONEY_MAKE_*` 补非零随机守卫）。
+- **验证**：`lpcc --batch` 验证全数 **`215/215`** 独立可加载修改档 `PASS`（`0 FAIL`，`#include`-only `cmd/wiz/normal/files.lpc` 随 `cmd/wiz/normal.lpc` 通过）；`play_survey.py --relogin --port 47100 genesis2023` 通过（`in`、`17` 步、`boot_errors=1705`、`play_errors=35`、`saved=1`、`relogin=in:3` 仅 `#pragma` 告警、零运行期错），未捕获运行期错降至 `2` 条（缺失 `/d/Ravenloft` 的 `bridge.lpc` 与 `ltown_ne_mayor.lpc`）；`walk`（`45` 告警、`58` 步、`done` 零报错）与 `combat`（`5` 目标、`52` 告警、`79` 步、`done` 零报错）均顺利完赛。
