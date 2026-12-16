@@ -1,0 +1,2 @@
+#define ERROR_LOG "ERROR_REPORTS"
+#define PLAYER_ERROR_LOG "BUGS"

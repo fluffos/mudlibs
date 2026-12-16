@@ -434,6 +434,7 @@ classes it's found.
 | 197 | `unitopia` | UNItopia | `unitopia-mudlib.tar.gz (UNItopia MUDlib public release, Universität Stuttgart)` | 40402 | WASM playable |
 | 198 | `silberland` | SilberLand | `silberland-mudlib (https://codeberg.org/lycis/silberland-mudlib, commit 3a80c370)` | 40403 | WASM playable |
 | 199 | `wxlm` | 武侠黎明 | `wxlm (https://github.com/lude2001/wxlm)` | 40404 | WASM playable |
+| 200 | `newmoon` | New Moon (1994) | `nm4dos.zip (community donation via issue #34, May 1994 MS-DOS New Moon mudlib)` | 40406 | WASM playable |
 | 901 | `discworld` | Discworld MUD lib (v3) | `dw_fluffos_v3.zip` | 40206 | WASM playable |
 | 901-1 | `dw_fluffos_v1` | Discworld MUD lib (v1) | `dw_fluffos_v1.tar.gz` | 40271 | WASM playable |
 | 901-2 | `dw_fluffos_v2` | Discworld MUD lib (v2) | `dw_fluffos_v2.zip` | 40272 | WASM playable |
