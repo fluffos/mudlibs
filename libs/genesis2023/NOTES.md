@@ -106,3 +106,15 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
   - `status` 返回/变量声明改 `int`：`78` 基线失败候选净转绿 **`11`** 份。
   - 剩余冗余 `inherit "/lib/keep";`：`635` 候选净转绿 **`2`** 份（`cloak.lpc` 与 `d/Shire/cypress/thalandrone/objects/pouch.lpc`，并为后者 `L34-36` `MONEY_MAKE_*` 补非零随机守卫）。
 - **验证**：`lpcc --batch` 验证全数 **`215/215`** 独立可加载修改档 `PASS`（`0 FAIL`，`#include`-only `cmd/wiz/normal/files.lpc` 随 `cmd/wiz/normal.lpc` 通过）；`play_survey.py --relogin --port 47100 genesis2023` 通过（`in`、`17` 步、`boot_errors=1705`、`play_errors=35`、`saved=1`、`relogin=in:3` 仅 `#pragma` 告警、零运行期错），未捕获运行期错降至 `2` 条（缺失 `/d/Ravenloft` 的 `bridge.lpc` 与 `ltown_ne_mayor.lpc`）；`walk`（`45` 告警、`58` 步、`done` 零报错）与 `combat`（`5` 目标、`52` 告警、`79` 步、`done` 零报错）均顺利完赛。
+
+## 2026-12-16 `binbit.h`/`set_alarmv`、高扇出域基类与 `new` 变量批量修复（Cycle 9）
+
+- **核心/头文件与高扇出域基类（`34` 份源码/头文件，保留原 `LF` / `UTF-8`）**：
+  - `secure/simul_efun.lpc:1720-1745`：提取 `__set_alarm_internal()` 保持 `previous_object()` 所有者语义并新增 `set_alarmv()` 兼容层，一次性打通全库 **`158`** 处 `set_alarmv()` 调用（含 `ltown_ne_mayor.lpc` 与 `galian.lpc`）。
+  - `d/Rhovanion/lib/binbit.h:42-44`：重命名 `int new` -> `new_val`，结合 `set_alarmv()` 彻底消除 `play_survey` 最后的非缺域运行期错 `ltown_ne_mayor.lpc` 并解锁 6 处调用者。
+  - `std/room/exits.lpc:136` & `d/Avenir/inherit/water.lpc`：将 `add_exit()` 首参放宽为 `mixed place`，并将 `>>(void)` 改写为 `public void create_room(void)`、裸函数标识符改写为 `(: ... :)` 闭包。
+  - 领域基类 CDlib 语法与闭包修复：`d/Genesis/specials/{targetting,ability}.lpc`、`d/Genesis/magic/{targeting,components}.lpc`、`d/Genesis/lib/commerce.lpc`、`d/Shire/common/lib/{timeroom,rom}.lpc`（`break_it` 参数 `in -> str`，打通 `dwarfroad`/`eastroad` 等）、`d/Shire/eastroad/std/er_base.lpc`、`d/Shire/ns_road/std/{base_road,base_orchard}.lpc`（清理冗余 `HERB_SEARCH` 与 `case "0"` 整数分支）、`d/Shire/lib/{kill_logger,herbalist}.lpc`、`d/Shire/std/{group_cluster,active_monster_base}.lpc`、`d/Kalad/std/{group_cluster,active_monster_base}.lpc`（修复 `cluster` 重声明与 `status`）、`d/Gondor/{anduin/lib/and_funcs,tolfalas/lib/room_funcs,common/lib/potion_shop}.lpc`（消除 `month` 自引用与闭包语法）、`d/Avenir/inherit/{insult,altar}.lpc`、`d/Khalakhor/lib/{knowledge_base,gks/knowledge_base,clan_support}.lpc`、`d/Emerald/std/stddoor.lpc` & `d/Emerald/open/std/stddoor.lpc` & `d/Khalakhor/std/stddoor.lpc`、`d/Krynn/std/std_magic_obj.lpc`、`d/Faerun/herbs/herbsearch.lpc` 及 `d/Earthsea/lib/help.lpc`。
+- **`new` 关键字局部变量严格 `lpcc` 门控清扫（`55` 份 `.lpc` 由 `FAIL -> PASS`）**：
+  - 全域 `95` 候选（`77` 处 `unexpected L_NEW`）在跳过 `new(` / `->new` / 注释与预处理后重命名为 `new_val`，净转绿 **`55`** 份邮局/行会/NPC 文件，其余未通过项严格回退。
+- **验证**：`1,239` 份领域基类扫描可编译率由 `903 -> 954`（`+51`）；最终 `lpcc --batch` 验证全部 **`87/87`** 独立可加载修改档 `PASS`（`0 FAIL`，另 `std/room/exits.lpc` 与 `binbit.h` 分别随 `/std/room.lpc`、`ltown_ne_mayor.lpc` 通过）；`play_survey.py --relogin --port 47100 genesis2023` 达成 **`ERR_TOTAL=0`**（`in`、`17` 步、`boot_errors=1697`、`play_errors=31`、`saved=1`、`relogin=in:9` 仅 `#pragma` 告警、零未捕获运行期错），`walk`（`54` 告警、`58` 步、`done` 零报错）与 `combat`（`5` 目标、`53` 告警、`77` 步、`done` 零报错）均顺利完赛。
+
