@@ -234,4 +234,18 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
   - Sweep B（扩展括号感知 `move(...)` 匹配完成剩余 `MONEY_MAKE_(CC|SC|GC|PC)(random(...))->move(...)` 零金币守卫清扫）：`267/267` 份基线通过候选全数保持 **`267`** 份 `PASS`（`0` 回退）。
 - **验证**：`lpcc --batch` 验证全部 **`451/451`** 修改独立 `.lpc` `PASS`（`0 FAIL`；`4` 份 `#include` 片段随宿主 `shadow_layman.lpc`、`shadow_occupational.lpc` 同批编译通过）；`1,239` 份领域基类扫描可编译率由 `1,174 -> 1,177 PASS`（**`+3`**，`62 FAIL`，`0` 回归）；`play_survey.py genesis2023 --relogin --port 47100` 通过（`in`、`17` 步、`boot_errors=1723`、`play_errors=32`、`saved=1`、`relogin=in:3` 仅 `#pragma` 告警），`play_walk_probe.py --port 47120`（`44` 条仅告警、`0` 运行期错）与 `play_combat_probe.py --port 47220`（`50` 条仅告警、`0` 运行期错）均零报错完赛。
 
+## 2026-12-16 迁改 `commands`/`add_things`/`equip`/`auto_teaming`、消除 Isengard 菱形 `/std/room` 与 `47` 份清扫迁移（Cycle 20）
+
+- **定向核心基类、装备默认参数与房间混入库解耦（`11` 份 `.lpc`，全部保持原 LF/CRLF 行尾）**：
+  - `lib/commands.lpc`：将 `say_gmcp`/`actor`/`target`/`targetbb`/`all`/`allbb`/`all2act`/`all2actbb`/`parse_this` 共 `9` 个 `: (: ... :)` 默认参数函数迁改为 `varargs` + `undefinedp()`（保留 `mixed adverb` 兼容 `/cmd/std/soul_cmd.lpc` 既有位掩码直传调用；验证 `cmd/std/soul_cmd.lpc` 与 `cmd/live/social.lpc` 均 `PASS`）。
+  - `std/act/add_things.lpc:69`、`d/Krynn/std/equip.lpc:61` 与 `d/Khalakhor/std/monster/equip.lpc:57`：迁改 `equip()` 的 `: (: 0 :)` 默认参数，消除 `#__39_equip_dont_wield` 菱形 `nomask` 冲突并解锁 `std/monster.lpc` 及 `d/Kalad/common/caravan/npc/gateguard.lpc`。
+  - `d/Krynn/open/auto_teaming.lpc:60`：将 `set_pick_up_team(string* str)` 放宽为 `mixed str`（匹配函数体内现有 `pointerp`/`stringp` 分支，解锁 `brix_ganger_*` 等 NPC）。
+  - `6` 份 Gondor 房间混入库消除冗余 `inherit "/d/Gondor/std/room.lpc";` 并显式限定 `TO->add_item`/`TO->add_prop`/`TO->remove_item`：`d/Gondor/pelargir/riverstead/lib/ncamp_funcs.lpc`、`d/Gondor/clubs/nisse/lib/nisse_funcs.lpc` 与 `d/Gondor/rohan/isengard/igard/lib/{plain_funcs,prison_funcs,warg_funcs,orcden_funcs}.lpc`（全数验证 `PASS`）。
+- **四项严格不相交且经 `lpcc` 门控的清扫迁移（`47` 份 `.lpc`，脚本审计 `issues=0` 并完成人工 diff 抽检）**：
+  - Sweep C（间接冗余 `inherit "/lib/keep";` 清理：限定基线明确报 `query_keepable`/`query_keep_recover` `nomask` 冲突者）：`170` 份符合条件候选中净转绿 **`15`** 份（`155` 份回退）。
+  - Sweep D（Isengard 房间冗余 `inherit "/d/Gondor/std/room.lpc";` 清理：限定与 `IGARD_LIB + "igard_funcs.c"` 并存且基线明确报 `item_expiration_break` `nomask` 冲突者）：`300` 份候选中净转绿 **`4`** 份（其余 `296` 份尚余 `&` 闭包阻断）。
+  - Sweep A（复扫因 `ncamp_funcs`/`nisse_funcs`/`equip`/`add_things`/`commands`/`remove_item` 等解耦而解除阻断及新增 `&` 闭包候选）：`250` 份基线失败候选中净转绿 **`21`** 份（`229` 份回退）。
+  - Sweep B（对新解锁 NPC 补全 `MONEY_MAKE_(CC|SC|GC|PC)(random(...))->move(...)` 零金币守卫）：`7/7` 份基线通过候选全数保持 **`7`** 份 `PASS`（`0` 回退，含 `gateguard*`、`brix_ganger_*`、`jemsdad`/`jemsmom`）。
+- **验证**：`lpcc --batch` 验证全数 **`58/58`** 修改 `.lpc` `PASS`（`0 FAIL`）；`1,239` 份领域基类扫描维持 **`1,177 PASS / 62 FAIL`**（`0` 回归）；`play_survey.py genesis2023 --relogin --port 47100` 通过（`in`、`17` 步、`boot_errors=1711`、`play_errors=30`、`saved=1`、`relogin=in:2` 仅 `#pragma` 告警），`play_walk_probe.py --port 47120`（`57` 条仅告警、`0` 运行期错）与 `play_combat_probe.py --port 47220`（`61` 条仅告警、`0` 运行期错）均零报错完赛。
+
 
