@@ -221,4 +221,17 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
   - Sweep B（`MONEY_MAKE_(CC|SC|GC|PC)(random(...))->move(...)` -> `MONEY_FN->make_coins_to(...)` 零金币守卫清扫）：`132/132` 份基线通过候选全数保持 **`132`** 份 `PASS`（`0` 回退）。
 - **验证**：`lpcc --batch` 验证全数 **`263/263`** 修改 `.lpc`（另含 `sys/money.h` 及连带通过的 `monks/lib{,.bk}/{voting,test}.lpc`）`PASS`（`0 FAIL`）；`1,239` 份领域基类扫描可编译率由 `1,168 -> 1,174 PASS`（**`+6`**，`65 FAIL`，`0` 回归）；`play_survey.py genesis2023 --relogin --port 47100` 通过（`in`、`17` 步、`boot_errors=1770`、`play_errors=40`、`saved=1`、`relogin=in:1` 仅 `#pragma` 告警），`play_walk_probe.py --port 47120`（`111` 条仅告警、`0` 运行期错）与 `play_combat_probe.py --port 47220`（`109` 条仅告警、`0` 运行期错，既有 `jadestone_holm.lpc:197` 崩溃已消除）均完赛。
 
+## 2026-12-16 解除 `remove_item`/`keep`/菱形继承阻断与 `436` 份清扫迁移（Cycle 19）
+
+- **核心接口、僧侣灵魂系与菱形继承解除及 `+3` 领域基类修复（`19` 份修改文件：`15` 份独立 `.lpc` + `4` 份 `#include` 片段，全部保持原 LF/CRLF 行尾）**：
+  - 核心接口与默认参数解耦（`2` 份文件）：`std/object.lpc:1845` 将 `remove_item(string name)` 扩展为 `remove_item(mixed name)` 以兼容数组参数批量移除条目；`lib/keep.lpc:91` 将 `set_keep(int keep : (: 1 :))` 迁为 `varargs` + `undefinedp()`（保留既有 `nomask` 约束）。
+  - 活跃僧侣线与 Sparkle 日志解锁（`6` 份 `.lpc` + `2` 份宿主灵魂基类，共 `8` 份文件）：`d/Sparkle/guilds/monks/sys/libs_player.lpc`（迁改 `dg_get_name`/`dg_get_nonmet_name`/`dg_is_wizard`/`target2actbb` 默认参数）、`d/Sparkle/lib/libs_logging.lpc`（迁改 `s_log` 默认参数）、`d/Sparkle/guilds/monks/monastery/soul/{shadow_base,shadow_base_general,shadow_base_combat,shadow_base_character,shadow_layman,shadow_occupational}.lpc`（修复 `shadow_base.lpc:52` 引号包含、守护 `shadow_base_combat.lpc:88-89` 全局初始化 `objectp(shadow_who)` 零对象调用并迁改全部 `7` 处 `&` 闭包，`shadow_layman.lpc` 与 `shadow_occupational.lpc` 全数转为 `PASS`）。
+  - 房间混入库菱形 `/std/room` 消除与 `area_room` 解锁（`6` 份文件）：`d/Avenir/common/sea/sailing.lpc:21` 移除冗余 `inherit "/std/room";`；`d/Gondor/{anduin/lib/and_funcs,tolfalas/lib/room_funcs,rohan/isengard/igard/lib/ambush_funcs}.lpc` 移除冗余 `/d/Gondor/std/room.lpc` 继承并显式限定 `TO->add_item(...)` 与 `(: call_other, this_object(), "clone_npcs", ... :)`；`d/Gondor/rohan/isengard/igard/lib/igard_funcs.lpc:307` 迁改 `&tap_move()`；`d/Gondor/common/lib/area_room.lpc:463` 将 `create_gondor()` 由 `nomask` 调整为 `public`，解锁 `tolfalas/room/beach1.lpc` 与 `anduin/path/room/*`。
+  - `+3` 领域基类阻断修复（均由 `FAIL -> PASS`）：`d/Cirath/lib/train.lpc`（`:177` `&sk_filter_learn(steps)` -> `(: sk_filter_learn($1, $(steps)) :)` 并补充 `sk_hook_{learn_known,no_list_improve}`）、`d/Faerun/std/faerun_test2.lpc`（`#include "/d/Faerun/sys/paths.h"`）与 `d/Faerun/std/first4.lpc`（`#include "/d/Faerun/underdark/drow/defs.h"`）。
+- **三项严格 `lpcc` 门控清扫迁移（`436` 份 `.lpc`，脚本审计 `issues=0` 并完成人工 diff 抽检）**：
+  - Sweep C（清除 `/std/{armour,weapon,container}` 子类中冗余的 `inherit "/lib/keep";`）：`252` 份基线失败候选中净转绿 **`89`** 份（`163` 份回退）。
+  - Sweep A（复扫上述解耦批次解锁及新增 `&` 闭包候选）：`350` 份基线失败候选中净转绿 **`80`** 份（`270` 份回退）。
+  - Sweep B（扩展括号感知 `move(...)` 匹配完成剩余 `MONEY_MAKE_(CC|SC|GC|PC)(random(...))->move(...)` 零金币守卫清扫）：`267/267` 份基线通过候选全数保持 **`267`** 份 `PASS`（`0` 回退）。
+- **验证**：`lpcc --batch` 验证全部 **`451/451`** 修改独立 `.lpc` `PASS`（`0 FAIL`；`4` 份 `#include` 片段随宿主 `shadow_layman.lpc`、`shadow_occupational.lpc` 同批编译通过）；`1,239` 份领域基类扫描可编译率由 `1,174 -> 1,177 PASS`（**`+3`**，`62 FAIL`，`0` 回归）；`play_survey.py genesis2023 --relogin --port 47100` 通过（`in`、`17` 步、`boot_errors=1723`、`play_errors=32`、`saved=1`、`relogin=in:3` 仅 `#pragma` 告警），`play_walk_probe.py --port 47120`（`44` 条仅告警、`0` 运行期错）与 `play_combat_probe.py --port 47220`（`50` 条仅告警、`0` 运行期错）均零报错完赛。
+
 
