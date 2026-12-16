@@ -118,3 +118,14 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
   - 全域 `95` 候选（`77` 处 `unexpected L_NEW`）在跳过 `new(` / `->new` / 注释与预处理后重命名为 `new_val`，净转绿 **`55`** 份邮局/行会/NPC 文件，其余未通过项严格回退。
 - **验证**：`1,239` 份领域基类扫描可编译率由 `903 -> 954`（`+51`）；最终 `lpcc --batch` 验证全部 **`87/87`** 独立可加载修改档 `PASS`（`0 FAIL`，另 `std/room/exits.lpc` 与 `binbit.h` 分别随 `/std/room.lpc`、`ltown_ne_mayor.lpc` 通过）；`play_survey.py --relogin --port 47100 genesis2023` 达成 **`ERR_TOTAL=0`**（`in`、`17` 步、`boot_errors=1697`、`play_errors=31`、`saved=1`、`relogin=in:9` 仅 `#pragma` 告警、零未捕获运行期错），`walk`（`54` 告警、`58` 步、`done` 零报错）与 `combat`（`5` 目标、`53` 告警、`77` 步、`done` 零报错）均顺利完赛。
 
+## 2026-12-16 高扇出域基类、技能训练器与三项 `lpcc` 门控清扫（Cycle 10）
+
+- **高扇出域基类与训练器修复（`22` 份 `.lpc`，全部保持原 `LF` 行尾）**：
+  - 核心/专精与法术基类：`d/Genesis/specials/std/damage.lpc:1289-1290` & `d/Calia/gelan/cadet/specials/donk.lpc:61-62`、`d/Genesis/magic/spellcasting.lpc`（`static -> nosave`、`&operator`/`filter_kill_access`/`not @` 改 `(: ... :)`、函数变量调用改 `evaluate()`，打通 `Krynn/std/{aurak,bozak}.lpc` 等 `48` 子类）、`d/Genesis/specials/components.lpc`、`d/Genesis/specials/spell_targetting.lpc:143`、`d/Genesis/newmagic/components.lpc` 及 `d/Genesis/specials/std/regeneration_obj_base.lpc`（`status -> int/void` 与 `(: do_regeneration :)`）。
+  - 领域基类与训练器：`d/Sparkle/lib/mover_object.lpc`（`(: remove_object :)` 与空 `get_replacement_file()` 守卫）、`d/Avenir/inherit/{emote_hook,hair_eyes,unarmed_enhancer,shop}.lpc`（`case` 块作用域、`?:` 展开、`armour_filter/weapon_filter(ob)`）、`d/Emerald/lib/search.lpc`、`d/Faerun/lib/herbalist.lpc:488`、`d/Shire/eastroad/std/vill_base.lpc:16`、`d/Gondor/std/water/boat.lpc:240`、`d/Terel/std/shop.lpc:150-158`（`keeper_file` 守卫）、`4` 份 `sk_filter_learn` 训练器（`d/{Cirath/std/shiva_train,Kalad/lib/train,Khalakhor/lib/train,Raumdor/lib/shiva_train}.lpc`）及 `d/Genesis/start/human/sparkle/train/skill_raise.lpc`（另回退缺勾子的 `d/Cirath/lib/train.lpc`）。
+- **三项严格 `lpcc` 门控批量清扫（`78` 份 `.lpc` 由 `FAIL -> PASS`）**：
+  - Sweep A `#include </sys/...>` -> `<...>`：`68` 基线失败候选中净转绿 **`50`** 份（`18` 份含预存错误回退）。
+  - Sweep B 保留字变量 `in -> in_val`（词法器跳过注释、字面量、预处理、成员访问及 `foreach` 头部）：`33` 处 `unexpected L_IN` 候选中净转绿 **`23`** 份纯变量名文档（严格回退含 `d/Kalad/common/wild/pass/citadel/level4/d2.lpc` `"@@in"` VBFC 函数名在内的 `10` 份文档）。
+  - Sweep C Elvis 运算符 `?:` 展开：`9` 候选中净转绿 **`5`** 份（`{Ansalon/guild/{new_pot,pot},Faerun/guilds/fire_knives}/obj/rack_list.lpc`、`d/Avenir/common/city/bath/obj/priv_key.lpc`、`d/Avenir/common/city/zigg/lib/clothmaker.lpc`）。
+- **验证**：`1,239` 份领域基类扫描可编译率由 `954 -> 983`（`+29`，`256 FAIL`）；`lpcc --batch` 验证全数 **`100/100`** 修改档 `PASS`（`0 FAIL`）；`play_survey.py --relogin --port 47100 genesis2023` 通过（`in`、`17` 步、`boot_errors=1690`、`play_errors=26`、`saved=1`、`relogin=in:8` 仅 `#pragma` 告警、除既有缺 `/d/Ravenloft` 的 `bridge.lpc` 外零未捕获运行期错），`walk`（`45` 告警、`done` 零报错）与 `combat`（`5` 目标、`50` 告警、`done` 零报错）均顺利完赛。
+
