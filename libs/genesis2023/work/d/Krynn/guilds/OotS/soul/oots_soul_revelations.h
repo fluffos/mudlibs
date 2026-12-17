@@ -19,121 +19,121 @@ oots_revelations_list()
 
     string message_text = "Revelations granted to you by " +
                           oots_god_name(TP)+ "\n\n";
-    string buffer = "              ";
+    string indent = "              ";
     string no_rev = ".........................................";
 
     if(member_array(lower_case("paladine"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "The Aspect of Paladine");
 
     if(member_array(lower_case("mishakal"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "The Aspect of Mishakal");
 
     if(member_array(lower_case("kirijolith"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "The Aspect of Kiri-Jolith");
 
     if(member_array(lower_case("habbakuk"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "The Aspect of Habbakuk");
 
     if(member_array(lower_case("branchala"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "The Aspect of Branchala");
 
     if(member_array(lower_case("majere"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "The Aspect of Majere");
 
     if(member_array(lower_case("solinari"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "The Aspect of Solinari");
 
     if(member_array(lower_case("paladinechurch"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "Edification - the Church of Paladine");
 
     if(member_array(lower_case("disksofmishakal"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "Edification - the Disks of Mishakal");
 
     if(member_array(lower_case("canticle12"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "Edification - Canticle of the Dragon, verse 1 and 2");
 
     if(member_array(lower_case("canticle34"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "Edification - Canticle of the Dragon, verse 3 and 4");
 
     if(member_array(lower_case("canticle56"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "Edification - Canticle of the Dragon, verse 5 and 6");
 
     if(member_array(lower_case("canticle78"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "Edification - Canticle of the Dragon, verse 7 and 8");
 
     if(member_array(lower_case("ageofstarbirth"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "Enlightenment - the Age of Starbirth");
 
     if(member_array(lower_case("curseofpaladine"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "Enlightenment - Ogre Races and the Curse of Paladine");
 
     if(member_array(lower_case("lightbringer"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "Enlightenment - the Lightbringer");
 
     if(member_array(lower_case("13warnings"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "Enlightenment - The Fall of Istar, the Thirteen Warnings");
 
     if(member_array(lower_case("divinehammer"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "Enlightenment - the Order of the Divine Hammer");
 
     if(member_array(lower_case("innfellows"), m_indexes(revelations)) < 0)
-       message_text += sprintf("%-=71s \n", buffer + no_rev);
+       message_text += sprintf("%-=71s \n", indent + no_rev);
     else
-       message_text += sprintf("%-=71s \n", buffer + 
+       message_text += sprintf("%-=71s \n", indent + 
                        "Enlightenment - the Innfellows");
 
     return message_text;
