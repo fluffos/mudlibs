@@ -4,7 +4,7 @@ exa_runes()
 {
     string  ptxt;
 
-    if (TP->query_skill(SS_AWARENESS) < 45)
+    if (!objectp(TP) || TP->query_skill(SS_AWARENESS) < 45)
     {
     return BSN("You find no such thing.");
     }

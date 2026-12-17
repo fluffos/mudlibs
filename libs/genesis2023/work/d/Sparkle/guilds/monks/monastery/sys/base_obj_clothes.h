@@ -98,7 +98,7 @@ void m_clothes_decay ()
 void enter_env (object oTo, object oFrom)
 {
   if (iDecayLastAlarm != ALARM_NONE) remove_alarm (iDecayLastAlarm);
-  iDecayLastAlarm = set_alarm (M_CLOTHES_DECAY, 0.0, &m_clothes_decay ());
+  iDecayLastAlarm = set_alarm (M_CLOTHES_DECAY, 0.0, (: m_clothes_decay :));
 }
 
 
