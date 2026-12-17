@@ -1262,8 +1262,8 @@ rbrush(string str)
     /* if no cape or cloak find another torso covering armour */
     if (!sizeof(objs))
     {
-        objs =  this_player()->query_clothing(TS_BACK) &
-                this_player()->query_clothing(TS_CHEST);
+        objs =  (object *)this_player()->query_clothing(TS_BACK) &
+                (object *)this_player()->query_clothing(TS_CHEST);
     }
     
     if (sizeof(objs))

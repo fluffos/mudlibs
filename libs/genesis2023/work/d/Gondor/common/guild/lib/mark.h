@@ -46,7 +46,7 @@
  * Arguments    : exit - the exit command to check
  * Returns      : 1/0  - It is or is not an exit command
  */
-status
+int
 is_exit(string exit)
 {
     return (member_array(exit, ENV(TP)->query_exit_cmds()) >= 0);
@@ -66,8 +66,8 @@ mark(string str)
 {
     object  mark;
     object  tp = TP;
-    status  anonymous = 0;
-    status  poorly = 0;
+    int  anonymous = 0;
+    int  poorly = 0;
     string *words;
     string  exit = 0;
     string  name = 0;

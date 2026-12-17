@@ -71,9 +71,9 @@ int obscure(string str, object room)
 	paralyze->move(TP,1);
 	TP->add_fatigue(-FAT_COST);
 	if(TP->resolve_task(TASK_DIFFICULT,({TS_WIS,SS_TRACKING})) > 0)
-	    alarm_id = set_alarm(NORM_TIME.0,0.0,"do_obscure",TP,room);
+	    alarm_id = set_alarm(itof(NORM_TIME),0.0,"do_obscure",TP,room);
 	else
-	    alarm_id = set_alarm(NORM_TIME.0,0.0,"do_done",TP);
+	    alarm_id = set_alarm(itof(NORM_TIME),0.0,"do_done",TP);
 	break;
     case "trail carefully":
 	write("You begin obscuring the path behind you.\n");
