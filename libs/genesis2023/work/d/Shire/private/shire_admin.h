@@ -35,7 +35,7 @@
 */
 
 #define TELL_ADMIN(x) filter(map(("/secure/master"->query_domain_members("gondor")), find_living) \
-    - ({ 0 }), not @ &->query_prop("_Shire_i_no_admin_tells"))->catch_tell("Adm: " + x + "\n")
+    - ({ 0 }), (: !($1->query_prop("_Shire_i_no_admin_tells")) :))->catch_tell("Adm: " + x + "\n")
 
 
 /*  Object searching defines, useful for finding how many
