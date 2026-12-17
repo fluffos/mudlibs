@@ -60,12 +60,12 @@
 #define        RACE_BIT        68  /* Allows race change sequence     */
 
 /* Definitions for querying & manipulating bits in code */
-#define   CHECK_TUTORIAL_BIT(x)   (TUTORIAL_MASTER->query_tutorial( \
-                                   this_player()->query_real_name(), (x)))
-#define   SET_TUTORIAL_BIT(x)     (TUTORIAL_MASTER->set_tutorial( \
-                                   this_player()->query_real_name(), (x)))
-#define   CLEAR_TUTORIAL_BIT(x)   (TUTORIAL_MASTER->clear_tutorial( \
-                                   this_player()->query_real_name(), (x)))
+#define   CHECK_TUTORIAL_BIT(x)   (objectp(this_player()) ? TUTORIAL_MASTER->query_tutorial( \
+                                   this_player()->query_real_name(), (x)) : 0)
+#define   SET_TUTORIAL_BIT(x)     (objectp(this_player()) ? TUTORIAL_MASTER->set_tutorial( \
+                                   this_player()->query_real_name(), (x)) : 0)
+#define   CLEAR_TUTORIAL_BIT(x)   (objectp(this_player()) ? TUTORIAL_MASTER->clear_tutorial( \
+                                   this_player()->query_real_name(), (x)) : 0)
 
 #define TELL_G(x) find_living("gorboth")->catch_msg("DEBUG: " + x + "\n")
 

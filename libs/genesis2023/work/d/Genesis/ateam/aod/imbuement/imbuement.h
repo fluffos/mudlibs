@@ -22,6 +22,7 @@
 
 #define        STONE_NAME    "_imbuement_container_stone"
 #define        LAPIDARIUM    "_imbuement_lapidarium"
+#define        LAPID_NAME    LAPIDARIUM
 
 #define        POWER_DESC   ([ 1 : "faint",        \
                                2 : "pronounced",   \
