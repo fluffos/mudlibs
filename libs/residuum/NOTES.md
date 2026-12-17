@@ -611,3 +611,8 @@ pristine + build-debug，归档端口 40237。`scripts/mudplay.py` 注册 `qa37`
 
 - **上游同步**：通过 `scripts/rebase_upstreams.py` 将 pin 由 `8002922f33d0` 推进至上游最新 `ef8d004190a0ea39f07c5763e9858cc0b12ba088`（`+1` 提交：`add new start of daemon/craft`，`5` 份本地补丁全部干净适用），并刷新 `scripts/lib_numbering.json` 与 `scripts/upstream_status.json`。
 - **验证**：`lpc_warnings.py --list 3 residuum` 全库编译 `679` 个文件（`5` 个既有报错、`0` 条非 error 编译警告）；`play_survey.py --relogin --port 47200 residuum` 11 步进场（`boot_errors=0`、`play_errors=0`、`saved=1`、`relogin=in:0`）。
+
+## 阶段 B 上游同步与验证（2026-12-17）
+
+- **上游同步**：通过 `scripts/rebase_upstreams.py` 将 pin 由 `ef8d004190a0` 推进至上游最新 `3bef408c26df6f4206bcdd66fdd92507151e9b91`（`+1` 提交：`add crafted armor and weapon`，`5` 份本地补丁全部干净适用），并刷新 `scripts/lib_numbering.json` 与 `scripts/upstream_status.json`（`libs/residuum/work` 保持纯净未打补丁）。
+- **验证**：`lpc_warnings.py --list 3 residuum` 全库编译 `679` 个文件（`9` 个不编译文件、共 `11` 条 diagnostic、`0` 条非 error 编译警告；`/daemon/craft.c` 等因 `STD_CRAFTED_WEAPON`/`STD_CRAFTED_ARMOR` 未定义报错）；`play_survey.py residuum --relogin --port 47200` 11 步进场（`boot_errors=0`、`play_errors=0`、`saved=1`、`relogin=in:0`）。
