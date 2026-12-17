@@ -16,7 +16,7 @@
 #define TELL_LIEGE(x)  GON_LIEGE->catch_tell(x + "\n")
 
 #define TELL_ADMIN(x) filter(map(("/secure/master"->query_domain_members("gondor")), find_living) \
-    - ({ 0 }), not @ &->query_prop("_Gondor_i_no_admin_tells"))->catch_tell("Adm: " + x + "\n")
+    - ({ 0 }), (: !($1->query_prop("_Gondor_i_no_admin_tells")) :))->catch_tell("Adm: " + x + "\n")
 
 #define FIND_OBJECT(str)   {a = clone_object(str); \
                      b = object_clones(a) - ({a}); a->remove_object(); \
