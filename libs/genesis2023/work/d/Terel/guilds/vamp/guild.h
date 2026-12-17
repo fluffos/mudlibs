@@ -56,7 +56,7 @@
 #define VAMP_CAN_START_HERE     "_vamp_can_start_here"
 
 #define WATCHERS(obj)   (filter(filter(all_inventory(environment((obj))), \
-                            (: $1->can_see_in_room() :)), &(obj)->check_seen()) \
+                            (: $1->can_see_in_room() :)), (: call_other, (obj), "check_seen" :)) \
                             - ({ (obj) }))
 
 #define BG_JOIN_LOG (LOG_DIR+"bg_join_log")
