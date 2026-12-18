@@ -963,3 +963,11 @@ pristine + build-debug，归档端口 40009。`scripts/play_login.py`（port 490
 ### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 预设巫师动词扫测）
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`251v/0err(timeout)`）：clean (caught get_object() call_other only; aid live-verified 0 findings)。
+
+## Readiness C2 Wave 3 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `49000..49003`）：`play_survey.py --relogin` `in`（`11` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `1` 房 / `0` 步 / `0` findings（探针只解析到冒险者公会起点，出口行为中文提示格式未被识别；公会出口 `down`/`west`/`southwest`/`east`/`up` 已由 survey 与历史 `east`/`west` 实测）。
+- `play_sweep_lib.py` `187` 动词 / `728` 行：`14` 条 findings 全为 `needed-escape` 且控制台均为空（`bug`、`converse`、`describe`、`semote`、`to` 打开行编辑器/对话提示，须 `q`/`.`/`~q` 退出，设计内行为），`0` 控制台错误。`play_combat_probe.py` `7` 个候选目标（`sign`/`oak door`/`yamor`/`news plaque`/`map`/`list`/`board`），`3` 次实战（共 `101` 轮（`32`+`44`+`25`），含亚默长老战斗至死亡进入幽冥），`0` console / `0` bad / `0` findings。
+- 告警与编译：`lpc_warnings.py es1_win` `6742` 个文件可编译、`194` 个不可编译；**`0` real warnings**——仅有的 `6` 类告警全部位于本身无法编译的文件：`d/scholar/demand/where/fire_beast.lpc`（缺 `goomay.h`，`ob2` 未用局部变量）、`std/adt/body.lpc`、`u/b/boss/demogorgon/dema.lpc`、`u/s/sage/test/dragon.lpc`（`Redeclaration of global variable` 共 `50` 条，均因同时 `inherit` 多个继承 `nomask` `query`/`set` 的基类导致 `Illegal to redefine 'nomask' function`，且 `std/adt/body.lpc` 无任何引用），属 moot，不改。其余失败多为上游缺失头文件（`./../moon.h`、`./../lilia.h`、`./../farwind.h`、`wind.h` 等）及巫师目录 `u/` 下的未完成草稿。
+- 可达性：`lpc_reach_census.py` `NOSTART`（头文件中无 `START_ROOM` 等字面量起点，新手落点 `/d/adventurer/hall/adv_guild` 由登入逻辑动态给定），无法给出 rooms/objects 数字。
+- 本轮无库内源码修改（无新增真实缺陷）。

@@ -985,3 +985,13 @@ pristine + build-debug，归档端口 40010。`scripts/mudplay.py`（port 49010�
 ### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 预设巫师动词扫测）
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`255v/0err(timeout)`）：clean (caught get_object() call_other only)。
+
+## Readiness C2 Wave 3 深度复测（2026-12-18）
+
+- 登录/重登：`play_survey.py --relogin`（端口 `49020`）新人 `13` 步进入冒险者公会，`0` 实机报错，重登 `in:0`。
+- 漫游：`play_walk_probe.py`（端口 `49021`）`1` 房 / `0` 步 / `0` 发现（起始房 `/d/adventurer/hall/adv_guild` 的出口须用单字母或 `go <dir>`，探针只认整词方向，属既有设计；沿用 Wave 2 手工漫游结论）。
+- 指令巡检：`play_sweep_lib.py`（端口 `49022`，quick，`191` 个凡人指令 / `744` 行）`0` 控制台报错；`15` 条 findings 全是 `needed-escape`，均为设计内的编辑器/对话提示符：`bug`/`describe`/`idea`/`query`/`help`（编辑器或分页器，`q`/`~q` 关闭）、`converse`（`.` 关闭，`4` 种参数形状）、`to`（`4` 种形状）、`semote`。
+- 战斗：`play_combat_probe.py`（端口 `49023`）起始房候选 `7` 个，实战 `3` 个目标（`sign`、`oak door`、`yamor`，`yamor` 为 `36` 回合），`0` 控制台报错，`0` findings（起始房无可杀 NPC，Wave 2 已手工 `attack roshd` 验证战士公会的杀伤/死亡/复活流程）。
+- 编译告警：`lpc_warnings.py` `6820` 份可编译、`221` 份不可编译（`151` 条 error + `1` 条 warning，`152` 条不同诊断），`0` 条真实告警。唯一 warning 为 `/d/scholar/demand/where/fire_beast.lpc:112` 未使用局部 `ob2`，该文件因缺 `goomay.h`（及语法错误）无法编译，moot；其余不可编译文件均为归档缺失的头文件（`takeda.h`/`lilia.h`/`oldcat.h`/`under.h`/`goomay.h`）、已被 `std/races/*` 取代的旧 `std/npc_ob/*` 残件（`RACE_*` 宏无引用，`setup_race_body`/`query`/`set` 皆未定义）、`/obj/corpse_new.lpc`（`DEFAULT_CORPSE` 无引用）、`/obj/chest.lpc`、`/std/races/shapeshifter2.lpc`（无引用）与 `/adm/daemons/attack_d.lpc`（仅孤立的 `d/island/monster/tattack.lpc` 提及 `tattack_d`），均不在玩家路径，保持原样（moot）。
+- 可达性：`lpc_reach_census.py` 给出 `NOSTART`（起始房由 `include/config.h` 的 `#define START "/d/adventurer/hall/adv_guild"` 给出，脚本只识别 `START_ROOM` 等宏名），因此用 `lpc_load_census.py` 抽样代替：`297/300` 载入（样本池 `6246`）；`3` 个失败均 moot：`d/zeq/monk/dudey`（缺 `takeda.h`）、`d/eastland/yogor/weapon/example`（示例，语法错误）、`d/noden/backarea/dgnisld/swamp5-6`（该孤立区域头文件 `DGNISLD` 指向不存在的 `/d/noden/dgnisld/`，全库无任何引用，玩家不可达）。
+- 本轮无需修改源码；仅追加本节。端口 `49020..49023`；所有驱动已停止，`0` 残留；运行期产物无改动（`git status --porcelain libs/esI` 仅 `NOTES.md`）。

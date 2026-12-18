@@ -677,3 +677,11 @@ pristine + build-debug，port 40012。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 注释 `include/mudlib.h` `#define GB_AND_BIG5`（走自带 `#else encoding("gb", ob)` 路径并令 `convertd` 零开销直通 UTF-8），浏览器访客连线后直达游戏标题与登录提示。
+
+## Readiness C2 Wave 3 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `49100..49103`）：`play_survey.py --relogin` `in`（`10` 步、`0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` 访问 `19` 房 / `50` 步 / `0` findings；`play_combat_probe.py` 候选 `board`/`xiao er`/`qianli yan`，起始客栈为禁战区（`这里不准战斗。`），`2` 个目标各 `36` 回合、`0` console、`0` findings。
+- `play_sweep_lib.py` `103` 动词 / `400` 行 / 4 种参数形态：`0` 条控制台错误，仅 `4` 条 `needed-escape`（`to` 为多行输入提示，需 `~q` 退出，设计行为）。Wave 1 报告的 `quitt` 已在此前修复，本轮未复现。
+- 告警与编译：`lpc_warnings.py` `5612` 个文件可编译 / `26` 个不可编译，`49` 条诊断，**`0` real warnings**；唯一 warning（`adm/simul_efun/oo.lpc:73` “Expression has no side effects”）所在文件同时带 `Invalid simulated efunction override` 错误，本就无法编译，属 moot。其余失败均为上游缺失：`adm/daemons/network/*` 缺 `net/uid.h`、`net/post.h`、`mud_port` 等；`d/kaifeng/npc/old/{bei,shan,zhi}.lpc` 缺 `quest_*.h`/`reporting.h`；`d/kaifeng/npc/quest.lpc`、`d/dntg/yunlou/npc/yaoguai_reward.lpc` 依赖未随档函数，记录不补。
+- 可达性：`lpc_reach_census.py` `rooms=274 objects=191 dead_exits=0`（起点 `/d/city/kezhan`）。
+- 本轮无源码修改（`git status --porcelain libs/xyj2000f` 仅 `NOTES.md`）。

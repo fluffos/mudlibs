@@ -1208,3 +1208,12 @@ pristine + build-debug，归档端口 40075。`scripts/play_login.py` 注册并�
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 注释 `include/mudlib.h` `#define GB_AND_BIG5`（走自带 `#else encoding("gb", ob)` 路径并令 `convertd` 零开销直通 UTF-8），浏览器访客连线后直达游戏标题与登录提示。
+
+## Readiness C2 Wave 3 深度复测（2026-12-18）
+
+- 登录/重登：`play_survey.py --relogin` 新人 `9` 步进入南城客栈（`/d/city/kezhan`），启动/游玩 `0` 实机报错，`saved=3`，重登 `in:0`。
+- 漫游：`play_walk_probe.py` `7` 房 / `31` 步 / `0` findings（含 `up` 二楼雅座、`down` 农家小院；`那里只有巫师才能进去`、`你要去的区域还没有连通` 均为设计内提示）。
+- 指令巡检：`play_sweep_lib.py`（quick）`178` 个凡人指令 / `700` 行，`0` 控制台报错；`8` 条 findings 全为设计内的编辑器/分页器 `needed-escape`（`check`、`combinue`、`femote`、`semote` 编辑提示，`news` 分页器，均以 `~q` / `q` 关闭）。`play_combat_probe.py` 对客栈内 `board`/`ban`/`vote box` 等目标 `0` 控制台报错（`看清楚一点，那并不是活物`，客栈为非战斗区），`0` findings。
+- 编译告警：`lpc_warnings.py` `2567` 份可编译、`39` 份不可编译，`0` 条真实告警。不可编译者均无法在新人路径上到达，保持原样（moot）：`adm/daemons/network/{netmail,ms,mail_serv,telnetd,userid}.lpc` 缺上游 `mailer.h`/`priv.h`/`net/*.h`；`adm/daemons/user_weapond.lpc` 缺 `user_weapon.h`；`std/room/inventroom.lpc` 缺 `family_path.h`；`std/item/book.lpc` 缺 `get_color`/`remove_ansi` simul_efun；`cmds/std/go.old.lpc`、`d/city/piggy_two.lpc`（`piggy_e/w` 继承它，缺 `find_large`）、`d/city/npc/duke.lpc`（`class` 内声明成员函数的残片）、`daemon/skill/bad-array.lpc`（缺 `array.h`）、`daemon/class/ghost/tonsillitis/fight.lpc`（缺 `function_improved`）。另 `adm/daemons/itemd.lpc`（`ITEM_D`，仅被玩家自制兵器 `feature/itemmake.lpc` 的击中回调使用）与 `obj/insect/bingcan.lpc` 调用的 `message_sort()` simul_efun 在本档案中无定义（原始 `raw/xyj200341` 同样缺失），需要归档里没有的上游代码，只记录不补。
+- 可达性：`lpc_reach_census.py --walk --dead` `rooms=1`（起点 `/d/city/kezhan`，出口由 `set("exits")` 之外的方式给出，静态扫描只认到起点）`objects=3`，`LOAD 1/1` / `3/3`，`WALKED 1/1`，`0` 死出口；实机漫游另覆盖 `7` 房。
+- 本轮无源码修改（`0` 个真实 bug）；端口 `49120..49123`，所有驱动均已停止，运行期产物已复原。

@@ -667,3 +667,13 @@ pristine + build-debug，归档端口 40013。`scripts/mudplay.py` 选 `1`（utf
 
 - pin `8dfe6d5a282cdb02e25d92602dd1f0e14a9afa31` 已位于上游 HEAD（5 份本地补丁全部干净适用）。
 - `lpc_warnings.py` 全库扫描 12,232 个可编译文件仅 1 处既有不可编译文件、0 条编译警告；`play_survey.py` 按预期在第 4 步止于数字图像验证码（`校验未曾通过。`），此前已通过 `mudplay.py` 管理员登录实测。
+
+## Readiness C2 Wave 3 深度复测（2026-12-18）
+
+- 登录/重登：新人注册仍在第 `4` 步止于数字图像验证码（`play_survey.py --relogin` 结果 `closed`、启动 `0` 错、游玩 `0` 错，`校验未曾通过。`，设计内，见 2026-12-15 条）。改用种子管理员 `fluffos`（`play_login.py --existing`）实测：`3` 步进入巫师休息室，`look`/`score`/`i`/`who`/`help`/`north`/`south`/`save` 全程通过，重登 `in`（`3` 步），驱动控制台 `0` 条运行期错误（`play_survey.errors()` 仅匹配到驱动停机时打印的 Runtime Config Table 行，非错误）。
+- 漫游：`play_walk_probe.py`（管理员账号，因验证码无法走注册）`17` 房 / `50` 步 / `0` findings，覆盖暗黑风云（`/d/darkfy/`）街道、风云雅阁及其密室、风云阁、鸳鸯亭、考场、练武室。`/d/darkfy/ecloud1` 的 `north` 指向 `/d/stone/stone1`，上游未随档，`cmds/std/go.lpc` 回「这间屋子已消失在虚空中」并留在原房，不报错（记录不补）。
+- 指令巡检：`play_sweep_lib.py`（管理员账号 + `--no-sig`，quick 四种参数形状）`205` 个凡人指令 / `804` 行 `0` findings、`0` 控制台报错。
+- 战斗：`play_combat_probe.py` 起始房（巫师休息室）无 NPC，用管理员 `clone` `/d/fy/npc/` 下的 `butcher`/`biaoshi1`/`ass1` 逐一开打：休息室与 `/d/fy/church` 为禁斗房（`这里不准战斗。`），`/d/fy/backdoor` 实战 `3` 个目标 `32`–`47` 回合，`0` findings、`0` 控制台报错。
+- 告警：`lpc_warnings.py` `12243` 份可编译、`1` 份不可编译，`0` 条真实告警。唯一不可编译的是 `adm/simul_efun/object.lpc`（作为独立对象编译时 `efun::destruct` 报 `Invalid simulated efunction override`；它本就是 simul_efun 层自身的覆盖，游戏内加载正常，moot），沿用既有记录，未改动。
+- 可达性：`lpc_reach_census.py` 直接对本库输出为空（`work/` 是带 `.git` 的子模块，脚本跳过，且 `START_ROOM` 是 `AREA_FY"church"` 宏拼接）；在补丁后的临时副本里把起始房写成字面量 `/d/fy/church` 后：`rooms=229 objects=164 dead_exits=0`。
+- 源码修改：`0` 处，本轮未发现需修复的真 bug。

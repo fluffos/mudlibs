@@ -1352,3 +1352,11 @@ pristine + build-debug（归档端口 `40079`，测试端口 `49079`）。`scrip
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 注释 `include/mudlib.h` `#define GB_AND_BIG5`（走自带 `#else encoding("gb", ob)` 路径并令 `convertd` 零开销直通 UTF-8），浏览器访客连线后直达游戏标题与登录提示。
+
+## Readiness C2 Wave 3 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `49080..49083`）：`play_survey.py --relogin` `in`（`9` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` 漫游 `8` 房 / `28` 步 / `0` findings；`play_combat_probe.py` 候选 `board`/`xiao er`/`bigeye`，起始客栈为禁战区（`这里不准战斗`），`2` 个目标各 `37` 回合 `0` console / `0` bad / `0` findings。
+- `play_sweep_lib.py`（默认凡人指令目录）`102` 动词 / `400` 行：`0` 控制台错误；仅 `8` 条 `needed-escape`，均为设计内的编辑器提示（`semote` 的 `q` 退出、`to` 的 `~q` 退出，各 `4` 种参数形态）。
+- 告警与编译：`lpc_warnings.py` `4983` 个文件编译通过、`5` 个失败，**`0` real warnings**；带诊断的失败文件仅 `3` 个，均在 `d/kaifeng/npc/old/`（`bei.lpc`、`shan.lpc`、`zhi.lpc`，共 `18` 条不同诊断）：这些是 snowcat 遗留的旧版 NPC 备份，用 `#include <quest_fd.h>`/`<quest_gv.h>`/`<reporting.h>` 等尖括号形式引用头文件，而头文件位于同目录或上级目录、不在 include 路径中，进而 `sort_quests`/`quest_accurate_index` 未定义；全库无任何文件引用 `npc/old/`（现役 NPC 均使用 `"quest_xx.h"` 引号形式且编译通过），属不可达废件（moot），仅记录不改。
+- 可达性：`lpc_reach_census.py` `rooms=367 objects=224 dead_exits=0`（起点 `/d/city/kezhan`）。
+- 本轮 **无源码改动**（`0` 个真实缺陷）；`git status` 仅 `NOTES.md` 变更。

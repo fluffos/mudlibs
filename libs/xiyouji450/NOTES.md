@@ -1033,3 +1033,11 @@ pristine + build-debug，归档端口 40078。`scripts/play_login.py`（port 490
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 注释 `include/mudlib.h` `#define GB_AND_BIG5`（走自带 `#else encoding("gb", ob)` 路径并令 `convertd` 零开销直通 UTF-8），浏览器访客连线后直达游戏标题与登录提示。
+
+## Readiness C2 Wave 3 深度复测（2026-12-18）
+
+- 实机探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `49140..49146`）：`play_survey.py --relogin` `in`（`9` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`，起点南城客栈）；`play_walk_probe.py` `8` 房 / `28` 步 / `0` findings（长安朱雀大街、回春药铺、珠宝行等）。
+- `play_sweep_lib.py`（按 `--start/--end` 分 `4` 块并行，各用独立 `--tag`）`103` 个动词 × `4` 种参数形（`400` 行）`0` 控制台错误；仅 `8` 条 `needed-escape`：`semote`（编辑器提示，`q` 关闭）与 `to`（多行输入，`~q` 关闭）各 `4` 行，属设计行为。`play_combat_probe.py` 候选 `board`/`xiao er`/`bigeye`，起始房（客栈）提示“这里不准战斗”，`37` 回合 / `0` console / `0` findings（起始房无可战目标，属设计）。
+- 告警：`lpc_warnings.py` `4985` 个文件编译、`2` 个不能编译，`0` 条诊断、**`0` real warnings**。两个不可编译文件均无诊断且无法单独成立（moot）：`adm/simul_efun/object.lpc` 是被 `simul_efun.lpc` `#include` 的片段（`efun::destruct` 覆盖在独立对象下不被允许），`daemon/class/fighter/oldstuff/guildhall.lpc` 继承上游未随档的 `CLASS_GUILD`，二者均不可达，仅记录。
+- 可达性：`lpc_reach_census.py` `rooms=367 objects=224 dead_exits=0`（起点 `/d/city/kezhan`）。
+- 本轮无真实缺陷，未改动源码；探测后 `git status --porcelain libs/xiyouji450` 仅余本 `NOTES.md`。
