@@ -995,3 +995,14 @@ pristine + build-debug（归档端口 `40225`，测试端口 `49225`）。`scrip
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
 - 注册/重登/漫游零报错；修复 `/cmds/creators/mraces.lpc` 缺失 `<preset_npc_races.h>`（改用 `load_object(RACES_D)->GetRaces()`），`cmds/` 达到 36/36 全加载。
+
+## Readiness C2 Wave 2 深度复测（2026-12-18）
+
+- 登录/重登：`play_survey.py --relogin` 新人 `11` 步进入起始房 `[d]`，`0` 实机报错，重登 `in:0`；修复后复测相同。
+- 漫游：`play_walk_probe.py` `1` 房 / `2` 步 / `0` 发现（起始房只有 `down`/`enter`，本库方向须用单字母 `d` 或 `go <dir>`，探针的整词 `down` 只会停在原地，属既有设计）。手工补测：`d` → 中央集市 → `n` / `w` / `e` → 战士公会 / 教堂街 / 集市南端，全程控制台无报错；教堂木门要先 `open door`，酒馆 `lars` 在 `enter pub` 之后，均非 bug。
+- 指令巡检：`play_sweep_lib.py`（quick，`118` 个凡人指令 / `460` 行）`0` 控制台报错；`7` 条 findings 全是设计内的提示符/分页器：`bug`、`praise`（编辑器，`q` 关闭）、`converse`（`.` 关闭，`4` 种参数形状）、`help`（`more` 分页器 `stuck-reconnect`）。
+- 战斗：`play_combat_probe.py` 因起始房无 NPC 报 `no ids in the start room`（`0` findings，`play_combat_probe` 仅认整词方向）；手工 `attack roshd`（战士公会，`Roshd Burlyneck`）`5` 场：回合、被击杀成鬼魂、`Off the mortal coil` 死亡房、`regenerate` 复活回起始房均 `0` 控制台报错。（本库动词是 `attack`，没有 `kill`；`Lars` 酒馆与 `priest` 教堂在 `0` 级新人身份下不可达。）
+- 编译告警：`lpc_warnings.py` `579` 份可编译、`6` 份不可编译，`0` 条真实告警；不可编译者均无法在玩家路径上到达，保持原样（moot）：`daemon/services/ucache.lpc`（`daemon/services.lpc` 的 `#include` 片段，`eventSave` 由包含方 `inherit` 提供，文件内自述）、`daemon/tmp/A_WEARON.lpc`（缺 `A_WEARON` 的遗留碎片）、`daemon/war.lpc`（半成品，无任何 `WAR_D` 引用，缺 `GetEnemies`/`WAR_INTERVAL`，需要归档里没有的上游代码）、`secure/daemon/bugs.lpc`（孤儿，`BUGS_D` 指向 `/daemon/bugs`）、`secure/daemon/remote.lpc`（RCP 端口 `PORT_RCP` 远程守护，`eventWrite` 签名依赖上游 socket 库，归档缺失）。`lpc_load_census.py` 抽样 `296/300` 载入，余下 `4` 个即上述 `ucache`/`A_WEARON`/`remote` 与故意写坏的示例 `domains/Ylsrim/broken/jar`。
+- 可达性：`lpc_reach_census.py` 对本库给出 `NOSTART`（起始房由 `DIR_STANDARD_DOMAIN "/room/start"` 宏拼接，脚本只识别字面量 `START_ROOM` 字符串），因此用 load census 的抽样数字代替；`domains/` 下仅 `default` 与 `Ylsrim`。
+- 修复 `/domains/default/room/death.lpc` `wander()`：幽灵在死亡房输入 `wander` 会被送往归档里不存在的 `/domains/campus/room/admissns`（后期 Dead Souls 的 campus 域），实机复现 `A runtime error occurred`，鬼魂留在死亡房；改为送回现有的 `ROOM_START`（`regenerate()` 已用同一宏），保留 LF。`lpcc` 编译 `rc=0` 无告警，死亡后 `wander` 由报错转为进入起始房，`regenerate` 仍正常复活。
+- 端口 `48520..48525`；所有驱动按单元停止，`0` 残留；运行期产物已复原。

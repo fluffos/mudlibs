@@ -1124,3 +1124,10 @@ pristine + build-debug 实测发现，`config.h` 启用 `#define LOG_LOCAL_CHANS
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
 - 注册/重登/漫游零报错，`cmds/` 74/74 全加载通过。
+
+## Readiness C2 Wave 2 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `48560..48563`）：`play_survey.py --relogin` `in`（`10` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `2` 房 / `3` 步 / `0` findings（起始房 → `down` 进 LPC University 接待室，`north` 为门，原地不动）；`play_combat_probe.py` 目标 `woman`（神力阻止攻击）与 `bin`（非生物），各 `38` 轮，`console=0 bad=0`、`0` findings。
+- `play_sweep_lib.py` `200` 动词 / `792` 行：**`0` 条控制台错误**；`24` 条 findings 均为设计行为——`22` 条 `needed-escape`（`stat`/`mem`/`history`/`new`/`mudlist`/`bug`/`praise` 的分页器、`converse` 的对话编辑器，`q` 或 `.` 即可关闭，`queue`/`new` 长词亦同）、`2` 条 `stuck-reconnect`（`sleep` 后角色睡着、`bump me` 后被撞晕，均为游戏内状态，重连即恢复）。
+- 告警与编译：`lpc_warnings.py dsIII` 首轮 `2300` 编译 / `8` 失败，`1` 条告警 + 其余错误；其中 `domains/town/room/magic_guild.lpc` 的 `ReadList()` 有两处语法缺陷（与 dshakkard 同文件同型）：第 13 行 `muggleret` 字符串在 `"\n";` 处提前结束，后续 `"Please note…"` 变成无副作用的游离表达式（`Expression has no side effects`）；`mageret` 末尾（第 27 行）缺 `;` 导致下一行 `if` 报 `syntax error, unexpected L_IF`，整间魔法公会无法加载。修复：第 13 行去掉多余 `;`（`muggleret` 现含完整的 `Please note…` 说明），第 27 行补 `;`（保留 LF）。`lpcc` 在 scratch rsync 副本上 `PASS`；复扫 **`0` real warnings**，剩余 `4` 条错误均为无法编译的文件，记作 moot：`obj/area_room.lpc`（`#include ../customdefs.h` 上游未随档）、`obj/stargate.lpc`（有意的 `#include` 禁载守卫）、`open/prog.lpc`（`#define`/`$var` 为未完成的草稿）。
+- 可达性：`lpc_reach_census.py dsIII` 报 `NOSTART`（`START_ROOM` 不在头文件中，起点由 `config`/master 设定，census 无法静态求解），无可达数字；起点实测可达 `2` 房（起始房 + LPC University 接待室）。

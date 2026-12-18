@@ -949,3 +949,10 @@ pristine + build-debug，归档端口 40228。`scripts/play_login.py`（port 492
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
 - 注册/重登/漫游零报错，`cmds/` 46/46 全加载通过。
+
+## Readiness C2 Wave 2 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `48540..48545`）：`play_survey.py --relogin` `in`（`11` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `1` 房 / `0` 步 / `0` findings（入口 `LPC University Reception`，出口需先 `open door`，探针只走无门出口）；`play_combat_probe.py` 候选 `woman`/`bin`，各 `22` 轮 `0` console、`0` findings（`woman` 受 `A mystical force prevents your malice.` 保护，`bin` 非生物）。
+- `play_sweep_lib.py` `143` 动词 / `560` 行、`4` 种形状：`0` 条控制台错误；`9` 条 findings 全为设计内——`8` 条 `needed-escape`（`bug`/`praise`/`stat` 进入编辑/确认提示，`converse` 进入对话模式，均靠 `q`/`.` 退出）、`1` 条 `stuck-reconnect`（`sleep` 真的睡着，重连后恢复）。`DEPTH score`/`i` 正常。无新编程缺陷，本轮无源码改动。
+- 告警与编译：`lpc_warnings.py dsII` `1415` 编译 / `4` 失败，`6` 条诊断全在 `secure/daemon/remote.lpc`（Foundation II 遗留的原始 fd `eventWrite(int fd, ...)` 与本库 `LIB_SERVER` 的 `object` 签名不符），该守护已在 `secure/cfg/preload.cfg` 中注释、无人 `find_object`/加载（仅 `master.lpc` 比对 `REMOTE_D`），属 moot，**`0` real warnings**；其余 `3` 个失败文件无诊断（缺上游内容：`domains/Ylsrim/room/tower`、`campus/room/conf2`、`Ylsrim/broken/jar` 的 `LIB_CAPTURE`），与前述记录一致，不补。
+- 可达性：`lpc_reach_census.py dsII` 报 `NOSTART`——本库起点是 `ROOM_START "/domains/campus/room/start"`（`secure/include/rooms.h`），脚本只识别 `START_ROOM`/`ENTRY_ROOM` 等宏名，故无 rooms/objects 数字；归档的 campus 入口与探针的 `1` 房、`0` findings 一致。

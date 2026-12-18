@@ -582,3 +582,11 @@ pristine + build-debug，归档端口 40207。`scripts/play_login.py` 注册/连
 
 - **修复与变基**：实机动词扫描在 `telnet` 无参调用触发 `Cannot execute function for: Undefined`（`cmd()` 缺少无参守卫）及初版补漏后 `lpcc` 缺前向声明；上游合并 PR [`fluffos/dead-souls#20`](https://github.com/fluffos/dead-souls/pull/20)（`6620a188`）与 [`fluffos/dead-souls#21`](https://github.com/fluffos/dead-souls/pull/21)（`7911149f`，在 `lib/secure/cmds/players/telnet.lpc` 为 `GetHelp()` 补前向声明），pin 推进至 `7911149f6ec95f293d784138a12d7890686f2225`（0 本地补丁）。
 - **验证**：修复 `scripts/lpc_warnings.py` 遵循 `mudlib_subdir` 后重扫全库，2,403 个文件可编译（7 个既有缺头文件/故意禁载/未定义 `trace` 报错，0 非 error 编译警告）；`play_survey.py --relogin` 12 步进场（`saved=2`、`in:0`）；`202` 动词扫描（包含 `telnet`）与 `combat`/`walk` 均 0 console/0 screen 错误。
+
+## Readiness C2 Wave 2 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `48580..48583`）：`play_survey.py --relogin` `in`（`12` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `1` 房 / `2` 步 / `0` findings（起始房 `south` 为 `Creator staff only` 的设计内拒绝，`enter town` 需带参数）；`play_combat_probe.py` 起始房无 id 可战（`CANDIDATES []`），`0` findings。
+- `play_sweep_lib.py` `201` 动词 / `796` 行：`0` 条控制台错误；`21` 条 findings 全部 `console=[]`，其中 `20` 条 `needed-escape`（`bug`、`converse`、`history`、`mem`、`new`、`praise`、`stat`：打开编辑器/对话/多行输入，由探针用 `q` / `.` 关闭，设计内）和 `1` 条 `stuck-reconnect`（`sleep` 令角色 `You fall asleep.` 后不再响应输入，设计内）。没有可修的真缺陷。
+- 告警与编译：`lpc_warnings.py deadsouls_fluffos` `2404` 个文件可编译、`6` 个不可编译，只有 `2` 种诊断（`/obj/area_room.lpc` 缺 `../customdefs.h`、`/obj/stargate.lpc` 故意禁载的 `#include`），均为既有的、moot 的上游设计，**`0` real warnings**，无需 `--fix`。
+- 可达性：`lpc_reach_census.py` 对本库（`work` 为 gitlink 子模块，脚本按 `work/.git` 跳过）不输出 `REACH` 行，记为 n/a（起点 `/domains/default/room/start`，无本地补丁可测）。
+- 本轮未改任何源文件（上游 pin `7911149f`，0 本地补丁，overlay 无变动）。

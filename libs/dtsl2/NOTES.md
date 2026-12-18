@@ -1050,3 +1050,11 @@ pristine + build-debug，port 40043。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 2 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `48640..48643`）：`play_survey.py --relogin` `in`（`9` 步、启动 `0` 错、游玩 `0` 错、`relogin=in:0`）；`play_walk_probe.py` `5` 房 / `15` 步 / `0` findings（石龙武馆走廊/兵器铺/账房，南门因经验过低被拦属设计行为）；`play_combat_probe.py` 起始房无可战目标（`0` findings）。
+- `play_sweep_lib.py` `222` 动词 / `872` 行：`0` 条控制台错误，共 `10` 条 findings 均为交互类、控制台为空——`needed-escape` `6`（`cemote`/`sos`/`to` 打开行编辑器，`q`/`~q` 即可退出）、`connection-closed` `4`（`quita` 为设计内的断线指令）；无需改源码。
+- 告警与编译：`lpc_warnings.py dtsl2` `6718` 个文件可编译、`169` 个不可编译（`184` 条诊断：`181` error + `3` warning）；`3` 条 warning（`adm/daemons/npcd.lpc:81,114`、`adm/simul_efun/oo.lpc:72`）均位于本就无法编译的文件内（`npcd.lpc` 缺 `npc/name.h` 等 `5` 个 include 与 `NPC_D` 宏；`oo.lpc` 为 `Invalid simulated efunction override`），属 moot，**`0` real warnings**。失败文件的根因均为上游未随档的头文件/宏（`room.lpc` `50` 个 `#include`、`config.h`、`daemons.h`、`mailer.h`、`guanfu.h` 等），不补。
+- 可达性：`lpc_reach_census.py` `rooms=848 objects=257 dead_exits=0`（起点 `/d/yangzhou/zuihualou`）。
+- 本轮无源码修改（仅追加本节）。

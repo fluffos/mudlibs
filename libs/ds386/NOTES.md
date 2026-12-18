@@ -1170,3 +1170,10 @@ pristine + build-debug 实测发现，`config.h` 启用 `#define LOG_LOCAL_CHANS
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 2）
 - 注册/重登/漫游零报错，`cmds/` 75/75 全加载通过。
+
+## Readiness C2 Wave 2 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `48500..48503`）：`play_survey.py --relogin` `in`（`11` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `1` 房 / `2` 步 / `0` findings（起始房出口 `south` 为创建者专用、`enter town` 需带参数，探针仅走裸出口）；`play_combat_probe.py` 起始房无可战 id（`0` findings）。
+- `play_sweep_lib.py` `202` 动词 / `796` 行：`22` 条 finding 全部 `console=[]`（**`0` 条控制台错误**）——`21` 条 `needed-escape`（`bug`/`converse`/`history`/`mem`/`mudlist`/`new`/`praise`/`stat` 打开编辑器/分页/对话提示，用 `q`/`.` 退出，属设计内），`1` 条 `stuck-reconnect`（`sleep` 睡眠后无法输入，设计内）。本轮无新增可修缺陷，源码无改动。
+- 告警与编译：`lpc_warnings.py ds386` `2421` 编译 / `6` 失败，**`0` real warnings**；`4` 条诊断均为 moot：`obj/area_room.lpc`（`#include ../customdefs.h` 为区域模板相对头文件）、`obj/stargate.lpc`（`#include` 里故意写入「this is here on purpose to prevent this from loading」）、`open/prog.lpc`（`#define: missing name` / `$var`，为示例文本，非可加载对象）。
+- 可达性：`lpc_reach_census.py ds386` 输出 `NOSTART`（头文件无 `START_ROOM`/`ENTRY_ROOM` 字面量，Dead Souls 由 `enter town` 动态入局），故无 rooms/objects 数字；游玩探测起点为 `The start room`。

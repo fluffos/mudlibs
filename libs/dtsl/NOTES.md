@@ -1439,3 +1439,11 @@ pristine + build-debug，port 40008。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 2 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `48600..48603`）：`play_survey.py --relogin` `in`（`11` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `7` 房 / `24` 步 / `0` findings（大唐学院 → 进阶篇/门派篇/职业篇/生活篇/新人篇 → `enter`）；`play_combat_probe.py` 候选 `yanyan`（`47` 回合，控制台 `0` 错、`bad=0`）`0` findings。
+- `play_sweep_lib.py` `128` 动词（含 `wimpy`/`wizlist`/`xiuli`）/ `500` 行：控制台错误 `0`，仅 `5` 条 `needed-escape`——`sos` 与 `to`（含 `me`/`300` 字符/`你好 世界` 四种参数）会打开留言编辑器，需 `~q` 关闭，属正常交互提示，非缺陷。
+- 告警与编译：`lpc_warnings.py dtsl` `6400` 文件编译通过、`133` 个失败，**`0` real warnings**。失败文件均为存档缺少依赖，不能编译（moot）：`50` 个 `d/job/timejob/**` 缺 `room.lpc`；`35` 个 NPC/任务文件使用的 `RNAME_D`/`GIFT_D`/`R_JOB`/`JIANGJING`/`BUTOU_JOB` 等宏头文件缺失；`adm/daemons/network/{mail_serv,ms}.lpc` 缺 `daemons.h`/`post.h`/`mailer.h`；`d/job/yunyanjob/job.lpc`、`qipu.h`、`guanfu.h`、`gaibang/begger.h` 等缺失；`feature/temp.lpc`、`clone/weapon/gs-zhang.lpc` 依赖未入档的 `value_string`/`pay_player`/`eff_status_msg`。另 `clone/npc/{dzd_man,huolang}.lpc` 把路径宏 `MISC_D` 当函数用（`MISC_D("fengling")`），且 `fengling`/`fengche`/`jinhe`/`dzd_flag` 等物品文件不在存档、无任何引用；`std/bankowner.lpc` 是无人 `inherit` 的 `feature/bankowner.lpc` 旧副本（缺 `)`），均无法在不臆造内容的前提下修复，仅记录。
+- 可达性：`lpc_reach_census.py` `rooms=848 objects=257 dead_exits=0`（起点 `/d/yangzhou/zuihualou`）。
+- 本轮无源码改动；探测后 `git status --porcelain libs/dtsl` 为空，无遗留驱动。

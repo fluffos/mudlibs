@@ -804,3 +804,11 @@ pristine + build-debug，port 40015。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 2 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `48620..48623`）：`play_survey.py --relogin` `in`（`9` 步、启动 `0` 错、游玩 `0` 错、`relogin=in:0`）；`play_walk_probe.py` `5` 房 / `15` 步 / `0` findings（石龙武馆走廊、兵器铺、账房，经验过低出大门被正常拦下）。
+- `play_sweep_lib.py` `131` 动词 / `508` 行：`0` 控制台错误；`5` 条 `needed-escape` 均为设计内的编辑器提示（`sos`/`to` 进入 `~q` 退出的留言编辑器），非缺陷。`play_combat_probe.py`：新手学院起始房及步行 `6` 步内无可战目标，`0` findings（无预置管理员账号可用于 `--clone`）。
+- 告警与编译：`lpc_warnings.py dtslmud` `6392` 编译 / `134` 失败，共 `168` 条诊断，**`0` real warnings**（全部为 `error`，无可机械修复项）。失败文件均为上游缺失或不可达的废弃文件：`50` 个 `d/job/timejob` 房间 `Cannot #include room.lpc`、`5` 个 `guanchai.lpc` 缺 `/d/job/yunyanjob/job.lpc`、`adm/daemons/network/` 缺 `config.h`/`mailer.h`、`clone/npc/dzd_man.lpc`/`huolang.lpc` 把字符串宏 `MISC_D` 当函数调用、`std/bankowner.lpc:103` 缺 `)`（`std/bankowner` 无任何引用，`feature/bankowner.lpc` 为另一实现）以及缺 `RNAME_D`/`JIANGJING`/`R_JOB` 等上游宏——均不在可达路径上（见下），按 moot 记录，不推测性改写。
+- 可达性：`lpc_reach_census.py` `rooms=848 objects=257 dead_exits=0`（起点 `/d/yangzhou/zuihualou`）。
+- 本轮 `0` 个真实缺陷，无源码改动（仅 `NOTES.md`）。
