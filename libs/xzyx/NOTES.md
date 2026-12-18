@@ -978,3 +978,10 @@ pristine + build-debug，port 40002。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-03，Pass 3 Wave 15 巫师命令复测）
 
 - Pass 3 巫师命令实测：219 个巫师/管理命令快速实测全部通过（0 findings）。
+
+## Readiness C2 Wave 1 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `48102..48112`）：`play_survey.py --relogin` `in`（`8` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`，修复后复测相同）；`play_walk_probe.py` `1` 房 / `0` 步 / `0` findings（新手集中营出口为 `1..4` 门派选择）；`play_combat_probe.py` 起始房无可战目标（`0` findings）。
+- `play_sweep_lib.py` `174` 动词 / `660` 行：首轮 `1` 条控制台错误——`cmds/usr/quitt.lpc` 每次调用都 `call_out("quit", 10, me)`，连发多次时第一个回调 `destruct(me)` 后，其余回调以 `me == 0` 进入 `quit()`，`wizardp(0)` 抛 `*Bad argument 1 to wizardp()`；另 `main()` 末尾缺 `return 1;`（提示倒计时后又回显 `What?`）。修复：`quit()` 入口补 `if (!me) return 0;`、`main()` 补 `return 1;`（保留 CRLF）。`--verbs-file`（`quitt`/`r`/`reclaim`/`recruit`）复测 `0` console，仅余 `quitt` 设计内的延时下线 `connection-closed`。其余 `5` 条 `needed-escape`（`to` 多行输入、`semote` 编辑提示）属设计行为。
+- 告警与编译：修复 `2` 处会阻断编译的语法错误（保留 UTF-8 + CRLF）：`d/city/bank.lpc:3` 行首游离 `]`；`d/shendian/npc/guanli.lpc:22` `vendor_goods` 以数组括号 `({ ... })` 写键值对（`F_VENDOR` 按映射 `query("vendor_goods/" + what)` 读取），改为 `([ ... ])`。`lpcc` 两文件 `rc=0`。`lpc_warnings.py xzyx` 由 `1828` 编译 / `82` 失败变为 `1830` / `80`，**`0` real warnings**；带诊断的失败文件剩 `9` 个：`adm/daemons/network/` 下 `6` 个缺上游 `config.h`/`mailer.h`/`priv.h` 等头文件的网络守护，以及 `adm/daemons/tengaoshou.lpc`、`tenrichman.lpc`、`clone/topten/gaoshou.lpc` 使用的 `GAOSHOU`/`RICHMAN` 宏在 `include/login.h` 中缺失（上游未随档，记录不补）。
+- 可达性：`lpc_reach_census.py` `rooms=1 objects=0 dead_exits=0`（起点 `/d/city/startroom`）。

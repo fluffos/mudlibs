@@ -1175,3 +1175,10 @@ pristine + build-debug，port 40083。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/app/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 1 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `48401..48407`）：`play_survey.py --relogin` `in`（`7` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `1` 房 / `0` 步 / `0` findings（起始关卡 `/e/9/shanmen` 出口须先过越狱剧情，按设计）；`play_sweep_lib.py`（`quick` 形状）`262` 动词 / `1,020` 行，`0` 控制台错误，仅 `2` 条 `needed-escape`（`semote`、`sos` 打开编辑器，`~q`/`q` 正常退出，按设计）；`play_combat_probe.py` `3` 目标（`gate`/`wuji4`/`blade`，`36/36/34` 回合）`0` console / `0` findings。
+- `lpc_warnings.py`：`4,892` 编译 / `25` 失败，**`0` real warnings**（`81` 条诊断全部为失败文件的 error，如 `adm/daemons/network/*` 缺 `config.h`/`mailer.h`、`d/dali/job/killer*` 缺继承，均为原档缺件，未改动）。
+- `lpc_reach_census.py --walk --dead`：`rooms=30 objects=11 dead_exits=0`（`start=/e/9/shanmen`），`LOAD` 房间 `30/30`、物件 `11/11`，`WALKED 30/30`。
+- 本轮未发现新的代码缺陷，未修改源码；探测在 scratch 树中进行，`git status` 无运行期残留。

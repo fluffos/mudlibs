@@ -935,3 +935,15 @@ pristine + build-debug，归档端口 40003。`scripts/play_login.py`（port 490
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 调整 `adm/daemons/logind.lpc` `logon()` 直接调用编码回调的 `"gb"` 分支，跳过过时的首屏 `Select GB or BIG5` 编码选择，浏览器访客连线后直达游戏标题与登录提示。
+
+
+## Readiness C2 Wave 1 深度复测（2026-12-18）
+
+- 实测驱动 `~/src/fluffos/build/src/driver`，端口 `48201`–`48204`（`play_boot.sh` pristine + 工作区改动）。
+- `play_survey.py --relogin`：`in`（13 步），开机 `0` / 登录期 `0` 条控制台错误，存档 `6` 份，二次登录 `in:0`。
+- `play_walk_probe.py`：`18` 间房 / `50` 步，`0` findings（无控制台输出、无错误屏）。
+- `play_sweep_lib.py`（quick 4 形参，凡人指令目录）：`110` 个动词 / `432` 行，控制台错误 `0`；仅 `1` 条 `needed-escape`，均为 `start_more()` 分页器（`mod`），属正常交互，不是缺陷。
+- `play_combat_probe.py`：开局房间 `店小二(xiao er)` `147` 回合、留言板 `42` 回合，`console=0 bad=0`，`0` findings。
+- `lpc_warnings.py`：`9015` 个文件可编译 / `10` 个不可编译，**`0` 条警告**（诊断全部为不可编译文件的 error）。其中 `adm/simul_efun/skill.lpc`（幻想群英移植残片，未被 `/adm/obj/simul_efun` 引用，缺 `SKILL_SYS_D`/`SKILL_SELF_D` 宏）属 moot，保持原样。
+- `lpc_reach_census.py --walk`：`REACH rooms=272 objects=197 dead_exits=0 start=/d/city/kezhan`；`LOAD rooms 272/272 objects 197/197`；`WALKED rooms 272/272`（未应答 `0`）。
+- 结论：本轮未发现真实缺陷，未改动任何源码；`git status` 仅本 NOTES.md 变更，未启动残留驱动。

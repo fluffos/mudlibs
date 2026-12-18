@@ -906,3 +906,10 @@ pristine + build-debug，port 40001。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-04，西游记2000 全流程实玩与跨馆修复）
 
 - 修复 `adm/daemons/logind.lpc` 登录首屏 BIG5 乱码（`き絏` / `﹁村癘` 等 GB18030 误解码字节无损还原为正确繁体 UTF-8；永久 CI 规则 Rule #261 `logind-big5-mojibake`，KB 06 §7.479，全库 62 馆同步修复）。
+
+## Readiness C2 Wave 1 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `48101..48107`）：`play_survey.py --relogin` `in`（`10` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `1` 房 / `0` 步 / `0` findings（夜间梦旅馆大厅无可见出口）；`play_sweep_lib.py` `84` 动词 / `324` 行，`0` 控制台错误（`4` 条非缺陷：`to` 的 `3` 种参数进入多行输入需 `~q` 关闭、`npcsleep` 入睡后需重连，均属设计行为）；`play_combat_probe.py` `3` 个目标（`waiter` 实战 `53` 回合）`0` console / `0` bad。
+- 告警：`lpc_warnings.py shzs` `849` 编译 / `6` 失败，**`0` real warnings**；`6` 个失败文件均为 `adm/daemons/network/` 下缺上游 `config.h`/`mailer.h`/`daemons.h`/`priv.h`/`post.h` 的网络邮件守护（无法补全，保留原状）。
+- 可达性：`lpc_reach_census.py` `rooms=46 objects=7 dead_exits=0`（起点 `/d/lwe/kedian1`）。
+- 本轮未发现需修复的源码缺陷，`0` 文件改动。

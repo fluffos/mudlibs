@@ -1378,3 +1378,10 @@ pristine + build-debug，port 40006。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/adm/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 1 深度复测（2026-12-18）
+
+- 实时探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `48402..48408`）：`play_survey.py --relogin` `in`（`12` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `6` 房 / `18` 步 / `0` findings（世外桃源四屋 + `out` → 阎罗殿，与既有记录一致）；`play_sweep_lib.py`（`quick` 形状）`273` 动词 / `1,076` 行，`0` 控制台错误，`4` 条非错误 findings：`chkemote`（分页器，`q` 退出）、`semote`/`sos`（编辑器，`~q` 退出）为 `needed-escape`，`helpbbs` 为 `stuck-reconnect`——它是 `input_to` 全屏菜单，只认 `g`（Goodbye）离开，扫测的通用退出行不匹配，属按设计而非缺陷；`play_combat_probe.py` `3` 目标（`paizi`/`shui sheng`/`di yun`，各 `43` 回合，起始房 `这里不准战斗。`）`0` console / `0` findings。
+- `lpc_warnings.py`：`15,821` 编译 / `282` 失败，**`0` real warnings**（`171` 条诊断全部为失败文件的 error，如 `get_npc_data`/`NewRandom` 等缺失 simul_efun、`quest/`/`banghui/` 缺头文件，均为原档缺件，未改动）。
+- `lpc_reach_census.py --walk --dead`：`rooms=5 objects=6 dead_exits=0`（`start=/d/register/entry`），`LOAD` 房间 `5/5`、物件 `6/6`，`WALKED 5/5`。
+- 本轮未发现新的代码缺陷，未修改源码；探测在 scratch 树中进行，`git status` 无运行期残留。

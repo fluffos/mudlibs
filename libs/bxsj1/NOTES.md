@@ -722,3 +722,13 @@ pristine + build-debug，port 40005。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/app/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 1 深度复测（2026-12-18）
+
+- 登录/重登：`play_survey.py --relogin` 新人 `11` 步进入武馆前院（`/d/wuguan/dayuan`），`0` 实机报错，重登 `in:0`；修复后复测相同。
+- 漫游：`play_walk_probe.py` `1` 房 / `3` 步 `0` 发现（新人须先回答冯坦的问题才能离开前院，属设计）。
+- 指令巡检：`play_sweep_lib.py`（quick，`376` 个凡人指令 / `1468` 行）`0` 控制台报错，仅 `1` 处 `needed-escape`（裸 `semote` 进入 `start_more()` 分页器，属设计）；`play_combat_probe.py` 对 `shizhe`/`board`/`di yun` `3` 个目标 `0` 控制台报错（武馆为禁斗区：「武馆内禁止杀人」）。
+- 编译告警：`lpc_warnings.py` `9914` 份可编译、`25` 份不可编译，`0` 条告警（`0` 真实告警）；不可编译者全是片段/数据档（`d/mr/npc/dizi.lpc` 实为 `dizi.h`、`kungfu/class/gaibang/gb_job.lpc` 被 `lu`/`wu` 包含、`d/thd/guiyun/jiugong.lpc` 依赖包含方的 `HERENO`、`clone/obj/npc_setup.lpc`、`clone/obj/job/func.lpc` 说明文字、`d/group/obj/guard2/3.lpc` 存档数据、`d/city/weapon/weapon-2..4.lpc` 二进制、`adm/daemons/network/*` 与 `shopd.lpc`/`huanjing2003/temp/*` 缺上游头文件），维持原样。
+- 可达性：`lpc_reach_census.py --walk --dead` `914` 房 + `436` 物件全部加载，`0` 死出口；首轮 `WALK 913/914`，修复后 `914/914`。
+- 修复 `/d/dali/wuliang/tiesuo.lpc` `init()`（铁索桥坠江）：`unconcious()` 后 `die()` → `revive(1)` → `enable_player()` → `enable_commands()` 会在坠江仍在调用栈上时再次触发本房 `init()`，玩家会再摔一次、连死两次；NPC 则在内层 `die()` 里被 `destruct`，外层 `enable_player()` 报 `*Bad argument 1 to userp()`。加 `tiesuo_falling` 临时标记防重入（并判空 `this_player()`），保留 CRLF；`lpcc` 编译 `rc=0` 零告警，`lpcc_eval.py` 连续 `20` 个 NPC 过桥由报错转为 `PASS`。
+- 端口 `48351..48355`；所有驱动按 PID 停止，`0` 残留；运行期产物已复原。
