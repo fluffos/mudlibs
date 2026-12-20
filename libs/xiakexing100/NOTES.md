@@ -845,3 +845,12 @@ pristine + build-debug，归档端口 40037。`scripts/play_login.py` 注册并�
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 12 预设巫师动词扫测）
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`275v/0err`）：clean。
+
+## Readiness C2 Wave 8 深度复测（2026-12-19）
+
+- `play_survey.py`：`in`（`13` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`5` 房间 / `19` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`147` 行 / `152` 动词，`2` 项 `needed-escape`（`sos`/`task`），`0` 运行期错误。
+- `lpc_reach_census.py`：`1590` 房间 / `588` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`12199` 编译通过 / `11` 失败；`1` 条警告位于不可编译文件 `/mudlib/testsuite/inherit/base.lpc:17`（随库附带的 testsuite 编译错误 `Too many arguments to 'move_object'` 的连带警告）。
+- 结论：clean，无源码改动。

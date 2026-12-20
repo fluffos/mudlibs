@@ -1228,3 +1228,12 @@ pristine + build-debug，归档端口 40035。`scripts/play_login.py` 注册进�
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`259v/5err->0`）：fixed cmds/wiz/compile.lpc + cmds/wiz/clone.lpc filter_color (+30 Nitan libs, Rule #258)。
 - 同步修复 `cmds/*/clone.lpc` 在 `file->name(1)` 返回 `0` 时调用 `filter_color()` 报错的问题（KB 06 §7.476 / Rule #258 `clone-filter-color-null-name`）。
+
+## Readiness C2 Wave 8 深度复测（2026-12-19）
+
+- `play_survey.py`：`in`（`8` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`1` 房间 / `4` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`170` 行 / `173` 动词，`4` 项 `needed-escape`（`aboutme`/`semote`/`sos`/`to`，均为正常分页或编辑退出提示），`0` 运行期错误。
+- `lpc_reach_census.py`：`241` 房间 / `102` 对象 / `0` 死出口（起点 `/d/wuguan/dayuan`）。
+- `lpc_warnings.py`：`6864` 编译通过 / `43` 失败；`1` 条警告位于不可编译文件 `/clone/quest/block.lpc:56`（编译错误 `Too few arguments to 'message'` 的连带警告，无独立警告）。
+- 结论：clean，无源码改动。

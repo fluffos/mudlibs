@@ -638,3 +638,12 @@ pristine + build-debug，port 40038。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - 同步修复 `cmds/*/test.lpc` 未判 `if (!ob)` 即调用 `COMBAT_D->do_attack()` 的运行期崩溃（Rule #259，KB 06 §7.477）。
+
+## Readiness C2 Wave 8 深度复测（2026-12-19）
+
+- `play_survey.py`：`in`（`8` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`20` 房间 / `50` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`98` 行 / `102` 动词，`2` 项 `needed-escape`（`semote`/`to`），`0` 运行期错误。
+- `lpc_reach_census.py`：`292` 房间 / `145` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`2968` 编译通过 / `14` 失败；`1` 条警告位于不可编译文件 `/home/simul_efun.lpc:24`（`Invalid simulated efunction override` 连带警告）。
+- 结论：clean，无源码改动。
