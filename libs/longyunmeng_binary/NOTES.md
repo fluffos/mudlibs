@@ -389,3 +389,11 @@ pristine + build-debug，归档端口 40391。`scripts/play_login.py` 注册/连
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`0v/0err(norobot)`）：clean (norobot) + dbxframe.lpc。
 - 同步修复 `cmds/debug/dbxframe.lpc` 将 `int main(string str)` 改为 `int main(object me, string str)` 并保护 `mapp(frame)`（KB 06 §7.468 / Rule #250 `dbxframe-missing-me-param`）。
+
+## Readiness C2 Wave 9 深度复测（2026-12-19）
+
+- `play_survey.py --relogin`：`in`（`14` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`14` 房间 / `50` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：在 `360s` 超时前推进至第 `221` 动词（`zmuduser`），`0` 运行期错误。
+- `lpc_warnings.py`：`14354` 编译通过 / `48` 失败，`0` 条警告。
+- 结论：clean，无源码改动。

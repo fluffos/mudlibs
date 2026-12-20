@@ -1005,3 +1005,12 @@ pristine + build-debug，归档端口 40041。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - Pass 3 巫师命令实测：264 个巫师/管理命令快速实测全部通过（0 findings）；并同步修复 `cmds/wiz/test.lpc` 空目标守卫（Rule #259）。
+
+## Readiness C2 Wave 9 深度复测（2026-12-19）
+
+- `play_survey.py --relogin`：`in`（`12` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`17` 房间 / `50` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`197` 行 / `202` 动词，`1` 项 `needed-escape`（`semote`）及 `1` 项 `stuck-reconnect`（`helpbbs`，多层 `input_to` 菜单界面），`0` 运行期错误。
+- `lpc_reach_census.py`：`435` 房间 / `215` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`13511` 编译通过 / `52` 失败；`3` 条警告全部位于不可编译文件，均为连带警告。
+- 结论：clean，无源码改动。

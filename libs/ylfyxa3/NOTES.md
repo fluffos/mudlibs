@@ -1246,3 +1246,12 @@ pristine + build-debug（归档端口 `40062`，测试端口 `49062`）。`scrip
 ## 深度功能测试（2026-12-03，Pass 3 Wave 15 巫师命令复测）
 
 - Pass 3 巫师命令实测：346 个巫师/管理命令实测无任何运行期/编译期报错（0 runtime/compile）。
+
+## Readiness C2 Wave 9 深度复测（2026-12-19）
+
+- `play_survey.py --relogin`：`in`（`13` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`11` 房间 / `30` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：在 `360s` 超时前推进至第 `250` 动词（`webuser`），`0` 运行期错误。
+- `lpc_reach_census.py`：`1069` 房间 / `501` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`16185` 编译通过 / `3` 失败，`0` 条警告。
+- 结论：clean，无源码改动。

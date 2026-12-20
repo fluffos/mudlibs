@@ -912,3 +912,12 @@ pristine + build-debug，归档端口 40040。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - Pass 3 巫师命令实测：286 个巫师/管理命令快速实测全部通过（0 findings）。
+
+## Readiness C2 Wave 9 深度复测（2026-12-19）
+
+- `play_survey.py --relogin`：`in`（`10` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`19` 房间 / `50` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：在 `360s` 超时前推进至第 `217` 动词（`xcp`），`0` 运行期错误。
+- `lpc_reach_census.py`：`1218` 房间 / `503` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`14040` 编译通过 / `70` 失败；`4` 条警告全部位于不可编译文件（`/adm/obj/simul_efun_bak.lpc`、`/adm/simul_efun/user.lpc`、`/cmds/group/gpromote.lpc`、`/u/snow/who.lpc`），均为连带警告。
+- 结论：clean，无源码改动。

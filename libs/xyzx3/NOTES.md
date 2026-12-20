@@ -1069,3 +1069,12 @@ pristine + build-debug（归档端口 40042，临时测试端口 49663）。`scr
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - Pass 3 巫师命令实测：249 个巫师/管理命令实测无运行期代码崩溃（仅 300 字节 fuzz 参数触发 OS `ENAMETOOLONG` 属预期）。
+
+## Readiness C2 Wave 9 深度复测（2026-12-19）
+
+- `play_survey.py --relogin`：`in`（`10` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`10` 房间 / `36` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`139` 行 / `143` 动词，`2` 项 `needed-escape`（`semote`/`sos`）及 `1` 项 `stuck-reconnect`（`helpbbs`，多层 `input_to` 菜单界面），`0` 运行期错误。
+- `lpc_reach_census.py`：`563` 房间 / `234` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`8246` 编译通过 / `60` 失败；`2` 条警告全部位于不可编译文件 `/adm/obj/simul_efun_bak.lpc`，均为连带警告。
+- 结论：clean，无源码改动。

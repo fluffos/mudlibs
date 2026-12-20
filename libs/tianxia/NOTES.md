@@ -1198,3 +1198,12 @@ pristine + build-debug，port 40044。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-04，西游记2000 全流程实玩与跨馆修复）
 
 - 修复 `adm/daemons/logind.lpc` 登录首屏 BIG5 乱码（`き絏` / `﹁村癘` 等 GB18030 误解码字节无损还原为正确繁体 UTF-8；永久 CI 规则 Rule #261 `logind-big5-mojibake`，KB 06 §7.479，全库 62 馆同步修复）。
+
+## Readiness C2 Wave 9 深度复测（2026-12-19）
+
+- `play_survey.py --relogin`：`in`（`8` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`2` 房间 / `2` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`101` 行 / `104` 动词，`1` 项 `needed-escape`（`help`）及 `1` 项 `screen`（正常帮助页），`0` 运行期错误。
+- `lpc_reach_census.py`：`537` 房间 / `111` 对象 / `0` 死出口（起点 `/d/changan/jiulou`）。
+- `lpc_warnings.py`：`5748` 编译通过 / `41` 失败；`3` 条警告在不可编译文件 `/wiz/qifan/tangbook/tangzhong.lpc`，`1` 条为独立 `lpcc` 扫描 `/adm/simul_efun/object.lpc:111`（`efun::destruct(ob)`）时产生的上下文警告。
+- 结论：clean，无源码改动。

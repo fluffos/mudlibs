@@ -1410,3 +1410,12 @@ pristine + build-debug（归档端口 `40094`，测试端口 `49094`）。`scrip
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/app/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 9 深度复测（2026-12-19）
+
+- `play_survey.py --relogin`：`in`（`14` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`18` 房间 / `50` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：在 `360s` 超时前推进至第 `211` 动词（`unset`），`0` 运行期错误。
+- `lpc_reach_census.py`：`1821` 房间 / `384` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`15907` 编译通过 / `18` 失败，`0` 条警告。
+- 结论：clean，无源码改动。
