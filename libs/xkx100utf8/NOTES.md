@@ -230,3 +230,11 @@ pristine + build-debug，归档端口 40275。`scripts/play_login.py` 注册/连
 - **上游 PR 与变基**：实机 `sweep` 在无技能角色执行 `abandon` 时因 `!mapp(me->query_skills())` 缺失触发零索引错误，且 `news` 指令指向废弃房间 `/u/qingyun/workroom` 并泄漏未用对象。上游合并 PR [`fluffos/xkx100#11`](https://github.com/fluffos/xkx100/pull/11)，pin 由 `87232ba8` 推进至 `201537c77bdeedc7425b4d5d989e05af5d07fdc2`（+2 提交）。
 - **keep 目录**：战斗探针写入 `KILLRECORD` 时缺少 `log/nosave/`，已将该目录补入 `scripts/wasm_keep_dirs.txt`（重测 `combat` 由 2 处写入失败降至 0）。
 - **验证**：`lpc_warnings.py` 全库扫描 12,184 个可编译文件（8 个既有报错文件、0 条非 error 警告）；`play_survey.py --relogin` 13 步进场（`saved=2`、`in:0`）；`153` 动词扫描与 `combat`（3 候选/2 场）、`walk`（19 房/50 步）全部 0 console/0 screen/0 crash。
+
+## Readiness C2 Wave 19 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`13` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`2` 房间 / `2` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`147` 行 / `152` 动词，`2` 项 `needed-escape`，`0` 运行期错误。
+- `lpc_warnings.py`：`12184` 编译通过 / `8` 失败，`0` 条警告。
+- 结论：clean，无源码改动。
