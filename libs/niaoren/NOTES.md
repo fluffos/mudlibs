@@ -973,3 +973,12 @@ pristine + build-debug，port 40100。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 13 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`9` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`20` 房间 / `50` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`119` 行 / `124` 动词，`1` 项 `needed-escape`、`1` 项 `screen` 与 `1` 项 `stuck-reconnect`（`recall2` 传送），`0` 运行期错误。
+- `lpc_reach_census.py`：`NOSTART`（`/d/changan/kedian`）。
+- `lpc_warnings.py`：`6964` 编译通过 / `69` 失败；`2` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

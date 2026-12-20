@@ -829,3 +829,12 @@ pristine + build-debug，port 40097。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 注释 `include/mudlib.h` `#define GB_AND_BIG5`（走自带 `#else encoding("gb", ob)` 路径并令 `convertd` 零开销直通 UTF-8），浏览器访客连线后直达游戏标题与登录提示。
+
+## Readiness C2 Wave 13 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`10` 步，`0` 错误，`in:0`）；`play_walk_probe.py`：`17` 房间 / `50` 步 / `0` findings。
+- `play_combat_probe.py`：初测 `2` findings（登录期 `/d/quest/obj/bs_g1.lpc:27` 调用 `miscd->find_place(0)` 触发 `Bad argument 1 to file_name() Got: 0.`）。
+- 修复：在 `adm/daemons/miscd.lpc:71` 添加 `if (!where) return fail;`（保留 CRLF）。
+- 复测验证：`play_combat_probe.py` `0 findings`；`play_sweep_lib.py --shapes one` `175` 行 / `178` 动词，`4` 项 `needed-escape`，`0` 运行期错误。
+- `lpc_reach_census.py`：`445` 房间 / `286` 对象 / `0` 死出口（起点 `/d/city/kezhan`）。
+- `lpc_warnings.py`：`10789` 编译通过 / `87` 失败；`9` 条警告全部位于不可编译文件（`0` 独立警告）。

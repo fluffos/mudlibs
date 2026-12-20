@@ -652,3 +652,12 @@ pristine + build-debug，归档端口 40099。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-12-03，Pass 3 Wave 16 巫师命令复测）
 
 - Pass 3 巫师命令实测：145 个巫师/管理命令快速实测全部通过（0 findings）。
+
+## Readiness C2 Wave 13 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`11` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`1` 房间 / `0` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：未进入角色（`the robot did not get in`）。
+- `lpc_reach_census.py`：`6` 房间 / `3` 对象 / `0` 死出口（起点 `/d/newbie/entrance`）。
+- `lpc_warnings.py`：`638` 编译通过 / `11` 失败；`2` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

@@ -867,3 +867,12 @@ pristine + build-debug，port 40098。`scripts/play_login.py` 注册。
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 注释 `include/mudlib.h` `#define GB_AND_BIG5`（走自带 `#else encoding("gb", ob)` 路径并令 `convertd` 零开销直通 UTF-8），浏览器访客连线后直达游戏标题与登录提示。
+
+## Readiness C2 Wave 13 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`14` 步，`0` 错误，`in:0`）；`play_walk_probe.py`：`240s` 超时；`play_sweep_lib.py --shapes one`：`360s` 超时前推进至第 `152` 动词（`tasks`）。
+- `play_combat_probe.py`：初测 `1` finding（`Wrong permissions for opening file /log/dlog/money for append` / 目录缺失）。
+- 修复：新增运行期目录占位 `work/log/dlog/.keep`。
+- 复测验证：`play_combat_probe.py` `0 findings`。
+- `lpc_reach_census.py`：`500` 房间 / `278` 对象 / `0` 死出口（起点 `/d/city/kezhan`）。
+- `lpc_warnings.py`：`12533` 编译通过 / `344` 失败；`5` 条警告全部位于不可编译文件（`0` 独立警告）。

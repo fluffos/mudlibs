@@ -1197,3 +1197,9 @@ pristine + build-debug，port 40081。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-03，Pass 3 Wave 16 巫师命令复测）
 
 - Pass 3 巫师命令实测：174 个巫师/管理命令实测无任何运行期/编译期报错（0 runtime/compile）。
+
+## Readiness C2 Wave 13 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`stuck`（停在 `你可以打 help 求助。> `，`0` 错误；既有巡检曾确认登录正常）。
+- `lpc_warnings.py`：`600s` 超时。
+- 结论：无新增运行期报错，无源码改动。
