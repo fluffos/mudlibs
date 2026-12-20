@@ -1452,3 +1452,12 @@ pristine + build-debug（归档端口 40070，临时测试端口 49521）。`scr
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 预设巫师动词扫测）
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`96v/0err`）：clean + clone.lpc。
+
+## Readiness C2 Wave 12 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`14` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`15` 房间 / `50` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`93` 行 / `95` 动词，`1` 项 `needed-escape`，`0` 运行期错误。
+- `lpc_reach_census.py`：`63` 房间 / `49` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`11369` 编译通过 / `47` 失败；`1` 条警告位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

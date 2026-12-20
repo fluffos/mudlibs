@@ -985,3 +985,12 @@ pristine + build-debug，归档端口 40072。`scripts/play_login.py`（port 490
 ## 深度功能测试（2026-12-03，Pass 3 Wave 16 巫师命令复测）
 
 - Pass 3 巫师命令实测：245 个巫师/管理命令实测无任何运行期/编译期报错（0 runtime/compile）。
+
+## Readiness C2 Wave 12 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`10` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`1` 房间 / `4` 步 / `0` findings；`play_combat_probe.py`：`240s` 超时。
+- `play_sweep_lib.py --shapes one`：在 `divorce`（第 `35` 动词）处重连未进入角色（`the robot did not get in`），`0` 运行期错误。
+- `lpc_reach_census.py`：`NOSTART`（`/d/city/kedian`）。
+- `lpc_warnings.py`：`1101` 编译通过 / `71` 失败；`3` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

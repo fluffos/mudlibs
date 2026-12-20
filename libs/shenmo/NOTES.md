@@ -1756,3 +1756,12 @@ pristine + build-debug（归档端口 `40067`，测试端口 `49067`）。`scrip
 - 修复 `adm/daemons/logind.lpc` 登录首屏 BIG5 乱码（`き絏` / `﹁村癘` 等 GB18030 误解码字节无损还原为正确繁体 UTF-8；永久 CI 规则 Rule #261 `logind-big5-mojibake`，KB 06 §7.479，全库 62 馆同步修复）。
 - 修复 `d/wiz/init.lpc` `do_finish()` 新手完成天赋分配首次进城未穿新手衣物（补 `me->save_autoload(); me->restore_autoload();`，首次落地即穿戴 `粗布衣`/`skirt`+`shoes`，全库 25 馆同步修复）。
 - 修复 `d/death/npc/pang.lpc` 还阳提示错别字（`满满地聚成了一个人的样子` → `慢慢地聚成了一个人的样子`，全库 38 馆同步修复）。
+
+## Readiness C2 Wave 12 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`17` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`20` 房间 / `50` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`211` 行 / `214` 动词，`4` 项 `needed-escape` 及 `1` 项 `connection-closed`（`quita` 退出别名），`0` 运行期错误。
+- `lpc_reach_census.py`：`495` 房间 / `327` 对象 / `1` 死出口（起点 `/d/city/kezhan`）。
+- `lpc_warnings.py`：`32254` 编译通过 / `960` 失败；`38` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。
