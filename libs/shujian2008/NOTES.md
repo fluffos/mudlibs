@@ -862,3 +862,9 @@ pristine + build-debug，port 40029。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/app/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 7 深度复测（2026-12-19）
+
+- 实测：`play_survey.py --relogin` `in`（`11` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `1` 房 / `3` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` 超时（`360s`，已精确 PID 终止）。
+- 告警与可达性：`lpc_warnings.py` `9,912` 编译 / `25` 失败，**`0` warnings**；`lpc_reach_census.py` `rooms=914`、`objects=436`、`dead_exits=0`（起点 `/d/wuguan/dayuan`）。
+- 修复：`d/mr/npc/job-dizi.lpc`（同 `sjtx2`）：`create()` 对 `this_player()` 为 `0`（由 `baoshid.lpc` 定时器加载）时直接调用 `me->name(1)` / `me->query(...)` 会触发 `*Bad argument 1 to EFUN call_other()`；已加空值守卫（保留 CRLF），`lpcc --batch` 由 `FAIL` 转为 **`PASS`**。

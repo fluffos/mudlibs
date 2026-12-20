@@ -1233,3 +1233,8 @@ pristine + build-debug（归档端口 `40027`，测试端口 `49027`）。`scrip
 ### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 2 跨馆巫师/拍卖指令总清扫）
 
 - 同步修复 `cmds/wiz/mv.lpc` 缺失 `file_size(src) == -1` 检查导致 `rename(src, dst)` 抛出 `lstat failed` 的问题（KB 06 §7.466 / Rule #248 `mv-missing-src-file-size-guard`）。
+
+## Readiness C2 Wave 7 深度复测（2026-12-19）
+
+- 实测：`play_survey.py --relogin` `in`（`8` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `20` 房 / `50` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` `61` 条指令，`0` 控制台错误（`1` 条 `needed-escape`）。
+- 告警与可达性：`lpc_warnings.py` **`427` 编译 / `0` 失败 / `0` 诊断 / `0` warnings**；`lpc_reach_census.py` `rooms=30`、`objects=20`、`dead_exits=0`（起点 `/d/snow/inn_hall`）。本轮无源码修改。

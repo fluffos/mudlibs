@@ -1052,3 +1052,8 @@ pristine + build-debug，归档端口 40031。`scripts/play_login.py` 注册并�
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/appr/bak/clone.lpc`、`cmds/arch/clone.lpc`、`cmds/wiz/bak/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 7 深度复测（2026-12-19）
+
+- 实测：`play_survey.py --relogin` `in`（`8` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `21` 房 / `50` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` `203` 条指令，`0` 控制台错误（`3` 条 UI：`connection-closed=1`、`needed-escape=2`）。
+- 告警与可达性：`lpc_warnings.py` `12,158` 编译 / `198` 失败，**`0` real warnings**（告警仅位于不可编译的 `cmds/adm/locate.lpc` 与 `d/wuhan/npc/npc.lpc`，属 moot）；`lpc_reach_census.py` `rooms=916`、`objects=596`、`dead_exits=0`（起点 `/d/city/ciensi`）。本轮无源码修改。

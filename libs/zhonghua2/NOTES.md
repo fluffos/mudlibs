@@ -1350,3 +1350,8 @@ pristine + build-debug，归档端口 40028。`scripts/play_login.py` 注册进�
 
 - `u/workroom.lpc`：删去与 `/clone/newitem/newitems.lpc` 重叠的冗余 `inherit "/clone/newitem/newitemname.lpc";`，并将房间自用的 `tianfu1`/`tianfu2` 重命名为 `work_tianfu1`/`work_tianfu2`（二进制模式保持原 `CRLF` 行尾），消除 `45` 条全局变量重声明警告。
 - 验证：`lpc_warnings.py --list 3 zhonghua2` 可编译文件警告 `45 -> 0`（`11,637` 通过）。
+
+## Readiness C2 Wave 7 深度复测（2026-12-19）
+
+- 实测：`play_survey.py --relogin` `in`（`11` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `6` 房 / `18` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` 超时（`360s`，已精确 PID 终止）。
+- 告警与可达性：`lpc_warnings.py` `11,637` 编译 / `105` 失败，**`0` real warnings**（`4` 条告警位于不可编译的 `u/*/backup/killreward.lpc`，属 moot）；`lpc_reach_census.py` `rooms=1330`、`objects=592`、`dead_exits=0`（起点 `/d/city/kedian`）。本轮无源码修改。

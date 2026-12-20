@@ -1285,3 +1285,8 @@ pristine + build-debug，port 40034。`scripts/play_login.py` 注册。
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 13 预设巫师动词扫测）
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`270v/0err(norobot)`）：clean。
+
+## Readiness C2 Wave 7 深度复测（2026-12-19）
+
+- 实测：`play_survey.py --relogin` `in`（`11` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `21` 房 / `50` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` `169` 条指令，`0` 控制台错误（`3` 条 `needed-escape`）。
+- 告警与可达性：`lpc_warnings.py` `12,173` 编译 / `194` 失败，**`0` real warnings**（`8` 条告警均位于不可编译文件 `master*.lpc`/`test.lpc`/`char.lpc`/`disaster.lpc`，属 moot）；`lpc_reach_census.py` `rooms=151`、`objects=126`、`dead_exits=0`（起点 `/d/city/guangchang`）。本轮无源码修改。

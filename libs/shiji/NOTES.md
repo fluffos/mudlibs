@@ -924,3 +924,8 @@ pristine + build-debug，port 40026。`scripts/play_login.py` 注册。
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - 同步修复 `cmds/*/test.lpc` 未判 `if (!ob)` 即调用 `COMBAT_D->do_attack()` 的运行期崩溃（Rule #259，KB 06 §7.477）。
+
+## Readiness C2 Wave 7 深度复测（2026-12-19）
+
+- 实测：`play_survey.py --relogin` `in`（`8` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `7` 房 / `31` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` `195` 条指令，`0` 控制台错误（`6` 条 UI：`needed-escape=5`、`stuck-reconnect=1`）。
+- 告警与可达性：`lpc_warnings.py` `2,689` 编译 / `83` 失败，**`0` real warnings**（`1` 条告警位于不可编译的 `u/fuyunke/score.lpc`，属 moot）；`lpc_reach_census.py` `rooms=30`、`objects=14`、`dead_exits=0`（起点 `/d/tianlang/street`）。本轮无源码修改。
