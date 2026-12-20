@@ -1181,3 +1181,12 @@ pristine + build-debug（归档端口 `40055`，测试端口 `49055`）。`scrip
 ## 深度功能测试（2026-12-04，西游记2000 全流程实玩与跨馆修复）
 
 - 修复 `adm/daemons/logind.lpc` 登录首屏 BIG5 乱码（`き絏` / `﹁村癘` 等 GB18030 误解码字节无损还原为正确繁体 UTF-8；永久 CI 规则 Rule #261 `logind-big5-mojibake`，KB 06 §7.479，全库 62 馆同步修复）。
+
+## Readiness C2 Wave 10 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`12` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`24` 房间 / `50` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：在 `360s` 超时前推进至第 `201` 动词（`touch`），`0` 运行期错误。
+- `lpc_reach_census.py`：`2067` 房间 / `797` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`13470` 编译通过 / `25` 失败，`0` 条警告。
+- 结论：clean，无源码改动。

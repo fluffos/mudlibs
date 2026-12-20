@@ -1058,3 +1058,11 @@ pristine + build-debug，port 40063。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/apr/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 10 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`15` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`2` 房间 / `2` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：初测 `112` 行发现 `console=3`（`unwieldd`、`复件 help`、`复件 cp`）。经全文检索确认三者均无代码引用，按 `.lpc.unused` 约定将 `cmds/std/unwieldd.lpc`、`cmds/std/复件 help.lpc`、`cmds/apr/复件 cp.lpc` 重命名为 `.lpc.unused`。
+- 复测验证：完整 `sweep1` 中 `unwieldd`/`复件 help` 已消失（`console: 3->1`）；重命名 `复件 cp.lpc` 后以 `--start 110` 复测尾部动词（`wield`..`wizlist`），`5 lines sent, 0 findings`（`FINAL {}`）。
+- `lpc_warnings.py`：`6120` 编译通过 / `206` 失败；`9` 条警告全部位于不可编译文件（`0` 独立警告）。

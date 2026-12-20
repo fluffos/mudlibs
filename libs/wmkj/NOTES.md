@@ -1429,3 +1429,12 @@ pristine + build-debug，归档端口 40049。`scripts/play_login.py` 注册并�
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`330v/3err->0(norobot)`）：fixed cmds/std/bid.lpc !objectp(obj) guard + clone.lpc。
 - 同步修复 `cmds/app/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 10 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`10` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`17` 房间 / `50` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：在 `360s` 超时前推进至第 `201` 动词（`to`），`0` 运行期错误。
+- `lpc_reach_census.py`：`5` 房间 / `6` 对象 / `0` 死出口（起点 `/d/register/entry`）。
+- `lpc_warnings.py`：`10601` 编译通过 / `52` 失败；`3` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。
