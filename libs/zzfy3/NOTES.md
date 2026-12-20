@@ -679,3 +679,12 @@ pristine + build-debug（归档端口 40120，临时测试端口 49652）。`scr
 
 - `d/city/npc/yg/yaoguai.lpc`：删除已继承自 `/d/dntg/yunlou/npc/yaoguai.lpc` 的重复全局变量 `int yaoguai_type = 0;`（保持原 `CRLF` 行尾），消除全部 `11` 条重声明警告。
 - 验证：`lpc_warnings.py --list 3 zzfy3` 可编译文件警告 `11 -> 0`（`8,977` 通过）。
+
+## Readiness C2 Wave 23 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`8` 步，`0` 错误；重连 `stuck:0`）。
+- `play_walk_probe.py`：`240s` 超时；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：在 `360s` 超时前推进至第 `163` 动词（`hunranyijian`），`0` 运行期错误。
+- `lpc_reach_census.py`：`681` 房间 / `549` 对象 / `0` 死出口（起点 `/d/fy/church`）。
+- `lpc_warnings.py`：`8977` 编译通过 / `261` 失败；`9` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

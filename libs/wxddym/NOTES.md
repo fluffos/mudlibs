@@ -1180,3 +1180,10 @@ pristine + build-debug（归档端口 40189，临时测试端口 49519）。`scr
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 13 跨馆 `clone`/`call` 总清扫）
 
 - 同步修复 `cmds/*/clone.lpc` 在 `file->name(1)` 返回 `0` 时调用 `filter_color()` 报错的问题（KB 06 §7.476 / Rule #258 `clone-filter-color-null-name`）。
+
+## Readiness C2 Wave 23 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`stuck`（`ZJTMPSAY "未知错误，请重试。。。"`，`adm/daemons/logind.lpc:149,169,189`，预期指间客户端登录协议，保留原设计）。
+- `lpc_reach_census.py`：`1872` 房间 / `779` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`24974` 编译通过 / `762` 失败；`19` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean（ZJ 专用客户端协议库），无源码改动。

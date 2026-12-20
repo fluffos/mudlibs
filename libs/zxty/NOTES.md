@@ -777,3 +777,12 @@ pristine + build-debug，归档端口 40166。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 调整 `adm/daemons/logind.lpc` `logon()` 直接调用编码回调的 `"gb"` 分支，跳过过时的首屏 `Select GB or BIG5` 编码选择，浏览器访客连线后直达游戏标题与登录提示。
+
+## Readiness C2 Wave 23 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`13` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`21` 房间 / `50` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`243` 行 / `250` 动词，`2` 项 `needed-escape`，`0` 运行期错误。
+- `lpc_reach_census.py`：`517` 房间 / `236` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`12544` 编译通过 / `656` 失败；`2` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。
