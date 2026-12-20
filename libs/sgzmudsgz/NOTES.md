@@ -286,3 +286,12 @@ pristine + build-debug（归档端口 40196，临时测试端口 49741）。`scr
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`164` 条玩家指令实机扫测，`0` 控制台运行错误。
 - `play_sweep_many.py --probe combat`：`3` 个目标实机战斗探针，`0` 错误。
+
+## Readiness C2 Wave 24 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`stuck`（停在 `> ` 提示符，`0` 错误；`walk`/`combat`/`sweep1` 均成功入场）。
+- `play_walk_probe.py`：`18` 房间 / `50` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`160` 行 / `163` 动词，`14` 项 `needed-escape`、`1` 项 `screen` 及 `1` 项 `stuck-reconnect`，`0` 运行期错误。
+- `lpc_reach_census.py`：`NOSTART`（起点 `None`）。
+- `lpc_warnings.py`：`3297` 编译通过 / `249` 失败；`120` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

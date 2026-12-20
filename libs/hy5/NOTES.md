@@ -938,3 +938,12 @@ pristine + build-debug，port 40183。`scripts/play_login.py` 注册。
 
 - 修复提交 `1e254b98f166c79cfcb6c4624870b2483c437cb3` 将 `adm/daemons/logind.lpc` 中 `input_to("gb_big5", ob);` 替换为空行的问题：补充前向声明 `void gb_big5(string arg, object ob);` 并恢复调用 `gb_big5("gb", ob);`（保留原行尾）。
 - 验证：`play_survey.py --relogin` 实测 `in`（`0` 错误，`in:0`）。
+
+## Readiness C2 Wave 24 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`12` 步，`0` 错误，`in:0`；Wave 11 已修复 `logind.lpc` 回归）。
+- `play_walk_probe.py`：`13` 房间 / `29` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`234` 行 / `238` 动词，`3` 项 `needed-escape`，`0` 运行期错误。
+- `lpc_reach_census.py`：`6268` 房间 / `2791` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`57685` 编译通过 / `1195` 失败；`23` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

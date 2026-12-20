@@ -809,3 +809,10 @@ pristine + build-debug（归档端口 40188，临时测试端口 49513）。`scr
 
 - `u/gigi/test/gigicook.lpc:47`：修复 `if (menu_list) arg == menu_list[0];` 误写比较为赋值 `if (menu_list) arg = menu_list[0];`（保留原 LF 行尾）。
 - 验证：`lpc_warnings.py --list 3 wdxtym` 验证全馆 `43,286` 个可编译文件真实警告清零（`1 -> 0`）。
+
+## Readiness C2 Wave 24 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`closed`（`客户端非法`，`adm/daemons/logind.lpc:91`，预期指间客户端握手协议，保留原设计）。
+- `lpc_reach_census.py`：`1547` 房间 / `548` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`43286` 编译通过 / `3612` 失败；`64` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean（ZJ 专用客户端协议库），无源码改动。
