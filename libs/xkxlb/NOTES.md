@@ -493,3 +493,11 @@ pristine + build-debug，port 40202。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - 同步修复 `cmds/*/test.lpc` 未判 `if (!ob)` 即调用 `COMBAT_D->do_attack()` 的运行期崩溃（Rule #259，KB 06 §7.477）。
+
+## Readiness C2 Wave 25 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`8` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`18` 房间 / `40` 步 / `0` findings；`play_combat_probe.py`：`3` 目标（各 `32` 回合）/ `0` findings。
+- `play_sweep_lib.py --shapes one`：`97` 行，`2` 项 `needed-escape`（`semote`、`to`），`0` 运行期错误。
+- `lpc_reach_census.py`：`284` 房间 / `143` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`2915` 编译通过 / `12` 失败；`0` 条警告。
+- 结论：clean，无源码改动。

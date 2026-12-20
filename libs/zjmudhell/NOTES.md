@@ -578,3 +578,9 @@ pristine + build-debug，port 40204。指间 ZJ 握手（`crypt(ZJKEY,"zj")` 挑
 ## 深度功能测试（2026-12-03，Pass 3 Wave 16 巫师命令复测）
 
 - Pass 3 巫师命令实测：指间 MUD 专用手机握手协议，原生 telnet 机器人止步于握手阶段属预期行为（浏览器端经 ZJ 适配器正常运行）。
+
+## Readiness C2 Wave 25 (2026-12-20)
+- `play_survey.py --relogin`：`closed`（`客户端非法`），属指间（ZJ）手机客户端握手（`adm/daemons/logind.lpc:77` 输出 `ver1.0,`、`86` 行拒绝非 ZJ 客户端），保留原样。
+- `lpc_reach_census.py`：`598` 房间 / `244` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`7248` 编译通过 / `12` 失败；`0` 条诊断与警告。
+- 结论：clean（ZJ 客户端握手库），无源码改动。

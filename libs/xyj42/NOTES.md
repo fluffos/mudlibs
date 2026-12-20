@@ -398,3 +398,11 @@ pristine + build-debug，port 40203。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - Pass 3 巫师命令实测：170 个巫师/管理命令实测发现 `cmds/wiz/test.lpc` 未判 `if (!ob)` 即传给 `COMBAT_D->do_attack()` 触发 `call_other(0)`；已补空对象守卫（Rule #259，KB 06 §7.477，全库 47 处同类同步修复）并经 `lpcc` 与活体复测 0 findings。
+
+## Readiness C2 Wave 25 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`8` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`9` 房间 / `32` 步 / `0` findings；`play_combat_probe.py`：`3` 目标（各 `38` 回合）/ `0` findings。
+- `play_sweep_lib.py --shapes one`：`101` 行，`1` 项 `needed-escape`（`to`），`0` 运行期错误。
+- `lpc_reach_census.py`：`175` 房间 / `91` 对象 / `0` 死出口（起点 `/d/city/kezhan`）。
+- `lpc_warnings.py`：`4811` 编译通过 / `19` 失败；`0` 条警告。
+- 结论：clean，无源码改动。

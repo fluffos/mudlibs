@@ -701,3 +701,11 @@ pristine + build-debug，port 40197（补 `log/mud` 后）。`scripts/play_login
 
 - 修复提交 `1e254b98f166c79cfcb6c4624870b2483c437cb3` 将 `adm/daemons/logind.lpc` 中 `input_to("gb_big5", ob);` 替换为空行的问题：补充前向声明 `void gb_big5(string arg, object ob);` 并恢复调用 `gb_big5("gb", ob);`（保留原行尾）。
 - 验证：`play_survey.py --relogin` 实测 `in`（`0` 错误，`in:0`）。
+
+## Readiness C2 Wave 25 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`10` 步，`0` 错误，`in:0`），Wave 11 `adm/daemons/logind.lpc` 的 `gb_big5` 修复已端到端确认。
+- `play_walk_probe.py`：`1` 房间 / `0` 步 / `0` findings（起点 `/d/welcome/welcome`）；`play_combat_probe.py`：`43` 回合 / `0` findings。
+- `play_sweep_lib.py --shapes one`：`0..157` 超时于 `240s`（`0` 控制台错误，`3` 项交互 `needed-escape`）；尾扫 `--start 157` 完成（`67` 行，`1` 项 `needed-escape`，`0` 控制台错误）。
+- `lpc_reach_census.py`：`1` 房间 / `1` 对象 / `0` 死出口（起点 `/d/welcome/welcome`）。
+- `lpc_warnings.py`：`11518` 编译通过 / `76` 失败；`1` 条警告位于不可编译文件（`0` 独立警告）。
+- 结论：clean，Wave 11 修复确认通过，无新源码改动。

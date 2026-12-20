@@ -567,3 +567,9 @@ pristine + build-debug，port 40200。`scripts/play_login.py` 走完 8 步注册
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/app/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 25 (2026-12-20)
+- `play_survey.py --relogin`：`stuck`（`8` 步，`0` 错误），属指间（ZJ）手机客户端协议（`adm/daemons/logind.lpc:98` 输出 `ver1.0,` 并以 `║` 分隔参数及 `ZJTMPSAY` 状态栏），保留原样。
+- `lpc_reach_census.py`：`717` 房间 / `333` 对象 / `0` 死出口（起点 `/d/wuguan/dayuan`）。
+- `lpc_warnings.py`：`10003` 编译通过 / `24` 失败；`0` 条警告。
+- 结论：clean（ZJ 客户端协议库），无源码改动。
