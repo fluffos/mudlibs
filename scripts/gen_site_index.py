@@ -516,7 +516,7 @@ UI = {
     },
     "en": {
         "html_lang": "en", "og_locale": "en_US",
-        "page_title": "LPMud / LPC MUD Museum — Play Classic Mudlibs in Your Browser",
+        "page_title": "LPMud / LPC MUD Museum — Play Classic Mudlibs Online",
         "site_name": "LPC MUD Museum", "h1": "LPMud / LPC MUD Museum",
         "search_placeholder": "Search by name / description / slug / archive filename…",
         "filter_all": "All", "filter_playable": "✅ Playable",
@@ -2369,11 +2369,11 @@ def render_collection_page(kind, status, commits, stars=None):
         html_lang = "en"
         og_locale = "en_US"
         canonical_url = f"{SITE_URL}/english/"
-        page_title = "Classic English LPMud & LPC Mudlibs — Play Online Free in Browser | FluffOS"
+        page_title = "Classic English LPMud & LPC Mudlibs — Free | FluffOS"
         h1 = "Classic English LPMud & LPC Mudlibs"
         meta_desc = (
-            "Play restored classic English LPMud & LPC mudlibs free in your browser "
-            "(FluffOS WebAssembly) — LPmud 2.4.5, Dead Souls, Discworld, Lima, TMI-2, Nightmare, Skylib."
+            "Play classic English LPMud & LPC mudlibs free in your browser via FluffOS WASM: "
+            "LPmud 2.4.5, Dead Souls, Discworld, Lima, TMI-2, Nightmare, Skylib."
         )
         lead = (
             "Explore foundational English LPMud and LPC mudlibs restored to boot "

@@ -9,6 +9,7 @@ Each subdirectory `agents/<name>/` defines one self-contained, portable agent te
 
 ## Included Agents
 - `agents/librarian/` — **Librarian**, the preservation and readiness agent for `fluffos/mudlibs`.
+- `agents/seo/` — **SEO & Analytics Watch**, daily telemetry, GA4/GSC monitoring, and GEO/technical SEO agent for `mudlibs.fluffos.info` and `www.fluffos.info`.
 
 ## Adding or Adapting an Agent
 1. Copy `agents/librarian/` to `agents/<new-name>/`.
