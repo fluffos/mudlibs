@@ -1,15 +1,19 @@
 # Librarian Wave Coordinator Template
 
-Use this checklist to run one full readiness wave (`wave_size: 8` playable, non-duplicate libraries in `scripts/lib_numbering.json` order not yet listed in `scratchpad/readiness-47-ledger.tsv` or `scratchpad/readiness-c2-ledger.tsv`).
+Use this checklist to run one full readiness wave (`wave_size: 8` playable, non-duplicate libraries selected dynamically at wakeup based on current need — do not hardcode the next wave ahead of time).
 
 ## 1. Preflight
 - `git fetch -q origin` and confirm `HEAD == origin/main`.
 - Check `df -i /` (inode headroom) and `pgrep -a -x driver || echo ZERO_DRIVERS`.
 - Clean any aborted wave leftovers (kill orphaned drivers by exact PID after checking `/proc/<pid>/cwd`, revert unverified partial edits, delete stray `.o` files).
-- Verify cron daemon is armed; never start a second overlapping wave if a wakeup fires mid-wave.
+- Check open GitHub issues and recent CI status for urgent regressions or broken libraries.
+- Never start a second overlapping wave if a wakeup fires mid-wave.
 
-## 2. Dispatch Wave (1 lib per worker)
-- Pick the next 8 unfinished libs from `scripts/lib_numbering.json`.
+## 2. Select & Dispatch Wave (1 lib per worker)
+- Pick 8 libraries dynamically based on current need (do not pre-commit a fixed future list in `scratchpad/librarian-next.txt`):
+  1. Open GitHub issues, recent regressions, or CI failures affecting a specific library.
+  2. Recently rebased upstream libraries that need re-verification.
+  3. Playable, non-duplicate libraries not yet listed in `scratchpad/readiness-47-ledger.tsv` or `scratchpad/readiness-c2-ledger.tsv`, prioritized by need (e.g. unresolved warnings/runtime errors, high-profile/landmark libraries, or `scripts/lib_numbering.json` order as tiebreaker).
 - Allocate 20 distinct ports per worker (e.g. `49200-49219`, `49220-49239`, ...).
 - Instantiate `agents/librarian/readiness-worker.md` for each lib and run all 8 in parallel via `run_workflow`.
 - Wrap each worker in `try/except` so one failure does not cancel the other 7.
