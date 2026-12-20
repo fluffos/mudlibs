@@ -660,3 +660,12 @@ pristine + build-debug，归档端口 40126。`scripts/play_login.py` 注册进�
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`260v/4err->0(timeout)`）：fixed cmds/wiz/compile.lpc (unsupported generate_source) + clone.lpc filter_color。
 - 同步修复 `cmds/*/clone.lpc` 在 `file->name(1)` 返回 `0` 时调用 `filter_color()` 报错的问题（KB 06 §7.476 / Rule #258 `clone-filter-color-null-name`）。
+
+## Readiness C2 Wave 20 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`8` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`1` 房间 / `4` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：在 `360s` 超时前推进至第 `148` 动词（`to`），`0` 运行期错误。
+- `lpc_reach_census.py`：`342` 房间 / `174` 对象 / `0` 死出口（起点 `/d/wuguan/dayuan`）。
+- `lpc_warnings.py`：`6866` 编译通过 / `43` 失败；`1` 条警告位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。
