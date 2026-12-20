@@ -995,3 +995,8 @@ pristine + build-debug，归档端口 40023。`scripts/play_login.py`（port 490
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - Pass 3 巫师命令实测：185 个巫师/管理命令快速实测全部通过（0 findings）。
+
+## Readiness C2 Wave 6 深度复测（2026-12-19）
+
+- 实测：`play_survey.py --relogin` `in`（`11` 步、启动 `0` 错、游玩 `0` 错、`saved=3`、`relogin=in:0`）；`play_walk_probe.py` `24` 房 / `50` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` `146` 条指令，`0` 控制台错误（`3` 条 `needed-escape`）。
+- 告警与可达性：`lpc_warnings.py` `1,353` 编译 / `43` 失败，**`0` warnings**；`lpc_reach_census.py` 报 `NOSTART`（起点未以字面量宏定义）。本轮无源码修改。

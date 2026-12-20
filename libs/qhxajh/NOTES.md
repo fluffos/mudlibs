@@ -382,3 +382,8 @@ pristine + build-debug，归档端口 40195。`scripts/play_login.py` 注册/连
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 11 跨馆 `clone.lpc` 总清扫）
 
 - 同步修复 `cmds/app/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 6 深度复测（2026-12-19）
+
+- 实测：`play_survey.py --relogin` `in`（`7` 步、启动 `0` 错、游玩 `0` 错、`saved=3`、`relogin=in:0`）；`play_walk_probe.py` `14` 房 / `50` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` `109` 条指令，`0` findings、`0` 控制台错误。
+- 告警与可达性：`lpc_warnings.py` `412` 编译 / `2` 失败（`clone/wizard/edit.lpc`、`cmds/wiz/localcmds.lpc` 缺 `Action.h`），**`0` warnings**；`lpc_reach_census.py` 报 `NOSTART`（`/d/snow/inn`）。本轮无源码修改。

@@ -970,3 +970,8 @@ pristine + build-debug，port 40090。`scripts/play_login.py` 注册。
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 9 跨馆 `cpall`/`jinggao`/`auth` 总清扫）
 
 - 同步修复 `cmds/*/cpall.lpc` 在 `read_file(arg)` 返回 `0` 时调用 `explode()` 报错的问题（KB 06 §7.473 / Rule #255 `cpall-read-file-null-guard`）。
+
+## Readiness C2 Wave 6 深度复测（2026-12-19）
+
+- 实测：`play_survey.py --relogin` `in`（`8` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `9` 房 / `36` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` `92` 条指令，`0` 控制台错误（`1` 条 `needed-escape`）。
+- 告警与可达性：`lpc_warnings.py` `3,754` 编译 / `12` 失败，**`0` warnings**；`lpc_reach_census.py` `rooms=336`、`objects=264`、`dead_exits=0`（起点 `/d/fy/church`）。本轮无源码修改。
