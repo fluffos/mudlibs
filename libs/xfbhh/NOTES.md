@@ -998,3 +998,9 @@ pristine + build-debug，归档端口 40190。`scripts/play_login.py`（port 491
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 13 跨馆 `clone`/`call` 总清扫）
 
 - 同步修复 `cmds/*/clone.lpc` 在 `file->name(1)` 返回 `0` 时调用 `filter_color()` 报错的问题（KB 06 §7.476 / Rule #258 `clone-filter-color-null-name`）。
+
+## Readiness C2 Wave 5 深度复测（2026-12-19）
+
+- 实测：`play_survey.py --relogin` `in`（`7` 步、启动 `0` 错、游玩 `0` 错、`saved=3`、`relogin=in:0`）；`play_walk_probe.py` `1` 房 / `0` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` 超时（`420s`，已精确 PID 终止）。
+- 告警与可达性：`lpc_warnings.py` `23,474` 编译 / `322` 失败，**`0` real warnings**（`5` 条告警均位于不可编译文件 `clone/d.lpc`、`u/modao2/eval_modao2.lpc`，属 moot）；`lpc_reach_census.py` `rooms=2415`、`objects=949`、`dead_exits=0`（起点 `/d/city/kedian`）。
+- 修复（均已通过 `lpcc --batch` 且保留原始 CRLF/LF）：`cmds/usr/help-.lpc` 与 `cmds/std/qinfo.lpc` 补加 `SECURITY_D->valid_grant(me, "(admin)")` 关闭两处无鉴权 `shutdown(0)` 后门（同 `hhsj`）；`cmds/usr/arm.lpc:47` 修复左手卸甲 `weapon -> second_weapon` 笔误。

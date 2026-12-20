@@ -976,3 +976,8 @@ pristine + build-debug，port 40022。`scripts/play_login.py` 注册。
 
 - `d/kaifeng/npc/backup/colors.h`：补充 `KAIFENG_COLORS_H` 防重复包含守卫（保留原 LF 行尾），消除 `backup/yin.lpc` 重复引入时 `color_code` 全局变量冲突警告。
 - 验证：`lpcc` 编译 `/d/kaifeng/npc/backup/yin.lpc` 零错误零警告；`lpc_warnings.py --list 3 xlqy_new2007` 可编译文件警告 `1 -> 0`（`8,995` 通过）。
+
+## Readiness C2 Wave 5 深度复测（2026-12-19）
+
+- 实测：`play_survey.py --relogin` `in`（`11` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `3` 房 / `8` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` `158` 条指令，`0` 控制台错误（`5` 条 UI：`cemote`/`semote`/`suppasswd`/`task`/`to`）。
+- 告警与可达性：`lpc_warnings.py` `8,995` 编译 / `67` 失败，**`0` warnings**；`lpc_reach_census.py` `rooms=5`、`objects=4`、`dead_exits=0`（起点 `/d/ourhome/xiaoting`）。本轮无源码修改。

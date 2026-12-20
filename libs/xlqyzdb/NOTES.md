@@ -994,3 +994,8 @@ pristine + build-debug，归档端口 40033。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 注释 `include/mudlib.h` `#define GB_AND_BIG5`（走自带 `#else encoding("gb", ob)` 路径并令 `convertd` 零开销直通 UTF-8），浏览器访客连线后直达游戏标题与登录提示。
+
+## Readiness C2 Wave 5 深度复测（2026-12-19）
+
+- 实测：`play_survey.py --relogin` `in`（`11` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` `21` 房 / `50` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` `147` 条指令，`0` 控制台错误（`5` 条 UI：`cemote`/`semote`/`suppasswd`/`task`/`to`）。
+- 告警与可达性：`lpc_warnings.py` `7,917` 编译 / `38` 失败，**`0` real warnings**（`oo.lpc:73` moot；已按 `AGENTS.md` 规则将确认无引用的损坏旧副本 `adm/daemons/loggind.lpc` 重命名为 `adm/daemons/loggind.lpc.unused`）；`lpc_reach_census.py` `rooms=491`、`objects=320`、`dead_exits=1`（起点 `/d/city/kezhan`）。
