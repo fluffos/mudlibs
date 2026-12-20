@@ -1832,3 +1832,12 @@ pristine + build-debug，归档端口 40064。`scripts/play_login.py` 注册进�
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - Pass 3 巫师命令实测：预设管理员登录启用独立二级巫师验证码（README 已记录），自动化机器人止步于二次验证属预期行为。
+
+## Readiness C2 Wave 11 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`13` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`1` 房间 / `0` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：在 `360s` 超时前推进至第 `76` 动词（`order`），`0` 运行期错误。
+- `lpc_reach_census.py`：`175` 房间 / `31` 对象 / `0` 死出口（起点 `/d/beijing/tianqiao`）。
+- `lpc_warnings.py`：`10445` 编译通过 / `129` 失败；`32` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

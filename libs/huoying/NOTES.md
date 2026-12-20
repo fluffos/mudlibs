@@ -839,3 +839,12 @@ pristine + build-debug，归档端口 40059。**补齐 `adm/obj/master.lpc` `con
 ### 深度功能测试（2026-12-01，Readiness Pass 3 Wave 4 预设巫师动词扫测）
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`143v/0err`）：clean。
+
+## Readiness C2 Wave 11 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`8` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`6` 房间 / `21` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`70` 行 / `74` 动词，`1` 项 `needed-escape`，`0` 运行期错误。
+- `lpc_reach_census.py`：`6` 房间 / `5` 对象 / `0` 死出口（起点 `/world/area/wizard/guildhall`）。
+- `lpc_warnings.py`：`465` 编译通过 / `2` 失败，`0` 条警告。
+- 结论：clean，无源码改动。

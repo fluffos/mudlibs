@@ -933,3 +933,8 @@ pristine + build-debug，port 40183。`scripts/play_login.py` 注册。
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 调整 `adm/daemons/logind.lpc` `logon()` 直接调用编码回调的 `"gb"` 分支，跳过过时的首屏 `Select GB or BIG5` 编码选择，浏览器访客连线后直达游戏标题与登录提示。
+
+## 登录回归修复（2026-12-20，随 Wave 11 排查）
+
+- 修复提交 `1e254b98f166c79cfcb6c4624870b2483c437cb3` 将 `adm/daemons/logind.lpc` 中 `input_to("gb_big5", ob);` 替换为空行的问题：补充前向声明 `void gb_big5(string arg, object ob);` 并恢复调用 `gb_big5("gb", ob);`（保留原行尾）。
+- 验证：`play_survey.py --relogin` 实测 `in`（`0` 错误，`in:0`）。

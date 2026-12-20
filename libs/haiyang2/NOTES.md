@@ -1868,3 +1868,11 @@ pristine + build-debug，port 40057。`scripts/play_login.py` 注册。
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 调整 `adm/daemons/logind.lpc` `logon()` 直接调用编码回调的 `"gb"` 分支，跳过过时的首屏 `Select GB or BIG5` 编码选择，浏览器访客连线后直达游戏标题与登录提示。
+
+## Readiness C2 Wave 11 深度复测（2026-12-20）
+
+- 发现严重登录回归：提交 `1e254b98f166c79cfcb6c4624870b2483c437cb3` 将 `adm/daemons/logind.lpc` 中的 `input_to("gb_big5", ob);` 替换为空行，导致新连线停在无回调的 `>` 提示符（`play_survey.py` 初测 `stuck`）。
+- 修复：在 `void logon()` 前补充前向声明 `void gb_big5(string arg, object ob);` 并恢复调用 `gb_big5("gb", ob);`（保留 CRLF；同步排查并修复同提交受损的 `fqyy2`、`hy2002`、`hy5`）。
+- 修复后实测验证：`play_survey.py --relogin` `in`（`10` 步，`0` 错误，`in:0`）；`play_walk_probe.py` `2` 房间 / `2` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` `189` 行 / `193` 动词，`3` 项 `needed-escape`，`0` 运行期错误。
+- `lpc_reach_census.py`：`3998` 房间 / `1648` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`25601` 编译通过 / `717` 失败；`3` 条独立警告位于孤立巫师目录 `/u/hxsd/workrom.orphaned-dir/workroom.c:120`（未使用局部变量）。
