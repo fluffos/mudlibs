@@ -670,3 +670,12 @@ pristine + build-debug，port 40141。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 注释 `include/mudlib.h` `#define GB_AND_BIG5`（走自带 `#else encoding("gb", ob)` 路径并令 `convertd` 零开销直通 UTF-8），浏览器访客连线后直达游戏标题与登录提示。
+
+## Readiness C2 Wave 18 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`12` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`21` 房间 / `50` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`168` 行 / `171` 动词，`4` 项 `needed-escape`，`0` 运行期错误。
+- `lpc_reach_census.py`：`366` 房间 / `224` 对象 / `0` 死出口（起点 `/d/city/kezhan`）。
+- `lpc_warnings.py`：`9214` 编译通过 / `36` 失败；`1` 条警告位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。
