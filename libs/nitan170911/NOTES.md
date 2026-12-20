@@ -1546,3 +1546,11 @@ pristine + build-debug，port 40018。注册 + `reg` + `look`/`score`/`i`/`quit`
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 13 跨馆 `clone`/`call` 总清扫）
 
 - 同步修复 `cmds/*/clone.lpc` 在 `file->name(1)` 返回 `0` 时调用 `filter_color()` 报错的问题（KB 06 §7.476 / Rule #258 `clone-filter-color-null-name`）。
+
+## Readiness C2 Wave 4 深度复测（2026-12-19）
+
+- **登录与重登**：标准 `play_survey.py --relogin`（端口 `49320`）在注册室 `d/register/regroom.lpc` 卡住（`stuck`, step `20`, `'什么？\n'`）：该室通过 `add_action` 接收 `reg <email>` 命令而非裸邮件地址（无需外部 MySQL，`do_register()` 直接置 `registered=1` 并传送至 `d/register/entry`）。按实机流程走通 `reg tester@example.com` → `choose 1` → `washto 20 20 20 20` 落地 `/d/newbie/shijiezhishu`（`0` 控制台错误）；`quit` 后重登 `cwwtest` 成功回到世界之树（`0` 控制台错误）。
+- **行走与扫测**：实机行走探针（端口 `49328`）`4` 房间 / `30` 步移动，`0` 屏幕异常 / `0` 控制台错误。全指令扫测 `245` 个 `cmds/{std,usr,skill}` 动词，`244` 个干净；仅 `baseball` 报错（`cmds/usr/baseball.lpc:16` 缺 `daemon.h`、`:50` 未定义 `BASEBALL_D`、`:86` 局部函数指针非法），核查该文件与 `adm/daemons/baseball_d.lpc` 均为 RevivalWorld 未完成移植（缺失 `daemon.h`、`buff.h`、`load_user()` 等），属归档上游缺失，仅记录未强行修改。
+- **战斗探针**：实机战斗探针（端口 `49329`）在新手村后村小路与多只野兔（`ye tu`）连续交战数十回合直至击昏，`0` 控制台错误。
+- **编译告警与可达性**：`lpc_warnings.py` 全量扫描 `54631` 个 `.lpc` 文件，`54345` 编译通过、`0` 警告、`286` 编译失败（`383` 条错误诊断，集中于 `quest/` 42、`u/` 30、`inherit/` 18、`adm/` 8、`maze/` 4、`d/` 3、`data/` 2、`cmds/` 1、`feature/` 1、`include/` 1，均为归档上游缺失头文件/函数，如 `daemons.h`、`this_body`、`combat_message_vision`、`TYPE_PERFORM`、`CTLOB_D`、`buff.h`、`daemon.h` 等，均无源码警告）。`lpc_reach_census.py`：`2198` 房间、`895` 对象、`0` 死出口（起点 `/d/city/kedian`）。
+- **源码改动**：无（未发现可独立修复的新源码缺陷）。

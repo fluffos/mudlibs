@@ -1255,3 +1255,12 @@ pristine + build-debug（归档端口 40077，临时测试端口 49526）。`scr
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 注释 `include/mudlib.h` `#define GB_AND_BIG5`（走自带 `#else encoding("gb", ob)` 路径并令 `convertd` 零开销直通 UTF-8），浏览器访客连线后直达游戏标题与登录提示。
+
+## Readiness C2 Wave 4 深度复测（2026-12-19）
+
+- 实机探测（`PLAY_DRIVER=$HOME/src/fluffos/build/src/driver`，端口 `49200..49206`）：`play_survey.py --relogin` `in`（`12` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`，落地穿戴 `粗布衣(linen)`）；`play_walk_probe.py` `20` 房 / `50` 步 / `0` findings（南城客栈、土地庙、十字街头、玄武大街、皇宫大门、御花园、白玉阶、长安乐坊等）。
+- `play_sweep_lib.py`（按 `--start/--end` 分 `4` 块并行，`--tag c1..c4`）实测 `175` 个动词 × `4` 种参数形（`700` 行）**`0` 控制台错误**；共 `14` 条 `console=[]` 的交互提示/断线记录，均属设计行为：`needed-escape=6`（`banghui`/`cemote` 各 `1` 条以 `q` 关闭，`semote` `4` 条以 `~q` 关闭）、`connection-closed=4`（`quita` 存档下线）、`stuck-reconnect=4`（`suppasswd` 身份鉴别码设定提示）。
+- `play_combat_probe.py` 候选 `['pan guan', 'tang seng', 'qianli yan', 'xiao er', 'akaigege', 'board']`，实测前 `3` 个目标（`pan guan`/`tang seng`/`qianli yan`），`58–59` 回合 / `console=0` / `bad=0` / `0 findings`（起始房客栈提示“这里不准战斗。”，属设计）。
+- 告警：`lpc_warnings.py` `9142` 个文件编译、`121` 个不能编译、`230` 条诊断、**`0` real warnings**。剩余 `3` 条警告所在文件均同时存在编译错误而无法独立编译（moot）：`/adm/simul_efun/oo.lpc:72`（`Invalid simulated efunction override`）、`/d/penglai/_._/10.10/score.lpc:215` 与 `/u/vikee/10.10/score.lpc:215`（第 `194/197/208/209` 行语法错误）。
+- 可达性：`lpc_reach_census.py` `rooms=376 objects=226 dead_exits=0`（起点 `/d/city/kezhan`）。
+- 本轮无真实缺陷，未改动源码；无残留驱动进程；探测后 `git status --porcelain libs/xiyouji2006` 仅余本 `NOTES.md`。

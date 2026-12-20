@@ -821,3 +821,19 @@ pristine + build-debug，port 40091。`scripts/play_login.py` 注册。
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - 同步修复 `cmds/*/test.lpc` 未判 `if (!ob)` 即调用 `COMBAT_D->do_attack()` 的运行期崩溃（Rule #259，KB 06 §7.477）。
+
+## Readiness C2 Wave 4 深度复测（2026-12-19）
+
+- **实时探测**（端口 `49240`–`49243`）：
+  - `play_survey.py --relogin`：`in`（`8` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）。
+  - `play_walk_probe.py`：从沉香镇中心漫游 `8` 房 / `32` 步 / `0` findings。
+  - `play_sweep_lib.py`：`101` 动词 / `4` 种参数形态 / `388` 行，`0` 控制台错误；仅 `4` 条 `needed-escape`，均为设计内的 `to` 多行编辑器提示（`~q` 退出）。
+  - `play_combat_probe.py`：候选 `gangster`/`fishseller`/`fishbuyer`，`gangster` 战斗 `156` 回合（`console=0`、`bad=0`），`fishseller`/`fishbuyer` 各 `34` 回合（`这里没有这个人。`，`console=0`、`bad=0`），共 `0` findings。
+- **告警与编译**：`lpc_warnings.py` `2823` 个文件编译通过、`20` 个失败（`50` 条不同诊断，全部为 `error`），**`0` real warnings**。`20` 个无法编译的文件均为不可达/缺失归档依赖的遗留文件（moot，仅记录不改）：
+  - 网络守护进程 `adm/daemons/network/{inetd,mail_serv,ms,netmail,telnetd,userid}.lpc`（缺失 `config.h`/`daemons.h`/`mailer.h`/`post.h`/`priv.h` 及 `member_group`/`mud_name`/`mud_port`/`dump_variable`/`data_netmail_file`/`file_exists`）。
+  - 未被引用的 `adm/daemons/{colord,pkd,questd}.lpc` 与 `adm/simul_efun/color.lpc`（`BWHT`/`REVINDEX`/`PKLIST`/`QUEST` 未定义）。
+  - `adm/daemons/moneyd.lpc`（缺失 `TGOLD_OB`/`TSILVER_OB`，`include/globals.h` 仅定义 `GOLD_OB`/`SILVER_OB`；仅未被使用的 `feature/dealer.lpc` 和备份 `obj/sbaa/old-qian.lpc` 引用 `MONEY_D`）。
+  - 未被引用的护甲基类 `std/armor/{armbands,cape,leggings,pants}.lpc`（`PROP_*` 宏未定义）。
+  - 巫师目录遗留损坏文件 `u/cloud/{duchang2,obj/drugsp/bginpill,obj/sword_book}.lpc`。
+- **可达性**：`lpc_reach_census.py` `rooms=365 objects=232 dead_exits=0`（起点 `/d/fy/fqkhotel`）。
+- **结论**：本轮无源码改动（`0` 个真实缺陷）；`git status` 仅 `NOTES.md` 变更。

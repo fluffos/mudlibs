@@ -725,3 +725,13 @@ pristine + build-debug，port 40014。`scripts/play_login.py` 注册。
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - 同步修复 `cmds/*/test.lpc` 未判 `if (!ob)` 即调用 `COMBAT_D->do_attack()` 的运行期崩溃（Rule #259，KB 06 §7.477）。
+
+## Readiness C2 Wave 4 深度复测（2026-12-19）
+
+- 登录/重登：`play_survey.py --relogin`（端口 `49220`）`in`，`8` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`。
+- 漫游：`play_walk_probe.py`（端口 `49221`）从沉香镇中心遍历 `8` 间房、`32` 步，`0` findings。
+- 指令巡检与战斗探针：`play_sweep_lib.py`（端口 `49222`）覆盖 `101` 个动词 / `4` 形状 / `388` 行，`0` 控制台报错，仅 `4` 条 `needed-escape`（均为 `to` 进入多行编辑器、由 `~q` 退出，属设计）；`play_combat_probe.py`（端口 `49223`）对 `gangster`（`107` 回合）、`fishseller`（`31` 回合）、`fishbuyer`（`31` 回合）`0` 控制台报错、`0` findings。
+- 编译告警：`lpc_warnings.py` `2823` 份可编译、`20` 份不可编译，**`0` 条告警**（`50` 条诊断全部为这 `20` 份不可编译文件的 error：`adm/daemons/network/{inetd,mail_serv,ms,netmail,telnetd,userid}.lpc` 缺 `config.h`/`daemons.h`/`mailer.h`/`post.h`/`priv.h` 等上游头文件与函数；`adm/daemons/{colord,moneyd,pkd,questd}.lpc` 与 `adm/simul_efun/color.lpc` 缺 `BWHT`/`REVINDEX`/`TGOLD_OB`/`TSILVER_OB`/`PKLIST`/`QUEST` 宏；`std/armor/{armbands,cape,leggings,pants}.lpc` 缺 `PROP_*` 宏；`u/cloud/{duchang2,obj/drugsp/bginpill,obj/sword_book}.lpc` 为巫师旧草稿存在未闭合字符串或笔误），均维持原样。
+- 可达性：`lpc_reach_census.py --walk --dead` `rooms=365/365`、`objects=232/232`、`dead_exits=0`、`WALKED 365/365`（`start=/d/fy/fqkhotel`）。
+- 本轮未发现新的实机或编译期缺陷，未改动源码；本库驱动均已按 PID 停止、`0` 残留，`git status` 仅含 `NOTES.md`。
+

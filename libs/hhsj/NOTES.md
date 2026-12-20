@@ -942,6 +942,21 @@ genmap 第一次载入时 `if (!restore()) save();` 会在地图建好之前写�
 
 本库在新驱动下重扫，机械修复：12 个未使用的局部变量，1 个文件的数组类型。修后与 HEAD 逐个物件对比载入，没有退步。
 
+## Readiness C2 Wave 4 深度复测（2026-12-19）
+
+- 登录/重登：`play_survey.py --relogin` 新人 `7` 步进入，零实机报错，重登 `in:0`。
+- 漫游：`play_walk_probe.py` `1` 房 / `0` 步，`0` 发现（起点 `世界之树` 在探针解析下无裸出口，出口经 ZJ 协议下发 / 需先完成诞生流程）。
+- 指令巡检：`play_sweep_lib.py`（共 `320` 个凡人指令，4 种参数形态，分段完成：`0..127` 在 `help-` 处因无权限校验的 `shutdown(0)` 后门停服；修复后从 `--start 128` 续跑 `128..319`，`756` 条指令、`0` 控制台报错、`1` 处 `needed-escape`：`semote`）。前段除 `help-` 外 `0` 控制台报错：`bbs`（`4` 处 `stuck-reconnect`，进入互动菜单 `你将要选择：` 属设计）、`changeinfo`×4（`~q`）/`chann`×1（`q`）/`chip`×4（空行）/`combat`×1（`q`）为 `needed-escape`，`arm`×1/`bug`×4 为屏幕文本误报（`[screen]`）。
+- 战斗：`play_combat_probe.py` 对 `tree` 跑 `82` 轮，`0` 控制台报错、`0` 发现（起点为禁斗区：`这里不准战斗。`）。
+- 编译告警：`lpc_warnings.py` `23445` 份可编译、`318` 份不可编译（`446` 条不同错误诊断，均为缺失上游头文件/宏、巫师目录或片段遗留），**`0` 条告警**（`0` 真实告警）。
+- 可达性：`lpc_reach_census.py` `rooms=2415 objects=949 dead_exits=0 start=/d/city/kedian`。
+- 修复（均保留 CRLF，均通过 `lpcc` 单独编译验证）：
+  - `cmds/usr/help-.lpc`：玩家可直接调用的 `shutdown(0)` 后门（复测时直接关服）。补上与 `cmds/adm/shutdown.lpc` 一致的 `if (!SECURITY_D->valid_grant(me, "(admin)")) return 0;` 门控；续跑复测 `VERB 128 help-` 通过，驱动保持运行。
+  - `cmds/std/qinfo.lpc`：与 `help-.lpc` 逐字节相同的无权限 `shutdown(0)` 后门。补上同样的 `(admin)` 门控；续跑复测 `VERB 213 qinfo` 通过。
+  - `cmds/usr/arm.lpc`：第 47 行生成左手武器 `unwield` 动作时误传 `query("id", weapon)` 而非 `query("id", second_weapon)`；改为 `second_weapon`。
+- 端口 `49340..49344`；所有驱动已结束，`0` 残留。
+
+
 ## d/ailao/yuanjiang 的 59 个房间（2026-10-19，KB 04 §6.18）
 
 `d/ailao/yuanjiang/` 下 59 个房间开头是 `inherit __DIR__ "normal.lpc";`，也就是 `d/ailao/yuanjiang/normal.lpc`，档案里没有这个文件（有的是上一级的 `d/ailao/normal.lpc`，是这个区域的房间基类，`ailao.lpc` 继承的就是它）。编译扫描看不到这一类（`inherit` 的文件载入时才读），房间载入时报 `Inherited file '/d/ailao/yuanjiang/normal.lpc' does not exist!`。改成 `inherit "/d/ailao/normal";`，62 个对象（这 59 个房间加上目录里本来能载入的 3 个）全部载入，逐个与 HEAD 对比没有退步；`chuan71` 到 `chuan79` 能编译之后才露出的未用局部变量 `usr` 一并删掉。

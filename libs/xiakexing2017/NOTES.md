@@ -1143,3 +1143,13 @@ pristine + build-debug，port 40017。`scripts/play_login.py` 注册。
 ## 深度功能测试（2026-12-03，Pass 3 Wave 14 巫师命令复测）
 
 - 同步修复 `cmds/*/test.lpc` 未判 `if (!ob)` 即调用 `COMBAT_D->do_attack()` 的运行期崩溃（Rule #259，KB 06 §7.477）。
+
+## Readiness C2 Wave 4 深度复测（2026-12-19）
+
+- **登录/重登巡检**（`play_survey.py --relogin`，端口 `49300`）：`in` / `8` 步 / `0` 运行时错误，`saved=2`，重登 `in:0`。
+- **漫游巡检**（`play_walk_probe.py`，端口 `49301`）：访问 `20` 个房间、`50` 步移动，`0 findings`。
+- **全指令扫测**（`play_sweep_lib.py`，端口 `49302`）：`105` 个动词 × `4` 种参数形态，共发送 `400` 行；`9` 条 `needed-escape`（均为设计内的分页/编辑提示：`help` ×1、`semote` ×4、`to` ×4，按 `q`/`~q` 退出），`0` 控制台错误。
+- **战斗巡检**（`play_combat_probe.py`，端口 `49303`）：`3` 个目标（`paizi`、`board`、`xiao er`）各 `35` 回合（起始客店为禁止战斗房间，返回“这里不准战斗。”），`0` 控制台错误，`0 findings`。
+- **编译告警与可达性**（`lpc_warnings.py`、`lpc_reach_census.py`）：`3250` 文件可编译，`17` 文件不可编译；`0` 条真实告警（唯一的告警 `/home/simul_efun.lpc:24` `Expression has no side effects, and the value is unused` 位于无法编译的文件中：该文件同位置报 `Invalid simulated efunction override`）。其余不可编译文件主要为缺失上游头文件/函数的 `/adm/daemons/network/{inetd,mail_serv,ms,netmail,telnetd,userid}.lpc`、实质为地图文本的 `/d/huashan/map.lpc` 等，仅记录不改动。可达性：`rooms=337`、`objects=169`、`dead_exits=0`（`start=/d/city/kedian`）。
+- **改动**：无源码改动，仅追加本节复测记录；`git status` 无运行时残留，无 `xiakexing2017` 驱动进程残留。
+

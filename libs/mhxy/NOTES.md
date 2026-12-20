@@ -1547,3 +1547,11 @@ pristine + build-debug，port 40016。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-06，WASM 首屏登录去阻断优化）
 
 - 注释 `include/mudlib.h` `#define GB_AND_BIG5`（走自带 `#else encoding("gb", ob)` 路径并令 `convertd` 零开销直通 UTF-8），浏览器访客连线后直达游戏标题与登录提示。
+
+## Readiness C2 Wave 4 深度复测（2026-12-19）
+
+- 实时探测（端口 `49260..49263`）：`play_survey.py --relogin` `in`（`14` 步、启动 `0` 错、游玩 `0` 错、`saved=2`、`relogin=in:0`）；`play_walk_probe.py` 漫游 `21` 室 / `50` 步 / `0` findings；`play_combat_probe.py` 候选 `board`/`huang feihong`/`xiao er`/`qianli yan`/`sun wukong`，起始客栈为禁战区（`这里不准战斗。`），实测 `3` 个目标各 `62..63` 回合（`console=0`、`bad=0`、`0` findings）。
+- `play_sweep_lib.py`（默认凡人指令目录）：`185` 动词、`4` 形态（`724` 行），`0` 控制台错误；`10` 条 finding 均为设计内交互提示：`9` 条 `needed-escape`（`semote`×4、`sos`×1、`to`×4，输入 `~q` 退出）及 `1` 条 `stuck-reconnect`（`bangzhu` 交互式 BBS/帮助菜单，提示 `你现在的打算：`）。
+- 告警与编译：`lpc_warnings.py` `11977` 个文件编译通过、`115` 个失败（`166` 条不同诊断，分布于 `60` 个文件），**`0` real warnings**；唯一 `1` 条告警 `/adm/simul_efun/oo.lpc:72`（`Expression has no side effects, and the value is unused`）所在文件本身因 `Invalid simulated efunction override` 无法单独编译，属 moot。其余带诊断失败文件主要位于 `/u/`（`42` 份，`tianlin`/`valen`/`redrain`/`dick`/`icejia`）、`/adm/daemons/network/`（`6` 份缺失 `config.h`/`daemons.h`/`mailer.h`/`post.h`/`priv.h`）以及零散归档缺件/未用测试文件（`/adm/obj/toy/xoxroom.lpc`、`/d/biwu/npc/wujing.lpc`、`/d/kaifeng/npc/quest.lpc`、`/d/mojiao/npc/{power.h,tian.lpc}`、`/d/newjob/longzhu/user.lpc`、`/d/wiz/angell/hp7.lpc`、`/www/{cgi-bin,relative}/logind.lpc`），均仅记录不改。
+- 可达性：`lpc_reach_census.py --dead` `rooms=644 objects=346 dead_exits=0`（起点 `/d/city/kezhan`）。
+- 本轮 **无源码改动**（`0` 个真实缺陷）；`git status` 仅 `libs/mhxy/NOTES.md` 变更。
