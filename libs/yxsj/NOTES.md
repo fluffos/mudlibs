@@ -363,3 +363,12 @@ pristine + build-debug，port 40167。`scripts/play_login.py` 注册并执行 `l
 ## 深度功能测试（2026-12-03，Pass 3 Wave 15 巫师命令复测）
 
 - Pass 3 巫师命令实测：146 个巫师/管理命令实测无任何运行期/编译期报错（0 runtime/compile）。
+
+## Readiness C2 Wave 22 深度复测（2026-12-20）
+
+- `play_survey.py --relogin`：`in`（`7` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`7` 房间 / `27` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`81` 行 / `83` 动词，`2` 项 `needed-escape` 及 `2` 项 `stuck-reconnect`，`0` 运行期错误。
+- `lpc_reach_census.py`：`89` 房间 / `24` 对象 / `0` 死出口（起点 `/d/snow/inn`）。
+- `lpc_warnings.py`：`922` 编译通过 / `29` 失败；`2` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。
