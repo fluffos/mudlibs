@@ -457,3 +457,8 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
 ## Zero-Warning Cleanup (2026-12-21)
 - `d/Raumdor/common/forest/forest_room.lpc`：将与 `/std/room/description.lpc:19` 重名的 `string *herbs` 重命名为 `private nosave string *forest_herbs`（同步更新 `create_room()` 内引用），消除全部 Raumdor 森林子房间的 **1,322** 条 `Redeclaration of global variable 'herbs'.` 警告。
 - `lpcc` 复测：`forest_room.lpc` 与 `wforest_room.lpc` 均 `rc=0`，`herbs` 重声明警告清零。
+
+## Zero-Warning Cleanup — Batch 2 (2026-12-21)
+- 移除 `168` 个文件中重复的 `inherit "/std/act/action";`（父系 `/std/monster` 已继承），消除 **1,008+** 条 `monster_act*` 重声明警告。
+- 移除 `49` 个文件中重复的 `inherit "/d/Shire/std/room/room_tell";`（父系已继承），消除 **49+** 条 `gTell_alarm` 重声明警告。
+- 抽样 `lpcc` 验证（`stable_master.lpc`、`vin_knight_base.lpc`、`base_guild_house.lpc`、`forge.lpc`、`base_house.lpc`）：全部 `rc=0`，被改文件本身零报错零对应重声明警告。
