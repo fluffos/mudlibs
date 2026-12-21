@@ -56,3 +56,10 @@
   - `d/silvere/npc/phinney.lpc`：闭合第 `4` 行未闭合的注释，恢复 `#include <moving.h>` 与 `<npc.h>` 生效并消除嵌套注释警告。
   - `obj/tool/roommaker/fileparse.lpc`：将外层块注释内第 `77–78` 行嵌套 `/*` 改为 `//` 行注释。
 - 验证：`lpc_warnings.py --list 3 osb` 可编译文件警告 `17 -> 0`（`56` 通过）。
+
+## Readiness C2 Wave 28 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`4` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`1` 房间 / `0` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）。
+- `lpc_warnings.py`：`56` 编译通过 / `2378` 失败；`288` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean（One Step Beyond），无源码改动。

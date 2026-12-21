@@ -48,3 +48,10 @@
   - `secure/config.h:30`：重定义 `MUDNAME` 前补充 `#undef MUDNAME`。
   - `secure/master.lpc:37` 与 `secure/master/fileaccess.lpc:23`：将注释中路径通配符 `/*.ep`、`/d/*` 的误触发 `/*` 隔开，消除 `/* found in comment` 警告。
 - 验证：`lpc_warnings.py --list 3 tamedhon` 可编译文件警告 `3 -> 0`（`28` 通过）。
+
+## Readiness C2 Wave 28 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`4` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`1` 房间 / `0` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）。
+- `lpc_warnings.py`：`28` 编译通过 / `385` 失败；`108` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean（德语 LDMud/MorgenGrauen 系），无源码改动。

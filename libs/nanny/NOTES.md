@@ -59,3 +59,10 @@
   - `std/rfc/door.lpc`：改为显式继承 `basic_lock` 与 `/std/stationary`，并在 `reset()`/`do_cmd()` 显式委托双方。
   - `std/rfc/box.lpc`：保留 `basic_lock` + `simple_container` 继承并显式委托 `reset()` 与 `do_cmd()`，同时修复原 `box` 因二义性导致开锁指令与重置被 `simple_container` 覆盖的问题。
 - 验证：`lpcc --batch` 四文件全过，`lpc_warnings.py --list 3 nanny` 可编译文件警告 `34 -> 0`（`542` 通过）；`play_survey.py nanny` 启动登录 `in` 正常。
+
+## Readiness C2 Wave 28 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`5` 步，`0` 错误）。
+- `play_walk_probe.py`：`11` 房间 / `40` 步 / `0` findings；`play_combat_probe.py`：`11` 回合 / `0` findings。
+- `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）。
+- `lpc_warnings.py`：`542` 编译通过 / `41` 失败；`3` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

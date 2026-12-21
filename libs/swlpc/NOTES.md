@@ -38,3 +38,10 @@
 
 - `include/time.h:5`：清理注释块内多余的嵌套 `/*`（保留原 LF 行尾）。
 - 验证：`lpc_warnings.py --list 3 swlpc` 可编译文件警告 `1 -> 0`（`44` 通过）。
+
+## Readiness C2 Wave 28 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`3` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`4` 房间 / `18` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）。
+- `lpc_warnings.py`：`44` 编译通过 / `303` 失败；`64` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

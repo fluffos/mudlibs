@@ -42,3 +42,10 @@
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 14 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机指令与战斗均 0 运行时错误。
+
+## Readiness C2 Wave 28 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`5` 步，`0` 错误）。
+- `play_walk_probe.py`：`1` 房间 / `0` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）。
+- `lpc_warnings.py`：`33` 编译通过 / `501` 失败；`300` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean（德语 UNItopia），无源码改动。

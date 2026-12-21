@@ -42,3 +42,10 @@
 ### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 5：全指令实时压测 + 实机战斗探针）
 
 - `play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat`（`2` 目标）实机扫测均 `0` 控制台/屏幕运行错误。
+
+## Readiness C2 Wave 28 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`8` 步，`0` 错误）。
+- `play_walk_probe.py`：`8` 房间 / `30` 步 / `0` findings；`play_combat_probe.py`：`28` 回合 / `0` findings。
+- `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）。
+- `lpc_warnings.py`：`472` 编译通过 / `0` 失败；`0` 条警告。
+- 结论：clean（全库零编译错误零警告），无源码改动。
