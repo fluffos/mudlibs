@@ -29,9 +29,15 @@
 #define DB_STR(x)    "'" + replace_string(x, "'", "''") + "'"
 
 #define DM(x) "/adm/daemons/" x
+#ifndef TMI
 #define TMI(x) (""+x+"")
+#endif
+#ifndef TMA
 #define TMA ""
+#endif
+#ifndef TMB
 #define TMB ""
+#endif
 #define INFO TMI
 #define BASE_MENU "/adm/etc/base_menu.ini"
 #define IP_ALLOW "/adm/etc/ip_allow.ini"
