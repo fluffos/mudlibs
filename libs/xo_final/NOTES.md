@@ -737,3 +737,6 @@ pristine + build-debug（归档端口 40024，临时测试端口 49650）。`scr
 
 - 实测：`play_survey.py --relogin` `in`（`10` 步、启动 `0` 错、游玩 `0` 错、`saved=3`、`relogin=in:0`）；`play_walk_probe.py` `7` 房 / `30` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` `144` 条指令，`0` 控制台错误（`5` 条 UI：`needed-escape=3`、`screen=1`、`stuck-reconnect=1`）。
 - 告警与可达性：`lpc_warnings.py`（`7,174` 个 `.lpc`）超过 `600s`/`900s` 未完成（疑似单文件 `lpcc` 挂起）；`lpc_reach_census.py` 报 `NOSTART`。本轮无源码修改。
+
+## Deferred Warning Scan Completed (2026-12-20)
+- `lpc_warnings.py`：`7086` 编译通过 / `88` 失败（`136` 条去重诊断）；`4` 条警告全部位于不可编译文件（`0` 独立警告）。
