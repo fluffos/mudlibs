@@ -807,3 +807,10 @@ pristine + build-debug，port 40220。`scripts/play_login.py` 注册。
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 14 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机指令与战斗均 0 运行时错误（`eval` 按设计编译玩家输入的 LPC 表达式）。
+
+## Readiness C2 Wave 26 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`10` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`20` 房间 / `40` 步 / `0` findings；`play_combat_probe.py`：`22` 回合 / `0` findings。
+- `play_sweep_lib.py --shapes one`：`0..125` 超时于 `240s`（`0` 控制台错误）；尾扫 `--start 125` 完成（`76` 行，`3` 项 `needed-escape`，`0` 控制台错误）。
+- `lpc_warnings.py`：`711` 编译通过 / `4` 失败；`0` 条警告。
+- 结论：clean，无源码改动。

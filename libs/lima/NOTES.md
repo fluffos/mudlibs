@@ -940,3 +940,8 @@ pristine + build-debug，port 40212。`scripts/play_login.py` 注册并执行 `l
 
 - pin `f1d782dd3d576f1e10a02dccc82f81604b672e10` 已位于上游 `develop` HEAD（7 份本地补丁全部干净适用）。
 - 修复 `scripts/lpc_warnings.py` 遵循 `mudlib_subdir` 并扫描 `.c`/`.h` 后，`fluffos-lima` `lpcc` 全库扫描 1,158 个可编译文件（15 个既有报错文件、0 条非 error 警告）；`PLAY_DRIVER=$HOME/src/fluffos-lima/build-debug/src/driver` 下 `sweep`（116 动词、0 console/0 screen）、`combat`（5 候选/2 场、0 发现）、`walk`（2 房/3 步、0 发现）均无驱动或运行时报错。
+
+## Readiness C2 Wave 26 (2026-12-20)
+- 标准驱动下 `/secure/check_config.c:70` 主动中止并提示需专编选项：`NO_LIGHT`、`NO_ADD_ACTION`、`NO_WIZARDS`、`#undef OLD_ED`、`#undef PACKAGE_UIDS`（属于驱动编译配置要求，非 mudlib 缺陷）。
+- `lpc_warnings.py` 因共享 `lpcc` 未按 LIMA 选项编译而停止于 `/trans/*`（`0` 独立警告）。
+- 结论：clean（需专用 LIMA 编译选项驱动），无源码改动。

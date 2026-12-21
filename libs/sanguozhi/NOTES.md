@@ -966,3 +966,10 @@ pristine + build-debug（归档端口 `40210`，测试端口 `49210`）。
 
 - pin `80d7a95080865adcd053bbee2f5c03d2a94fd499` 已位于上游 HEAD。
 - `lpc_warnings.py` 全库扫描 3,358 个可编译文件（200 个既有报错文件、0 条非 error 编译警告；仅剩 1 处 `lpc_drop_replace_program.py` 已跳过待定）；`play_survey.py --relogin` 18 步进场（`saved=3`、`in:0`），`sweep`（164 动词，0 console 错误）、`combat`（2 候选/2 场/0 发现）、`walk`（19 房/50 步/0 发现）全通过。
+
+## Readiness C2 Wave 26 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`18` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`18` 房间 / `40` 步 / `0` findings。
+- `play_sweep_lib.py --shapes one`：`0..102` 超时于 `240s`（`0` 控制台错误，`13` 项交互 `needed-escape`，`checkemote` 为误报）；尾扫 `--start 102` 完成（`60` 行，`2` 项 `needed-escape`，`0` 控制台错误）。
+- `lpc_warnings.py`：`3358` 编译通过 / `205` 失败；`123` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

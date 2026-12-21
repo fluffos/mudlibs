@@ -651,3 +651,10 @@ pristine + build-debug，归档端口 40248。`scripts/play_login.py` 注册/连
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`66` 条指令扫测发现 `law`（`cmds/ambassador/_law.lpc`）直接调用本库未附带的 Nightmare 遗留路径 `COUNCIL_CHAMBER`（`/domains/standard/council`），触发未捕获运行错误；已加 `file_size()` 存在性检查并优雅提示，复测 `law` `0` 错误。
 - `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。
+
+## Readiness C2 Wave 26 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`9` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`1` 房间 / `0` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`63` 行，`4` 项 `needed-escape`、`home`/`mudlist` 属误报、`0` 控制台错误。
+- `lpc_warnings.py`：`270` 编译通过 / `5` 失败；`0` 条警告。
+- 结论：clean，无源码改动。

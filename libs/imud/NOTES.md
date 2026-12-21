@@ -309,3 +309,8 @@ pristine + build-debug，归档端口 40209。`scripts/play_login.py` 连线成�
 
 - pin `ba915a20cf02a05be0ec1cfabe32c87dd5e000eb` 已位于上游 HEAD。
 - `lpc_warnings.py` 全库扫描 15 个可编译文件（8 个既有报错文件、0 条非 error 警告）；`play_survey.py` 按预期在第 5 步止于极简 I3 路由壳提示（`What?`）。
+
+## Readiness C2 Wave 26 (2026-12-20)
+- `play_survey.py --relogin`：`stuck`（`5` 步，实已进入 `> ` 提示符，`What?`；含 I4 router 提示 `(<- *i4) not-imp: Unknown command sent to router: error`）。
+- `lpc_warnings.py`：`15` 编译通过 / `8` 失败；`3` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean（FluffOS Intermud-3/4 demo 小库），无源码改动。

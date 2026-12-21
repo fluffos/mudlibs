@@ -675,3 +675,10 @@ pristine + build-debug，归档端口 40208。`scripts/play_login.py`（port 492
 
 - pin `d249a7e830dd5f7904a270ef0db6b26873d63283` 已位于上游 HEAD。
 - 修复 `scripts/lpc_warnings.py` 遵循 `mudlib_subdir` 后重扫全库，799 个可编译文件（23 个既有报错文件、0 条非 error 编译警告）；`play_survey.py --relogin` 10 步进场（`saved=2`、`in:0`），`sweep`（165 动词，0 console 错误；4 条 `screen` 命中共为 `_who.lpc` 新手头衔 `"null null"` 误报）、`combat`、`walk`（1 房）均无异常。
+
+## Readiness C2 Wave 26 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`10` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`1` 房间 / `0` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`0..148` 超时于 `240s`（`0` 控制台错误，`2` 项交互 `needed-escape`）；尾扫 `--start 148` 完成（`17` 行，`0` 控制台错误，`who` 为误报）。
+- `lpc_warnings.py`：`799` 编译通过 / `23` 失败；`2` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

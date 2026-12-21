@@ -600,3 +600,11 @@ pristine + build-debug，归档端口 40221。`scripts/play_login.py` 注册/连
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`33` 条玩家指令实机扫测，`0` 控制台/运行错误（`magic` 返回缺失对象的提示文本而非崩溃）。
 - `play_sweep_many.py --probe combat`：`0` 错误。
+
+## Readiness C2 Wave 26 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`9` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`1` 房间 / `0` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- 修复：`cmds/player/magic.lpc` 引用了归档中缺失的 `/realms/b/beek/magic` 且全库无其他引用，按规范重命名为 `cmds/player/magic.lpc.unused`。
+- 复测 `play_sweep_lib.py --shapes one`：`magic` 报错消失；尾扫 `--start 25`（`uptime..yell`）`7` 行 `FINAL {}`，`0` 控制台错误。
+- `lpc_warnings.py`：`224` 编译通过 / `22` 失败；`0` 条警告。
+- 结论：已修复并验证通过。

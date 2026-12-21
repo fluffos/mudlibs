@@ -643,3 +643,8 @@ pristine + build-debug，归档端口 40211。`scripts/mudplay.py` 走完纯字�
 
 - pin `9d882fd95b55fc1664c657371c7ab2dee801c45b` 已位于上游 HEAD。
 - `lpc_warnings.py` 全库扫描 29,502 个可编译文件（419 个既有报错文件、0 条非 error 警告；另计 5,098 处 `replace_program` 调用留待后续专项清理）。`play_survey.py` 按预期在第 20 步止于注册邮箱/生命之谷多指令投胎流（此前已由 `mudplay.py` 实测进场）。
+
+## Readiness C2 Wave 26 (2026-12-20)
+- `play_survey.py --relogin`：`stuck`（`20` 步，`0` 错误，输出 `什么？`）。
+- `lpc_warnings.py`：`29502` 编译通过 / `419` 失败；`53` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean（大型 NT7 库，需进一步定制登录脚本才可自动走图），无源码改动。
