@@ -47,3 +47,8 @@ Kept unfabricated to preserve archive authenticity:
 - `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）。
 - `lpc_warnings.py`：`567` 编译通过 / `32` 失败；`179` 条独立警告均为历史 `Unused local variable` 提示，保留原样。
 - 结论：clean，无源码改动。
+
+## Zero-Warning Cleanup (2026-12-21)
+- `lpc_warnings.py newmoon --fix --rounds 3`：清理 `181` 处未使用局部变量，并将 `global/auto_load.lpc`（`s1`/`s2`）、`std/pub.lpc`（`error`/`food`）、`d/home/city/arena/hall.lpc`（`i`）的 5 处条件编译分支变量移入对应 `#if 0` / `#ifndef AUTOMATIC` / `#ifdef THIS_CODE_REALLY_SUCKS` 块内。
+- `lpc_warnings.py` 复测：`567` 编译通过 / `32` 失败，`0` 条独立警告（较前 `179 -> 0`）。
+- `play_survey.py --relogin`：`in`（`6` 步，控制台警告 `65 -> 0`，`in:0`）；`play_sweep_lib.py`：`0` findings（`FINAL {}`）。
