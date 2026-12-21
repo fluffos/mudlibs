@@ -647,3 +647,10 @@ pristine + build-debug，归档端口 40261。`scripts/play_login.py` 注册/连
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
 - 注册、存档、重登与漫游探针零报错，核心编译零警告。
+
+## Readiness C2 Wave 30 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`7` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`3` 房间 / `6` 步 / `0` findings；`play_combat_probe.py`：`5` 回合 / `0` findings。
+- `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）。
+- `lpc_warnings.py`：`230` 编译通过 / `7` 失败；`0` 条警告。
+- 结论：clean，无源码改动。

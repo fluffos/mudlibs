@@ -493,3 +493,10 @@ pristine + build-debug，归档端口 40262。`scripts/play_login.py` 注册/连
 ### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 8：全指令实时压测 + 实机战斗探针）
 
 - `play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat`（`1` 目标）实机扫测均 `0` 控制台/屏幕运行错误。
+
+## Readiness C2 Wave 30 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`5` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`19` 房间 / `40` 步 / `0` findings；`play_combat_probe.py`：`beggar` 实战 / `0` findings。
+- `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）。
+- `lpc_warnings.py`：`283` 编译通过 / `3` 失败；`2` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

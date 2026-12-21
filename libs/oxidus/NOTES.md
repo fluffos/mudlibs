@@ -675,3 +675,10 @@ pristine + build-debug，归档端口 40256。`scripts/mudplay.py`（port 49256�
 - 站点已发布的 FluffOS `v2026.1202.0` WASM 已包含 `promise_all` / `promise_race` / `promise_cancel`，仅缺后续 PR `fluffos/fluffos#1530`（`f1a615c3`）新增的 `promise_info()`，导致 `std/ext/clean.lpc:121` 编译失败。
 - 新增目录补丁 `patches/0007-WASM-promise-info-guard.patch` 在 `#ifndef __WASM__` 中隔离 `promise_info()` 检查（保留原生行为零改动），并在 `scripts/wasm_keep_dirs.txt` 补回 `oxidus	log`。
 - 更新 `meta.json` 为 `wasm_status: "playable"`，并经 `scripts/wasm_client.js`（`v2026.1202.0`）实测建号登录进 Village Square of Olum、移动与退出全无错误，原生 `lpcc` 与 `play_survey.py --relogin` 复测通过。
+
+## Readiness C2 Wave 30 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`7` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`16` 房间 / `40` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`71` 行 / `0` findings（`FINAL {}`）。
+- `lpc_warnings.py`：`506` 编译通过 / `6` 失败；`0` 条诊断与警告。
+- 结论：clean，无源码改动。

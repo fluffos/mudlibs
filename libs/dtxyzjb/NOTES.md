@@ -603,3 +603,11 @@ pristine + build-debug，port 40267。`scripts/play_login.py` 注册并执行 `l
 
 - `d/kaifeng/npc/ground.lpc`：在 `#include "/d/kaifeng/ground.h"` 前定义 `GROUND_TABLES_INHERITED`（保留原行尾），消除与父类重复声明的 `3` 条全局映射警告。
 - 验证：`lpc_warnings.py --list 3 dtxyzjb` 可编译文件警告 `3 -> 0`（`13,226` 通过）。
+
+## Readiness C2 Wave 30 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`11` 步，`0` 错误，含指间客户端状态栏）。
+- `play_walk_probe.py`：`180s` 超时前正常行走（无报错）；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`0..101` 超时于 `240s`（`0` 控制台错误）；尾扫 `--start 101` 完成（`110` 行，`arm`/`time1` 为 ZJ 状态栏误报、`suppasswd` 密码提示 `stuck-reconnect`、`semote` `needed-escape`，`0` 控制台错误）。
+- `lpc_reach_census.py`：`390` 房间 / `231` 对象 / `0` 死出口（起点 `/d/city/kezhan`）。
+- `lpc_warnings.py`：`13226` 编译通过 / `267` 失败；`11` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。
