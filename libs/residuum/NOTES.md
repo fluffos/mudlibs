@@ -623,3 +623,8 @@ pristine + build-debug，归档端口 40237。`scripts/mudplay.py` 注册 `qa37`
 - `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）。
 - `lpc_warnings.py`：`679` 编译通过 / `9` 失败；`0` 条警告。
 - 结论：clean，无源码改动。
+
+## Upstream Rebase (2026-12-20)
+- `3bef408c26df` → `86192e4b0e43`（+4 个上游提交：`addadd missing defines`、`add a new tool vendor to the origin`、`add the craft verb`、`add weapon to damage`）；5 个补丁全部 `git apply --check` 通过。
+- `lpc_warnings.py`：`684` 编译通过 / `6` 失败（较前 `679`/`9` 改善）；`0` 条警告。
+- `play_survey.py --relogin`：`in`（`11` 步，`0` 错误，`in:0`）。
