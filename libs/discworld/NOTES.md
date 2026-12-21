@@ -1100,3 +1100,10 @@ pristine + build-debug（归档端口 `40206`，测试端口 `49206`）。`scrip
   - `std/room/controller/topography/area.lpc`：将未使用的局部变量 `ac`、`*coord_q`、`room` 纳入既有 `#if 0` 条件块。
   - `w/pinkfish/quarto.lpc`：显式重写 `query_dynamic_auto_load()` 与 `init_dynamic_arg()` 委托调用 `basic::`，消除多继承二义性警告。
 - 验证：`lpc_warnings.py --list 3 discworld` 可编译文件警告 `6 -> 0`（`1,900` 通过）；`play_survey.py discworld` 启动登录 `in` 正常。
+
+## Readiness C2 Wave 29 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`9` 步，`0` 错误）。
+- `play_walk_probe.py`：`1` 房间 / `0` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`0..128` 超时于 `240s`（`0` findings）；尾扫 `--start 128` 完成（`77` 行，`1` 项 `needed-escape` 于 `show`，`0` 控制台错误）。
+- `lpc_warnings.py`：`1900` 编译通过 / `136` 失败；`12` 条警告全部位于不可编译文件（`0` 独立警告）。
+- 结论：clean，无源码改动。

@@ -41,3 +41,9 @@ Kept unfabricated to preserve archive authenticity:
 - `8` `/std/` templates/unused stubs (`std/creator/workroom.lpc`, `std/dom/{common,loader,master}.lpc`, `std/room/bingles.lpc`, `std/commands/teach.lpc`, `std/skills_new.lpc`, `std/tmp.lpc`).
 - `11` unbundled optional subsystems/external domains: `/d/home/city/observatory.lpc` (inherits `/d/flaz/spaceport/observatory`), `/global/failsafe.lpc` (missing `/failsafe/{living,handle}.new`), `/global/virtual/tmp_file.lpc`, `/obj/roomgen.lpc`, `/net/obj/webster.lpc` (missing `/net/inherit/telnet`), and `6` `/net/` Gopher files (`net/{daemon/{gopher_ask,gopherd},gopher/{finger_user,who},obj/gopher,virtual/gopher_read}.lpc` missing `gopher.h`).
 - In `/d/home/city/`, a few unbundled secondary destination rooms referenced by optional exits (`mainstreet5`, `bigshipdeck2`, `mast2`, `smallshiphold`, `musicshop/music_shop`, `/d/home/ferry/`, `/d/underdark/`) were likewise omitted from the original DOS archive and left unfabricated.
+
+## Readiness C2 Wave 29 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`6` 步，`0` 运行期错误；含历史 `Unused local variable` 编译警告）。
+- `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）。
+- `lpc_warnings.py`：`567` 编译通过 / `32` 失败；`179` 条独立警告均为历史 `Unused local variable` 提示，保留原样。
+- 结论：clean，无源码改动。

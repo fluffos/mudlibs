@@ -616,3 +616,10 @@ pristine + build-debug，归档端口 40237。`scripts/mudplay.py` 注册 `qa37`
 
 - **上游同步**：通过 `scripts/rebase_upstreams.py` 将 pin 由 `ef8d004190a0` 推进至上游最新 `3bef408c26df6f4206bcdd66fdd92507151e9b91`（`+1` 提交：`add crafted armor and weapon`，`5` 份本地补丁全部干净适用），并刷新 `scripts/lib_numbering.json` 与 `scripts/upstream_status.json`（`libs/residuum/work` 保持纯净未打补丁）。
 - **验证**：`lpc_warnings.py --list 3 residuum` 全库编译 `679` 个文件（`9` 个不编译文件、共 `11` 条 diagnostic、`0` 条非 error 编译警告；`/daemon/craft.c` 等因 `STD_CRAFTED_WEAPON`/`STD_CRAFTED_ARMOR` 未定义报错）；`play_survey.py residuum --relogin --port 47200` 11 步进场（`boot_errors=0`、`play_errors=0`、`saved=1`、`relogin=in:0`）。
+
+## Readiness C2 Wave 29 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`11` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`1` 房间 / `0` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）。
+- `lpc_warnings.py`：`679` 编译通过 / `9` 失败；`0` 条警告。
+- 结论：clean，无源码改动。

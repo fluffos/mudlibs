@@ -122,3 +122,10 @@
 
 - 使用预设巫师账号运行 `play_sweep_many.py --probe sweep --wiz --shapes quick`（`0v/0err(norobot)`）：clean (norobot) + clone.lpc。
 - 同步修复 `cmds/wiz/clone.lpc` 在 `destruct(obj)` 后返回 `notify_fail(...)`（`= 0`）触发 `Illegal to move or destruct an object ... defining actions` 的问题（改为 `write(...); return 1;`，KB 06 §7.475 / Rule #257 `clone-destruct-notify-fail`）。
+
+## Readiness C2 Wave 29 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`12` 步，`0` 错误，`stuck:0`，输出 JSON 客户端协议消息）。
+- `play_combat_probe.py`：`0` findings。
+- `lpc_reach_census.py`：`1261` 房间 / `459` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`8928` 编译通过 / `12` 失败；`0` 条诊断与警告。
+- 结论：clean，无源码改动。

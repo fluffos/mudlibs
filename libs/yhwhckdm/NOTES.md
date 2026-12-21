@@ -357,3 +357,11 @@ pristine + build-debug，port 40270。`scripts/play_login.py` 注册并执行 `l
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 13 跨馆 `clone`/`call` 总清扫）
 
 - 同步修复 `cmds/*/clone.lpc` 在 `file->name(1)` 返回 `0` 时调用 `filter_color()` 报错的问题（KB 06 §7.476 / Rule #258 `clone-filter-color-null-name`）。
+
+## Readiness C2 Wave 29 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`11` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：`1` 房间 / `4` 步 / `0` findings；`play_combat_probe.py`：`3` 目标（各 `20` 回合）/ `0` findings。
+- `play_sweep_lib.py --shapes one`：`0..156` 超时于 `240s`（`0` 控制台错误，`semote` `needed-escape`）；尾扫 `--start 156` 完成（`30` 行 `FINAL {}`）。
+- `lpc_reach_census.py`：`2251` 房间 / `790` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`10908` 编译通过 / `8` 失败；`0` 条警告。
+- 结论：clean，无源码改动。
