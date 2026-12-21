@@ -70,7 +70,7 @@
  *************************************
  * The following defines may be changed into something useful someday.
 
-//#define POS(x,y,z)	/* [x, y, z] */
+//#define POS(x,y,z)	// [x, y, z]
 //#define POS(x,y)	POS(x,y,0)
 
 #endif

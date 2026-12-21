@@ -50,3 +50,12 @@
 - `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）。
 - `lpc_warnings.py`：`126` 编译通过 / `26960` 失败；`76` 条独立警告均为历史 LDMud `#pragma`（`Unknown #pragma, ignored.`），保留原样。
 - 结论：clean（德语 Silberland），无源码改动。
+
+## Zero-Warning Cleanup (2026-12-21)
+- 修复 `59` 条独立警告（`76 -> 17`）：
+  - 53 个文件中的 `#pragma strong_types;` / `strict_types;` / `strong types;` / `strict;` 拼写与多余分号改为 `#pragma strict_types`。
+  - `d/ebene/carador/ridu/lib/tools.lpc:29`：修复 `if (s[0..0] == "/"); s[0..0] = "";` 多余分号导致的真实路径截断缺陷。
+  - `secure/master.lpc:90`、`d/huegelland/feyaria/weg/directions.h:73`：消除注释内嵌套 `/*`。
+  - `d/ebene/lostboy/steppe/doc/kamm2.lpc:38`、`d/gebirge/iwo/arwenock/def.h:51`、`d/huegelland/xorgan/westderlim/kloster/def.h:3`：添加 `#undef` 消除宏重定义警告。
+- `lpc_warnings.py` 复测：`126` 编译通过 / `26960` 失败，`17` 条独立警告（剩余 15 条集中于 `p/service/creative/overland/overland.lpc` 的 LDMud 二维 mapping 语法，另 2 条位于 `d/kristallwald/delgo/waldwege/room/std.lpc:68`、`std/player/shadows/visiblemaker.lpc:52`）。
+- `play_survey.py --relogin`：`in`（`5` 步，`0` 错误）。

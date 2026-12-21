@@ -48,6 +48,7 @@
 #define TI this_interactive()
 #define TIPO this_interactive()||previous_object()
 #define ENV(x) environment(x)
+#undef CAP
 #define CAP(x) capitalize(x)
 
 
