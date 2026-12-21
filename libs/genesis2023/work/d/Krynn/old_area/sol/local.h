@@ -50,7 +50,7 @@
 #define SOLINROOM       TDIR + "std/solace_inbase"
 #define SOLOUTROOM      TDIR + "std/solace_outbase"
 
-/* Connection rooms/* Lake */
+/* Connection rooms/ * Lake */
 #define NEAR_PIER   ROOM + "west_road7"
 
 #define SOLACE_MASTER   (TDIR + "master")
@@ -64,14 +64,14 @@
 #define LAKETABLE "/d/Krynn/common/rndtables/tblsolacelake"
 #define CAMPTABLE "/d/Krynn/common/rndtables/tblsolacecamp"
 
-/* places to visit /* Forest */
+/* places to visit / * Forest */
 
 #define DEFAULT      0
 #define FOREST       1
 #define HILL         2
 
 
-/* Places to visit /* new village */
+/* Places to visit / * new village */
 #define MAINROAD        1
 #define EASTROAD        2
 #define WESTROAD        3

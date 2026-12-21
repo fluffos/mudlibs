@@ -9,7 +9,7 @@
 
 #ifndef GUILD_NAME
 
-/* Define the general race guild characteristics */
+/ * Define the general race guild characteristics */
 #define GUILD_NAME          "Wild Elves Guild"
 #define GUILD_TYPE          "race"
 #define GUILD_STYLE         "elven wild elves"

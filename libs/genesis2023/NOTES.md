@@ -467,3 +467,7 @@ Ported from CD-driver LPC (`zizuph/genesis_mud` commit `14be2a8fb`) to FluffOS:
 - 修复 `179` 个文件中的 `#pragma strict_types;` / `strict_type` / `strict types` 拼写与多余分号为 `#pragma strict_types`。
 - 移除 `46` 个文件中重复的 `inherit "/std/act/domove";`（父系 `/std/monster` 已继承），消除 **184+** 条 `monster_ranmove`/`follow`/`restrain_path`/`home` 重声明警告。
 - 抽样 `lpcc` 验证 5/5 全部 `rc=0`，零报错零对应警告。
+
+## Zero-Warning Cleanup — Batch 4 (2026-12-21)
+- 修复 `144` 个可编译文件中的全部 `254` 条注释内嵌套 `/*` 警告（精确列替换 `/*` → `/ *`，零语义影响）。
+- 抽样 `lpcc` 验证（`training.lpc`、`Krynn/std/monster.lpc`、`spell_effect_object.lpc`、`recruit_base.lpc`、`s_c_titles.lpc`）：5/5 全部 `rc=0`，零报错零嵌套注释警告。

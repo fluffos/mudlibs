@@ -1,4 +1,4 @@
-/*#include "../defs.h"/*/
+/*#include "../defs.h"/ */
 
 #define SEWER_DIR         ("/d/Earthsea/gont/sewers/")
 
@@ -13,7 +13,7 @@
 #define DATA_DIR          (SEWER_DIR + "data/")
 #define BC_MODULE         (SEWER_LIB_DIR + "broadcast_master")
 
-/* Base files */
+/ * Base files */
 #define SEWER_ROOM_BASE   (SEWER_ROOM_DIR + "sewer_room_base")
 #define MAIN_TUNNEL_BASE  (SEWER_ROOM_DIR + "main_tunnel_base")
 #define SPOKE_TUNNEL_BASE (SEWER_ROOM_DIR + "spoke_tunnel_base")

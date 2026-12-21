@@ -137,8 +137,8 @@
 	"DBG "+ctime(time())+" "+file_name(this_object())+"\nDBG\t"+x);
 #define	TMP_LOG(x)	log_file("water", \
 	"TMP "+ctime(time())+" "+file_name(this_object())+"\nTMP\t"+x);
-/* #define	DEBUG_LOG(x)			/* logging off */
-/* #define	TMP_LOG(x)			/* logging off */
+/* #define	DEBUG_LOG(x)			/ * logging off */
+/* #define	TMP_LOG(x)			/ * logging off */
 
 
 /***** debugging macros & props *****/

@@ -31,7 +31,7 @@
 #define HE(x)         ((x)->query_pronoun())
 
 
-/* The skill number for the guild's special skill.
+/ * The skill number for the guild's special skill.
  * Check with the liege of your domain to get your own skills.
  *
  * For the Shire, skills should be outlined in /d/Shire/skills.h
