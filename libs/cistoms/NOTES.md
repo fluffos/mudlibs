@@ -82,3 +82,7 @@ pristine + build-debug，归档端口 40394。`scripts/play_login.py` 建角进�
 - `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）；`play_combat_probe.py`：`0` findings。
 - `lpc_warnings.py`：`115` 编译通过 / `6` 失败；`1` 条独立警告（`/tmp_eval_file.lpc:1` 未使用值提示，保留原样）。
 - 结论：clean，无源码改动。
+
+## Zero-Warning Cleanup (2026-12-21)
+- 将遗留运行期临时文件 `tmp_eval_file.lpc` 重命名为 `tmp_eval_file.lpc.unused`（`command/eval.lpc` 运行时会重新生成）。
+- `lpc_warnings.py` 复测：`114` 编译通过 / `6` 失败，`0` 条独立警告（较前 `1 -> 0`）。

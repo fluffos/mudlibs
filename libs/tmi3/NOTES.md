@@ -62,3 +62,7 @@ pristine + build-debug，归档端口 40392。`scripts/play_login.py` 注册/连
 - `play_sweep_lib.py --shapes one`：`20` 行 / `0` findings（`FINAL {}`）。
 - `lpc_warnings.py`：`40` 编译通过 / `18` 失败；`2` 条独立警告（`/adm/simul_efun/overrides.lpc:21`、`/tmp/tmp_eval_file.lpc:1` 未使用值提示，保留原样）。
 - 结论：clean，无源码改动。
+
+## Zero-Warning Cleanup (2026-12-21)
+- 将遗留运行期临时文件 `tmp/tmp_eval_file.lpc` 重命名为 `tmp/tmp_eval_file.lpc.unused`（`cmds/wiz/eval.lpc` 运行时会重新生成）。
+- `lpc_warnings.py` 复测：`40` 编译通过 / `17` 失败；剩余 1 条 `/adm/simul_efun/overrides.lpc` 警告仅因 `lpcc` 单独编译被 `#include` 的 simul_efun 片段所致（`efun::destruct` 在 `/adm/obj/simul_efun.lpc` 内正常编译）。

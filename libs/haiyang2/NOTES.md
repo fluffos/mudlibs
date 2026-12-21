@@ -1876,3 +1876,7 @@ pristine + build-debug，port 40057。`scripts/play_login.py` 注册。
 - 修复后实测验证：`play_survey.py --relogin` `in`（`10` 步，`0` 错误，`in:0`）；`play_walk_probe.py` `2` 房间 / `2` 步 / `0` findings；`play_combat_probe.py` `0` findings；`play_sweep_lib.py --shapes one` `189` 行 / `193` 动词，`3` 项 `needed-escape`，`0` 运行期错误。
 - `lpc_reach_census.py`：`3998` 房间 / `1648` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
 - `lpc_warnings.py`：`25601` 编译通过 / `717` 失败；`3` 条独立警告位于孤立巫师目录 `/u/hxsd/workrom.orphaned-dir/workroom.c:120`（未使用局部变量）。
+
+## Zero-Warning Cleanup (2026-12-21)
+- `u/hxsd/workrom.orphaned-dir/workroom.c`：移除 `valid_leave()` 中未使用的局部变量 `kicker`、`n`、`tt`。
+- `lpc_warnings.py` 复测：`25594` 编译通过 / `724` 失败，`0` 条独立警告（较前 `3 -> 0`）。

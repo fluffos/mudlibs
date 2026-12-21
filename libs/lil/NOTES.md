@@ -354,3 +354,7 @@ pristine + build-debug，归档端口 40226。`scripts/play_login.py` 连线进�
 > `）。
 - `lpc_warnings.py`：`162` 编译通过 / `37` 失败；`2` 条独立警告（`/command/tests.lpc:30,55` 未使用局部变量 `leaks`，保留原样）。
 - 结论：clean（FluffOS 测试小库），无源码改动。
+
+## Zero-Warning Cleanup (2026-12-21)
+- `command/tests.lpc`：将两处 `leaks` 变量声明移入 `#if defined(__DEBUGMALLOC_EXTENSIONS__) && defined(__CHECK_MEMORY__)` 条件编译块内。
+- `lpc_warnings.py` 复测：`162` 编译通过 / `37` 失败，`0` 条独立警告（较前 `2 -> 0`）。
