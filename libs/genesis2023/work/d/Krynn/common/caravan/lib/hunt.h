@@ -15,7 +15,6 @@
 #include <filter_funs.h>
 #include <wa_types.h>
 
-inherit "/std/act/domove";
 inherit "/std/act/trigaction";
 inherit "/std/act/attack";
 
