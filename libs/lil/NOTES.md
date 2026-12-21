@@ -348,3 +348,9 @@ pristine + build-debug，归档端口 40226。`scripts/play_login.py` 连线进�
 ### 2026-11-30 深度功能测试（Readiness Pass 2 Wave 8：全指令实时压测 + 实机战斗探针）
 
 - `play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 实机扫测均 `0` 控制台/屏幕运行错误。
+
+## Readiness C2 Wave 27 (2026-12-20)
+- `play_survey.py --relogin`：`stuck`（`5` 步，`0` 错误，提示符 `What?
+> `）。
+- `lpc_warnings.py`：`162` 编译通过 / `37` 失败；`2` 条独立警告（`/command/tests.lpc:30,55` 未使用局部变量 `leaks`，保留原样）。
+- 结论：clean（FluffOS 测试小库），无源码改动。

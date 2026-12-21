@@ -76,3 +76,9 @@ pristine + build-debug，归档端口 40394。`scripts/play_login.py` 建角进�
 
 ### 深度功能测试（2026-11-29 Readiness Pass Wave 1）
 - 实时登录进入 The Void、`look`/`zzqxk` 零报错；补充 `scripts/play_login.py` 房间出口识别以通过自动化登录与漫游巡检。
+
+## Readiness C2 Wave 27 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`1` 步，`0` 错误）。
+- `play_sweep_lib.py --shapes one`：`0` 行 / `0` findings（`FINAL {}`）；`play_combat_probe.py`：`0` findings。
+- `lpc_warnings.py`：`115` 编译通过 / `6` 失败；`1` 条独立警告（`/tmp_eval_file.lpc:1` 未使用值提示，保留原样）。
+- 结论：clean，无源码改动。

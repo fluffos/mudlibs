@@ -55,3 +55,10 @@ pristine + build-debug，归档端口 40392。`scripts/play_login.py` 注册/连
 ## 深度功能测试（2026-12-01，Readiness Pass 2 Wave 14 实机全指令与战斗巡检）
 
 - 使用 `scripts/play_sweep_many.py --probe sweep --shapes quick` 与 `--probe combat` 巡检：实机战斗 0 错误；全指令扫测发现 `cmds/object/clone.lpc:20-22` 直接调用 `clone_object(file)` 且未检查 `objectp(obj)` 便调用 `obj->move(...)`，输入不存在路径（如 `clone me`）时崩溃。已加 `catch(obj = clone_object(file))` 与 `objectp(obj)` 守护，`lpcc` 编译 0 警告且实机复测 `clone` 0 错误。
+
+## Readiness C2 Wave 27 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`4` 步，`0` 错误）。
+- `play_walk_probe.py`：`1` 房间 / `0` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`20` 行 / `0` findings（`FINAL {}`）。
+- `lpc_warnings.py`：`40` 编译通过 / `18` 失败；`2` 条独立警告（`/adm/simul_efun/overrides.lpc:21`、`/tmp/tmp_eval_file.lpc:1` 未使用值提示，保留原样）。
+- 结论：clean，无源码改动。

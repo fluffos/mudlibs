@@ -220,3 +220,11 @@ pristine + build-debug，归档端口 40393。`scripts/play_login.py` 注册/连
 ### 深度功能测试（2026-12-02，Readiness Pass 3 Wave 13 跨馆 `clone`/`call` 总清扫）
 
 - 同步修复 `cmds/*/clone.lpc` 在 `file->name(1)` 返回 `0` 时调用 `filter_color()` 报错的问题（KB 06 §7.476 / Rule #258 `clone-filter-color-null-name`）。
+
+## Readiness C2 Wave 27 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`11` 步，`0` 错误，`in:0`）。
+- `play_walk_probe.py`：正常行走（无报错）；`play_combat_probe.py`：各 `20` 回合（仅无害的后台房间 `cannot replace a program with function references, ignored.` 提示）。
+- `play_sweep_lib.py --shapes one`：全扫 `0..89` 无 findings；单跑尾扫 `--start 89`（`173` 行至 `VERB 268 yun`），仅 `san`/`version` 附带无害 `cannot replace a program` 控制台提示及 `semote` `needed-escape`，`0` 运行期错误。
+- `lpc_reach_census.py`：`1597` 房间 / `546` 对象 / `0` 死出口（起点 `/d/city/kedian`）。
+- `lpc_warnings.py`：`10980` 编译通过 / `21` 失败；`0` 条警告。
+- 结论：clean，无源码改动。

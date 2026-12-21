@@ -513,3 +513,11 @@ pristine + build-debug，归档端口 40223。`scripts/play_login.py` 注册/连
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`28` 条玩家指令实机扫测，`0` 控制台/屏幕运行错误。
 - `play_sweep_many.py --probe combat`：`2` 个目标实机战斗探针，`0` 错误。
+
+## Readiness C2 Wave 27 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`12` 步，`0` 错误）。
+- `play_walk_probe.py`：`9` 房间 / `32` 步 / `0` findings；`play_combat_probe.py`：`46`/`56` 回合 / `0` findings。
+- `play_sweep_lib.py --shapes one`：`27` 行，`1` 项 `needed-escape`（`help`），`0` 运行期错误。
+- `lpc_reach_census.py`：`9` 房间 / `0` 对象 / `0` 死出口（起点 `/domains/Cabeiri/square`）。
+- `lpc_warnings.py`：`143` 编译通过 / `1` 失败（`/doc/old/lpc/constructs/ref.lpc`）；`0` 条警告。
+- 结论：clean，无源码改动。

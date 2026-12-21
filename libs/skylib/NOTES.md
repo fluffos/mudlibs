@@ -937,3 +937,10 @@ pristine + build-debug，归档端口 40222。`scripts/play_login.py`（port 492
   2. `handlers/who.lpc`：`domains`/`projects` 未初始化默认空数组，已初始化为 `DOMAIN_H->query_domains() || ({ })` 与 `({ })`；
   3. `secure/handlers/project.lpc` 将 `query_project()` 改为 `varargs`，并修复 `handlers/deity_handler.lpc:48` `get_dir(DEITY_SAVE_DIR+"*.o") - ({"contemplating.o"})` 在空目录时对 `0` 做数组减法导致 `DEITY_H` 加载失败、拖垮 `finger` 指令的问题（加 `|| ({ })` 守护）。
 - 以上 4 个文件 `lpcc` 编译均 0 警告，实机复测 `judge`/`who`/`finger` 全部 0 错误。
+
+## Readiness C2 Wave 27 (2026-12-20)
+- `play_survey.py --relogin`：`in`（`11` 步，`0` 错误）。
+- `play_walk_probe.py`：`1` 房间 / `0` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`0..106` 超时于 `240s`（`0` 控制台错误，`apply` 表单 `stuck-reconnect`、`2` 项 `needed-escape`）；尾扫 `--start 106` 完成（`69` 行，`3` 项 `needed-escape`，`0` 控制台错误）。
+- `lpc_warnings.py`：`2060` 编译通过 / `65` 失败；`0` 条警告。
+- 结论：clean，无源码改动。

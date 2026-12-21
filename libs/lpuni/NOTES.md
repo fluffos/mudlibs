@@ -476,3 +476,9 @@ pristine + build-debug，归档端口 40224。`scripts/play_login.py` 注册/连
 
 - `play_sweep_many.py --probe sweep --shapes quick`：`52` 条玩家指令扫测发现 `reply`（`cmds/std/reply.lpc` 第 22 行）在无人发过 `tell` 时 `who` 为 `0`，直接 `sscanf(who, "%s@%s", ...)` 报错；已加 `if (!stringp(who) || !sizeof(who))` 保护，`lpcc` 编译 `0` 警告，实机复测 `reply` `0` 错误。
 - `play_sweep_many.py --probe combat`：`1` 个目标实机战斗探针，`0` 错误。
+
+## Readiness C2 Wave 27 (2026-12-20)
+- `play_walk_probe.py`：`6` 房间 / `20` 步 / `0` findings；`play_combat_probe.py`：`0` findings。
+- `play_sweep_lib.py --shapes one`：`48` 行，`1` 项 `stuck-reconnect`（`relogin`），`0` 运行期错误。
+- `lpc_warnings.py`：`139` 编译通过 / `13` 失败；`1` 条独立警告（`/adm/simul_efun/overrides.lpc:19` 未使用值提示，保留原样）。
+- 结论：clean，无源码改动。
