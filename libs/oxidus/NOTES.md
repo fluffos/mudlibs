@@ -682,3 +682,8 @@ pristine + build-debug，归档端口 40256。`scripts/mudplay.py`（port 49256�
 - `play_sweep_lib.py --shapes one`：`71` 行 / `0` findings（`FINAL {}`）。
 - `lpc_warnings.py`：`506` 编译通过 / `6` 失败；`0` 条诊断与警告。
 - 结论：clean，无源码改动。
+
+## Upstream Rebase (2026-12-20)
+- `d420cf85eeb5` → `6f51be334f52`（+7 个上游提交）；`0004-fix-compile-warnings.patch` 已对齐上游移除 `if(__restart)` 的 `adm/daemons/grapevine.lpc` 变更，全部 7 个补丁 `git apply --check` 通过。
+- `lpc_warnings.py`：`509` 编译通过 / `6` 失败（较前 `506`/`6` 增加 3 个新文件）；2 条新增注释警告（`/adm/simul_efun/regex.lpc:315,356` `/* found in comment.`），保留上游原文。
+- `play_survey.py --relogin`：`in`（`7` 步，`0` 错误，`in:0`）；`play_walk_probe.py`：`17` 房间 / `40` 步 / `0` findings；`play_sweep_lib.py --shapes one`：`71` 行 `FINAL {}`。
