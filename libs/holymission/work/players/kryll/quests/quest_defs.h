@@ -2,6 +2,7 @@
 
 #define __QUEST_DEFS_H__
 
+#undef ALL
 #define ALL         -1
 #define HOBBE        0
 #define TROLLSLAYER  1

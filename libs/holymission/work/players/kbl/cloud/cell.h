@@ -27,6 +27,7 @@
 #undef CO
 #define CO "cry_on"
 #define CL "clone"
+#undef CD
 #define CD "clone_dest"
 #define LT "light"
 #define AL "alt_name"

@@ -27,6 +27,7 @@
 #endif
 #undef TPN
 #define TPN          (TP->query_name())                     /* name of player    */
+#undef TPL
 #define TPL          (TP->query_level())
 #define TP_POSS      (TP->query_possessive())               /* possissive word   */
 #define TP_PRON      (TP->query_pronoun())                  /* pronoun of player */

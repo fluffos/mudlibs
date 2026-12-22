@@ -10,8 +10,10 @@
 #define LOCKCMDS "/players/nylakoorub/guild/lib/lockcmds/"
 #define QINFO "/players/nylakoorub/4th/quest/gq_info.lpc"
 #define CAP     capitalize
+#undef GM
 #define GM      "guild/master"
 #define GUILD   "vagabond"
+#undef MASTER
 #define MASTER  "nylakoorub"
 #define E       environment()
 #define TP      this_player()
@@ -37,6 +39,7 @@
 #define QS      query_str()
 #define QC      query_con()
 #define QD      query_dex()
+#undef TPL
 #define TPL	TP->query_level()
 #define TPLEG   TP->query_legend_level()
 #define TPD     this_player()->query_dex()
