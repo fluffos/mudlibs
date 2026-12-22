@@ -9,7 +9,7 @@
 #define GEBIET "turm/dunkelelfen"
 
 #include "../../../def.h"
-#include "/players/archon/standard/standard.h"
+#include "/d/huegelland/zordan/holzfaeller/room/standard.h"
 #include "../quest.h"
 
 #ifndef STD

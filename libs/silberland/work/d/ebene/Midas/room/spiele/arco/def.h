@@ -9,7 +9,7 @@
 #define GEBIET "arco"
 
 #include "../../../../def.h"
-#include "/players/archon/standard/standard.h"
+#include "/d/huegelland/zordan/holzfaeller/room/standard.h"
 
 #ifndef SPIEL
 #define SPIEL "/d/ebene/"  MAGIERNAME "/" GEBIET "/spiel/"

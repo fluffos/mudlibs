@@ -9,7 +9,7 @@
 #define GEBIET "tunnelsystem"
 
 #include "../../def.h"
-#include "/players/archon/standard/standard.h"
+#include "/d/huegelland/zordan/holzfaeller/room/standard.h"
 
 #ifndef STD
 #define STD "/d/unterwelt/" MAGIERNAME "/" GEBIET "/std/"

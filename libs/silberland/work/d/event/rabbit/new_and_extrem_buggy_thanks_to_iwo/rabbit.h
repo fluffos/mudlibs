@@ -1,4 +1,4 @@
-#include "../event.h"
+#include "/d/event/event.h"
 
 #define RABBITMASTER RABBIT("master/master")
 #define EVENTRABBIT RABBIT("npc/hasi")

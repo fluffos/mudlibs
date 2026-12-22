@@ -9,7 +9,7 @@
 #define GEBIET "turm"
 
 #include "../../def.h"
-#include "/players/archon/standard/standard.h"
+#include "/d/huegelland/zordan/holzfaeller/room/standard.h"
 #include "quest.h"
 
 #define P_TURMDEFENDER  "archon_turmdefender"
