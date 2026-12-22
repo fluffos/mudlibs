@@ -1,7 +1,7 @@
 #ifndef SYS_THING_H
 #define SYS_THING_H 1
 
-#include <base.h>
+#include "/players/mateese/micro/i/b/base.h"
 #include "moving.h"
 
 // Properties
