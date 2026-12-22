@@ -1,6 +1,6 @@
 #include "/d/Emerald/defs.h"
 #include "/d/Emerald/common/guild/pirates/pirates_defs.h"
-#include "/d/Emerald/lib/prestige.h"
+#include "/d/Shire/prestige.h"
 
 int introed;
 
