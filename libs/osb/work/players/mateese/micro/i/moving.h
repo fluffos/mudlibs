@@ -4,17 +4,23 @@
 // Move methods
 
 #define M_NORMAL   0  // normal move, with all checks.
+#undef M_GO
 #define M_GO       1  // a simple walk, MsgIn/MsgOut are used for messages.
+#undef M_TELEPORT
 #define M_TELEPORT 2  // teleport, MMsgIn/MMsgOut are used for messages.
+#undef M_PUT
 #define M_PUT      3  // is like dropping to a special destination
+#undef M_DROP
 #define M_DROP     4  // if the extra arg is !=0, we move silently
 #define M_TAKE     5
+#undef M_GIVE
 #define M_GIVE     6  // is like M_TAKE and M_DROP in one move
 
 // Object shall be destructed. This method is just used when the object
 // will be destructed or selfdestructs and notifies its environment with
 // destination = 0 and method = M_DESTRUCT.
 
+#undef M_DESTRUCT
 #define M_DESTRUCT  7
 
 // Move modifications
