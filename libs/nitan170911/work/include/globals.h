@@ -331,6 +331,8 @@
 #define EXIT(n) n + EXIT_SIZE + 1
 #define ARMOR_D(x) ("/clone/armor/" + x)
 #define BINGQI_D(x) ("/clone/weapon/" + x)
+#define HOUSE_D "/u/lonely/syzfhouse/adm/daemons/housed"
+#define FACTION_D "/u/lonely/syzfhouse/adm/daemons/factiond"
 
 #undef PROFILE_COMMANDS
 #undef COUNT_COMMAND_TIMECOST
