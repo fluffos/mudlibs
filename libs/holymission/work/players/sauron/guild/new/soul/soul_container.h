@@ -20,7 +20,7 @@
 
 // Preprocessor directives:
 
-#include "/players/sauron/guild/soul/soul_basic.h"
+#include "/players/sauron/guild/new/soul/soul_basic.h"
 
 // End preprocessor directives.
 

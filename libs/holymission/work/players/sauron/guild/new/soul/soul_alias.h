@@ -3,7 +3,7 @@
 //	Monk's soul alias handling funs.			Sauron.
 //
 // File:						Started:
-//	/players/sauron/guild/soul/soul_alias.h		041096.
+//	/players/sauron/guild/new/soul/soul_alias.h		041096.
 //
 // Purpose:
 //	This file contains the guild soul's alias handling funs.
@@ -20,7 +20,7 @@
 
 // Preprocessor directives:
 
-#include "/players/sauron/guild/soul/soul_basic.h"
+#include "/players/sauron/guild/new/soul/soul_basic.h"
 
 // End preprocessor directives.
 
