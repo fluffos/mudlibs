@@ -1,4 +1,4 @@
-#include "/players/qclxxiv/myroom.h"
+#include "/players/mangla/gal/qclxxiv/myroom.h"
 /* defines HOME */
 
 #undef EXTRA_RESET

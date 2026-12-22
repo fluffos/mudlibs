@@ -41,5 +41,5 @@
 #define HIT(x)     hit_player(x)
 #define HITP(x, y) hit_player(x, y)
 
-#include "/players/baer/ansi.h"
+#include "/players/mangla/gal/baer/ansi.h"
 

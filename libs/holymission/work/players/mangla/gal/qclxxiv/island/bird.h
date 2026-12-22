@@ -1,5 +1,5 @@
 #define HOME "players/qclxxiv/"
-#include "/players/qclxxiv/naming.h"  /* TITLE + NAME */
+#include "/players/mangla/gal/qclxxiv/naming.h"  /* TITLE + NAME */
 
 inherit "players/qclxxiv/island/bird";
 
