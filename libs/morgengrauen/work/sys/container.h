@@ -53,7 +53,7 @@
 
 // prototypes
 // from: container/description.c
-visible varargs mixed make_invlist(object viewer, mixed inv, int array);
+public varargs mixed make_invlist(object viewer, mixed inv, int array);
 
 // from: container/restrictions.c
 int query_weight_contents();

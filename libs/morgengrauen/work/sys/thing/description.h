@@ -77,7 +77,7 @@
 public varargs int id(string str, int lvl);
 
 // check IDs vs. string*
-visible int match_ids(string *list);
+public int match_ids(string *list);
 
 // add an id to the current object
 public void AddId(string|string* str);
@@ -116,10 +116,10 @@ public varargs void RemoveReadDetail( string|string* keys );
 public varargs void RemoveTouchDetail( string|string* keys );
 
 // add a special detail to object
-visible void AddSpecialDetail(string|string* keys, string functionname );
+public void AddSpecialDetail(string|string* keys, string functionname );
 
 // remove a special detail to object
-visible void RemoveSpecialDetail( string|string* keys );
+public void RemoveSpecialDetail( string|string* keys );
 
 nosave void GiveEP(int type, string key);
 
