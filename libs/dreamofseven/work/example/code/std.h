@@ -21,7 +21,7 @@
 #endif
 
 #include "portability.h"
-#include "macros.h"
+#include "/include/net/macros.h"
 #ifndef _FUNC_SPEC_
 #   include "std_incl.h"
 #   include "malloc_incl.h"
