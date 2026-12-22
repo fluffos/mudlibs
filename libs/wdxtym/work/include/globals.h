@@ -234,5 +234,6 @@
 #define BUFF_STR "buff/attr/str"
 #define XYWAR_D "/u/lonely/xyward"
 #define HOUSE_D "/u/lonely/syzfhouse/adm/daemons/housed"
+#define MYGIFT_D "/u/lonely/skybook/mygiftd"
 
 #undef PROFILE_COMMANDS
