@@ -150,6 +150,7 @@
 #define STICK                    "/std/weapon/stick"
 #define UNARMED                  "/std/weapon/unarmed"
 #define STORY_DIR "/clone/gift/"
+#define STORY_D   "/clone/gift/storyd"
 #define TRANSFER_MODE 23
 #define MAILDIR "/data/mail/"
 #define BOOK                     "/std/item/book"
