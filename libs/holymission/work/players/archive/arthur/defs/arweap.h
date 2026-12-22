@@ -2,7 +2,7 @@
  * give them a kind of damage, where they will break, and wear as
  * the dammage on the weapon goes up. code started on 09.07.94 
  * Final edit on 11.04.94 */
-#include "/players/arthur/defs/ardefs.h"
+#include "/players/archive/arthur/defs/ardefs.h"
 
 int lvl,dx,st,ran,wep_flex,wep_dam,st_dam,fg;
 string own_name,el;
