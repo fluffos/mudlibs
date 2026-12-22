@@ -29,6 +29,20 @@
 #define SELF_A_WAIST    SELF_DIR"armor/waist"
 #define SELF_A_WRISTS   SELF_DIR"armor/wrists"
 
+class weapon_args
+{
+	string fname;
+	string name;
+	string id;
+	string desc;
+	string wield_msg;
+	string unwield_msg;
+	string material;
+	int damage;
+	int mangle;
+	int weapon_flag;
+	string weapon_effect;
+}
 #endif
 
 void init_armor(int armor) { set("armor_prop/armor", armor); }
