@@ -4,7 +4,9 @@
 
 #undef NEWLEVELSYSTEM
 
+#ifndef TP
 #define TP		this_player()
+#endif
 #define TPN		this_player()->query_name()
 #define TPL		this_player()->query_level()
 #define TPSP		this_player()->query_sp()
@@ -53,7 +55,9 @@
 #define ENV		environment
 #define ALL		all_inventory
 
+#ifndef TELL
 #define TELL		tell_object
+#endif
 #define TELLR		tell_room
 #define MOVE		move_object
 #define MOVEP		move_player
@@ -64,8 +68,12 @@
 #define HIT(x)		hit_player(x)
 #define HITP(x, y)	hit_player(x, y)
 
+#ifndef CD
 #define CD		"/sys/chatd"
+#endif
+#ifndef GM
 #define GM		"/guild/master"
+#endif
 #define QR		"/room/quest_room"
 #define RM		"/race/master"
 #define RLM		"/religion/master"
