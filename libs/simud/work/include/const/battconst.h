@@ -87,7 +87,7 @@ int main( string param ) { \
       {  notify_fail("You are in no position to do that, your form is wrong.\n"); return 0; } \
    if( param ) tlist = all_present( param, environment(this_player()) ); \
    else tlist = 0; \
-   if( tlist ) foreach(target : tlist) { \
+   if( tlist ) foreach(target in tlist) { \
       WALK_DAEMON->init_walk_action( WALK_DAEMON->shape_adjacent(), target->query_coord(), BATTLE_DAEMON->make_action(target,readiness) ); \
       if( catch("/bin/kill"->attack_target( target )) ) \
          this_player()->start_combat( target );\
