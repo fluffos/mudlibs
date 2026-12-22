@@ -50,6 +50,7 @@
 #define FA "/wizards/amun/fallenangels/armour"
 #define FO "/wizards/amun/fallenangels/objects"
 
+#ifndef NO_AMUN_SP_SAP
 int sp_sap() {
 object tp = this_player();
 if (tp && !tp->query_riding()) {
@@ -57,5 +58,6 @@ tp->add_sp(-50);
 write("You feel weaker as you move through the swamp."); 
 }
 return 1; }
+#endif
 
 #endif
