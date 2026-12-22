@@ -202,7 +202,7 @@ int do_pull(string arg)
 
 int do_shoot()
 {
-        object me, victim, ob, env, obj, arrow, dest, where;
+        object me, victim, ob, env, arrow, dest;
         string enemy, dir, target, limb, str;
         mapping exit;
 
