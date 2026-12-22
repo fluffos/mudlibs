@@ -49,14 +49,20 @@ fi
 # The one trim/exclude ruleset for what ships in every lib's zip (see
 # this file's header) -- there is no separate WASM-side ruleset any more.
 EXCLUDES=(
-  --exclude='/log/'
+  --exclude='/log/' --exclude='log/'
   --exclude='/.git/' --exclude='/.git'
-  --exclude='/www/' --exclude='/temp/' --exclude='/backup/'
-  --exclude='fluffos64/'
+  --exclude='/www/' --exclude='/web/' --exclude='/temp/' --exclude='/backup/'
+  --exclude='fluffos64/' --exclude='fluffos32/' --exclude='driver32/' --exclude='driver64/'
+  --exclude='/bin/driver' --exclude='/bin/lpcc' --exclude='/bin/json2o' --exclude='/bin/o2json'
+  --exclude='trace_lpcc.json'
+  --exclude='swapfile.*'
+  --exclude='*.log' --exclude='*.old' --exclude='*.swp' --exclude='*.nul'
   --exclude='*.bak' --exclude='*.b'
   --exclude='*.exe' --exclude='*.dll'
   --exclude='*.exe1' --exclude='*.exe2'
   --exclude='*.zip' --exclude='*.rar' --exclude='*.gz' --exclude='*.7z'
+  --exclude='*.bz2' --exclude='*.tar' --exclude='*.xz'
+  --exclude='*.wma' --exclude='*.mp3' --exclude='*.wav' --exclude='*.ttf' --exclude='*.mht'
   --exclude='core.*' --exclude='/core'
   --exclude='*.5555' --exclude='*.6666' --exclude='*.3333' --exclude='*.8888'
 )
