@@ -3,7 +3,7 @@
  *      The standard set of ANSI codes for mudlib use.
  */
 
-#include "/players/reflex/lib/include/esc.h"
+#include <esc.h>
 #define CSI     ESC + "["
  
 		/*  Foreground Colors  */

@@ -1,5 +1,5 @@
 #define BLANKS "                                                                        "
-#include "/players/feldegast/closed/ansi.h"
+#include <ansi.h>
 
 string color_pad(string str,int len) {
   int i,l;

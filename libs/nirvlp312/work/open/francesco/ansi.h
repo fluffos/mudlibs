@@ -3,7 +3,7 @@
  *      The standard set of ANSI codes for mudlib use.
  */
 
-#include "/players/llew/closed/esc.h"
+#include <esc.h>
 #define CSI     ESC + "["
  
 		/*  Foreground Colors  */

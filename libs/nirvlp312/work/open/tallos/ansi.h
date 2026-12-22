@@ -5,7 +5,7 @@
 
 #ifndef _COLOR_
 #define _COLOR_
-#include "/players/feldegast/closed/esc.h"
+#include <esc.h>
 #define CSI     ESC + "["
  
 		/*  Foreground Colors  */

@@ -4,7 +4,7 @@
  *      Edited by Vertebraker, added BEEP, HIK, HIBLK
  */
 
-#include "esc.h"
+#include <esc.h>
 #define ESC esc
 #define CSI     ESC + "["
 
