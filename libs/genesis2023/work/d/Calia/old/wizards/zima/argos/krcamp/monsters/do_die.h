@@ -1,7 +1,6 @@
 #define NUM_DEATHS 6
 void say_death(object dead_kretan) {
    object TR=environment(dead_kretan);
-   string msg;
    string short=(dead_kretan->query_short());
  
    /* hand off banner, if he has it */

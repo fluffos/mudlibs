@@ -175,7 +175,6 @@ int m_action_kin (string sArgs)
 {
   object oWho = this_player ();
   object *aoObjects;
-  object oObject;
 
   notify_fail ("Which dragon do you wish to claim your kin ?\n");
 
@@ -392,9 +391,7 @@ int m_action_look (string sArgs)
 
 int m_action_poke (string sArgs)
 {
-  object oWho = this_player ();
   object *aoObjects;
-  string *asAdverb;
 
   notify_fail ("Whom do you wish to poke ?\n");
 

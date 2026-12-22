@@ -13,7 +13,6 @@ consider(string str)
 {
     int  align;
     object *oblist, ob;
-    string st, pr, nr, tr, typ, order;
 
     oblist = parse_this(str, "[the] %l");
 

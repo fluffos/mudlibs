@@ -218,8 +218,6 @@ void
 sever_limb(string piece, string metname, string nonmetname, object killer)
 {
     object corpse, part, me = killer;
-    string *str, *message, tmp;
-    int i;
 
     corpse = present("corpse", environment(me));
     if (corpse->query_npc())
@@ -978,7 +976,7 @@ c_can_attack(object ob, string verb)
 int
 special(string str)
 {
-    object ob, *obj, weapon, *weapons;
+    object ob, *obj, weapon;
     object liv = TP;
     string how;
     int tmp;
@@ -1143,7 +1141,6 @@ void do_special(object ob, object liv)
     object weapon, leader;
     int hitres, weaponmod, statmod, skillmod, pen, hit, skill;
     string *messages, hdesc, metname, nonmetname;
-    int i = random(2);
 
     /* We arent preparing, so we shouldnt continue. */
     if (!liv->query_prop(PLAYER_I_MATTACK_PREPARING)) return;
@@ -1406,7 +1403,6 @@ int defend(string str)
 {
     object ob, *obj, shield, shadow;
     object liv = TP;
-    string how;
     int tmp;
 
     NF("Defend whom?\n");

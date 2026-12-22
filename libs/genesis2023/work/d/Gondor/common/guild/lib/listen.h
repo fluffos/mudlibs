@@ -48,9 +48,7 @@ test_for_info(object creature, int detfactor)
             apprmon,
             listen,
             lvl;
-    string  livinfo,
-            sizestr,
-            racestr;
+    string sizestr, racestr;
 
     if (!objectp(creature))
 	return "You think you hear something.\n";

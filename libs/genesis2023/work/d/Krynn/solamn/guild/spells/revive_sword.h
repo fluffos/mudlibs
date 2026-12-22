@@ -89,7 +89,6 @@ public void
 revive_message(object caster, object *targets)
 {
     object who = targets[0];
-    int mana,mxhp,hp,healed;
 
     set_this_player(caster);
     write("Life energy radiates from the medal. It causes the flesh of"+

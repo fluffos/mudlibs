@@ -411,14 +411,7 @@ do_plexus(object target, int force : (: 0 :))
     object   combat_ob,
              stun,
              armour;
-    string   text;
-    int      i,
-             pen,
-             ac,
-            *hit_ids,
-             enemy_armour_ac,
-             hit,
-             stun_time;
+    int      i, pen, ac, *hit_ids, hit, stun_time;
     mixed    why,
             *hitloc,
              plex_resistance;

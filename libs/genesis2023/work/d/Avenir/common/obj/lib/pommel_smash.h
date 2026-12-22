@@ -15,7 +15,7 @@ void
 do_pommel(object me, object victim)
 {
     object wep;
-    int success, c, w, pen, dam, how;
+    int pen, dam, how;
     mixed *hitres, where;
     string str;
     string *randhit = ({"face", "head", "nose", "eye", "chin", "cheek"});

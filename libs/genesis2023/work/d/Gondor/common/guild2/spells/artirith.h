@@ -38,11 +38,7 @@
 mixed
 do_artirith(string str)
 {
-    object  tp = this_player(),
-            env = environment(tp),
-           *ingr_arr,
-            robe,
-            obj;
+    object  tp = this_player(), env = environment(tp), *ingr_arr, obj;
     int     is_wiz = tp->query_wiz_level(),
             fail,
             result;

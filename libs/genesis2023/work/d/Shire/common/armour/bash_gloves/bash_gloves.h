@@ -8,7 +8,6 @@
 // time the gloves get worn and removed, is not recompiled often.
 
 #pragma strict_types
-#pragma save_binary
 
 //-------------------------------------------------------------------
 

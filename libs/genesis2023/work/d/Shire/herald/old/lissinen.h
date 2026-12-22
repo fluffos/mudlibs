@@ -45,7 +45,7 @@ mixed
 do_tend_spell(string who)
 {
     object target, *oblist, *ingr_arr;
-    int i, success, is_wiz, before, after, amount, res;
+    int is_wiz, before, after, amount, res;
     string fail;
 
     is_wiz = TP->query_wiz_level();

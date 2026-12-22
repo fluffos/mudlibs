@@ -89,7 +89,6 @@ spray_desc_damage(object caster, object target, int phurt, string hitloc_desc)
 public void
 prismatic_spray_desc_damage(object caster, object target, mixed * result)
 {
-    string caster_message, target_message, watcher_message;
     // result is in array of:
     //  ({ proc_hurt, hitloc desc, phit, dam, hitloc id })
     int phurt = result[0];

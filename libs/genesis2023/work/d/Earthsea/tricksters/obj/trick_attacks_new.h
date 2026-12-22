@@ -139,7 +139,7 @@ void set_recover(object tr)
 
 void exec_attack(object tr)
 {
- int dam,pen,i;
+ int dam, pen;
  mixed hitres;
  mixed *desc;
  object block;

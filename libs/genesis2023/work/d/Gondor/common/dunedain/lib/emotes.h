@@ -119,11 +119,7 @@ ecry(string str)
 int
 behold(string str)
 {
-    object *oblist = ({}),
-           *elves,
-            item,
-           *items,
-            tp = TP;
+    object *oblist = ({}), *elves, *items, tp = TP;
     string *how,
             item_str;
 
@@ -184,8 +180,7 @@ int
 dlaugh(string str)
 {
     int     so;
-    object *oblist,
-            tp = TP;
+    object *oblist;
     string *how;
 
     how = parse_adverb_with_space(str, "comfortingly", 0);
@@ -295,8 +290,7 @@ dsmile(string str)
 int
 dstare(string str)
 {
-    object *oblist,
-            tp = TP;
+    object *oblist;
     string *how;
 
     how = parse_adverb_with_space(str, "grimly", 0);
@@ -324,8 +318,7 @@ dstare(string str)
 int
 drefuse(string str)
 {
-    object *oblist,
-            tp = TP;
+    object *oblist;
     string *how;
 
     how = parse_adverb_with_space(str, "steadfastly", 0);
@@ -352,8 +345,7 @@ drefuse(string str)
 int
 elfhail(string str)
 {
-    object *oblist,
-            tp = TP;
+    object *oblist;
     string *how;
 
     how = parse_adverb_with_space(str, "deeply", 0);
@@ -381,8 +373,7 @@ elfhail(string str)
 int
 embrace(string str)
 {
-    object *oblist,
-            tp = TP;
+    object *oblist;
     string *how;
 
     how = parse_adverb_with_space(str, "warmly", 0);
@@ -409,8 +400,7 @@ embrace(string str)
 int
 farewell(string str)
 {
-    object *oblist,
-            tp = TP;
+    object *oblist;
     string *how;
 
     how = parse_adverb_with_space(str, "warmly", 0);
@@ -626,7 +616,6 @@ speak_adunaic(string str)
 {
     mixed   gag;
     string *words, *texts;
-    object *objs;
     string  msg;
     int     line;
    
@@ -680,7 +669,6 @@ speak_adunaic(string str)
 int
 sing(string str)
 {
-    int     sing_alarm;
     object  tp = TP;
     string  title;
 
@@ -961,8 +949,7 @@ turneyes(string str)
 int
 uplift(string str)
 {
-    object *oblist,
-            tp = TP;
+    object tp = TP;
     string *how;
 
     how = parse_adverb_with_space(str, "deeply", 0);
@@ -981,8 +968,7 @@ uplift(string str)
 int
 wellmet(string str)
 {
-    object *oblist,
-            tp = TP;
+    object *oblist;
     string *how;
 
     how = parse_adverb_with_space(str, "happily", 0);

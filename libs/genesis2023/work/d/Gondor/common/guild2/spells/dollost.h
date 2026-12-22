@@ -47,12 +47,7 @@
 mixed
 do_dollost(string str)
 {
-    object  tp = this_player(),
-    env = environment(tp),
-    *ingr_arr,
-    *target,
-    robe,
-    obj;
+    object  tp = this_player(), env = environment(tp), *ingr_arr, *target, obj;
     int     is_wiz = tp->query_wiz_level(),
     strength,
     mana,

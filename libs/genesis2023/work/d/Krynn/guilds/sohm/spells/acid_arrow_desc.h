@@ -95,7 +95,6 @@ arrow_desc_damage(object caster, object target, int phurt, string hitloc_desc)
 public void
 acid_arrow_desc_damage(object caster, object target, mixed * result)
 {
-    string caster_message, target_message, watcher_message;
     // result is in array of:
     //  ({ proc_hurt, hitloc desc, phit, dam, hitloc id })
     int phurt = result[0];

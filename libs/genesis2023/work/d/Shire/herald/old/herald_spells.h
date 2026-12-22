@@ -131,7 +131,7 @@ int filter_living(object obj);
 varargs mixed
 check_player(object who, mixed ingr, int mana, int wis)
 {
-    int i, craft;
+    int craft;
     object *ob_arr;
 
     /* Make sure that wizards can always cast it */

@@ -156,7 +156,6 @@ guildlist(string str)
 int
 leave(string str)
 {
-    int i, num;
     string squire, knight;
     
     NF("Leave what? The Solamnian Knights?\n");

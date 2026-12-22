@@ -2,7 +2,6 @@
  * The Revelations list for OotS
  */
 
-#pragma save_binary
 #pragma strict_types
 
 #include <stdproperties.h>

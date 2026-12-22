@@ -469,7 +469,6 @@ mface(string str)
 {
     object *oblist;
     string *how = parse_adverb_with_space(str, "with recognition", 0);
-    string tmp3, tmp2;
 
     /* Find if argument is valid */
     oblist = parse_this(how[0], "[at] [the] %i");
@@ -635,9 +634,9 @@ minspect(string str)
 public int
 mnarrow(string str)
 {
-    object *oblist, wep, scabbard;
+    object *oblist, wep;
     string *how = parse_adverb_with_space(str, "in anger", 0);
-    string tmp, tmp2, tmp3, hands, hands2;
+    string hands, hands2;
 
     /* Find if argument is valid */
     oblist = parse_this(how[0], "[at] [the] %i");

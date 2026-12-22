@@ -73,7 +73,7 @@ mixed
 consider_message(object caster, object *targets)
   {
     int level, sublevel, stat, align;
-    object ob, *arr;
+    object ob;
     string st, pr, nr, tr, typ;
 
     set_this_player(caster);

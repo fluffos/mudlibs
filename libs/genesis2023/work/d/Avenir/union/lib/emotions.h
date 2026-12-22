@@ -192,7 +192,6 @@ clash(string str)
 public int
 cross(string str)
 {
-    string ret;
     mixed *objs = TP->query_weapon(-1);
 
     if (sizeof(objs) < 2)
@@ -662,7 +661,6 @@ mourn(string str)
 public int
 murmur(string str)
 {
-    object *oblist;
 
     if (!strlen(str))
     {

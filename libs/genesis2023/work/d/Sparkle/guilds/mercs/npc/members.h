@@ -51,7 +51,7 @@ string
 query_member_list()
 {
     object *wizards, *members, *icamp, *ocamp;
-    string title, list_r, list_i, list_o, res, aft;
+    string list_r, list_i, list_o, aft;
     int    i, k;
 
     if(TP->query_wiz_level())

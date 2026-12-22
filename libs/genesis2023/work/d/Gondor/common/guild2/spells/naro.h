@@ -50,19 +50,8 @@ mixed   do_maetho(object target, object victim, int res);
 mixed
 do_naro(string str)
 {
-    object  tp = this_player(),
-    env = environment(tp),
-    *ingr_arr,
-    *target,
-    *victim,
-    robe;
-    int     is_wiz = tp->query_wiz_level(),
-    min_level,
-    diff,
-    level,
-    s,
-    mana_cost,
-    fail;
+    object  tp = this_player(), env = environment(tp), *ingr_arr, *target, *victim;
+    int     is_wiz = tp->query_wiz_level(), min_level, diff, level, s, mana_cost;
     mixed   result;
     string  level_word,
     rest,

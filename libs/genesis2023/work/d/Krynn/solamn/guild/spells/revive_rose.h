@@ -54,8 +54,6 @@ revive_mutter(mixed target)
 public object *
 revive_target(string str)
 {
-    int i;
-    mixed *targ;
 
     if (str)
       return 0;
@@ -67,7 +65,6 @@ public void
 revive_message(object caster, object *targets)
 {
     object who = targets[0];
-    int mana,mxhp,hp,healed;
 
     set_this_player(caster);
     write("Life energy radiates from the medal. It causes the flesh of"+

@@ -166,7 +166,6 @@ msay(string str)
     object *oblist;
     string  race = this_player()->query_race_name();
     string  lang_race;
-    string  pos = this_player()->query_possessive();
     int     skill;
     string  *words;
     int     sentence_size;

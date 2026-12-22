@@ -53,7 +53,6 @@ int
 dhold(string str)
 {
     object *oblist;
-    string name;
 
     if (!str)
     {

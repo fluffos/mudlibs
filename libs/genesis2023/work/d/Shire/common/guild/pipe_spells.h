@@ -251,7 +251,7 @@ update_shire_spells()
 varargs mixed
 check_player(object who, mixed ingr, int mana, int wis)
 {
-    int i, craft;
+    int craft;
     object *ob_arr;
 
     /*
@@ -582,7 +582,7 @@ mixed
 do_tend_spell(string who)
 {
     object target, *ingr_arr;
-    int i, success, is_wiz, before, after;
+    int is_wiz, before, after;
     string fail;
 
     is_wiz = this_player()->query_wiz_level();
@@ -669,7 +669,7 @@ mixed
 do_cure_spell(string who)
 {
     object target, *ingr_arr;
-    int i, success, is_wiz, before, after;
+    int is_wiz, before, after;
     string fail;
 
     is_wiz = this_player()->query_wiz_level();
@@ -874,7 +874,7 @@ mixed
 do_clv_spell(string who)
 {
     object target, *ingr_arr;
-    int i, success, is_wiz;
+    int is_wiz;
     string fail;
 
     is_wiz = this_player()->query_wiz_level();
@@ -953,7 +953,7 @@ mixed
 do_protect_spell(string str)
 {
     object tp, *ingr_arr;
-    int i, success, is_wiz;
+    int is_wiz;
     string fail;
 
     tp = this_player();
@@ -1010,7 +1010,7 @@ do_protect_spell(string str)
 do_hex_spell(string who)
 {
     object target, caster, curse, *ingr_arr;
-    int i, success, is_wiz;
+    int success, is_wiz;
     string fail;
 
     caster = TP;

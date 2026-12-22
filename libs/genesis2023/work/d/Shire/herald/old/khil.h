@@ -18,7 +18,7 @@ mixed
 do_align_spell(string who)
 {
     object target, *oblist, *ingr_arr;
-    int i, success, is_wiz, result;
+    int is_wiz, result;
     string fail;
 
     is_wiz = this_player()->query_wiz_level();

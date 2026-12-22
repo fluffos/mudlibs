@@ -143,7 +143,7 @@ try_down()
 public void
 check_things()
 {
-    int i, interval;
+    int i;
     object *op, thing;
     
     if (DEBUG != 0)

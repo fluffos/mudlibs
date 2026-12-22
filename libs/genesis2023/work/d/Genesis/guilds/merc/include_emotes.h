@@ -464,7 +464,7 @@ mdeclare(string str)
     string *how = parse_adverb_with_space(str, ".", 0);
     string lord = MCREST->query_members_lord(TP->query_name());
     string gender;
-    object lord_here, *tmp;
+    object lord_here;
 
     /* Setup failure message */
     notify_fail("Declare your loyalty to the cause [how]?\n");
@@ -593,7 +593,6 @@ mface(string str)
 {
     object *oblist;
     string *how = parse_adverb_with_space(str, "with recognition", 0);
-    string tmp3, tmp2;
 
     /* Find if argument is valid */
     oblist = parse_this(how[0], "[at] [the] %i");
@@ -628,7 +627,7 @@ mfarewell(string str)
     string lord = MCREST->query_members_lord(TP->query_name());
     string *how, gender, tmp, tmp2, name = "";
     int merc_status;
-    object *oblist, lord_here, weapon;
+    object *oblist, weapon;
     mixed *tmp_oblist;
 
     /* Setup failure message */
@@ -940,7 +939,7 @@ mhail(string str)
     string lord = MCREST->query_members_lord(TP->query_name());
     string *how, gender, tmp, tmp2, name = "";
     int merc_status;
-    object *oblist, lord_here, weapon;
+    object *oblist, weapon;
     mixed *tmp_oblist;
 
     /* Setup failure message */
@@ -1160,7 +1159,7 @@ mkill(string str)
     string lord = MCREST->query_members_lord(TP->query_name());
     string *how, gender, tmp, tmp2, name = "";
     int merc_status;
-    object *oblist, lord_here, weapon, ob;
+    object *oblist, weapon, ob;
     mixed *tmp_oblist;
 
     /* Setup failure message */

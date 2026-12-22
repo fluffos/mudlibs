@@ -8,7 +8,6 @@
 // bug(s):
 // to-do: 
 
-#pragma save_binary
 
 #include <wa_types.h>
 #include <composite.h>
@@ -59,7 +58,6 @@ int
 mcoin(string str)
 {
     object *oblist;
-    string pstr;
 
     if (!IS_MEMBER(TP))
     {
@@ -289,7 +287,7 @@ mime_fail()
 void
 my_mime(object tp, object who, string str)
 {
-    int    i, skill;
+    int skill;
     string mf = mime_fail();
 
     if (!present(who, environment(tp)))

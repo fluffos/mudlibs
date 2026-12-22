@@ -41,9 +41,7 @@
 
 int m_action_bicker (string sArgs)
 {
-  object oWho = this_player ();
   object *aoObjects;
-  string sFragment;
 
   notify_fail ("With whom do you wish to bicker ?\n");
 
@@ -161,7 +159,6 @@ int m_action_bow (string sArgs)
 {
   object oWho = this_player ();
   object *aoObjects;
-  string sFragment;
 
   notify_fail ("To whom do you wish to bow ?\n");
 
@@ -873,7 +870,6 @@ int m_action_honor (string sArgs)
 {
   object oWho = this_player ();
   object *aoObjects;
-  string sFragment;
 
   notify_fail ("Whom do you wish to honor ?\n");
 

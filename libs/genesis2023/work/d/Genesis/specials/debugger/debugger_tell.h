@@ -80,8 +80,6 @@ variable2string(mixed var)
 public varargs void
 send_debug_message(string tag, mixed input, string file)
 {
-    object * debuggers;
-    object player;
     string text;
         
     if (!tag || !input)

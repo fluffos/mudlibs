@@ -42,7 +42,6 @@ string
 dowhat()
 {
     string name = TP->query_name(); 
-    string noname = TP->query_nonmet_name();
 
     switch (random(11))
     {

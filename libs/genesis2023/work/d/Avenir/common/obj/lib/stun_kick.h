@@ -13,7 +13,7 @@ void
 do_stun_kick(object me, object victim)
 {
     object boots;
-    int success, b, c, pen, dam;
+    int b, pen, dam;
     mixed *hitres;
 
     if (!objectp(me))

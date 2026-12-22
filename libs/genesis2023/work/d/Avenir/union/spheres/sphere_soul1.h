@@ -2,7 +2,7 @@ public int
 uaccept_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // check for union, correct garb, fix capitalization
 
@@ -51,7 +51,7 @@ public int
 uaclolthayr_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // check for corpse
 
@@ -249,7 +249,7 @@ public int
 ualoof_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -286,7 +286,7 @@ public int
 uapprove_emote(string arg)
 {
     object *oblist;
-    string *how, adverb, tmp;
+    string *how, adverb;
     string pos = this_player()->query_possessive();
 
     how = parse_adverb_with_space(arg, "approvingly" , 0);
@@ -323,7 +323,7 @@ public int
 uassess_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
     string pos = this_player()->query_possessive();
 
 
@@ -369,7 +369,7 @@ uassess_emote(string arg)
 public int
 uassist_emote(string arg)
 {
-    object *oblist, recipient, tp;
+    object tp;
     string *how, adverb, tmp;
 
     // join in attack, check for teammates attacking
@@ -520,7 +520,7 @@ public int
 ubored_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -560,7 +560,7 @@ public int
 ubow_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
     string pos = this_player()->query_possessive();
 
 
@@ -635,7 +635,7 @@ public int
 ubrush_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -729,7 +729,7 @@ public int
 ucare_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
     string pos = this_player()->query_possessive();
 
 
@@ -769,7 +769,7 @@ public int
 ucaress_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
     string pos = this_player()->query_possessive();
 
 
@@ -825,8 +825,8 @@ ucaress_emote(string arg)
 public int
 ucasesort_emote(string arg)
 {
-    object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    object tp;
+    string *how, adverb;
 
     // check for case around
 
@@ -959,7 +959,7 @@ ucheer_emote(string arg)
 public int
 uchoose_emote(string arg)
 {
-    object *oblist, recipient, tp;
+    object tp;
     string *how, adverb, tmp;
 
     // true
@@ -994,7 +994,7 @@ public int
 ucompell_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
     string pos = this_player()->query_possessive();
 
 
@@ -1041,7 +1041,7 @@ public int
 ucommit_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
     string pos = this_player()->query_possessive();
 
 
@@ -1196,7 +1196,7 @@ public int
 uconsider_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // make target shiver, DIS
 
@@ -1353,7 +1353,7 @@ public int
 ucount_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1396,7 +1396,7 @@ public int
 ucrime_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
     string *killer;
     mixed weapons;
 
@@ -1512,7 +1512,7 @@ public int
 ucurl_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
     string pos = this_player()->query_possessive();
 
 
@@ -1554,7 +1554,7 @@ public int
 ucurtsey_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1590,7 +1590,7 @@ ucurtsey_emote(string arg)
 public int
 udeclare_emote(string arg)
 {
-    object *oblist, recipient, tp;
+    object tp;
     string *how, adverb, tmp;
 
     // check for weapon, slam fist is there is none
@@ -1634,7 +1634,7 @@ public int
 udefend_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1723,7 +1723,7 @@ public int
 udisapprove_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1767,8 +1767,8 @@ udisapprove_emote(string arg)
 public int
 udisbelief_emote(string arg)
 {
-    object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    object tp;
+    string *how, adverb;
     string pos = this_player()->query_possessive();
 
 
@@ -1797,7 +1797,7 @@ public int
 udiscern_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1832,7 +1832,7 @@ public int
 udisdain_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 

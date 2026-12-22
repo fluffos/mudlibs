@@ -11,11 +11,9 @@ void
 do_pluck(object me, object victim)
 {
     object wep;
-    int success, c, w, pen, dam, how;
-    mixed *hitres, where;
+    int pen, dam;
+    mixed *hitres;
     string str1, str2;
-    string *randhit = ({"face", "head", "nose", "eye", "chin", "cheek", 
-                        "abdomen", "ribs" });
 
     if (!objectp(me))
         return;

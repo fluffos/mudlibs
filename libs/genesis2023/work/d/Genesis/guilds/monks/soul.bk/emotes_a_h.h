@@ -95,7 +95,6 @@ int
 aod_bow(string str)
 {
     object *oblist;
-    string  temp;
 
     if (!strlen(str))
     {
@@ -265,7 +264,6 @@ int
 aod_chastise(string str)
 {
     object *oblist;
-    string  temp;
 
     if (!strlen(str))
     {

@@ -33,10 +33,7 @@
 mixed
 do_ringurth(string str)
 {
-    object  tp = this_player(),
-            env = environment(tp),
-           *ingr_arr,
-            cloud;
+    object  tp = this_player(), *ingr_arr, cloud;
     int     is_wiz = tp->query_wiz_level(),
             fail,
             result;

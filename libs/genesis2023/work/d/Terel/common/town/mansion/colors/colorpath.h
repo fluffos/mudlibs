@@ -129,7 +129,6 @@ do_remove_exit()
 void
 set_hint()
 {
-    string temp;
     /* We first remove the "old" exit */
     do_remove_exit();
     /* Try to get the hint... if none, create hintfile and make path */

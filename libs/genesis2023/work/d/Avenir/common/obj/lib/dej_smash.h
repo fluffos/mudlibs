@@ -13,8 +13,7 @@
 void
 do_smash(object me, object victim)
 {
-    object wep;
-    int success, c, w, pen, dam, rhit;
+    int pen, dam, rhit;
     mixed *hitres, where;
     string how;
     string *randhit = ({"face", "nose", "chin", "cheek", "shoulder",

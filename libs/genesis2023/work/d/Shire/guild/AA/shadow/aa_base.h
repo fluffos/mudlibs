@@ -35,7 +35,6 @@
  */
 
 #pragma strict_types
-#pragma save_binary
 
 #include "../guild.h"
 #define SAVE_FILE       (AA_DIR+"save_files/MEMBER_KILLERS")
@@ -347,7 +346,6 @@ notify_you_killed_me(object killed)
 {
     string name;
     mapping member_killers;
-    int i;
 
     query_shadow_who()->notify_you_killed_me(killed);
 

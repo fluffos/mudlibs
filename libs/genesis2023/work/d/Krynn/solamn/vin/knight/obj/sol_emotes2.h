@@ -16,7 +16,7 @@
 /* Added by Morrigan, 5/4/97 */
 int kplan(string str)
 {
-    int i, pri = present("pal_med", TP)->query_primary();
+    int pri = present("pal_med", TP)->query_primary();
     object *weapons = TP->query_weapon(-1), weapon;
     string tmp;
 

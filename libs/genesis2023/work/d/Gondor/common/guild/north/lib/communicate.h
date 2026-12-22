@@ -21,7 +21,6 @@
 int
 is_ranger(object pl)
 {
-    int rb;
 
     if (!pl->query_npc())
     {
@@ -136,8 +135,6 @@ sort_ranger_rank(object obj1, object obj2)
     int     wl1 = SECURITY->query_wiz_rank(obj1->query_real_name()),
     wl2 = SECURITY->query_wiz_rank(obj2->query_real_name());
     int oblvl1, oblvl2;
-    string  comp1,
-    comp2;
 
     // Fix wizards first.
     if (wl1 && wl2)
@@ -165,8 +162,7 @@ list_active_rangers()
 {
     int		i,
     cnt = 0;
-    object	ring,
-    *list;
+    object *list;
     string	g_name,
             g_title,
             g_short;

@@ -184,7 +184,7 @@ mixed
 parse_markers(string str)
 {
     int amount, sz, marker;
-    string type, rest, *words;
+    string type, *words;
 
     if (!stringp(str) || str == "")
         return 0;
@@ -238,8 +238,8 @@ parse_markers(string str)
 int
 do_buy(string str)
 {
-    int amount, i, t, value, wealth;
-    string type, change_text, rest;
+    int amount, i, t, value;
+    string type, change_text;
     int *accept, *coinarr;
     mixed res;
 
@@ -309,9 +309,9 @@ do_buy(string str)
 int
 do_sell(string str)
 {
-    int amount, i, t, value, wealth;
-    string type, change_text, rest, *words;
-    int *accept, *coinarr;
+    int amount, i, t;
+    string type;
+    int *coinarr;
     mixed *res;
 
     notify_fail("Sell what? (Try e.g. 'sell 5 red markers')\n");

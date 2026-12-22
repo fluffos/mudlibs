@@ -29,7 +29,7 @@ mixed
 do_protect_spell(string str)
 {
     object tp, arm, *ingr_arr;
-    int i, success, val, is_wiz;
+    int i, val, is_wiz;
     string fail;
     tp = this_player();
     is_wiz = tp->query_wiz_level();

@@ -73,10 +73,8 @@ kiai_access(object ob)
 int 
 aod_kiai(string str)
 {
-    int      skill,
-             i;
+    int      skill;
     string   how;
-    object  *people;
    
     if (str) 
     {

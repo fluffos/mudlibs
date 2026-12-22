@@ -427,7 +427,6 @@ prepare_aimed_shot(object target)
 {
     object bow, *weapons;
     object archer = this_player();
-    string why;
 
     weapons = archer->query_weapon(-1);    
     weapons = filter(weapons, filter_bow);

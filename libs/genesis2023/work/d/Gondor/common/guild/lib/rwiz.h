@@ -194,9 +194,7 @@ newtoken(string who)
 int
 company(string str)
 {
-   string *str_arr, 
-   name, 
-   company;
+   string name, company;
    int     cbit,
    rbit,
    dbit;
@@ -572,7 +570,6 @@ int
 mentor(string str)
 {
     object  mentor;
-    int     ic;
 
     if (!COUNCIL->query_captain(TP->query_name()) &&
        !COUNCIL->query_lieutenant(TP->query_name()) &&
@@ -638,7 +635,6 @@ int
 un_mentor(string str)
 {
     object  mentor;
-    int     ic;
 
     if (!COUNCIL->query_captain(TP->query_name()) &&
        !COUNCIL->query_lieutenant(TP->query_name()) &&
@@ -711,13 +707,7 @@ int
 is_subordinate(string who)
 {
    object  criminal;
-   string  how,
-   reason;
-   int     i, 
-   cc, 
-   rc, 
-   ic, 
-   wc;
+   int cc, rc, ic, wc;
    
    ic = (COUNCIL)->is_council_member(TP->query_name());
    NF("Only the Ranger Officers may do that.\n");
@@ -1108,7 +1098,6 @@ unban_player(string str)
 {
    string  who,
    reason;
-   object  crim;
    int     result;
 
    NF("Only the Captains and Lieutenants can unban people!\n");
@@ -1212,7 +1201,6 @@ int
 outlaw_enemy(string str)
 {
    string who,reason;
-   object crim;
    int result;
    NF("Only the Captains and Lieutenants can outlaw people!\n");
     if (!COUNCIL->query_captain(TP->query_name()) &&
@@ -1253,7 +1241,6 @@ pardon_outlaw(string str)
 {
    string  who,
    reason;
-   object  crim;
    int     result;
    NF("Only the Captains and Lieutenants can pardon outlaws!\n");
     if (!COUNCIL->query_captain(TP->query_name()) &&

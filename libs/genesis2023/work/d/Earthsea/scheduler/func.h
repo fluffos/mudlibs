@@ -35,7 +35,6 @@ mixed *is_valid_datetime(string str)
 {
  string s_day,s_month,s_year,s_hrs,s_mins;
  int day,month,year,hrs,mins;
- int i,tot_days=0;
 
  if(sscanf(str,"%s/%s/%s %s:%s",s_day,s_month,s_year,s_hrs,s_mins)!=5) 
    return 0;

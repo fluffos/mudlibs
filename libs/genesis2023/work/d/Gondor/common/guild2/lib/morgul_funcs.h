@@ -65,10 +65,9 @@ mcall_succumb_filter(object x)
 
 int tell_next_room_with_dir( object this_room, string text )
 {
- object room;
  mixed *exits, *oexits;
  string dir;
- int  n, i, s, j;
+ int  n, i, j;
 
     if (!objectp( this_room ))
     {

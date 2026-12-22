@@ -2,7 +2,6 @@
  * The guild object for School of High Magic
  */
 
-#pragma save_binary
 #pragma strict_types
 
 inherit "/std/object";

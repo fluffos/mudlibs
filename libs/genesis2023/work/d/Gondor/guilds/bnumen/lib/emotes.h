@@ -54,12 +54,7 @@ understand_adunaic(object pl)
 int
 speak_adunaic(string str)
 {
-    string   cap_name, 
-             tmpstr, 
-             wrtstr, 
-             prestr, 
-            *expl_arr, 
-            *tell_arr;
+    string   cap_name, wrtstr, *expl_arr, *tell_arr;
     int      i,
              sobj,
              argnum, 
@@ -163,12 +158,7 @@ understand_ancient_adunaic(object pl)
 int
 speak_ancient_adunaic(string str)
 {
-    string   cap_name, 
-             tmpstr, 
-             wrtstr, 
-             prestr, 
-            *expl_arr, 
-            *tell_arr;
+    string   cap_name, wrtstr, *expl_arr, *tell_arr;
     int      i,
              sobj,
              argnum, 
@@ -252,8 +242,7 @@ speak_ancient_adunaic(string str)
 int
 bnamazed(string str)
 {
-   object *oblist,
-          tp = TP;
+   object *oblist;
 
    if (!strlen(str))
       NFN0("You need to supply a target! [bnamaze <target>]");
@@ -292,9 +281,7 @@ bnclench(string str)
 int
 bneye(string str)
 {
-   object *oblist,
-          item,
-          *items;
+   object *oblist, *items;
    string *how,
           eye_how = one_of_list(({"ill-disguised contempt",
                                   "obvious discontent",
@@ -445,8 +432,7 @@ bnintro(string str)
 int
 bnmock(string str)
 {
-   object *oblist,
-          tp = TP;
+   object *oblist;
 
    if (!strlen(str))
       NFN0("You need to supply a target! [bnmock <target>]");
@@ -527,8 +513,7 @@ bntall(string str)
 int
 bnwellmet(string str)
 {
-   object *oblist,
-          tp = TP;
+   object *oblist;
    string *how;
 
    how = parse_adverb_with_space(str, "briskly", 0);

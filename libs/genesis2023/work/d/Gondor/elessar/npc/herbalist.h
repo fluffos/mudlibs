@@ -63,7 +63,7 @@ tell_herb(object player)
 void
 sk_hook_raise_rank(int snum, int to_lev, int cost)
 {
-    string rank, long_str;
+    string rank;
 
     rank = sk_rank(to_lev);
 

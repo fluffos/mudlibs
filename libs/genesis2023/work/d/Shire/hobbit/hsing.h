@@ -34,7 +34,6 @@ hsing(string str)
 string
 find_song(int number)
 {
-   string the_song;
 
    if (number == 1)
       return

@@ -36,20 +36,9 @@
 public mixed
 do_mortirio(string str)
 {
-    object  tp = this_player(),
-    env = environment(tp),
-    *ingr_arr,
-    *target,
-    shadow,
-    robe;
-    int     is_wiz = tp->query_wiz_level(),
-    mana_cost = MS_MORTI_MANA_OTHER,
-    mana,
-    fail,
-    duration,
-    result;
-    string  success,
-    msg;
+    object  tp = this_player(), env = environment(tp), *ingr_arr, *target, shadow;
+    int     is_wiz = tp->query_wiz_level(), mana_cost = MS_MORTI_MANA_OTHER, fail, duration, result;
+    string msg;
 
 #if DEBUG
     is_wiz = 0;

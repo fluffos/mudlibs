@@ -282,7 +282,7 @@ no_light()
 int
 no_talk(string str)
 {
-  string vb, *word;
+  string vb;
 
   vb = query_verb();
   if(vb == "say" || vb == "rsay" || vb == "grsay" ||

@@ -443,7 +443,6 @@ flamethrow_desc_damage(object caster, object target, int phurt, string hitloc_de
 public void
 fire_desc_damage(object caster, object target, mixed * result)
 {
-    string caster_message, target_message, watcher_message;
     // result is in array of:
     //  ({ proc_hurt, hitloc desc, phit, dam, hitloc id })
     int phurt = result[0];
@@ -618,7 +617,6 @@ acid_desc_damage(object caster, object target, int phurt, string hitloc_desc)
 public void
 water_desc_damage(object caster, object target, mixed * result)
 {
-    string caster_message, target_message, watcher_message;
     // result is in array of:
     //  ({ proc_hurt, hitloc desc, phit, dam, hitloc id })
     int phurt = result[0];
@@ -812,7 +810,6 @@ electricity_desc_damage(object caster, object target, int phurt, string hitloc_d
 public void
 air_desc_damage(object caster, object target, mixed * result)
 {
-    string caster_message, target_message, watcher_message;
     // result is in array of:
     //  ({ proc_hurt, hitloc desc, phit, dam, hitloc id })
     int phurt = result[0];
@@ -1002,7 +999,6 @@ sand_desc_damage(object caster, object target, int phurt, string hitloc_desc)
 public void
 earth_desc_damage(object caster, object target, mixed * result)
 {
-    string caster_message, target_message, watcher_message;
     // result is in array of:
     //  ({ proc_hurt, hitloc desc, phit, dam, hitloc id })
     int phurt = result[0];

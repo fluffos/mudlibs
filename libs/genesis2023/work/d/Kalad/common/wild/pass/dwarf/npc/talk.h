@@ -97,7 +97,6 @@ void
 init_living()
 {
    object leader;
-   object dummy;
    float time;
    
    ::init_living();
@@ -126,7 +125,6 @@ do_react(object player)
    object *team;
    object *team_present;
    string player_race;
-   int i;
 
    /* we don't react to friendly npc's */   
    if(player->query_race_name() == "dwarf" &&

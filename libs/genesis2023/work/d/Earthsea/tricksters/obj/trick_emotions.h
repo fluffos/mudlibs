@@ -884,7 +884,7 @@ int wigg(string who)
 int caper(string param)
 {
  string *adv;
- string how,what,multi;
+ string how, what;
  
  adv=parse_adverb(param,"wildly",0);
  how=adv[1];what=adv[0];

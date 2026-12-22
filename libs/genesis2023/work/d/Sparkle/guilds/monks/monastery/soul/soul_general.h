@@ -84,7 +84,6 @@ int m_action_impeach (string sArgs)
 
 int m_action_councillist (string sArgs)
 {
-  object oHim = this_player ();
   string *asCouncils;
 
   asCouncils = dg_capitalize_array (m_get_council_members ());
@@ -108,7 +107,6 @@ int m_action_councillist (string sArgs)
 
 int m_action_elderlist (string sArgs)
 {
-  object oHim = this_player ();
   string *asElders;
 
   asElders = dg_capitalize_array (m_get_elder_members ());

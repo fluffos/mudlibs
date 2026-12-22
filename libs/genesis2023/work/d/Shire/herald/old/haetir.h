@@ -24,7 +24,7 @@ mixed
 do_clv_spell(string who)
 {
     object target, *ingr_arr, lastloc, tp, *items;
-    int i, success, is_wiz;
+    int is_wiz;
     string fail;
 
     tp = this_player();

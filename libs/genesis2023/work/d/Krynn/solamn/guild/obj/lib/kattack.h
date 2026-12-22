@@ -31,7 +31,7 @@ query_weapon(object liv)
 {
     object *wielded_weapons;
     object wep, wep1, wep2;
-    int i, wepstat, wep1stat, wep2stat, j;
+    int i, wep1stat, wep2stat;
     wielded_weapons = liv->query_weapon(-1);
     
     if (sizeof(wielded_weapons) == 1)
@@ -227,7 +227,7 @@ do_special(object ob, object liv)
     mixed hitresult;
     object weapon, shield;
     int hitres, weaponmod, statmod, pen, skill, weaponstat, levmod;
-    int wt, ht, rcry, rcry2;
+    int wt, ht, rcry;
     string tar, att, aud, cry, hdesc;
     int i = random(2);
     

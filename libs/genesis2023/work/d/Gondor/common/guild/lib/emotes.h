@@ -336,7 +336,6 @@ emote_study(string str)
 int
 rgleam(string str)
 {
-    object *oblist;
     object scabbard,
            cloak,
            *weapons;
@@ -1210,7 +1209,6 @@ rsit(string str)
 int
 rtrack(string str)
 {
-    int index;
     string *how;
     string *actions = ({ "scanning the surroundings for any movement.", 
                          "pondering the course of action.", 

@@ -77,8 +77,6 @@ query_maintained_defensive_caid_spells(object caster, string spell_level)
 {
     int num;
 
-    object * effects = caster->query_prop("_live_o_maintained_effects");
-    string caster_name = caster->query_real_name();
 
     switch(spell_level)
     {

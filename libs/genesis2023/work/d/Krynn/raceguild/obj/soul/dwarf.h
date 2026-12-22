@@ -56,7 +56,6 @@ help_dwarf(string subject)
 int
 xexclaim(string str)
 {
-    object *oblist;
 
     CHECK_DWARF;
 

@@ -37,11 +37,7 @@
 mixed
 do_nifarist(string str)
 {
-    object  tp = this_player(),
-            env = environment(tp),
-           *ingr_arr,
-           *target,
-            robe;
+    object  tp = this_player(), env = environment(tp), *ingr_arr, *target;
     int     is_wiz = tp->query_wiz_level(),
             mana_cost,
             fail;

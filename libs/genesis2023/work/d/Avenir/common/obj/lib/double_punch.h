@@ -10,7 +10,7 @@ void
 do_punch(object me, object victim)
 {
     object gloves, wep;
-    int success, g, pen, dam, how;
+    int g, pen, dam, how;
     mixed *hitres, where;
     string str;
     string *randhit = ({"face", "head", "nose", "eye", "chest", "kidney",

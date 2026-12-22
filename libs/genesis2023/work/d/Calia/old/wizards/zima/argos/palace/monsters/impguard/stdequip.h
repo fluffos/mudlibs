@@ -1,7 +1,6 @@
 #define  WEAPON ({"igsword","igaxe","ighalberd"})
 void equip_me() {
     object this=this_object();
-    int i;
     clone_object(WEAPON_DIR+(WEAPON[(random(sizeof(WEAPON)))]))->move(this);
     clone_object(ARMOUR_DIR+"igmail")->move(this);
     clone_object(ARMOUR_DIR+"ighelmet")->move(this);

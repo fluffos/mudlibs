@@ -70,7 +70,6 @@ int m_action_recall (string sArgs)
 
 int m_action_refuse (string sArgs)
 {
-  object oWho = this_player ();
   object *aoObjects;
   string *asAdverb;
 
@@ -378,7 +377,6 @@ int m_action_slice (string sArgs)
 
 int m_action_step (string sArgs)
 {
-  object oWho = this_player ();
   object *aoObjects;
   string *asAdverb;
 

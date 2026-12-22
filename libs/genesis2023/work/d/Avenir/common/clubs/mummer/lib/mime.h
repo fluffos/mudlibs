@@ -480,7 +480,7 @@ do_scarf(object tp)
 int
 mscarf(string str)
 {
-    object tpl, ob;
+    object tpl;
 
     if (strlen(str))
     {

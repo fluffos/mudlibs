@@ -163,8 +163,7 @@ is_expelled(string str)
 int
 throw_out_of_guild(object ob, int check)
 {
-    object pipe;
-    string str, *list;
+    string *list;
     int sk;
 
     seteuid(getuid());
@@ -728,7 +727,7 @@ do_replace(string str)
 {
     object pipe, player_ob;
     object *list;
-    int i, silence, test, was_online;
+    int i, silence, was_online;
 
     if (!is_founder(this_player()->query_real_name()))
 	return 0;

@@ -1,5 +1,4 @@
 int special_attack(object enemy) {
-    int attacktype;
     int i,res_prop;
     mixed* hitresult;
     object me, *ob;

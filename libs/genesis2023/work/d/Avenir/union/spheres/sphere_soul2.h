@@ -7,7 +7,7 @@ public int
 udisgust_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -51,7 +51,7 @@ udisgust_emote(string arg)
 public int
 udown_emote(string arg)
 {
-    object *oblist, tp;
+    object tp;
     string *how, adverb, tmp;
 
     // check for weapons
@@ -83,8 +83,8 @@ udown_emote(string arg)
 public int
 udust_emote(string arg)
 {
-    object *oblist, tp;
-    string *how, adverb, tmp;
+    object tp;
+    string *how, adverb;
 
     // check for hall of beauty
 
@@ -113,7 +113,7 @@ udust_emote(string arg)
 public int
 uelders_emote(string arg)
 {
-    object *oblist, tp;
+    object tp;
     string *how, adverb, tmp;
 
     // true
@@ -185,8 +185,8 @@ uembassy_emote(string arg)
 public int
 ueverything_emote(string arg)
 {
-    object *oblist, tp;
-    string *how, adverb, tmp;
+    object tp;
+    string *how, adverb;
 
     // check for appropriate location
 
@@ -214,7 +214,7 @@ public int
 uexamine_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // check for weapon, auto-appraise
 
@@ -270,7 +270,7 @@ public int
 ufall_emote(string arg)
 {
     object *oblist, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -303,7 +303,7 @@ ufall_emote(string arg)
 public int
 uflip_emote(string arg)
 {
-    object *oblist, tp;
+    object tp;
     string *how, adverb, tmp;
 
     // check for dagger
@@ -335,7 +335,7 @@ public int
 ufocus_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -381,7 +381,7 @@ public int
 ugaze_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // make target shudder if dis is low
 
@@ -425,7 +425,7 @@ public int
 ugift_emote(string arg)
 {
     object *oblist, recipient, tp, statue;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // clone a statue and give it to the player
 
@@ -479,7 +479,7 @@ public int
 uglare_emote(string arg)
 {
     object *oblist, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -513,7 +513,7 @@ uglare_emote(string arg)
 public int
 uglint_emote(string arg)
 {
-    object *oblist, tp;
+    object tp;
     string *how, adverb, tmp;
 
     // check for wielded sword
@@ -589,7 +589,7 @@ public int
 uguidance_emote(string arg)
 {
     object *oblist, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -625,8 +625,8 @@ uguidance_emote(string arg)
 public int
 uhear_emote(string arg)
 {
-    object *oblist, tp;
-    string *how, adverb, tmp;
+    object tp;
+    string *how, adverb;
 
     // true
 
@@ -652,7 +652,7 @@ public int
 uhips_emote(string arg)
 {
     object *oblist, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
     string pos = this_player()->query_possessive();
 
 
@@ -784,7 +784,7 @@ ujudge_emote(string arg)
 public int
 ukata_emote(string arg)
 {
-    object *oblist, tp;
+    object tp;
     string *how, adverb, tmp;
 
     // check for outsider and dis and put in weapon description
@@ -888,7 +888,7 @@ ukiss_emote(string arg)
 public int
 uknot_emote(string arg)
 {
-    object *oblist, tp;
+    object tp;
     string *how, adverb, tmp;
 
     // Check weapons
@@ -924,7 +924,7 @@ public int
 uknowledge_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1021,7 +1021,7 @@ public int
 ulisten_emote(string arg)
 {
     object *oblist, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // check for elders
 
@@ -1132,8 +1132,8 @@ ulong_emote(string arg)
 public int
 ulook_emote(string arg)
 {
-    object *oblist, tp;
-    string *how, adverb, tmp;
+    object tp;
+    string *how, adverb;
 
     // true
 
@@ -1159,7 +1159,7 @@ public int
 ulust_emote(string arg)
 {
     object *oblist, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1192,7 +1192,7 @@ public int
 unervous_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1237,7 +1237,7 @@ public int
 unod_emote(string arg)
 {
     object *oblist, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1270,8 +1270,8 @@ unod_emote(string arg)
 public int
 unote_emote(string arg)
 {
-    object *oblist, tp, scroll;
-    string *how, adverb, tmp;
+    object *oblist, tp;
+    string *how, adverb;
 
     // true
 
@@ -1351,7 +1351,7 @@ public int
 uoffended_emote(string arg)
 {
     object *oblist, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1384,7 +1384,7 @@ public int
 uoutrage_emote(string arg)
 {
     object *oblist, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1430,7 +1430,7 @@ public int
 upatient_emote(string arg)
 {
     object *oblist, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1561,7 +1561,7 @@ public int
 upierce_emote(string arg)
 {
     object *oblist, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1627,7 +1627,7 @@ public int
 upledge_emote(string arg)
 {
     object *oblist, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1676,7 +1676,7 @@ public int
 upolish_emote(string arg)
 {
     object *oblist, recipient, tp;
-    string *how, adverb, tmp;
+    string *how, adverb;
 
     // true
 
@@ -1721,7 +1721,7 @@ upolish_emote(string arg)
 public int
 upray_emote(string arg)
 {
-    object *oblist, tp;
+    object tp;
     string *how, adverb, tmp;
 
     // true
@@ -1757,7 +1757,7 @@ public int
 uflare_emote(string arg)
 {
     object *oblist, tp;
-    string *how, adverb, tmp, *descs;
+    string *how, adverb, *descs;
     string pos = this_player()->query_possessive();
 
 
@@ -1857,7 +1857,7 @@ uquestion_emote(string arg)
 public int
 urage_emote(string arg)
 {
-    object *oblist, tp;
+    object tp;
     string *how, adverb, tmp;
 
     // true
@@ -1891,8 +1891,8 @@ urage_emote(string arg)
 public int
 uraise_emote(string arg)
 {
-    object *oblist, tp;
-    string *how, adverb, tmp;
+    object tp;
+    string *how, adverb;
     string pos = this_player()->query_possessive();
 
 

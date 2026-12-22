@@ -10,7 +10,7 @@ void
 do_hit_neck(object me, object victim)
 {
     object wep;
-    int success, w, pen, dam;
+    int pen, dam;
     mixed *hitres;
     string str;
 

@@ -7,10 +7,7 @@
 int
 kdismiss(string str)
 {
-    object tp = this_player(),
-        horse,
-        room = environment(tp),
-        *riders;
+    object tp = this_player(), horse, *riders;
 
     if (!(tp->query_guild_name_lay() == "Solamnian Cavalry"))
     {

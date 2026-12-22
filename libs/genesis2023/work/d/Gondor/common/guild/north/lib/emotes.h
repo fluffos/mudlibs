@@ -118,7 +118,6 @@ emote_study(string str)
 int
 rgleam(string str)
 {
-    object *oblist;
     object scabbard,
            cloak,
            *weapons;

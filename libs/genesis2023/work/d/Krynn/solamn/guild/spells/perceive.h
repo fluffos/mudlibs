@@ -60,7 +60,6 @@ p_no_target_message()
 public object *
 perceive_target(string str)
 {
-    int i;
     mixed targ;
 
     if (!str)

@@ -85,8 +85,7 @@ do_yalarochrama(string str)
            *ingr_arr,
             room = ENV(tp),
             steed;
-    string  fail,
-            msg;
+    string  fail;
     int     is_wiz = tp->query_wiz_level(),
             result,
             delay;

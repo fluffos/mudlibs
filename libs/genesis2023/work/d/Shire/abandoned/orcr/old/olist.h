@@ -8,7 +8,6 @@ list_active_orcsr()
    string g_name, g_short;
    int i;
    int cnt = 0;
-   object stick;
    object *list;
    write("These orcs are ravaging the world now:\n");
    list = users();

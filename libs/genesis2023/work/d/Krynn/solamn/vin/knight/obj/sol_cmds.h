@@ -15,7 +15,7 @@
 int
 breakup(string str)
 {
-   string *name, squirename, sponsorname;
+   string *name, squirename;
    int lev, pos, i;
    
    pos = -1;
@@ -151,7 +151,6 @@ guildlist(string str)
 int
 leave(string str)
 {
-   int i, num;
    string squire, knight;
    
    NF("Leave what? The Solamnian Knights?\n");

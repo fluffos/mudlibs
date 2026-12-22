@@ -30,15 +30,8 @@ do_palanquendo(string str)
             is_wiz,
             result;
     mixed   fail;
-    object  tp = this_player(),
-            env = environment(tp),
-            receiver,
-           *ingr_arr;
-    string  who,
-            what,
-            msg,
-            msg_m,
-            msg_n;
+    object  tp = this_player(), receiver, *ingr_arr;
+    string  who, what, msg_m, msg_n;
 
 #if DEBUG
     is_wiz = 0;

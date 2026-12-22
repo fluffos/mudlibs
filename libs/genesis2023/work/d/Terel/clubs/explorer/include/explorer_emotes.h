@@ -10,7 +10,6 @@
  *   So I have made all members able to accept others again.
  */
 
-#pragma save_binary
 
 #include <wa_types.h>
 #include <composite.h>
@@ -362,7 +361,6 @@ public int
 e_retire(string str)
 {
     object ring;
-    string name;
   
     NF("Retire what?\n");
     if (!str || str != "ring") 

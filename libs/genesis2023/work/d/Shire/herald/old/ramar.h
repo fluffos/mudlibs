@@ -18,7 +18,7 @@ mixed
 do_ramar_spell(string str)
 {
     int is_wiz, success;
-    object eagle, player, *ingr_arr;
+    object player, *ingr_arr;
     string fail;
 
      player = this_player();

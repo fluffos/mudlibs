@@ -182,7 +182,7 @@ public int battlesong( string str )
 public int mbeckon( string str )
 {
  object *oblist;
- string *how, temp;
+ string temp;
 
     if (temp = this_player()->query_prop( LIVE_M_MOUTH_BLOCKED ))
     {
@@ -338,7 +338,6 @@ public int designate_ingredient( string str )
  int s;
  object *oblist, tp = this_player();
  string  name;
- mixed  *adjs;
 
     if (!strlen( str ))
     {
@@ -675,7 +674,7 @@ public int hail( string str )
 {
  string temp;
  int level, olevel;
- object *oblist, *non, *higher, *lower, *mem, *wiz;
+ object *oblist, *non, *higher, *lower, *mem;
 
     if (temp = this_player()->query_prop( LIVE_M_MOUTH_BLOCKED ))
     {
@@ -795,7 +794,7 @@ public int hail( string str )
 public int marm( string str )
 {
  object *oblist, *all, *undead, *prot, *watch, tp = this_player();
- string  pow, *how, pron, text1, text2, text3, react;
+ string  pow, *how, pron, text1, text2, text3;
 
     how = parse_adverb_with_space( str, "menacingly", 0 );
 
@@ -1114,7 +1113,7 @@ public int mglare( string str )
  */
 public int mgrab( string str )
 {
-    object *oblist, *watch, tp = this_player();
+    object *oblist, tp = this_player();
     string str_extraa = ".", str_extrat = ".", str_extraw = ".", face;
 
     if (tp->query_morgul_level() <= APPRENTICE_LEVEL)
@@ -1363,7 +1362,7 @@ public int leer( string str )
  */
 public int minspect( string str )
 {
- object *oblist = ({}), *items, tp = this_player();
+ object *items, tp = this_player();
  string  item_str;
 
     if (!strlen( str ))
@@ -1794,7 +1793,7 @@ public int msniff( string str )
 public int mturn( string str )
 {
  object *oblist;
- string *how, extra = "";
+ string *how;
 
     if (!this_player()->query_hooded())
     {
@@ -2090,7 +2089,7 @@ public int mreveal( string str )
 
 public int hgaze( string str )
 {
- object *oblist, rname;
+ object *oblist;
  string  adj = 0;
 
     if (!strlen( str ))
@@ -2176,7 +2175,7 @@ public int hgaze( string str )
 
 public int shriek( string str )
 {
- int i, j, s;
+ int i, j;
  object room, mroom, *oblist, *mages;
  string out, *how, where, land, domain, circle_region;
 

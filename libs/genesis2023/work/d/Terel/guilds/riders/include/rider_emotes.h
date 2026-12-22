@@ -5,7 +5,6 @@
  * 
  */
 
-#pragma save_binary
 
 #include <wa_types.h>
 #include <composite.h>
