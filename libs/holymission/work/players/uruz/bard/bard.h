@@ -1,5 +1,8 @@
 nosave object att;
 #include "/players/exos/defs.h"
+#ifndef ME
+#define ME(x) tell_object(TP, x)
+#endif
 
 #define CHK_ATT();\
 if((att=TP->query_attack()) && HERE(att,ENV(TP))) {\
