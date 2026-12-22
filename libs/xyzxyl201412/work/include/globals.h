@@ -104,6 +104,9 @@
 // Added for questing
 // by Hop, 1997.05.16
 #define QUEST_D(x)  ("/quest/qlist" + x)
+#define QUESTH_D(x) ("/quest/qhlist" + x)
+#define QUESTS_D(x) ("/quest/qslist" + x)
+#define QUESTW_D(x) ("/quest/qwlist" + x)
 // End of appendence
 #define CLASS_D(x)  ("/kungfu/class/" + x)
 #define SKILL_D(x)  ("/kungfu/skill/" + x)
