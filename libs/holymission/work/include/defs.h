@@ -42,6 +42,17 @@
 #define MAXHP		query_max_hp()
 #define SP		query_sp()
 #define MAXSP		query_max_sp()
+#define QOBJ		query_objective()
+#define QHP		query_hp()
+#define QSZ		query_size()
+#define INV		query_invis()
+#define ATTACK		query_attack()
+#define GUILD		query_guild()
+#define RGUILD		query_real_guild()
+#define LLEVEL		query_legend_level()
+#define TESTC		query_testchar()
+#define WEAR		query_worn()
+#define WIELD		query_wielded()
 #define ENV		environment
 #define ALL		all_inventory
 

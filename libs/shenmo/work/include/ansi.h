@@ -70,6 +70,7 @@
 #define FRBOT ESC+"[1;24r"      /* Freeze bottom line */
 #define UNFR ESC+"[r"           /* Unfreeze top and bottom lines */
 #define BLINK ESC+"[5m"         /* Initialize blink mode */
+#define FLA ESC+"[5m"           /* Flash / blink mode */
 #define U ESC+"[4m"             /* Initialize underscore mode */
 #define REV ESC+"[7m"           /* Turns reverse video mode on */
 #define HIREV ESC+"[1,7m"       /* Hi intensity reverse video  */
