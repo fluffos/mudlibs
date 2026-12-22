@@ -97,7 +97,7 @@ int main( string param ) { \
    else \
       msg("What are you trying to attack?"); \
    if( sizeof(this_player()->query_actions()) > 0 ) \
-      command( "actions", this_player() ); \
+      command( "actions" ); \
    return 1; \
 }
 
