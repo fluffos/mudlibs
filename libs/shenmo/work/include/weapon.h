@@ -31,7 +31,8 @@
 #define SPEAR                   "/std/weapon/spear"
 #define M_WEAPON                "/std/weapon/weapon"  //自制武器
 #define SHOUTAO               "/std/weapon/shoutao"  // 手套 
-#define UMBRELLA		   "/std/weapon/umbrella"  //伞
+#define UMBRELLA		   "/std/weapon/umbrella"
+#define UNARMED                 "/std/weapon/unarmed"  //伞
 
 #define F_ARCHERY               "/std/weapon/_archery"
 #define F_AXE                   "/std/weapon/_axe"
@@ -50,7 +51,8 @@
 #define F_QIN                 "/std/weapon/_qin"
 #define F_SPEAR                 "/std/weapon/_spear"
 #define F_SHOUTAO               "/std/weapon/_shoutao"  // 手套 
-#define F_UMBRELLA		   "/std/weapon/_umbrella"  //伞
+#define F_UMBRELLA		   "/std/weapon/_umbrella"
+#define F_UNARMED               "/std/weapon/_unarmed"  //伞
 
 #endif
 
