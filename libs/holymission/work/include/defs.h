@@ -50,8 +50,6 @@
 #define RGUILD		query_real_guild()
 #define LLEVEL		query_legend_level()
 #define TESTC		query_testchar()
-#define WEAR		query_worn()
-#define WIELD		query_wielded()
 #define ENV		environment
 #define ALL		all_inventory
 
