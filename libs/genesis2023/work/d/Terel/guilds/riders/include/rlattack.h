@@ -446,7 +446,7 @@ launch_attack_1(object *weapons, object target)
 
 
 /*
-/* Function name: launch_attack_2
+/ * Function name: launch_attack_2
  * Description  : Executes an attack using two one-handed swords.
  * Arguments    : weapons - Object array containing which weapons to use.
  *                target - Object pointer to the living to attack.
