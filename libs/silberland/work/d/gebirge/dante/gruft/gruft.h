@@ -7,6 +7,6 @@
 #define FA "/d/gebirge/dante/gruft/armour/"
 #define FL "/d/gebirge/dante/gruft/log/"
 #define FR "/d/gebirge/dante/gruft/room/"
-#include "/players/dante/myowndefine.h"
+#include "/d/dschungel/dante/fisch/obj/myowndefine.h"
 
 
