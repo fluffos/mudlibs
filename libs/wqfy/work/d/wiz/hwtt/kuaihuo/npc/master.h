@@ -3,7 +3,6 @@
 #include <ansi.h>
 int prevent_learn(object me, string skill)
 {
-	mapping 	my_family, family;
         int task,oldtask, mylvl, lvl;
 	task= me->query("TASK");
 	oldtask = me->query("OLDTASK");
