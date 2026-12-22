@@ -15,4 +15,4 @@
 
 #define NOLIST if(!present("DANTE_FISCH_LISTE_VIER", TP))  { write(BS("Irgendwie funktioniert das hier nicht. Du musst sicher zuerst andere Aufgaben erfuellen!")); return 1; }
 
-#include "/players/dante/myowndefine.h"
+#include "/d/dschungel/dante/fisch/obj/myowndefine.h"

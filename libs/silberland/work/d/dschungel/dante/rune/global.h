@@ -7,7 +7,7 @@
 #define FA "/d/gebirge/dante/friedhof/armour/"
 #define FL "/d/gebirge/dante/friedhof/log/"
 #define FR "/d/gebirge/dante/friedhof/room/"
-#include "/players/dante/myowndefine.h"
+#include "/d/dschungel/dante/fisch/obj/myowndefine.h"
 
 #define +WU_ROOM "/d/gebirge/dante/friedhof/room/"
 #define WU_ROOM "/d/gebirge/dante/friedhof/room/"

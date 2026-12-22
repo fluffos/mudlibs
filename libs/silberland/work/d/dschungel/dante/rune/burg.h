@@ -7,6 +7,6 @@
 #define FA "/d/dschungel/dante/rune/armour/"
 #define FL "/d/dschungel/dante/rune/log/"
 #define FR "/d/dschungel/dante/rune/room/"
-#include "/players/dante/myowndefine.h"
+#include "/d/dschungel/dante/fisch/obj/myowndefine.h"
 
 
