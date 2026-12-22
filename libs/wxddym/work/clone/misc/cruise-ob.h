@@ -500,7 +500,7 @@ int hide_anywhere(object me)
         return 1;
 }
 
-varargs int remove()
+varargs void remove()
 {
         save();
 }
