@@ -45,4 +45,4 @@ private void hlp_moved_in(string notify_moved_in, object who, object woher, stri
 }
 
 private int __lander_inc_init__ = this_object()->add_controller(
-    "notify_moved_in", #'hlp_moved_in);
+    "notify_moved_in", (: hlp_moved_in :));
