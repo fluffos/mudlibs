@@ -6,6 +6,9 @@
 
 #define TP		this_player()
 #define TPN		this_player()->query_name()
+#define TPL		this_player()->query_level()
+#define TPSP		this_player()->query_sp()
+#define TPWIZ		this_player()->query_immortal()
 #define TI		this_interactive()
 #define TO		this_object()
 #define PO		previous_object()
