@@ -51,9 +51,9 @@
 
 
 /* Checks includes */
-#include "/players/nylakoorub/guild/lib/checks/attack_check.h"
-#include "/players/nylakoorub/guild/lib/checks/check_cost.h"
-#include "/players/nylakoorub/guild/lib/checks/check_level.h"
+#include "/players/nylakoorub/clan/attack_check.h"
+#include "/players/nylakoorub/clan/check_cost.h"
+#include "/players/nylakoorub/clan/check_level.h"
 
 
 /* Functions include */
@@ -65,7 +65,7 @@
 #include "/obj/adjust.h"
 
 /* other defines */
-#include "/players/nylakoorub/guild/lib/defines/status.h"
+#include "/players/nylakoorub/clan/status.h"
 #include "/players/nylakoorub/guild/lib/defines/bendspace.h"
 
 
