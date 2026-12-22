@@ -27,3 +27,5 @@ if(TP->QGH) {\
 ME("That just is not possible...\n");\
 return 1;\
 }
+
+#define TPRSP(x) this_player()->restore_spell_points(x)
