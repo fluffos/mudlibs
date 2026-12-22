@@ -132,7 +132,7 @@
 #define TPINV TP->QINV
 #define TPSKL TP->get_skill
 
-OTHERS(string str, object ob1) {
+int OTHERS(string str, object ob1) {
    object old, new_;
 
    old=INVF(ENV(ob1));

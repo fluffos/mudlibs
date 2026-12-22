@@ -23,7 +23,7 @@ return 1;\
 }
 
 #define CHK_GHOST();\
-if(TP->QGH) {\
+if(TP->query_ghost()) {\
 ME("That just is not possible...\n");\
 return 1;\
 }
