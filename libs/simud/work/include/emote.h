@@ -23,7 +23,7 @@ main( param ) {\
    string doing, self, target;\
    if( param ) {\
       if( param == "all" ) { \
-         foreach( t : all_inventory(environment(this_player())) ) \
+         foreach( t in all_inventory(environment(this_player())) ) \
          if( t != this_player() && t->query_is_player() ) { \
             set_target( t ); \
             if( sscanf(ctarget, "%s@@%s", target, doing) == 2 ) \
@@ -39,7 +39,7 @@ main( param ) {\
          tlist = all_present(param, environment(this_player())); \
          if( !tlist ) tlist = all_present(param, this_player()); \
          if( !tlist ) { notify_fail("Nothing here that matches '"+param+"'.\n"); return 0; } \
-         foreach( t : tlist ) { \
+         foreach( t in tlist ) { \
             set_target(t);\
             if( sscanf(ctarget, "%s@@%s", target, doing) == 2 ) \
                this_player()->set_doing( doing, t ); \
@@ -63,7 +63,7 @@ main( param ) {\
          this_player()->msg_local(EMOTE_COLOR+self+"~CDEF");\
    }\
    if( attribute = this_object()->query_emote_attribute() ) \
-      foreach( t : all_inventory(environment(this_player())) ) \
+      foreach( t in all_inventory(environment(this_player())) ) \
          if( t->query_is_living() && t != this_player() ) \
             t->on_soul( attribute, victim, this_player(), query_verb() ); \
    return 1;\
