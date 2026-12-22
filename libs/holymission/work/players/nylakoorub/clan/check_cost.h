@@ -1,4 +1,3 @@
-#include "/players/nylakoorub/guild/lib/defines/skills.h"
 
 int check_cost(int sp) {
     if((int)this_player()->query_sp() < sp){
