@@ -1,5 +1,5 @@
 /* Ansi Colors */
-#include "/players/tristian/lib/ansi.h"
+#include <ansi.h>
 
 /* Paths */
 #define ROOT "/players/tristian/realms/goblin/"
