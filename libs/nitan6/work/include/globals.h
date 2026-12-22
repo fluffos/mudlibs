@@ -30,6 +30,7 @@
 #define LOG_DIR                 "/log/"
 #define QUEST_DIR               "/adm/daemons/quest/"
 #define SHADOW_DIR              "/shadow/"
+#define WIZ_DIR                 "/u/"
 #define STORY_DIR               "/adm/daemons/story/"
 #define ARMOR_DIR               "/clone/armor/"              //护具
 #define WEAPON_DIR              "/clone/weapon/"             //兵器
