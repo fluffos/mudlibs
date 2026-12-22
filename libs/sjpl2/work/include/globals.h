@@ -27,6 +27,7 @@
 #define DATA_DIR                "/data/"
 #define HELP_DIR                "/doc/"
 #define LOG_DIR                 "/log/"
+#define NPC_DIR                 "/npc/"
 
 // Daemons
 #define BAN_D			"/adm/daemons/band"
