@@ -544,7 +544,7 @@ mixed valid_write_acl(string file, string eff_user, string func, object caller)
 		    return 1;
             // Ausnahme fuer /w/<gottname>/.pfadkuerzel:
             if (eff_user == "Learner" && sizeof(path) == 3
-                && playerp (caller) && ({string})caller->query_real_name()==path[1]
+                && playerp (caller) && (string)caller->query_real_name()==path[1]
                 && path[2] == ".pfadkuerzel")
                 return 1;
 	    return path[1]==eff_user || eff_user==ROOT_UID;

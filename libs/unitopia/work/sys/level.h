@@ -66,18 +66,18 @@
 // von /apps/banishd als 'gebanished' betrachtet.
 #define LVL_MAX_LEVEL	LVL_ADMIN
 
-#define newbiep(x)  (playerp(x) && ({int})(x)->query_age()<NEWBIE_AGE && !wizp(x))
-#define hlpp(x)     (playerp(x) && ({int})(x)->query_level() == LVL_HLP)
-#define wizp(x)     (playerp(x) && ({int})(x)->query_wiz_level())
+#define newbiep(x)  (playerp(x) && (int)(x)->query_age()<NEWBIE_AGE && !wizp(x))
+#define hlpp(x)     (playerp(x) && (int)(x)->query_level() == LVL_HLP)
+#define wizp(x)     (playerp(x) && (int)(x)->query_wiz_level())
 #define guestp(x)   (playerp(x) && LOGIN_OB->guest(x))
 #define learnerp(x) (wizp(x)>=LVL_LEARNER)
 #define gesellep(x) (wizp(x)>=LVL_GESELLE)
 #define vogtp(x)    (wizp(x)>=LVL_VOGT)
 #define lordp(x)    (wizp(x)>=LVL_VOGT && \
-    (sizeof(({string*}) "/apps/domains"->query_domains_of(({string})x->query_real_name())) || \
-     member(({string*}) "/apps/filed"->query_all_auth(), ({string})x->query_real_name()) >= 0 || \
+    (sizeof((string*) "/apps/domains"->query_domains_of((string)x->query_real_name())) || \
+     member((string*) "/apps/filed"->query_all_auth(), (string)x->query_real_name()) >= 0 || \
      adminp(x)))
-#define adminp(x)   (wizp(x)>=LVL_ADMIN && member(ADMINS,({string})(x)->query_real_name())!=-1)
+#define adminp(x)   (wizp(x)>=LVL_ADMIN && member(ADMINS,(string)(x)->query_real_name())!=-1)
 #define testplayerp(x) ("/apps/second"->is_testplayer_or_special(x))
 #define wizplayerp(x)  ("/secure/player_reader"->query_wiz_level(x))
 #define spielerratp(x) ("/apps/spielerrat"->is_spielerrat(x))

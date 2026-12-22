@@ -52,11 +52,11 @@ int valid_snoop(object snooper, object victim) {
 #endif
 	return 0;
 
-    vname = ({string})victim->query_real_name();
-    sname = ({string})snooper->query_real_name();
+    vname = (string)victim->query_real_name();
+    sname = (string)snooper->query_real_name();
     
-    betreut = !(({string})GOETTER_REGISTER->query_lehrmeister(vname, 2)) &&
-	member(({string *})GOETTER_REGISTER->query_lehrmeisters(vname),
+    betreut = !((string)GOETTER_REGISTER->query_lehrmeister(vname, 2)) &&
+	member((string *)GOETTER_REGISTER->query_lehrmeisters(vname),
 	    sname) >= 0;
     if(betreut || victim->query_allow_snoop(snooper))
     {
@@ -103,11 +103,11 @@ int valid_query_snoop(object wiz) {
 	!snooper || adminp(snooper))
 	    return 0;
 
-    vname = ({string})wiz->query_real_name();
-    sname = ({string})snooper->query_real_name();
+    vname = (string)wiz->query_real_name();
+    sname = (string)snooper->query_real_name();
 
-    betreut = !(({string})GOETTER_REGISTER->query_lehrmeister(vname, 2)) &&
-	member(({string *})GOETTER_REGISTER->query_lehrmeisters(vname),
+    betreut = !((string)GOETTER_REGISTER->query_lehrmeister(vname, 2)) &&
+	member((string *)GOETTER_REGISTER->query_lehrmeisters(vname),
 	    sname) >= 0;
 
     return betreut?0:1;

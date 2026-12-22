@@ -8,4 +8,6 @@
 #define THISO this_object()
 #define THISP this_player()
 
+#define __MASTER_OBJECT__ "/catalog/master"
+
 #endif

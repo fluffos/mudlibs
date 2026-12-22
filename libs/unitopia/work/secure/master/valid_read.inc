@@ -251,7 +251,7 @@ mixed valid_read(string file, string eff_user, string func, object caller)
 	    if (sizeof(path) < 3 || (path[2] != "Admin" &&
 	       (sizeof(path) < 4 || path[1] != "Gilden" || path[3] != "Admin")))
 	    	return destfile;
-	    if ((member(({string *})FILED->query_auth(lower_case(path[1]))
+	    if ((member((string *)FILED->query_auth(lower_case(path[1]))
 		    || ({}),eff_user) >= 0) ||
 		(path[1]=="Gilden" && (FILED->is_coder_of(lower_case(path[1]),
 		    path[2], eff_user) 
@@ -358,8 +358,8 @@ mixed valid_read(string file, string eff_user, string func, object caller)
     if(adminp(this_interactive()))
         return 1;
 
-    if(sizeof(({string*}) DOMAIN_INFOS->query_domains_of(eff_user)) ||
-        member(({string*}) FILED->query_all_auth(), eff_user) >= 0)
+    if(sizeof((string*) DOMAIN_INFOS->query_domains_of(eff_user)) ||
+        member((string*) FILED->query_all_auth(), eff_user) >= 0)
     {
         // Lords duerfen /w/ ausser /w/*/priv/ lesen
         if(path[0] == "w" && (sizeof(path) < 3 || path[2] != "priv") &&
@@ -377,16 +377,16 @@ mixed valid_read(string file, string eff_user, string func, object caller)
 	// Learner haben noch keine eigene uid, deshalb
 	// test auf real_name , so dass sie ihr /w/<real_name> lesen koennen
 	if (level == LVL_LEARNER && sizeof(path) > 1 &&
-	    (({string})this_interactive()->query_real_name() == path[1]))
+	    ((string)this_interactive()->query_real_name() == path[1]))
 	        return 1;
 	
 	if (valid_read_in_w(file_size(file) == -2 ?path[0..]:path[0..<2],
-		level == LVL_LEARNER?({string})this_interactive()->query_real_name():eff_user))
+		level == LVL_LEARNER?(string)this_interactive()->query_real_name():eff_user))
 	    return 1;
 	    
         // Wenn man Lehrmeister dieses Gott ist, darf man auch dort 
 	// lesen, ausser in /w/*/priv
-	if(member(({string *})GOETTER_REGISTER->query_lehrmeisters(path[1]), eff_user) >= 0 &&
+	if(member((string *)GOETTER_REGISTER->query_lehrmeisters(path[1]), eff_user) >= 0 &&
 		  (sizeof(path) < 3 || path[2] != "priv"))
 	    return 1;
     }

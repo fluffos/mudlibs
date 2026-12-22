@@ -56,7 +56,7 @@ int interactive(varargs mixed* args)
 int query_idle(object ob)
 {
     if(!efun::interactive(ob) && ob->is_intermud_guest())
-        return ({int})ob->query_intermud_idle();
+        return (int)ob->query_intermud_idle();
 #if __EFUN_DEFINED__(interactive_info)
     return efun::interactive_info(ob, II_IDLE);
 #else
@@ -134,7 +134,7 @@ object *users()
            return strstr(on, "/obj/player#") == 0 ||
                   strstr(on, "/obj/newplayer#") == 0;
        :))
-       + (({object*})PORTAL_SERVER->query_guests() || ({}));
+       + ((object*)PORTAL_SERVER->query_guests() || ({}));
 }
 
 #if __EFUN_DEFINED__(interactive_info)

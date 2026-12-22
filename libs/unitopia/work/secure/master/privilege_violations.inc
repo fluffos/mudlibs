@@ -422,8 +422,8 @@ int mudlib_privilege_violation(string what, object who, varargs mixed *args)
 
             // Goetter duerfen sich oder ihren Testies ihre eigenen Shadows
             // natuerlich ueberwerfen, wenn sie Spass daran haben...
-            if(((wizp(previous_object()) && (ob=({string})previous_object()->query_real_name())) ||
-                (ob=({string})testplayerp(previous_object()))) &&
+            if(((wizp(previous_object()) && (ob=(string)previous_object()->query_real_name())) ||
+                (ob=(string)testplayerp(previous_object()))) &&
                 (!strstr(load_name(who),"/w/"+ob+"/") || geteuid(who) == ob))
                 return 1;
         

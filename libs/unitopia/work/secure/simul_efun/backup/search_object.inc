@@ -89,7 +89,7 @@ varargs mixed search_object(string str, int flag)
 	FAIL("Fehler im Objekt-String.\n");
 
     if (this_player())
-	ob2 = ({object})this_player()->query_mark(0);
+	ob2 = (object)this_player()->query_mark(0);
 
     /* Finde das Anfangs-Objekt */
 
@@ -125,7 +125,7 @@ varargs mixed search_object(string str, int flag)
 		FAIL("");
 	    me = this_object();
 	    set_this_object(previous_object());
-	    ob = funcall(symbol_function("clone_object"),({string})this_player()->add_path(obst));
+	    ob = funcall(symbol_function("clone_object"),(string)this_player()->add_path(obst));
 	    set_this_object(me);
 	    if (!ob)
 		FAIL("Das Objekt hat sich im create() zerstoert.\n");
@@ -142,10 +142,10 @@ varargs mixed search_object(string str, int flag)
 	else 
             if (!sscanf(strs[0][1..],"%d",nr) || nr < 0 || nr > 9)
 		FAIL("Markierung " + strs[0] + " kenne ich nicht.\n");
-	ob = ({object})this_player()->query_mark(nr);
+	ob = (object)this_player()->query_mark(nr);
 	if (!ob)
 	{
-	    mark_str = ({string})this_player()->query_mark(nr,1);
+	    mark_str = (string)this_player()->query_mark(nr,1);
 	    if (!mark_str)
 		FAIL("In Markierung @" + nr + " ist nichts markiert.\n");
 	    ob = find_object(mark_str);
@@ -238,21 +238,21 @@ varargs mixed search_object(string str, int flag)
 	    ob = find_object(strs[0]);
 	if (!ob && this_player())
        	{
-	    obst = ({string})this_player()->add_path(strs[0]);
+	    obst = (string)this_player()->add_path(strs[0]);
 	    ob = find_object(obst);
 	    if (!ob)
-		if (obst = ({string})MAP_OB->get_map_file_name(obst))
+		if (obst = (string)MAP_OB->get_map_file_name(obst))
 		    ob = find_object(obst);
 	}
 	if (!ob && this_player() && environment(this_player()))
 	{
-	    string raum = ({string}) environment(this_player())->query_one_exit(strs[0],1);
+	    string raum = (string) environment(this_player())->query_one_exit(strs[0],1);
 	    if(raum)
 		ob = touch(raum);
 	}
 	if (!ob)
 	{
-	    mapping plugins = ({mapping})PLUGIN_MASTER->query_plugins();
+	    mapping plugins = (mapping)PLUGIN_MASTER->query_plugins();
 	    foreach(string pl: plugins || ([]))
 		if (explode(pl,"/")[<1] == strs[0])
 		{
@@ -353,7 +353,7 @@ varargs mixed search_object(string str, int flag)
 		{
 		    string raum;
 		    
-		    raum = ({string}) ob2->query_one_exit(strs[i],1);
+		    raum = (string) ob2->query_one_exit(strs[i],1);
 		    if(raum)
 			ob = touch(raum);
 		}

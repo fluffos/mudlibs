@@ -55,7 +55,7 @@
 
 #ifndef __CHANNEL_H_PROTO__
 #define __CHANNEL_H_PROTO__
-public varargs int new(string ch_name, object owner, string|closure desc,
+public varargs int new(string ch_name, object owner, mixed desc,
                        int channel_flags);
 public varargs int send(string chname, object sender, string msg, int type);
 

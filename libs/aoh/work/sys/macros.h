@@ -69,27 +69,27 @@
 #define SF_SWITCH         (: switch :)
 
 #ifndef HISHER
-#define HISHER(x) ({string})x->QueryPossessive()
+#define HISHER(x) (string)x->QueryPossessive()
 #endif
 
 #ifndef HESHE
-#define HESHE(x)  ({string})x->QueryPronoun()
+#define HESHE(x)  (string)x->QueryPronoun()
 #endif
 
 #ifndef HIMHER
-#define HIMHER(x) ({string})x->QueryObjective()
+#define HIMHER(x) (string)x->QueryObjective()
 #endif
 
 #ifndef NAME
-#define NAME(x)   ({string})x->Query(P_NAME)
+#define NAME(x)   (string)x->Query(P_NAME)
 #endif
 
 #ifndef RNAME
-#define RNAME(x)  ({string})x->Query(P_REALNAME)
+#define RNAME(x)  (string)x->Query(P_REALNAME)
 #endif
 
 #ifndef VISIBLE
-#define VISIBLE(x) ({int})x->Query(P_INVIS)
+#define VISIBLE(x) (int)x->Query(P_INVIS)
 #endif
 
 #endif

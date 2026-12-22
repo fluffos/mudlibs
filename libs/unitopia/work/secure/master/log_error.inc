@@ -280,9 +280,9 @@
 
 #pragma strict_types
 
-// #define VERB(x) (x)?to_string(({string})(x)->query_command()):""
+// #define VERB(x) (x)?to_string((string)(x)->query_command()):""
 #define VERB(x) (query_command() || "")
-#define FIRST_ROOM(x) ((x)&&find_object(x))?({string})find_object(x)->query_first_room():0
+#define FIRST_ROOM(x) ((x)&&find_object(x))?(string)find_object(x)->query_first_room():0
 
 #define ROOT_DEB ({ROOT_UID})
 
@@ -485,7 +485,7 @@ private mixed limited_eval(closure c, int evals, varargs mixed* arg)
 
 string *expand_debugger(string *debugger)
 {
-    return ({string *}) limited_eval(
+    return (string *) limited_eval(
 	symbol_function("expand_groups",GROUP_MASTER),
 	EV_LIMIT_ERROR, debugger);
 }
@@ -514,7 +514,7 @@ private string *query_debugger_new(string file)
       case "d":
       case "z":
         // Hierfuer sind die ACLs zustaendig
-	if((ob=find_object(file)) && !catch(tmp=({string})ob->query_file_name()) && stringp(tmp))
+	if((ob=find_object(file)) && !catch(tmp=(string)ob->query_file_name()) && stringp(tmp))
 	    deb = query_debugger_acl( explode(tmp[1..],"/"));
 	else
 	    deb = query_debugger_acl (path);
@@ -531,7 +531,7 @@ private string *query_debugger_new(string file)
 	// Wenn es ein Autoloader ist, soll nicht first-room ueberprueft werden
 	if ((ob = find_object(file)) && !ob->query_auto_load() &&
 	    member(object_name(ob),'#')>0 &&
-	    tmp = (({string})ob->query_creator() || ({string})ob->query_first_room()))
+	    tmp = ((string)ob->query_creator() || (string)ob->query_first_room()))
         {
 	    tmp = trim(explode(tmp,"(")[0]);
 	    if(!strstr(tmp, "/obj/zauberstab#"))
@@ -562,7 +562,7 @@ private string *query_debugger_new(string file)
 	// Fehler in der Map: man suche nach der passenden Domain,
 	// sonst an Admin.
 	if (sscanf(file, "/map/m%d_%d",x,y) == 2 &&
-	    (tmp = ({string})MAP_OB->query_map_file_name(x, y)) != file)
+	    (tmp = (string)MAP_OB->query_map_file_name(x, y)) != file)
 	    return query_debugger_new(tmp);
 	break;
       case "w":
@@ -577,7 +577,7 @@ private string *query_debugger_new(string file)
 	if (ob && playerp(ob))
 	    break;
 	if (strstr(file, "/obj/zauberstab#") && efun::clonep(ob) &&
-	    tmp = (({string})ob->query_creator() || ({string})ob->query_first_room()))
+	    tmp = ((string)ob->query_creator() || (string)ob->query_first_room()))
         {
 	    tmp = query_debugger_new(trim(explode(tmp,"(")[0]))+query_debugger_acl(path)-ROOT_DEB;
             if(sizeof(tmp)) return tmp;
@@ -658,8 +658,8 @@ private mapping update_obj_error(mapping error, object ob)
     {
         m_add(error, EDB_E_USER_INFO,
             (error[EDB_E_USER_INFO]||([]))
-            +((({mapping})ob->query(P_DEBUG_INFO))||([]))
-            +((({mapping})ob->query_debug_info())||([])));
+            +(((mapping)ob->query(P_DEBUG_INFO))||([]))
+            +(((mapping)ob->query_debug_info())||([])));
         m_add(error, EDB_E_FIRSTROOM, ob->query_first_room());
         propdbg = ob->query(P_DEBUG_GROUP)||({});
         if (sizeof(propdbg))
@@ -697,7 +697,7 @@ private void add_runtime_error(mapping error)
 
     // target_wiz_name wird gesetzt, wenn target ein wiz ist
     if (target && wizp(target))
-	target_wiz_name=({string})target->query_real_name();
+	target_wiz_name=(string)target->query_real_name();
 
     // Jetzt bekommt derjenige, der den Fehler erzeugt hat, noch eine
     // direkt eine Meldung auf den Bildschirm.
@@ -844,7 +844,7 @@ protected void log_error(string file, string message, int warn)
 
     debugger = query_debugger(file);
     if (no_tell || member(expand_debugger(debugger),
-			  ({string})target->query_real_name()) < 0)
+			  (string)target->query_real_name()) < 0)
     {
 	int line;
 	
@@ -1159,7 +1159,7 @@ private mapping query_program_info(mixed ob, object who)
 	    // in einem Raum angepasst, also an den erschaffenden Raum. Bei
 	    // Autoloadern liegt das anders, da sollte der Fehler an
 	    // Admin gehen.
-	    res = query_program_info(explode(({string})ob->query_first_room(),
+	    res = query_program_info(explode((string)ob->query_first_room(),
 	    	"(")[0], who);
             // WENN es ACLs fuer die /obj/ - Datei gibt, DANN sollen die
             // AUCH zum Zug kommen.
@@ -1199,8 +1199,8 @@ void log_fehler_new(string text, mixed what, object who, int flag, mapping dinfo
             wozu = living(what)
                 ? "Lebewesen: "+what->query_name()
                 : "Gegenstand: "+what->query_name();
-        dinfo = (({mapping})what->query(P_DEBUG_INFO)||([]))
-              + ((({mapping})what->query_debug_info())||([]));
+        dinfo = ((mapping)what->query(P_DEBUG_INFO)||([]))
+              + (((mapping)what->query_debug_info())||([]));
         if (sizeof(dinfo)==0) dinfo = 0;
         propdbg = what->query(P_DEBUG_GROUP)||({});
     }
@@ -1220,14 +1220,14 @@ void log_fehler_new(string text, mixed what, object who, int flag, mapping dinfo
             propdbg = env->query(P_DEBUG_GROUP)||({});
         if(!dinfo && objectp(env))
         {
-            dinfo = ({mapping}) env->query_debug_info();
+            dinfo = (mapping) env->query_debug_info();
             if (mappingp(dinfo))
             {
-                dinfo += ({mapping})env->query(P_DEBUG_INFO)||([]);
+                dinfo += (mapping)env->query(P_DEBUG_INFO)||([]);
             }
             else
             {
-                dinfo = ({mapping})env->query(P_DEBUG_INFO);
+                dinfo = (mapping)env->query(P_DEBUG_INFO);
                 if (!sizeof(dinfo))
                 {
                     dinfo = 0;

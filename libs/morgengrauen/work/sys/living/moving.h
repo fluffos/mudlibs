@@ -25,7 +25,7 @@ public void TakeFollowers();
 // das darf nicht passieren, weil move in thing anders ist als hier. *seufz*
 inconsistent_move_protoyp_error
 #endif
-public varargs int move( object|string dest, int methods, string direction,
+public varargs int move( mixed dest, int methods, string direction,
                          string textout, string textin );
 public varargs int remove(int silent);
 

@@ -89,7 +89,7 @@ private string rel_path(string file, string compiled_file)
 	
 	
         if (vc && stringp(map =
-            ({string})vc->real_filename(compiled_file[slashpos+1..<1],dir)))
+            (string)vc->real_filename(compiled_file[slashpos+1..<1],dir)))
             compiled_file = map;
     }
 
@@ -128,7 +128,7 @@ private string search_file(string file, string compiled_file)
 	
 	
         if (vc && stringp(tmp =
-            ({string})vc->real_filename(compiled_file[slashpos+1..<1],dir)))
+            (string)vc->real_filename(compiled_file[slashpos+1..<1],dir)))
             compiled_file = tmp;
     }
 

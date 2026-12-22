@@ -54,7 +54,7 @@ GRUPPEN: spieler, monster, skill
 
 /*
 FUNKTION: PRINT_STAT
-DEKLARATION: string PRINT_STAT(int|float)
+DEKLARATION: string PRINT_STAT(mixed)
 BESCHREIBUNG:
 Wenn Stat-Werte an Spieler ausgegeben werden sollen, so sollte
 der entsprechende String (insbesondere bei Float-Stats) mit

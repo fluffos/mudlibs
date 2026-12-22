@@ -257,7 +257,7 @@ private int _is_existing_error(int num, mapping pro)
     error=mkmapping(error[EDB_H_DEBUGGER]);
     if (!pro) //Admin
         return 1;
-    if (sizeof(({mapping})error & pro)) //Er ist zustaendig
+    if (sizeof((mapping)error & pro)) //Er ist zustaendig
         return 1;
     else
         return 0;
@@ -4108,7 +4108,7 @@ void zfe_ed_continue_browse()
 // ---------------------------------------------------------------------------
 static int zfe_archive_list_total(mapping menue)
 {
-    return ({int})ERROR_ARCHIVE->get_errorlist(0,0,menue[ZFE_OPTIONS]);
+    return (int)ERROR_ARCHIVE->get_errorlist(0,0,menue[ZFE_OPTIONS]);
 }
 
 static mixed zfe_archive_list_init(mapping old)

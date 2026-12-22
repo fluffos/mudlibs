@@ -57,5 +57,5 @@ string * query_valid_shells()
 
 int query_real_player_level(object player) {
     if (objectp(player) && playerp(player))
-	return ({int})player->query_level();
+	return (int)player->query_level();
 }

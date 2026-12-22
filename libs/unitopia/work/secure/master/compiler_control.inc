@@ -183,7 +183,7 @@
 // simul-efun braucht keine privilege-violations
 //
 // Revision 1.24  2001/05/14 15:10:16  gnomi
-// (string) -> ({string})
+// (string) -> (string)
 //
 // Revision 1.23  2001/04/30 21:55:23  freaky
 // login-ob darf Limited verwenden.
@@ -295,10 +295,10 @@ string printf_obj_name(object ob)
 {
     string tmp;
 
-    tmp = ({string})ob->query_real_name();
+    tmp = (string)ob->query_real_name();
     if (stringp(tmp) && tmp != "")
 	return tmp;
-    tmp = ({string})ob->query_name();
+    tmp = (string)ob->query_name();
     if (stringp(tmp) && tmp != "")
 	return tmp;
     return "UID:" + getuid(ob);
@@ -398,7 +398,7 @@ private object call_vc(mixed vc, string file, string path)
     }
 
     if(vc)
-        return ({object})vc->virtual_compiler(file,path);
+        return (object)vc->virtual_compiler(file,path);
 }
 
 int last_compiled_objects_time;
@@ -467,7 +467,7 @@ object compile_object(string str)
     	    sscanf(path[<1],"m%~d_%~d") == 2)
 	    {
 	    	set_this_object(previous_object());
-		ob = ({object})MAP_OB->create_map_object(str);
+		ob = (object)MAP_OB->create_map_object(str);
 		set_this_object(to);
 		m_delete(lco, str);
 		return ob;
@@ -487,7 +487,7 @@ object compile_object(string str)
 	{
 	    ob = funcall(#'call_vc,vc,path[<1],tmp + "/");
 	    //set_this_object(previous_object());
-	    //ob = ({object})vc->virtual_compiler(path[<1],tmp + "/");
+	    //ob = (object)vc->virtual_compiler(path[<1],tmp + "/");
 	    //set_this_object(to);
 	    if (ob && !objectp(ob))
 	    {

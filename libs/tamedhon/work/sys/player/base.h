@@ -174,7 +174,7 @@ string _query_color(object ob, string str);
 string _query_colorI(string str);
 nomask mixed query_real_name();
 
-public object|object* QueryArmourByType(string type);
+public mixed QueryArmourByType(string type);
 
 #endif // __PLAYER_BASE_H_PROTO__
 

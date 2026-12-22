@@ -94,7 +94,7 @@ string domain2map(string name)
     string sTemp;
     if (name && regmatch(name, "^/d/.*/m[-0-9]*_[-0-9]*(\\.c|)$"))
     {
-        sTemp = ({string})MAP_OB->get_map_file_name(name);
+        sTemp = (string)MAP_OB->get_map_file_name(name);
         if (sTemp && (sTemp[<2..] == ".c"))
             return sTemp[..<3];
         else
@@ -147,7 +147,7 @@ varargs string map2domain(string name, int flag)
 	    noslash = 1;
 	    // sys_log("MAP",sprintf("map2domain: no-slash: name:%O flag:%O PO:%O PO2:%O\n",name,flag,previous_object(),previous_object(2)));
 	}
-    file = ({string})MAP_OB->query_map_file_name(x,y);
+    file = (string)MAP_OB->query_map_file_name(x,y);
     if (flag || (file && file_size(file) > 0))
 	return (noslash && file) ? file [1..] : file;
 }
@@ -220,7 +220,7 @@ private object limited_touch(string ob, int flag, object previous)
 	if (path[0] == "map" && (ret=find_object(ob)))
 	    return ret;
 	else
-	    return ({object})MAP_OB->create_map_object(ob);
+	    return (object)MAP_OB->create_map_object(ob);
 
     if (ret = find_object(ob))
 	return ret;
@@ -247,7 +247,7 @@ private object limited_touch(string ob, int flag, object previous)
     }
     else if (sizeof(path) > 1)		/* Virtual-Compiler starten */
     {
-	ret = ({object})MASTER_OB->compile_object(ob);
+	ret = (object)MASTER_OB->compile_object(ob);
 	if (ret)
 	{
 	    // Freaky: damit es keinen Aerger gibt :(

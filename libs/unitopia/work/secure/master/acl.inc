@@ -116,7 +116,7 @@ mapping ACL = ([0:({})]);
     if ((  (!this_interactive()) \
          || (this_interactive()!=this_player()) \
 	 || (!previous_object()) \
-         || (geteuid(previous_object())!=({string})this_interactive()->query_real_name()) \
+         || (geteuid(previous_object())!=(string)this_interactive()->query_real_name()) \
 	 || (object_name(previous_object())[0..15]!="/obj/zauberstab#"\
 	     && strstr(object_name(previous_object()),"/obj/wizard_shell#")) \
 	 || (query_verb()!="zacl")) \
@@ -165,7 +165,7 @@ string add_acl_entry (string datei, string grouporwizorfile, int aclmask)
     ACL_SECURE("So geht das aber nicht");
     ACL_DCHECK(datei,"Ungueltiger Pfad.");
 
-    ti_real_name = ({string})this_interactive()->query_real_name();
+    ti_real_name = (string)this_interactive()->query_real_name();
     // die Ueberpruefung, dass this interactive existiert,
     // ein Spieler ist usw. machte bereits ACL_SECURE.
 
@@ -328,7 +328,7 @@ string delete_acl_entry (string datei, string grouporwizorfile, int aclmask)
     ACL_DCHECK(datei,"Ungueltiger Pfad");
 
     if (objectp(this_interactive()))
-        ti_real_name = ({string})this_interactive()->query_real_name();
+        ti_real_name = (string)this_interactive()->query_real_name();
     else
         ti_real_name = object_name(previous_object());
     // die Ueberpruefung, dass this interactive existiert,
@@ -503,7 +503,7 @@ string delete_acl_dir(string datei)
     ACL_SECURE("So geht das aber nicht.");
     ACL_DCHECK(datei,"Ungueltiger Pfad");
 
-    ti_real_name = ({string})this_interactive()->query_real_name();
+    ti_real_name = (string)this_interactive()->query_real_name();
     // die Ueberpruefung, dass this interactive existiert,
     // ein Spieler ist usw. machte bereits ACL_SECURE.
 
@@ -1221,6 +1221,6 @@ private void check_acl(mixed *stack, string *ret, mapping groupnames)
 
 void acl_consistency_check()
 {
-    mapping groupnames = ({mapping})GROUP_MASTER->get_group_list();
+    mapping groupnames = (mapping)GROUP_MASTER->get_group_list();
     check_acl(map(ACL[ACL_ROOT],(:({"/", $1 }):)), ({}), groupnames);
 }

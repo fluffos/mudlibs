@@ -53,7 +53,7 @@ int save_ed_setup(object who, int code) {
 int retrieve_ed_setup(object who) {
     if (!objectp(who))
 	return 0;
-    return ({int})who->query_ed_setup();
+    return (int)who->query_ed_setup();
 }
 
 /*
@@ -64,7 +64,7 @@ string get_ed_buffer_save_file_name(string file) {
 
     file_ar=explode(file,"/");
     file=file_ar[<1];
-    return "/w/"+({string})this_player()->query_real_name()+
+    return "/w/"+(string)this_player()->query_real_name()+
 	"/.dead_ed_file_"+file;
 }
 
@@ -75,5 +75,5 @@ string get_ed_buffer_save_file_name(string file) {
 string make_path_absolute(string path) {
     //debug_message(sprintf("MPA: TP:%O PATH:%O CS:%O\n",this_player(),path,caller_stack(1)));
     //if (objectp(this_player()) && stringp(path))
-    return ({string})this_player()->add_path(path);
+    return (string)this_player()->add_path(path);
 }

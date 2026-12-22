@@ -17,9 +17,9 @@
 #define __RANGED_WEAPON_H_PROTO__
 
 // Prototypes
-nosave int shoot_dam(mapping shoot);
-nosave string FindRangedTarget(string str, mapping shoot);
-nosave int cmd_shoot(string str);
+protected int shoot_dam(mapping shoot);
+protected string FindRangedTarget(string str, mapping shoot);
+protected int cmd_shoot(string str);
 
 #endif // __RANGED_WEAPON_H_PROTO__
 

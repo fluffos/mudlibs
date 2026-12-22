@@ -153,7 +153,7 @@ VERWEISE: playerp, clonep
 int wizardshellp(object ob)
 {
     if (playerp(ob) && !strstr(object_name(ob),"/obj/wizard_shell#"))
-        return ({int})ob->query_level();
+        return (int)ob->query_level();
     return 0;
 }
 
@@ -201,11 +201,11 @@ void shout(string str)
    string temp;
 
    if (this_player())
-      temp = ({string})this_player()->query_real_name();
+      temp = (string)this_player()->query_real_name();
    if (!temp && this_interactive())
-      temp = ({string})this_interactive()->query_real_name();
+      temp = (string)this_interactive()->query_real_name();
    if (!temp && previous_object())
-      temp = ({string})previous_object()->query_real_name();
+      temp = (string)previous_object()->query_real_name();
    sys_log("SHOUTS", temp + ": " + str + "\n");
 #endif
    EVENT_MASTER->event("Gebruell", this_player(), str);
@@ -441,10 +441,10 @@ varargs object player_present(object room, int flags)
 	if ((interactive(ob) ||
 		((flags&PPRESENT_STATUES) && query_once_interactive(ob))) &&
 	    !((flags&PPRESENT_NO_WIZARDS) && wizp(ob)) &&
-	    !((flags&PPRESENT_ONLY_LISTED) && (({int})ob->query_invis()&V_ATOM_NOLIST)) &&
+	    !((flags&PPRESENT_ONLY_LISTED) && ((int)ob->query_invis()&V_ATOM_NOLIST)) &&
 	    !((flags&PPRESENT_NO_HIDDEN) && IS_HIDDEN(ob)) &&
 	    !((flags&PPRESENT_NO_SHIMMER) && IS_INVIS(ob)) &&
-	    !((flags&PPRESENT_NO_INVIS) && (({int})ob->query_invis()&V_ATOM_NOSHIMMER)))
+	    !((flags&PPRESENT_NO_INVIS) && ((int)ob->query_invis()&V_ATOM_NOSHIMMER)))
 		return ob;
 }
 
@@ -464,13 +464,13 @@ string Name(object ob) {
 
     if (!objectp(ob))
         return "0";
-    tmp=({string})ob->query_real_name();
+    tmp=(string)ob->query_real_name();
     if (stringp(tmp) && tmp!="")
         return capitalize(tmp);
-    tmp=({string})ob->query_name();
+    tmp=(string)ob->query_name();
     if (stringp(tmp) && tmp!="")
         return capitalize(tmp);
-    tmp=({string})ob->query_short();
+    tmp=(string)ob->query_short();
     if (stringp(tmp) && tmp!="")
         return capitalize(tmp);
     return "OBJ("+object_name(ob)+")";

@@ -39,7 +39,7 @@ string get_wiz_name(string file)
     if (file[0] != '/')
 	file = "/" + file;
     if (sscanf(file, "/map/m%d_%d",x,y) == 2)
-	file = ({string})MAP_OB->query_map_file_name(x,y);
+	file = (string)MAP_OB->query_map_file_name(x,y);
     path = explode(file,"/");
     size = sizeof(path);
     switch(path[1])

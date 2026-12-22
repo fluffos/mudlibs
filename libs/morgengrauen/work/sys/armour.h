@@ -29,7 +29,7 @@
 #define __ARMOUR_H_PROTO__
 
 // prototypes
-int QueryDefend (string|string* dam_type, int|mapping spell, object enemy);
+int QueryDefend (mixed dam_type, mixed spell, object enemy);
 
 // TO BE REMOVED
 

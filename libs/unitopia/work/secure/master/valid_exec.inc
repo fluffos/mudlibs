@@ -29,8 +29,8 @@
 int valid_exec(string name, object ob, object obfrom) {
     if(name==(LOGIN_OB".c")[1..] || name=="secure/chsh.c")
     {
-	mapping tsfrom = ({mapping}) obfrom->transfer_ts();
-	mapping tsto = ({mapping}) ob->transfer_ts();
+	mapping tsfrom = (mapping) obfrom->transfer_ts();
+	mapping tsto = (mapping) ob->transfer_ts();
 	if(tsfrom)
 	    ob->transfer_ts(tsfrom);
 	if(tsto)

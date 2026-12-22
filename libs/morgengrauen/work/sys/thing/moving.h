@@ -33,7 +33,7 @@
 
 // prototypes
 // move the object from current position to dest using the method
-public varargs int move(object|string dest, int method);
+public varargs int move(mixed dest, int method);
 
 // remove the object return 1 for successful destruction
 public varargs int remove(int silent);

@@ -232,17 +232,17 @@ string get_quest_string(string *path, int amount, string gender)
    mixed skill_text;
    object qg_obj;
 
-   if(!(qg_obj = ({object})QUEST_ROOM->query_quest_object(path[2])))
+   if(!(qg_obj = (object)QUEST_ROOM->query_quest_object(path[2])))
       return 0;
-   if(!(skill_info = ({mixed *})qg_obj->query_skill_msgs()))
+   if(!(skill_info = (mixed *)qg_obj->query_skill_msgs()))
       return 0;
    if(!pointerp(skill_info[0]))
       return 0;
    if(!pointerp(skill_info[1]))
    {
       num = sizeof(skill_info[0]);
-      // selection = amount*(num-1)/({int})QUEST_ROOM->query_quest_points(path[2],0);
-      selection = amount*(num-1)/({int})qg_obj->query_points(0);
+      // selection = amount*(num-1)/(int)QUEST_ROOM->query_quest_points(path[2],0);
+      selection = amount*(num-1)/(int)qg_obj->query_points(0);
       skill_text = skill_info[0][selection >= num ? num-1 : selection];
       if(pointerp(skill_text))
          return skill_text[member(({"maennlich","weiblich"}),gender)+1];
@@ -265,9 +265,9 @@ string get_game_string(string *path, int amount, string gender)
    mixed skill_text;
    object qg_obj;
 
-   if(!(qg_obj = ({object})GAME_ROOM->query_game_object(path[2])))
+   if(!(qg_obj = (object)GAME_ROOM->query_game_object(path[2])))
       return 0;
-   if(!(skill_info = ({mixed *})qg_obj->query_skill_msgs()))
+   if(!(skill_info = (mixed *)qg_obj->query_skill_msgs()))
       return 0;
    if(!pointerp(skill_info[0]))
       return 0;
@@ -275,9 +275,9 @@ string get_game_string(string *path, int amount, string gender)
    {
       num = sizeof(skill_info[0]);
       /*
-      selection = amount*(num-1)/({int})GAME_ROOM->query_game_points(path[2],0);
+      selection = amount*(num-1)/(int)GAME_ROOM->query_game_points(path[2],0);
       */
-      selection = amount*(num-1)/({int})qg_obj->query_points(0);
+      selection = amount*(num-1)/(int)qg_obj->query_points(0);
       skill_text = skill_info[0][selection >= num ? num-1 : selection];
       if(pointerp(skill_text))
          return skill_text[member(({"maennlich","weiblich"}),gender)+1];

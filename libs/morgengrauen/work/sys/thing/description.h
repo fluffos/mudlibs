@@ -80,48 +80,48 @@ public varargs int id(string str, int lvl);
 public int match_ids(string *list);
 
 // add an id to the current object
-public void AddId(string|string* str);
+public void AddId(mixed str);
 
 // remove an id from the object
-public void RemoveId(string|string* str);
+public void RemoveId(mixed str);
 
 // add an adjective to describe the object
-public void AddAdjective(string|string* str);
+public void AddAdjective(mixed str);
 
 // remove an adjective from the object
-public void RemoveAdjective(string|string* str);
+public void RemoveAdjective(mixed str);
 
 // get the name with casus and demonstrative
 public varargs string name(int casus, int demon);
 public varargs string Name(int casus, int demon);
 
 // check if object is member of a class
-public int is_class_member(string|string* str);
+public int is_class_member(mixed str);
 
 // add object to a class
-void AddClass(string|string* str);
+void AddClass(mixed str);
 
 // add a detail to object
-public void AddDetail( string|string* keys, string|string*|mapping|closure descr );
-public void AddReadDetail( string|string* keys, string|string*|mapping|closure descr );
-public void AddSmells( string|string* keys, string|string*|mapping|closure descr );
-public void AddSounds( string|string* keys, string|string*|mapping|closure descr );
-public void AddTouchDetail( string|string* keys, string|string*|mapping|closure descr );
+public void AddDetail( mixed keys, mixed descr );
+public void AddReadDetail( mixed keys, mixed descr );
+public void AddSmells( mixed keys, mixed descr );
+public void AddSounds( mixed keys, mixed descr );
+public void AddTouchDetail( mixed keys, mixed descr );
 
 // remove a detail from object
-public varargs void RemoveDetail( string|string* keys );
-public varargs void RemoveSmells( string|string* keys );
-public varargs void RemoveSounds( string|string* keys );
-public varargs void RemoveReadDetail( string|string* keys );
-public varargs void RemoveTouchDetail( string|string* keys );
+public varargs void RemoveDetail( mixed keys );
+public varargs void RemoveSmells( mixed keys );
+public varargs void RemoveSounds( mixed keys );
+public varargs void RemoveReadDetail( mixed keys );
+public varargs void RemoveTouchDetail( mixed keys );
 
 // add a special detail to object
-public void AddSpecialDetail(string|string* keys, string functionname );
+public void AddSpecialDetail(mixed keys, string functionname );
 
 // remove a special detail to object
-public void RemoveSpecialDetail( string|string* keys );
+public void RemoveSpecialDetail( mixed keys );
 
-nosave void GiveEP(int type, string key);
+protected void GiveEP(int type, string key);
 
 #endif // __THING_DESCRIPTION_H_PROTO__
 

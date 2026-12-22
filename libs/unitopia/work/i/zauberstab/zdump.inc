@@ -194,7 +194,7 @@ static mixed dump_clean_up(object ob, object tp, mixed ret)
 // Zaehlt die v-items in den Objekten
 static mixed dump_count_v_items(object ob, object tp, mixed ret)
 {
-    return ret + sizeof(({mapping *})ob->query_all_v_items());
+    return ret + sizeof((mapping *)ob->query_all_v_items());
 }
 
 // zerstoert die Objekte (VORSICHT!)
@@ -203,7 +203,7 @@ static mixed dump_remove(object ob, object tp, mixed ret)
     string msg, name, fn;
 
     fn = object_name(ob);
-    if (msg = catch(name = ({string})ob->query_short(this_player())))
+    if (msg = catch(name = (string)ob->query_short(this_player())))
 	tell_object(tp,"ERR: (query_short) " + fn + " " + msg);
     if (!stringp(name) || !strlen(name))
 	if (msg = catch(name = Name(ob)))
@@ -253,13 +253,13 @@ static mixed dump_clean(object ob, object tp, mixed ret)
 		!interactive(ob) && !player_present(ob))
     {
 	fn = object_name(ob);
-	if (msg = catch(name = ({string})ob->query_short(this_player())))
+	if (msg = catch(name = (string)ob->query_short(this_player())))
 	    tell_object(tp,"ERR: (query_short) " + fn + " " + msg);
 	if (!stringp(name) || !strlen(name))
 	    if (msg = catch(name = Name(ob)))
 		tell_object(tp,"ERR: (Name) " + fn + " " + msg);
 	name = to_string(name);
-	if (msg = catch(nocleanup = ({int})ob->query_type("nocleanup")))
+	if (msg = catch(nocleanup = (int)ob->query_type("nocleanup")))
 	    tell_object(tp,"ERR: (query_type) " + fn + " " + msg);
 	if (nocleanup)
 	{
@@ -278,7 +278,7 @@ static mixed dump_clean(object ob, object tp, mixed ret)
 	}
 	else
 	{
-	    if (msg = catch(env = ({mixed}) ob->query_type("repraesentant")))
+	    if (msg = catch(env = (mixed) ob->query_type("repraesentant")))
 		tell_object(tp,"ERR: (query_type(\"repraesentant\")) " + fn +
 		       	" " + msg);
 	    if (env)
@@ -306,7 +306,7 @@ static mixed dump_clean(object ob, object tp, mixed ret)
 	    }
 	    if(!env)
 	    {
-		if (msg = catch(env = ({object})ob->query_type("umgebung")))
+		if (msg = catch(env = (object)ob->query_type("umgebung")))
 		    tell_object(tp,"ERR: (query_type\"umgebung\")) " + fn +
 			    " " + msg);
 		if(env)
@@ -330,9 +330,9 @@ static mixed dump_clean(object ob, object tp, mixed ret)
 		tell_object(tp,sprintf("%s\n  %s\n  %s\n",
 			fn,getuid(ob),name));
 	        file = explode(fn,"#")[0];
-		if (msg = catch(creator = ({string}) ob->query_creator()))
+		if (msg = catch(creator = (string) ob->query_creator()))
 		    tell_object(tp,"ERR: (query_creator) " + fn + " " + msg);
-		if (!creator && msg = catch(creator = ({string}) ob->query_shadow_creator(ob)))
+		if (!creator && msg = catch(creator = (string) ob->query_shadow_creator(ob)))
 		    tell_object(tp,"ERR: (query_shadow_creator) " + fn + " " + msg);
 		if(stringp(creator))
 		{

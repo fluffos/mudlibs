@@ -67,7 +67,7 @@
 #define __EXPLORATION_H_PROTO__
 
 /* prototypes */
-nosave void GiveEP(int type, string key); // in /std/thing/description.c
+protected void GiveEP(int type, string key); // in /std/thing/description.c
 
 #endif // __EXPLORATION_H_PROTO__
 

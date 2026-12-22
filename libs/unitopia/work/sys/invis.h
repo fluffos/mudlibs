@@ -22,8 +22,8 @@
 #define V_ATOM_INVIS		0x04
 #define V_ATOM_NOSHIMMER	0x08
 
-#define IS_INVIS(ob) (({int})(ob)->query_invis() & V_ATOM_INVIS)
-#define IS_HIDDEN(ob) (({int})(ob)->query_invis() & V_ATOM_HIDDEN)
+#define IS_INVIS(ob) ((int)(ob)->query_invis() & V_ATOM_INVIS)
+#define IS_HIDDEN(ob) ((int)(ob)->query_invis() & V_ATOM_HIDDEN)
 
 #define V_ATOM_MASK (V_ATOM_NOLIST|V_ATOM_HIDDEN|V_ATOM_INVIS|V_ATOM_NOSHIMMER)
 

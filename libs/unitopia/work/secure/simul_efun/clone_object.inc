@@ -86,7 +86,7 @@ protected void clone_object_reset()
         }
 
         type = 1;
-        catch(type = ({mixed})(ob->query_type("nocleanup") ||
+        catch(type = (mixed)(ob->query_type("nocleanup") ||
                      ob->query_type("repraesentant") ||
                      ob->query_type("umgebung")); publish);
 
@@ -132,7 +132,7 @@ object clone_object(mixed toclone)
 
     if (objectp(toclone))
     {
-	udlname = ({string})toclone->query_udl_file();
+	udlname = (string)toclone->query_udl_file();
     }
     else
     {
@@ -172,7 +172,7 @@ object clone_object(mixed toclone)
     }
 
     if (udlname)
-	clone = ({object})MASTER_OB->build_udl_object(udlname);
+	clone = (object)MASTER_OB->build_udl_object(udlname);
     else
         clone = funcall(#'clone_object_set_this_object,toclone,previous_object());
 

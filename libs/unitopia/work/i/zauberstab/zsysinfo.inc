@@ -78,7 +78,7 @@ int z_sysinfo(string str)
 		us[0] + us[1],format_ms(us[0] + us[1]),
 		to_float(us[0] + us[1])/to_float(query_up_time()*10)));
     W(sprintf("CPU-Auslastung (5 Minuten):       %10.2f %%\n",
-		to_float(({int})"/apps/statistik"->query_five_time())/3000.0));
+		to_float((int)"/apps/statistik"->query_five_time())/3000.0));
     W(sprintf("Load-Average:                              %s\n",
 		query_load_average()));
     W(sprintf("Max-Mem-Size (resident):          %10d kb\n",us[2]));

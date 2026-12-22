@@ -28,12 +28,12 @@ protected mapping _query_exits();
 protected int _set_special_exits(mapping map_ldfied);
 protected mapping _query_special_exits();
 protected string _MakePath(string str);
-void AddExit(string|string* cmd, closure|string dest);
-protected void _AddExit(string|string* cmd, string|closure room,
+void AddExit(mixed cmd, mixed dest);
+protected void _AddExit(mixed cmd, mixed room,
                         string message);
-void RemoveExit(string|string* cmd);
-void AddSpecialExit(string|string* cmd, string|closure functionname);
-void RemoveSpecialExit(string|string* cmd);
+void RemoveExit(mixed cmd);
+void AddSpecialExit(mixed cmd, mixed functionname);
+void RemoveSpecialExit(mixed cmd);
 varargs string GetExits( object viewer );
 int _normalfunction();
 

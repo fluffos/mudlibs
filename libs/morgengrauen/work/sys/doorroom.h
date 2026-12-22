@@ -58,8 +58,8 @@
 
 // prototypes
 mapping QueryAllDoors();
-varargs int NewDoor(string|string* cmds, string dest, string|string* ids,
-                    mapping|<int|string|string*>* props);
+varargs int NewDoor(mixed cmds, string dest, mixed ids,
+                    mixed props);
 void    init_doors ();
 string  look_doors ();
 void    reset_doors ();

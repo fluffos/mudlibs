@@ -732,7 +732,7 @@ string strfvtime(varargs mixed *args)
 	"%OT": "\e5%H\e0:%M:%S",
     ]):([]))),"");
 
-if(this_player() && "gnomi"==({string})this_player()->query_real_name())
+if(this_player() && "gnomi"==(string)this_player()->query_real_name())
     printf("Sommerzeit: %Q\n", sommerzeit);
     
     res = strftime(fmt, (clock%SEC_IN_28_YEARS)*TIMEWARP, args...);

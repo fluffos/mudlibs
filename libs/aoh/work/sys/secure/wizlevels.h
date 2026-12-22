@@ -43,7 +43,7 @@
 
 #define RLVL_HLP  20  // Minimum P_LEVEL required for High Level Playerness
 
-#define IS_HLP(x) (LVL_PLAYER == query_user_level(x) && RLVL_HLP <= ({int})(x)->QueryRealLevel())
+#define IS_HLP(x) (LVL_PLAYER == query_user_level(x) && RLVL_HLP <= (int)(x)->QueryRealLevel())
 
 
 #endif /* _SECURE_WIZLEVELS_ */

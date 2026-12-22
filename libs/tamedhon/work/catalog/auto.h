@@ -9,4 +9,6 @@
 #define THISP this_player()
 #define MUDNAME "Tamedhon"
 
+#define __HOST_NAME__ "localhost"
+
 #endif

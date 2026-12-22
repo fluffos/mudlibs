@@ -44,8 +44,8 @@
 #define SEARCH_REALLY    SM_REALLY
 
 // Abbreviations.
-#define WizSearch() ((!query_user_level(this_player()) || ({int})this_player()->Query(P_NOWIZ)) ? 0 : SM_IGNLIGHT)
-#define TWizSearch() ((!query_user_level(this_player()) || ({int})this_object()->Query(P_NOWIZ)) ? 0 : SM_IGNLIGHT)
+#define WizSearch() ((!query_user_level(this_player()) || (int)this_player()->Query(P_NOWIZ)) ? 0 : SM_IGNLIGHT)
+#define TWizSearch() ((!query_user_level(this_player()) || (int)this_object()->Query(P_NOWIZ)) ? 0 : SM_IGNLIGHT)
 
 #define search_env(what) search(this_player(), what, SEARCH_ENV|SM_OBJECT)
 #define search_inv(what) search(this_player(), what, SEARCH_INV|SM_OBJECT)

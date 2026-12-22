@@ -102,7 +102,7 @@ public void heal_self(int h);
 
 public varargs void die( int poisondeath, int extern );
 
-public varargs void transfer_all_to( string|object dest, int check );
+public varargs void transfer_all_to( mixed dest, int check );
 
 public varargs int drink_alcohol(int strength, int testonly, string mytext);
 public varargs int drink_soft(int strength, int testonly, string mytext);

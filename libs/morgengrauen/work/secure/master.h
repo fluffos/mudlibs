@@ -67,7 +67,7 @@
 
 // aus master.c
 public   string creator_file(mixed str);
-protected mixed give_uid_to_object(string datei, object|lwobject po);
+protected mixed give_uid_to_object(string datei, mixed po);
 protected mixed load_uid_hook(string datei);
 protected mixed clone_uid_hook(object bluep, string new_name);
 protected mixed lwo_uid_hook(object bluep);
@@ -102,7 +102,7 @@ protected mixed *get_full_userinfo(string user);
 public mixed    *get_userinfo(string user);
 public int       get_wiz_level(string user);
 public mixed     query_userlist(string user, int prop);
-public int       query_wiz_level(object|string player);
+public int       query_wiz_level(mixed player);
 int              update_wiz_level(string user,int lev);
 protected void   set_guilds(string player, string *guilds);
 protected void   set_domains(string player, string *domains);
