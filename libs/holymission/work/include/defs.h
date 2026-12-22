@@ -5,6 +5,7 @@
 #undef NEWLEVELSYSTEM
 
 #define TP		this_player()
+#define TPN		this_player()->query_name()
 #define TI		this_interactive()
 #define TO		this_object()
 #define PO		previous_object()
