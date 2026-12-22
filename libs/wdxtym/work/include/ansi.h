@@ -18,6 +18,7 @@
 		/*   Hi Intensity Foreground Colors   */
  
 #define HIK ESC+"[1;30m"	/* Black    */
+#define BEEP ""		/* Bell     */
 #define HIR ESC+"[1;31m"	/* Red      */
 #define HIG ESC+"[1;32m"	/* Green    */
 #define HIY ESC+"[1;33m"	/* Yellow   */
