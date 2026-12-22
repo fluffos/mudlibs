@@ -57,7 +57,7 @@ public varargs mixed make_invlist(object viewer, mixed inv, int array);
 
 // from: container/restrictions.c
 int query_weight_contents();
-nosave int _query_last_content_change();
+protected int _query_last_content_change();
 
 public int MayAddWeight(int w);
 public int MayAddObject(object ob);

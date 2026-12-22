@@ -259,19 +259,19 @@
 
 // prototypes
 varargs void change_state(int bit, int unset_bit);
-nosave void start_connection(string prefered_router);
-nosave void main_cb(object fd, int action, mixed d1, mixed d2, mixed d3);
-nosave void listen_cb(object fd, int action, mixed d1, mixed d2, mixed d3);
-nosave void in_cb(object fd, int action, mixed d1, mixed d2, mixed d3);
-nosave void s_startup();
-nosave void call_service(mixed* data);
-nosave void oob_service(mixed* data, string mud, object s, int i, int j);
-nosave void r_startup(mixed* data);
-nosave void oob_startup(mixed* d, string m, object c, int r, int i, int k);
-nosave void oob_dirchange(mixed* d, string m, object c, int r, int i, int k);
-nosave void conn_cb(object sock, int action, mixed d1, mixed d2, mixed d3);
-nosave void send_pending_data(string mud);
-nosave void conn_timeout();
+protected void start_connection(string prefered_router);
+protected void main_cb(object fd, int action, mixed d1, mixed d2, mixed d3);
+protected void listen_cb(object fd, int action, mixed d1, mixed d2, mixed d3);
+protected void in_cb(object fd, int action, mixed d1, mixed d2, mixed d3);
+protected void s_startup();
+protected void call_service(mixed* data);
+protected void oob_service(mixed* data, string mud, object s, int i, int j);
+protected void r_startup(mixed* data);
+protected void oob_startup(mixed* d, string m, object c, int r, int i, int k);
+protected void oob_dirchange(mixed* d, string m, object c, int r, int i, int k);
+protected void conn_cb(object sock, int action, mixed d1, mixed d2, mixed d3);
+protected void send_pending_data(string mud);
+protected void conn_timeout();
 public int send_i3(mixed data);
 void log_error(string who, string what);
 

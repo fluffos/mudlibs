@@ -34,7 +34,7 @@ Boston, MA  02111-1307, USA.
 #define	c1 (unsigned char)(s[0])
 #define	c2 (unsigned char)(s[1])
 
-nosave void Big2GB(char *, char *, int);
+protected void Big2GB(char *, char *, int);
 nosave void GB2Big(char *, char *, int);
 nosave void g2b(char *);
 nosave void b2g(char *);
