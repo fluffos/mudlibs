@@ -239,3 +239,6 @@
 #define YUEQI                    "/std/item/yueqi"
 #undef PROFILE_COMMANDS
 
+
+#define TEAMK_D     "/u/xdao/teamkd"
+#define NEWITEMS_OB "/u/xdao/newitems"
