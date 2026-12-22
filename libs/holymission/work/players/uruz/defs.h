@@ -1,8 +1,8 @@
-#define WW "/players/trout/weapons"
-#define MM "/players/trout/mobs"
-#define YY "/players/trout"
-#define ZZ "/players/trout/area"
-#define AAA "/players/trout/armours"
+#define WW "/players/uruz/weapons"
+#define MM "/players/uruz/mobs"
+#define YY "/players/uruz"
+#define ZZ "/players/uruz/area"
+#define AAA "/players/uruz/armours"
 #define DD dest_dir
 #define QNAME query_name
 #define AA add_action
@@ -35,5 +35,5 @@
 #define TPQMSP TP()->QMSP
 #define TPRSP TP()->RSP
 
-#define BIN "/players/trout/psi/bin/"
-#define PSI "/players/trout/psi"
+#define BIN "/players/uruz/psi/bin/"
+#define PSI "/players/uruz/psi"
