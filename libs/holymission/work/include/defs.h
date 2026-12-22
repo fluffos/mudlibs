@@ -47,7 +47,6 @@
 #define QSZ		query_size()
 #define INV		query_invis()
 #define ATTACK		query_attack()
-#define GUILD		query_guild()
 #define RGUILD		query_real_guild()
 #define LLEVEL		query_legend_level()
 #define TESTC		query_testchar()
