@@ -38,12 +38,12 @@
  */
  
  
-subst(source, old, new){
+subst(source, old, new_str){
     string result;
     
     source="#%^"+source+old;
     source=explode(source, old);
-    source=implode(source, new);
+    source=implode(source, new_str);
     result=extract(source, 3);
     return result;
 }

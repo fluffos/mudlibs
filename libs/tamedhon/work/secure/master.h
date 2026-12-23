@@ -103,7 +103,7 @@ protected void  save_userinfo(string user);
 int          set_player_object(string user, string objectname);
 mixed        *show_cache();
 int          update_wiz_level(string user,int lev);
-int          update_password(string old,string new);
+int          update_password(string old,string new_pw);
 
 // Domain-Stuff
 int          add_domain_master(string user,string dom);
