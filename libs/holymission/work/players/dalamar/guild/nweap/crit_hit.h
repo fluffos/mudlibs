@@ -58,3 +58,4 @@ critical_hit( arg )
         return ( info );
       }
    }
+}
