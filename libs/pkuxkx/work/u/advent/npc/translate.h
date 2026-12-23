@@ -263,7 +263,7 @@ string translate(string strSource)
 //  string *strSource;
         for(i=0; i < sizeof(strSource); i++) {
                 if(strSource[i] == " ") {line0 += space;          line1 += space;         line2 += space;         line3 += space;      line4 += space;      line5 += space}
-                if(strSource[i] == "a") {line0 += a[0];                   line1 += a[1];                  line2 += a[2];              line3 += a[3];    line4 += a[4];     line5 += a[5]}
+                if(strSource[i] == "a") {line0 += a[0];                   line1 += a[1];                  line2 += a[2];              line3 += a[3];    line4 += a[4];     line5 += a[5];}
                 if(strSource[i] == "b") {line0 += b[0];                   line1 += b[1];                  line2 += b[2];              line3 += b[3];    line4 += b[4];     line5 += b[5]}
                 if(strSource[i] == "c") {line0 += c[0];                   line1 += c[1];                  line2 += c[2];              line3 += c[3];    line4 += c[4];     line5 += c[5]}
                 if(strSource[i] == "d") {line0 += d[0];                   line1 += d[1];                  line2 += d[2];              line3 += d[3];    line4 += d[4];     line5 += d[5]}
