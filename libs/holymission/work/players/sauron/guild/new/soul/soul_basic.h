@@ -32,7 +32,7 @@
 
 // Preprocessor directives:
 
-#include "/players/sauron/guild/include/include.h"
+#include "/players/sauron/guild/new/include/include.h"
 
 // End preprocessor directives.
 

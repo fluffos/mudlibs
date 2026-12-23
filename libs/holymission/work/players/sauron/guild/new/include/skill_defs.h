@@ -3,7 +3,7 @@
 //	Monk's guild skill defs file.				Sauron.
 //
 // File:						Started:
-//	/players/sauron/guild/include/skill.h			220696.
+//	/players/sauron/guild/new/include/skill.h			220696.
 //
 // Purpose:
 //	This file contains all the defs required to use the skill system

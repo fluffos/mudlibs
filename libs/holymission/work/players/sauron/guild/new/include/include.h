@@ -3,7 +3,7 @@
 //	Monk's guild general include file.			Sauron.
 //
 // File:						Started:
-//	/players/sauron/guild/include/include.h			041096.
+//	/players/sauron/guild/new/include/include.h			041096.
 //
 // Purpose:
 //	This file should be included by all guild files.
@@ -20,7 +20,7 @@
 
 // Preprocessor directives:
 
-#include "/players/sauron/guild/include/defs.h"
+#include "/players/sauron/guild/new/include/defs.h"
 #include "functions.lpc"
 #include "setquery.lpc"
 

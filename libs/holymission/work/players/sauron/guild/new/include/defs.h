@@ -3,7 +3,7 @@
 //	Monk's guild generic defs file.				Sauron.
 //
 // File:						Started:
-//	/players/sauron/guild/include/defs.h			180696.
+//	/players/sauron/guild/new/include/defs.h			180696.
 //
 // Purpose:
 //	This generic defs file contains all the simple definitions needed in
@@ -23,7 +23,7 @@
 // Preprocessor directives:
 
 #include "/players/sauron/include/include.h"
-#include "/players/sauron/guild/include/skill_defs.h"
+#include "/players/sauron/guild/new/include/skill_defs.h"
 
 // End preprocessor directives.
 
