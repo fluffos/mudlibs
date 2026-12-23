@@ -1,4 +1,4 @@
-#include "/players/jenny/ansi.h"
+#include "../ansi.h"
 #define TP this_player()
 #define POS TP->query_possessive()
 #define MEAT TO->query_attack()

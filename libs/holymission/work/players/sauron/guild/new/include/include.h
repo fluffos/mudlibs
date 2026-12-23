@@ -21,8 +21,8 @@
 // Preprocessor directives:
 
 #include "/players/sauron/guild/include/defs.h"
-#include "/players/sauron/guild/include/functions.lpc"
-#include "/players/sauron/guild/include/setquery.lpc"
+#include "functions.lpc"
+#include "setquery.lpc"
 
 #include "/sys/levels.h"
 

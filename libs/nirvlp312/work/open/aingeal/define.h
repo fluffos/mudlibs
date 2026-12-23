@@ -1,4 +1,4 @@
-#include "/players/aingeal/ansi.h"
+#include "ansi.h"
 #define TP this_player()
 #define TPN this_player()->query_name()
 #define TPRN this_player()->query_real_name()
