@@ -1,7 +1,7 @@
 #ifndef __ninja_spells__
 #define __ninja_spells__
 
-#include "/players/patience/guild/ndef.h"
+#include "/players/tatsuo/guild/ndef.h"
 
 _vanish( arg )
 {

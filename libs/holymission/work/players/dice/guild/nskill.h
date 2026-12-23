@@ -1,5 +1,5 @@
 #define GM       "guild/master"
-#include "/players/patience/guild/skill_id.h"
+#include "/players/tatsuo/guild/skill_id.h"
 
 /* ------------------------------------------------------------------------ */
 /*   advances a skill                                                       */
