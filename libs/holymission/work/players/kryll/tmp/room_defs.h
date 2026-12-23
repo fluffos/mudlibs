@@ -33,6 +33,7 @@
 #define FOREST      "/room/forest/"
 #define EAST        "/room/east/"
 #define PLAIN       "/room/plain/"
+#define ILKIN_FOREST "/players/kryll/tmp/me/"
 
 #include "/obj/lw.h"
 
