@@ -86,10 +86,10 @@ get() {
 	}
 
 init() {
-	add_action("train_enter"); add_verb("enter");
-	add_action("train_exit"); add_verb("exit");
-	add_action("train_exit"); add_verb("leave");
-	add_action("read"); add_verb("read");
+	add_action("train_enter", "enter");
+	add_action("train_exit", "exit");
+	add_action("train_exit", "leave");
+	add_action("read", "read");
 	}
 
 train_enter(str) {
@@ -137,7 +137,7 @@ depart() {
 	tell_room(this_object(), 
 		"From somewhere you here a blowing whistle.\n"+
 		call_other(station, "look_depart"));
-	move_object(this_object(), "room/trains/travelling");
+	move_object("room/trains/travelling");
 	stationnr = stationnr + 1;
 	if (stationnr > maxstation) stationnr = 1;
 	call_out("arrive", 6);
@@ -145,7 +145,7 @@ depart() {
 
 arrive() {
 	station = get_stationname(stationnr);
-	move_object(this_object(), station);
+	move_object(station);
 	tell_room(environment(this_object()), 
 		"With a squeaky sound a "+COLOR+" C.A.R.T. train comes to a stop.\n"+
 		"A lighted sign reads: "+get_direction(stationnr)+".\n");
