@@ -1,4 +1,6 @@
 
+#ifndef __REPORTING_H__
+#define __REPORTING_H__
 #define DEBUG 0
 
 void reporting_q (object who, string reason, int points, string name)
@@ -18,3 +20,4 @@ void reporting_q (object who, string reason, int points, string name)
 
 // prevent use bugs to kill dachens.
 // mon 12/16/98
+#endif
