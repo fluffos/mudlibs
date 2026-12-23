@@ -154,7 +154,7 @@ string ev_level(object who, string mess, mixed param)
 
 mixed ev_feedback(object who, string mess, mixed param)
 {
-   return stringp(param)?({mess,param}):mess;
+   return stringp(param)?(mixed)({mess,param}):(mixed)mess;
 }
 
 string ev_ooc(object who, string mess, mixed param)
