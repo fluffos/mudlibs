@@ -17,8 +17,8 @@
 #endif
 
 // 给出一些标准的使用动作
-string std_useVerb=({"throw","spill","lay","smear","flip"});
-string std_useDescribe=({"扔","洒","放","涂","弹"});
+string *std_useVerb=({"throw","spill","lay","smear","flip"});
+string *std_useDescribe=({"扔","洒","放","涂","弹"});
 
 class Poison        // 毒药类
 {
