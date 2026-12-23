@@ -1,5 +1,4 @@
-   items=(
-	{
+   items=({
       "floor", "The floor is made of a tough and unbreakable white marble",
 
       "sparks",
@@ -7,6 +6,6 @@
 	"the surroundings",
       
       "hall", "The hall seems to stretch out in front of you",
-    )};
+    });
 
 
