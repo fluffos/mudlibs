@@ -5,7 +5,7 @@
    usage: This function breaks a string without newlines into a string
           with newlines inserted every "num" characters.
    ------------------------------------------------------------------ */
-nosave varargs string 
+varargs string 
 break_string(string what, int num)
 {
     string *ploder, dummy;
