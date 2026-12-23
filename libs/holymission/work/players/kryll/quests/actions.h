@@ -53,7 +53,7 @@ int ser(string str) {
   }
 
   write("You search the " + str + " but come up empty-handed.\n");
-  say(lw(TP->NAME + " searches the room.\n");
+  say(lw(TP->NAME + " searches the room.\n"));
   return 1;
 }
 
