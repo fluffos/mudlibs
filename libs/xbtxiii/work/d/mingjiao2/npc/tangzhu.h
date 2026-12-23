@@ -169,4 +169,4 @@ void attempt_apprentice(object ob)
 	return;
 }
 
-#include "/kungfu/class/mingjiao/mingjiao.h"
+#include "/d/mingjiao2/npc/mingjiao.h"
