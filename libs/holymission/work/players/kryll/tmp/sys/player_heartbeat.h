@@ -4,7 +4,7 @@
 
 // Prototypes:
 
-nosave void heart_beat();
+protected void heart_beat();
 int second_life();
 int remove_ghost();
 
