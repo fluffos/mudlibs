@@ -228,11 +228,12 @@ void do_change(object ob)
                           }
                           count++;
                           robber->set("uni_target",ob);
-                          robber->set("sp",1)
-                          robber->do_change(ob)
-                          robber->move(environment(ob))
-                          robber->fight_ob(ob)
-                          robber->checking(robber,ob)
-                          robber->command("rob")
-                
-        
+                          robber->set("sp",1);
+                          robber->do_change(ob);
+                          robber->move(environment(ob));
+                          robber->fight_ob(ob);
+                          robber->checking(robber,ob);
+                          robber->command("rob");
+                }
+        }
+}
