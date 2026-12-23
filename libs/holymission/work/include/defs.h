@@ -7,7 +7,9 @@
 #ifndef TP
 #define TP		this_player()
 #endif
+#undef TPN
 #define TPN		this_player()->query_name()
+#undef TPL
 #define TPL		this_player()->query_level()
 #define TPSP		this_player()->query_sp()
 #define TPWIZ		this_player()->query_immortal()
@@ -52,6 +54,7 @@
 #define RGUILD		query_real_guild()
 #define LLEVEL		query_legend_level()
 #define TESTC		query_testchar()
+#undef ENV
 #define ENV		environment
 #define ALL		all_inventory
 
