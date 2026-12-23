@@ -16,11 +16,11 @@
 #define set_light(i)	set("light", i)
 
 
-string query_short() { return _query("short"); }
-string query_long() { return _query("long"); }
-string query_name() { return _query("name"); }
-string query_cap_name() { return _query("cap_name"); }
-string *query_id() { return _query("id"); }
+string query_short() { return query("short"); }
+string query_long() { return query("long"); }
+string query_name() { return query("name"); }
+string query_cap_name() { return query("cap_name"); }
+string *query_id() { return query("id"); }
 
 
 
