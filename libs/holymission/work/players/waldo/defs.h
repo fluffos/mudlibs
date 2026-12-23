@@ -14,6 +14,7 @@
 #define GP add_money
 #define HEAL heal_self
 #define HERE present
+#undef HIT
 #define HIT hit_player
 #define INVALL all_inventory
 #define INVF first_inventory
@@ -21,6 +22,7 @@
 #define LC lower_case
 #define ME write
 #define MOVE move_object
+#undef MP
 #define MP move_player
 #define NF notify_fail
 #define PS add_poison
@@ -80,6 +82,7 @@
 #define TPHP TP->QHP
 #define TPI TP->QINT
 #define TPINV TP->QINV
+#undef TPL
 #define TPL TP->QLVL
 #define TPLVL TP->QLVL
 #define TPMHP TP->QMHP
@@ -94,8 +97,10 @@
 #define TPS TP->QSTR
 #define TPSEX TP->QSEX
 #define TPSKL TP->get_skill
+#undef TPSP
 #define TPSP TP->QSP
 #define TPW TP->QWIS
+#undef TPWIZ
 #define TPWIZ TP->QWIZ
 #define WF write_file
 #define WGT add_weight
@@ -113,6 +118,8 @@
 // GUILD DEFINES
 #define BIN "/players/waldo/guild/bin/"
 #define HELP "/players/waldo/guild/helpfiles/"
+#undef GM
 #define GM "guild/master"
+#undef CD
 #define CD "sys/chatd"
 #define SPELL "/players/waldo/guild/bin/spells/"

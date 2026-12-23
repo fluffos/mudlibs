@@ -19,9 +19,12 @@
 
  /* -------------------  GLOBALS ----------------- */
 #define MY_ATTACKER  (this_player()->query_attack())        /* my attacker       */
+#undef TP
 #define TP           (this_player())                        /* just was it is :) */
 #define TO this_object()
+#undef TPN
 #define TPN          (TP->query_name())                     /* name of player    */
+#undef TPL
 #define TPL          (TP->query_level())
 #define TP_POSS      (TP->query_possessive())               /* possissive word   */
 #define TP_PRON      (TP->query_pronoun())                  /* pronoun of player */

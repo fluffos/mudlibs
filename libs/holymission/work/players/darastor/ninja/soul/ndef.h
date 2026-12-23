@@ -17,7 +17,9 @@
 #define MEDITATOR    "/players/dice/guild/meditator"    /* the meditator     */
 
 #define MY_ATTACKER  (this_player()->query_attack())        /* my attacker       */
+#undef TP
 #define TP           (this_player())                        /* just was it is :) */
+#undef TPN
 #define TPN          (TP->query_name())                     /* name of player    */
 #define TP_POSS      (TP->query_possessive())               /* possissive word   */
 #define TP_PRON      (TP->query_pronoun())                  /* pronoun of player */
