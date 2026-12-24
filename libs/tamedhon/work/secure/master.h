@@ -112,7 +112,7 @@ int          domain_member(string user, string domain);
 string       *get_domain_homes(string wiz);
 string       *get_domains();
 int          remove_domain_master(string user,string dom);
-nosave void  set_domains(string player, mixed *domains);
+protected void  set_domains(string player, mixed *domains);
 
 // Misc
 void           BanishName(string name, string reason);
@@ -123,12 +123,12 @@ void           ReloadBanishFile();
 void           RestartBeats();
 int            advance_wizlevel(string name, int level);
 int            allowed_advance_wizlevel(mixed ob);
-nosave void    _cleanup_projects();
-nosave int     create_home(string owner, int level);
-nosave string  *explode_files(string file);
+protected void    _cleanup_projects();
+protected int     create_home(string owner, int level);
+protected string  *explode_files(string file);
 string         *full_path_array(string path, string user);
 string         _get_path(string path, string user);
-nosave int     project_access(string user, string project);
+protected int     project_access(string user, string project);
 mixed          __query_variable(object ob, string var);
 void           redo_preload();
 int            renew_player_object(mixed who);
