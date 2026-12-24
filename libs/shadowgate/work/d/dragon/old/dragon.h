@@ -9,5 +9,6 @@
 #define WEAPONDIR "/d/dragon/obj/weapon/"
 #define ARMORDIR "/d/dragon/obj/armor/"
 #define MONDIR "/d/dragon/mon/"
+#define MON "/d/dragon/old/mon/"
 #define TOWNDIR "/d/dragon/town/"
 #define FIREDIR "/d/dragon/fire/"

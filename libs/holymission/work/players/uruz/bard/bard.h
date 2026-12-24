@@ -1,5 +1,5 @@
 nosave object att;
-#include "/players/exos/defs.h"
+#include "/players/saffrin/defs.h"
 #ifndef ME
 #define ME(x) tell_object(TP, x)
 #endif

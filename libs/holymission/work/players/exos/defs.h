@@ -2,6 +2,7 @@
 #define __EXOS_DEFS_H__
 
 #include "/include/defs.h"
+#include "/players/saffrin/defs.h"
 
 #ifndef ME
 #define ME(x)		write(x)
