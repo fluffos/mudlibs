@@ -36,6 +36,10 @@ class Race {
   mapping properties;
   // aliases - multiple names for one race
   string *aliases;
+  // physical and racial help text
+  mapping help;
+  // allowed genders for this race
+  string *genders;
 }
 
 #endif
