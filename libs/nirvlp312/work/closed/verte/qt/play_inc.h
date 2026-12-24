@@ -1,3 +1,5 @@
+#ifndef __QT_PLAY_INC_H__
+#define __QT_PLAY_INC_H__
 /*
  * included by the player object
  */
@@ -172,3 +174,4 @@ string query_action_history_position(int pos)
     if((int)x->query_level() < level) return 0;
     return action_history[pos];
 }
+#endif
