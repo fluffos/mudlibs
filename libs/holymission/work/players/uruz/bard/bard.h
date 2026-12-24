@@ -28,4 +28,5 @@ ME("That just is not possible...\n");\
 return 1;\
 }
 
+#undef TPRSP
 #define TPRSP(x) this_player()->restore_spell_points(x)
