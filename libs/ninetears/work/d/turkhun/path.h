@@ -15,3 +15,4 @@
 #define GLA "/d/turkhun/rooms/ciudad/gremios/ladrones/"
 #define GLU "/d/turkhun/rooms/ciudad/gremios/luchadores/"
 #define GMA "/d/turkhun/rooms/ciudad/gremios/magos/"
+#define TIEMPO 200
