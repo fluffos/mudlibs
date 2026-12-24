@@ -21,7 +21,9 @@
 #define COINVALUE               "/std/coinvalue"
 #define LOCK                    "/std/lock"
 #define DOORS                   "/std/doors"
+#ifndef GUILD
 #define GUILD                   "/u/s/sage/guild/guild" 
+#endif
 // #define GUILD                   "/std/guild" 
 #define MAP                             "/std/std_map"
 #define MOUNT                   "/std/mount"
@@ -66,7 +68,9 @@
 #define COINVALUE               "/std/coinvalue"
 #define LOCK                    "/std/lock"
 #define DOORS                   "/std/doors"
+#ifndef GUILD
 #define GUILD                   "/u/s/sage/guild/guild" 
+#endif
 // #define GUILD                   "/std/guild" 
 #define MAP                             "/std/std_map"
 #define MOUNT                   "/std/mount"

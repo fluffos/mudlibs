@@ -17,14 +17,18 @@
 #define GP add_money
 #define HEAL heal_self
 #define HERE present
+#ifndef HIT
 #define HIT hit_player
+#endif
 #define INVALL all_inventory
 #define INVF first_inventory
 #define INVN next_inventory
 #define LC lower_case
 #define ME write
 #define MOVE move_object
+#ifndef MP
 #define MP move_player
+#endif
 #define NF notify_fail
 #define PS add_poison
 #define Q2HND query_two_handed()
@@ -85,7 +89,9 @@
 #define TPHP TP->QHP
 #define TPI TP->QINT
 #define TPINV TP->QINV
+#ifndef TPL
 #define TPL TP->QLVL
+#endif
 #define TPLVL TP->QLVL
 #define TPMHP TP->QMHP
 #define TPMSP TP->QMSP
@@ -99,9 +105,13 @@
 #define TPS TP->QSTR
 #define TPSEX TP->QSEX
 #define TPSKL TP->get_skill
+#ifndef TPSP
 #define TPSP TP->QSP
+#endif
 #define TPW TP->QWIS
+#ifndef TPWIZ
 #define TPWIZ TP->QWIZ
+#endif
 #define WF write_file
 #define WGT add_weight
 #define XP add_exp
@@ -125,11 +135,15 @@
 #define SHAKE_ROOM "/players/saffrin/area/hamlet/room/shake"
 #define SCRIPT_FN "/players/saffrin/area/hamlet/obj/script"
 
+#ifndef GM
 #define GM "guild/master"
+#endif
 #define BIN "/players/saffrin/guild/bin/"
 #define SPELL "/players/saffrin/guild/bin/spells/"
 #define HELP "/players/saffrin/guild/helpfiles/"
+#ifndef CD
 #define CD "sys/chatd"
+#endif
 
 #define BAND_TIME 1
 #define BAND_RATE 3

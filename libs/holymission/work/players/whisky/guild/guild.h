@@ -1,4 +1,6 @@
+#ifndef OBJ
 #define OBJ "/players/whisky/guild/obj/"
+#endif
 /* moved out use the efun break_text ! :)
 #include "/players/whisky/genesis/sys/break_string.h"
   */
