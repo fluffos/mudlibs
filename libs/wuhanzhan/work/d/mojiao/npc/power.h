@@ -17,7 +17,6 @@ void kill_ob(object ob)
 void powerup()
 {
         object me = this_object();
-        random(2)?
         me->set("kee",query("max_kee"));
         me->set("eff_kee",query("max_kee"));
         me->set("sen",query("max_sen"));
