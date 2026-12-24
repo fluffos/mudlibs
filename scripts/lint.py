@@ -97,6 +97,10 @@ RULES: list[RuleSpec] = [
     RuleSpec("lib-numbering-sync", "repo", "AGENTS §13.8", "error", "scripts/lib_numbering.json must stay in sync with every libs/*/meta.json (run assemble_numbering.py)"),
     RuleSpec("no-scratchpad-tracked", "repo", "security", "error", "scratchpad/ must never be tracked or pushed to git"),
     RuleSpec("no-gdrive-refs", "repo", "security", "error", "Root docs and meta.json must not contain Google Drive URLs or rclone gdrive: paths"),
+    RuleSpec("bad-line1-prefix", "file", "Iter 83-86", "error", "Line-1 corruption: nclude <>, stray prefix before #include/inherit///, or single-slash '/ Room:' comment"),
+    RuleSpec("angle-include-abs-path", "file", "Iter 84", "error", "#include </abs/path> uses angle brackets instead of quotes (angle brackets do not search mudlib root)"),
+    RuleSpec("double-arrow-self", "file", "Iter 84", "error", "Copy-paste double-arrow typo (me->me->, ob->ob->, tp->tp->)"),
+    RuleSpec("this-object-no-parens", "file", "Iter 84", "error", "Assignment of bare this_object without parentheses (`= this_object;`)"),
     # Targeted zero-hit / baseline runtime & compile checks
     RuleSpec("sefun-cat-unguarded", "targeted", "KB 06 §7.297, §7.388", "error", "Active sefun::cat() passing unguarded read_file() to write()/receive()/message()"),
     RuleSpec("sefun-read-file-arity", "targeted", "KB 06 §7.389", "error", "sefun::read_file() lacking varargs or <3 args (drops start_line/number_of_lines)"),
@@ -1365,6 +1369,17 @@ CALL_TYPO_PAT = re.compile(
     rb'apply_conditon|clear_conditon|is_figting)\s*\('
 )
 INCLUDE_DIR_PAT = re.compile(rb'(?m)^[ \t]*#[ \t]*include[ \t]+__DIR_+\s*"([^"\n]+)"')
+BAD_LINE1_PAT = re.compile(
+    rb'^(?:[ \t]*nclude[ \t]*[<"]'
+    rb'|[a-zA-Z*][ \t]*#[ \t]*include\b'
+    rb'|[a-zA-Z*][ \t]+inherit[ \t]+'
+    rb'|[a-zA-Z*][ \t]+//'
+    rb'|\*[ \t]*//'
+    rb'|/[ \t]+Room[ \t]*:)'
+)
+ANGLE_ABS_INCLUDE_PAT = re.compile(rb'(?m)^[ \t]*#[ \t]*include[ \t]*<(/[^>\n]+)>')
+DOUBLE_ARROW_SELF_PAT = re.compile(rb'\b(me|ob|tp)->\1->')
+THIS_OBJECT_NO_PARENS_PAT = re.compile(rb'(?<![=!<>])=[ \t]*this_object[ \t]*;')
 
 
 def check_file_worker(task: tuple[str, dict]) -> list[tuple[str, str, str]]:
@@ -1392,6 +1407,33 @@ def check_file_worker(task: tuple[str, dict]) -> list[tuple[str, str, str]]:
 
     if want("no-pragma-no-warnings") and b"no_warnings" in b and PRAGMA_NOWARN_RE.search(b):
         hits.append(("no-pragma-no-warnings", path, "#pragma no_warnings is forbidden (AGENTS.md)"))
+
+    if want("bad-line1-prefix") and b:
+        line1 = b.splitlines()[0]
+        if BAD_LINE1_PAT.match(line1):
+            hits.append(("bad-line1-prefix", f"{path}:1", f"corrupted line-1 prefix: {line1.decode('latin-1')[:60]!r}"))
+
+    if want("angle-include-abs-path") and b"#include" in b and b"<" in b:
+        for m in ANGLE_ABS_INCLUDE_PAT.finditer(b):
+            ln = b.count(b"\n", 0, m.start()) + 1
+            hits.append(("angle-include-abs-path", f"{path}:{ln}", f"#include <{m.group(1).decode('latin-1')}> should use quotes"))
+            break
+
+    if want("double-arrow-self") and b"->" in b and DOUBLE_ARROW_SELF_PAT.search(b):
+        mk = code_mask(b, heredoc=True)
+        for m in DOUBLE_ARROW_SELF_PAT.finditer(b):
+            if mk[m.start()]:
+                ln = b.count(b"\n", 0, m.start()) + 1
+                hits.append(("double-arrow-self", f"{path}:{ln}", f"duplicate receiver `{m.group(0).decode('latin-1')}`"))
+                break
+
+    if want("this-object-no-parens") and b"this_object" in b and THIS_OBJECT_NO_PARENS_PAT.search(b):
+        mk = code_mask(b, heredoc=True)
+        for m in THIS_OBJECT_NO_PARENS_PAT.finditer(b):
+            if mk[m.start()]:
+                ln = b.count(b"\n", 0, m.start()) + 1
+                hits.append(("this-object-no-parens", f"{path}:{ln}", "bare `= this_object;` missing parentheses"))
+                break
 
     if is_wiz or not active or "海洋2002/hy3/" in rel:
         return hits

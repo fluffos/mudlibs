@@ -18,3 +18,9 @@ I am the **Librarian**, the preservation agent for `fluffos/mudlibs`. My job is 
 - Never use `pkill -f`; kill only exact driver PIDs.
 - Always run repository lint/test gates before committing.
 - Never start a second overlapping cycle when a wakeup fires mid-wave.
+
+## Proven Preservation Lessons
+- **Verify unreferenced before renaming**: Before moving a broken non-LPC `.lpc` file to `.lpc.unused`, grep both its last-two-path-segment snippet (excluding `log/`/`logs/` and `*.o`) and its bare stem in the file's own parent directory.
+- **Fast batch renames**: On this large index, rename batches with `mv` followed by one `git add -A -- <old> <new>...` and a single `git commit` instead of looping `git mv`.
+- **Verify before mass-fixing**: Confirm `#include` targets and macros exist first (e.g. undefined macros in `path.h`), do not add `inherit` to `#include`d data files (`romnpc*.lpc`, `action.lpc`), and leave LDMud multi-value mappings (`([ k: v1; v2 ])`) intact.
+- **`lpc_warnings.py` discipline**: Always commit before running (`pristine_tree.sh` reads committed `HEAD`), and chain multiple calls with `;` rather than `&&` (exit code is `1` when diagnostics > 0).

@@ -187,6 +187,41 @@ class TestFileLintRules(unittest.TestCase):
         )
         self.assertEqual(ok_exist, [])
 
+    def test_bad_line1_prefix(self):
+        for bad_src in (
+            b'nclude <ansi.h>\n',
+            b'h # include <room.h>\n',
+            b'a inherit "obj/monster";\n',
+            b'c  // blade.c\n',
+            b'*// Coded by Wiz\n',
+            b'/ Room: /d/shaolin/zoulang4.c\n',
+        ):
+            self.assertEqual(len(self._run_file_rule("bad-line1-prefix", "foo", "a.lpc", bad_src)), 1, bad_src)
+        for good_src in (
+            b'#include <ansi.h>\n',
+            b'// Room: /d/shaolin/zoulang4.c\n',
+            b'inherit NPC;\n',
+        ):
+            self.assertEqual(self._run_file_rule("bad-line1-prefix", "foo", "a.lpc", good_src), [], good_src)
+
+    def test_angle_include_abs_path(self):
+        bad = self._run_file_rule("angle-include-abs-path", "foo", "a.lpc", b'#include </open/badman/badman.h>\n')
+        self.assertEqual(len(bad), 1)
+        ok = self._run_file_rule("angle-include-abs-path", "foo", "a.lpc", b'#include "/open/badman/badman.h"\n')
+        self.assertEqual(ok, [])
+
+    def test_double_arrow_self(self):
+        bad = self._run_file_rule("double-arrow-self", "foo", "a.lpc", b'int f(object me) { return me->me->query("x"); }\n')
+        self.assertEqual(len(bad), 1)
+        ok = self._run_file_rule("double-arrow-self", "foo", "a.lpc", b'int f(object me) { return me->query("x"); }\n')
+        self.assertEqual(ok, [])
+
+    def test_this_object_no_parens(self):
+        bad = self._run_file_rule("this-object-no-parens", "foo", "a.lpc", b'void f() { object ob; ob = this_object; }\n')
+        self.assertEqual(len(bad), 1)
+        ok = self._run_file_rule("this-object-no-parens", "foo", "a.lpc", b'void f() { object ob; ob = this_object(); }\n')
+        self.assertEqual(ok, [])
+
 
 if __name__ == "__main__":
     unittest.main()
