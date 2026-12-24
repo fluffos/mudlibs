@@ -12,10 +12,13 @@ nosave object robe001;
 #define SOUL	robe001
 #define MED_TITLE " is sitting in the lotus position"
 #define TO	this_object()
+#undef TP
 #define TP	pl
+#undef TPN
 #define TPN	TP->query_name()
 #define TPR	TP->query_real_name()
 #define TPS	TP->query_short_name()
+#undef TPL
 #define TPL	TP->query_level()
 #define TPDX	TP->query_dex()
 #define TPIN    TP->query_int()
@@ -25,6 +28,7 @@ nosave object robe001;
 #define ME(x)	tell_object(TP,x)
 #define YOU     tell_object
 #define SAY(x)  tell_room(E(TP),x)
+#undef ADDSP
 #define ADDSP(x) TP->restore_spell_points(x)
 
 #define OTHERS(x,t); \

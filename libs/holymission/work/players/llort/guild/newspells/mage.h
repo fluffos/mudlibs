@@ -10,9 +10,11 @@ mixed loop001;
 
 #define TO	this_object()
 #define TP	this_player()
+#undef TPN
 #define TPN	TP->query_name()
 #define TPR	TP->query_real_name()
 #define TPS	TP->query_short_name()
+#undef TPL
 #define TPL	TP->query_level()
 #define TPST	TP->query_str()
 #define TPDX	TP->query_dex()
@@ -25,6 +27,7 @@ mixed loop001;
 #define ME(x)	tell_object(TP,x)
 #define YOU     tell_object
 #define SAY(x)  tell_room(E(TP),x)
+#undef ADDSP
 #define ADDSP(x) TP->restore_spell_points(x)
 
 #define OTHERS(x,t); \
