@@ -308,7 +308,7 @@ varargs int ModifySkillAttribute(object caster, string atrname, int value,
                                   int duration, mixed fun);
 mapping QuerySkill(string sname);
 varargs void ModifySkill(string sname, mixed val, int diff, string gilde);
-varargs void LearnSkill(string sname, int add, int diff);
+varargs int LearnSkill(string sname, int add, int diff);
 varargs int UseSpell(string str, string spell);
 varargs int UsePreparedSpell(mapping sinfo, string spell);
 varargs mixed UseSkill(string skill, mapping args);
