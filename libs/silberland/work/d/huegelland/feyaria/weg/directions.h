@@ -14,7 +14,7 @@
  * files including this one
  */
 
-/* Direction rotating system */
+/* Direction rotating system
  *****************************
  * This system works as follows: Each direction is encoded as a number, starting 
  * withN(orth) as 1. Here's a simple rosetta of directions:
