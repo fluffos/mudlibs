@@ -11,6 +11,7 @@
 #define POINTED		8
 #define LONG		16
 
+#define RING				"/std/weapon/ring"
 #define AXE				"/std/weapon/axe"
 #define BLADE			"/std/weapon/blade"
 #define DAGGER			"/std/weapon/dagger"
