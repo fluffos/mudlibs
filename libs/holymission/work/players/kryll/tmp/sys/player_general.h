@@ -11,7 +11,7 @@ nomask int toggle_user_status(int stat);
 nomask int may_not_be_snooped();
 nomask int query_prevent_shadow();
 nomask int query_linkdeath();
-nomask int query_link_return();
+nomask string query_link_return();
 nomask string version();
 nomask void save_me(int val);
 nomask int save_character();
