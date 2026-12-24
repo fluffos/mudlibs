@@ -111,8 +111,8 @@ command '%s':\n%s\n\n",file,cmd[1],err));
 }
 
 int do_cmd(string str) {
-  string verb,file,orig_cmd,new_cmd,err,pbin;
-  int time,sz,ret;
+  string verb, file, orig_cmd, new_cmd, pbin;
+  int time;
   object tp;
   mixed *tmp;
 
