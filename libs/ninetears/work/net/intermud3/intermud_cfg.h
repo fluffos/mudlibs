@@ -7,6 +7,7 @@
 #define NINETEARS
 
 #define LOGFILE          "INTERMUD"
+#define INTERMUD_D       "/net/intermud3/intermud"
 #define SAVE_INTERMUD    "/net/intermud3/save/intermud"
 
 #define FTP_PORT         0  /* We don't allow anonymous ftp (yet) */
