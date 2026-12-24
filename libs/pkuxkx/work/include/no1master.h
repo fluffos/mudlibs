@@ -1,3 +1,4 @@
+#include <title.h>
 int query_other_family_force(object me)
 {
 	mapping sks;
