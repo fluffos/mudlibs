@@ -45,6 +45,15 @@
 #define QINFO query_info()
 #define QINT query_int()
 #define QINV query_invis()
+#ifndef QATT
+#define QATT query_attack()
+#endif
+#ifndef QCHR
+#define QCHR query_chr()
+#endif
+#ifndef QLLVL
+#define QLLVL query_legend_level()
+#endif
 #define QLVL query_level()
 #define QMHP query_max_hp()
 #define QMSP query_max_sp()
@@ -91,6 +100,9 @@
 #define TPINV TP->QINV
 #ifndef TPL
 #define TPL TP->QLVL
+#endif
+#ifndef TPLL
+#define TPLL TP->QLLVL
 #endif
 #define TPLVL TP->QLVL
 #define TPMHP TP->QMHP
