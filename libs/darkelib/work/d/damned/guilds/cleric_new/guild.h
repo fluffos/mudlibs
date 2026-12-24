@@ -9,9 +9,7 @@
 
 
 #define LEGAL_GUILDS ({"arch-mage","cavalier","chaotic-lord","cleric",\
-
  "elementalist","enchanter","fighter","mindmage","necromancer","nightblade",\
-
  "paladin","sword-mage","thief","tinker","war-priest"})
 
 
