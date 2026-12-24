@@ -7,7 +7,9 @@
 #define RITUAL_DIR    OBJ_DIR     "/rituals/"
 #undef SHADOWS
 #define SHADOWS       SHADOWS_DIR "/rituals/"
+#ifndef EFFECTS
 #define EFFECTS       EFFECTS_DIR "/rituals/"
+#endif
 #define BASIC_RITUAL  EFFECTS     "basic_ritual"
 #define BASIC_HEALING EFFECTS     "basic_healing"
 #define BASIC_GRANT   RITUAL_DIR  "basic_grant"

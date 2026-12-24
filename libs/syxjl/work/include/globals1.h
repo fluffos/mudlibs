@@ -15,9 +15,15 @@
 #define TOPTEN_RICH     "/topten/rich.txt"
 #define TOPTEN_PKER     "/topten/pker.txt"
 #define TOPTEN_EXP      "/topten/exp.txt"
+#ifndef RICH_B
 #define RICH_B "驰骋天下TOP TEN十大富人排行榜"
+#endif
+#ifndef PKER_B
 #define PKER_B "驰骋天下TOP TEN十大杀人狂排行榜"
+#endif
+#ifndef EXP_B
 #define EXP_B  "驰骋天下TOP TEN十大EXP高手排行榜"
+#endif
 #define TOPTEN_D                "/adm/daemons/toptend"
 
 // Important directories
