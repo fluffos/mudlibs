@@ -45,6 +45,12 @@
 #define BARDO           ESCUELAS+"bardo/"
 #define WIZWAR          ESCUELAS+"wizwar/"
 
+#define ESFERAS         SPELL_ROOT+"esferas/"
+#define CURADORA        ESFERAS+"curadora/"
+#define DANYADORA       ESFERAS+"danyadora/"
+#define PROTECCION      ESFERAS+"proteccion/"
+#define VEGETAL         ESFERAS+"vegetal/"
+
 #define ANTIPALADIN     SPELL_ROOT+"antipaladin/"
 #define DRUIDA          SPELL_ROOT+"druida/"
 #define PALADIN         SPELL_ROOT+"paladin/"
