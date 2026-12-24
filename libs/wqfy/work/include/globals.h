@@ -100,6 +100,7 @@
 #define MONEY                   "/std/money"
 #define NPC                             "/std/char/npc"
 #define POWDER                  "/std/medicine/powder"
+#define PILL                    "/std/medicine/pill"
 #define ROOM                    "/std/room"
 #define SKILL                   "/std/skill"
 #define SSERVER                 "/std/sserver"
