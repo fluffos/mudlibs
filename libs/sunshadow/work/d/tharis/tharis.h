@@ -9,3 +9,4 @@
 #define OBJ "/d/tharis/newtharis/obj/"+
 #define MOBS "/d/tharis/newtharis/mobs/"+
 #define STORAGE "/d/tharis/newtharis/storage/"+
+#define MON "/d/tharis/monsters/"
