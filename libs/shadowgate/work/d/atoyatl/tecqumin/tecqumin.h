@@ -115,3 +115,4 @@
 #define RANGED 2
 #define TARGETSPELL 3
 #define AREASPELL 4
+#define PLAT_BASE "/d/atoyatl/tecqumin/treehouse/rooms/platform_base.lpc"
