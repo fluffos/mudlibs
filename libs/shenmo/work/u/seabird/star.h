@@ -113,11 +113,11 @@ if ( me->query("weapon/make") && me->query("weapon/type/"+ob->query("weapon_type
         {
         me->set("weapon/type/"+ob->query("weapon_type"),1);
 //         str = sprintf(HIY"%s"NOR HIY"(%s)：%s"NOR HIY"诚心见鉴日月，终于得到了%s"NOR HIY"！\n"NOR,
-                        ob->query("name"),
-                        capitalize(ob->query("id")),
-                        me->query("name"),
-                        ob->query("name"),
-                        );
+//                         ob->query("name"),
+//                         capitalize(ob->query("id")),
+//                         me->query("name"),
+//                         ob->query("name"),
+//                         );
         str = SDS_D->no_color_msg(str);
         str = NOR HIY+str+NOR;
 //         message("channel:chat",HIY"【神兵传说】"+str,users());
