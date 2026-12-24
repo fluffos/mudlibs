@@ -62,6 +62,7 @@
 #define ALIAS_D                 "/adm/daemons/aliasd"
 #define ANALECTA_D              "/adm/daemons/analectad"
 #define ARENA_D                 "/adm/daemons/arenad"
+#define BASE64_D                "/adm/daemons/base64d"
 #define BAN_D                   "/adm/daemons/band"
 #define BACKUP_D                "/adm/daemons/backupd"
 #define BATTLEFIELD_D           "/adm/daemons/battlefieldd"
