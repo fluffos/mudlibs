@@ -5,3 +5,4 @@
 #define PATH   "/players/kryll/rooms/path/"
 #define ILKIN_FOREST "/players/kryll/tmp/me/"
 #define MONSTER "/players/kryll/tmp/me/"
+#define KOBOLDS "/players/kryll/mon/kobolds/"
