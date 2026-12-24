@@ -1,3 +1,6 @@
+#ifndef NOR
+#include <ansi.h>
+#endif
 int accept_object(object ob, object obj)
 {
         object me = this_object();

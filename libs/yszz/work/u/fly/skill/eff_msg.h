@@ -1,3 +1,6 @@
+#ifndef NOR
+#include <ansi.h>
+#endif
 /*  在相应的perform里加上：
    #include "/u/fly/eff_msg.h";
    int p;

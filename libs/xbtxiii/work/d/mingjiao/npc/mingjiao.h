@@ -1,3 +1,6 @@
+#ifndef NOR
+#include <ansi.h>
+#endif
 // MingJiao.h for all npc of mingjiao
 
 void greeting(object me, object ob)
