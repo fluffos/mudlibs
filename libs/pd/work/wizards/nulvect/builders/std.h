@@ -1,4 +1,4 @@
-/include/std/std.h:
+// /include/std/std.h:
 #ifndef _STD_H_
 #define _STD_H_
 #define OBJECT "/std/object"
