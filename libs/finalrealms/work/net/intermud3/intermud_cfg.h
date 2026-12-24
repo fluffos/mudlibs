@@ -8,6 +8,7 @@
 
 #define LOGFILE          "INTERMUD"
 #define SAVE_INTERMUD    "/net/intermud3/save/intermud"
+#define INTERMUD_D       "/net/intermud3/intermud"
 
 #define FTP_PORT         0  /* We don't allow anonymous ftp (yet) */
 #define HTTP_PORT        0  /* We don't have one (yet) */
