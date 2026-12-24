@@ -1,8 +1,8 @@
 #include <std.h>
+#include <move.h>
 #include "../tecqumin.h"
 
 inherit MONSTER;
-inherit "/std/bag_logic";
 string long_desc();
 int settle_down();
 string short_desc();
@@ -135,23 +135,166 @@ int settle_down(){
   return 1;
 }
 
+int item_allowed(object item){
+  return 1;
+}
+
+int actually_get(object who, object what){
+  int res;
+  if (!objectp(what)) { return 0; }
+  if (!objectp(who)) { return 0; }
+  if (!objectp(TO)) { return 0; }
+  if (who->query_bound() || who->query_unconscious()) {
+    who->send_paralyzed_message("info", who);
+    return 1;
+  }
+  res = (int)what->move(TP);
+  if (res == MOVE_OK) {
+    if (objectp(what)) {
+      tell_object(who, "You get " + what->query_short() + " from "
+        + TO->query_short() + ".");
+      if (objectp(environment(who))) {
+        tell_room(environment(who), who->QCN + " gets " + what->query_short()
+          + " from " + TO->query_short() + ".", who);
+      }
+      return 1;
+    }
+  }
+  if (res == MOVE_NOT_ALLOWED) {
+    tell_object(who, "You can't do that!");
+  }
+  if (res == MOVE_NO_ROOM) {
+    tell_object(who, what->query_short() + ": Too heavy!");
+  }
+  return 1;
+}
+
 int get_from(string str){
 //If the table is being picked up, make a new, non-living 
 //version and transfer the contents
+  int i;
+  object ob, tmp, *inv, shapeshift_restricted_commands;
+  string what, where;
+
   if (id(str)){
     return notify_fail("You can't pick up the table when"
      +" it's like this. You'd have to <collapse> it first.");
   }
-  return bag_logic::get_from(str);
+  if (!stringp(str)) { return 0; }
+  if (TP->query_ghost()) { return 0; }
+  if (TP->query_bound() || TP->query_unconscious()) {
+    TP->send_paralyzed_message("info", TP);
+    return 1;
+  }
+  if (sscanf(str, "%s from %s", what, where) != 2) { return 0; }
+  if (objectp(shapeshift_restricted_commands = to_object("/std/races/shapeshifted_races/restricted_commands"))) {
+    if (!avatarp(TP)) {
+      if (!shapeshift_restricted_commands->allow_shifted_command(TP, "get", what + "" + where)) {
+        tell_object(TP, "You can't get " + what + " from " + where + " while shapeshifted.");
+        destruct(shapeshift_restricted_commands);
+        return 1;
+      }
+    }
+  }
+  if (id(where)) {
+    tmp = TO;
+  } else {
+    tmp = parse_objects(ETO, where);
+  }
+  if (tmp != TO) { return 0; }
+  if (TO->receive_objects()) {
+    if (what != "all") {
+      ob = present(what, TO);
+      if (!ob) { ob = parse_objects(TO, what); }
+      if (!ob) {
+        write("There is no " + what + " in " + TO->query_short() + ".");
+        return 1;
+      }
+      actually_get(TP, ob);
+      return 1;
+    }
+    inv = all_inventory(TO);
+    if (!sizeof(inv)) {
+      write("There is nothing in " + TO->query_short() + ".");
+      return 1;
+    }
+    for (i = 0; i < sizeof(inv); i++) {
+      actually_get(TP, inv[i]);
+    }
+    return 1;
+  }
+  write(query_short() + " is closed.");
+  return 1;
 }
 
 int put_into(string str){
-  string this, that;
-  if (cloned ==1){remove();}
-  if(stringp(str) && sscanf(str,"%s on %s",this,that) == 2 
-                                       &&(that != "ground")){
-    return bag_logic::put_into(this + " in "+ that);
-  } 
+  int res;
+  object ths, tht, shapeshift_restricted_commands;
+  string this, that, desc;
+
+  if (cloned == 1) { remove(); }
+  if (TP->query_bound() || TP->query_unconscious()) {
+    TP->send_paralyzed_message("info", TP);
+    return 1;
+  }
+  if (stringp(str) && sscanf(str, "%s on %s", this, that) == 2
+                                       && (that != "ground")) {
+    if (objectp(shapeshift_restricted_commands = to_object("/std/races/shapeshifted_races/restricted_commands"))) {
+      if (!avatarp(TP)) {
+        if (!shapeshift_restricted_commands->allow_shifted_command(TP, "put", this + "" + that)) {
+          tell_object(TP, "You can't put " + this + " in " + that + " while shapeshifted.");
+          destruct(shapeshift_restricted_commands);
+          return 1;
+        }
+      }
+    }
+    if (present(this, TP)) {
+      if (present(that, TP) || present(that, ETP)) {
+        ths = present(this, TP);
+        tht = present(that, TP);
+        if (ths == tht) {
+          notify_fail("Get real!\n");
+          return 0;
+        }
+        if (!tht) { tht = present(that, ETP); }
+        if (tht != TO) { return 0; }
+        if (ths->drop()) {
+          notify_fail("You cannot do that!\n");
+          return 0;
+        }
+        if (tht->receive_objects()) {
+          if (!tht->item_allowed(ths)) {
+            tell_object(TP, "You fail to put " + ths->query_short() + " in " + tht->query_short() + ".\n");
+            return 0;
+          }
+          if (ths->is_baggy() && sizeof(all_inventory(ths))) {
+            tell_object(TP, "You realize " + ths->query_short() + " is too full to fit into " + tht->query_short() + ".\n");
+            return 0;
+          }
+          desc = tht->query_short();
+          res = (int)ths->move(tht);
+          if (res == MOVE_OK) {
+            write("You put " + ths->query_short() + " on " + desc + ".\n");
+            tell_room(ETP, TPQCN + " puts " + ths->query_short() + " on " + desc + ".", TP);
+            return 1;
+          }
+          if (res == MOVE_NO_ROOM) {
+            notify_fail("For some reason it does not fit...\n");
+          }
+          if (res == MOVE_NOT_ALLOWED) {
+            notify_fail("You are not allowed to do that...\n");
+          }
+          return 0;
+        }
+        notify_fail("It is closed.\n");
+        return 0;
+      }
+      notify_fail(capitalize(that) + " is not here.\n");
+      return 0;
+    }
+    notify_fail("You are not carrying " + this + ".\n");
+    return 0;
+  }
   return notify_fail("Do you want to put it <on> the table?");
 }
 
