@@ -236,6 +236,12 @@
 #define BUSY_MESSAGE "你现在忙得很，无法做任何事情。\n"
 #define BUFF_STR "buff/attr/str"
 #define XYWAR_D "/u/lonely/xyward"
+#define SCHEDULE_D "/adm/daemons/scheduled"
+#define ACTION_D   "/adm/daemons/actiond"
+#define TIME_D     "/adm/daemons/timed"
+#define MAZE_D     "/adm/daemons/mazed"
+#define WAR_D      "/adm/daemons/ward"
+
 #define PLANTVEG_D "/adm/daemons/plantvegd"
 #define HOUSE_D "/u/lonely/syzfhouse/adm/daemons/housed"
 #define MYGIFT_D "/u/lonely/skybook/mygiftd"
