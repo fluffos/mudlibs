@@ -50,6 +50,7 @@
 #define CONFIG_D	"/adm/daemons/configd"
 #define CPU_D	   "/adm/daemons/cpud"
 #define DBASE_D	 "/adm/daemons/dbased"
+#define DATABASE_D	"/adm/daemons/databased"
 #define EMOTE_D	 "/adm/daemons/emoted"
 #define EQUIPMENT_D	"/adm/daemons/equipmentd"
 #define EVENT_D	 "/adm/daemons/eventd"
@@ -60,6 +61,8 @@
 #define FUBEN_D	   "/adm/daemons/fubend"
 #define IDENTIFY_D	"/adm/daemons/identifyd"
 #define MEMBER_D	"/adm/daemons/memberd"
+#define TEMPLATE_DIR	"/template/"
+#define TEMPLATE_D	"/adm/daemons/templated"
 #define ULTRA_QUEST_D	"/adm/daemons/ultra_questd"
 #define ULTRA_D	ULTRA_QUEST_D
 #define VIP_D	   "/adm/daemons/vipd"
