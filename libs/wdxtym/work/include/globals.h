@@ -235,5 +235,6 @@
 #define XYWAR_D "/u/lonely/xyward"
 #define HOUSE_D "/u/lonely/syzfhouse/adm/daemons/housed"
 #define MYGIFT_D "/u/lonely/skybook/mygiftd"
+#define BINGQI_D(x) ("/clone/weapon/" + x)
 
 #undef PROFILE_COMMANDS
