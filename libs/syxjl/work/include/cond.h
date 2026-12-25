@@ -17,4 +17,8 @@ int zhongdu(object me) {
   return 1;
 }
 
+int can_convert(object me) {
+  return zhongdu(me);
+}
+
 #endif
