@@ -204,6 +204,7 @@
 #define AGE_B "十大老不死"
 #define POTENTIAL_B "十大潜在高手"
 #define NAME_D "/adm/daemons/named"
+#define RNAME_D                 "/adm/daemons/rnamed"
 #define IP_D "/adm/daemons/ipd"
 #define REMOVE_CMD "/cmds/std/remove"
 #define MONITOR_D "/adm/daemons/monitord"

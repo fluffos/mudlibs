@@ -121,6 +121,7 @@
 #define MUDLIST_D               "/adm/daemons/mudlistd"
 #define MYGIFT_D                "/adm/daemons/mygiftd"
 #define NAME_D                  "/adm/daemons/named"
+#define RNAME_D                 "/adm/daemons/rnamed"
 #define NAMES_D                 "/adm/daemons/namesd"
 #define NATURE_D                "/adm/daemons/natured"
 #define NPC_D                   "/adm/daemons/npcd"
