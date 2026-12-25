@@ -121,6 +121,11 @@
 #define F_SSERVER		"/feature/sserver.lpc"
 #define F_UNIQUE		"/feature/unique.lpc"
 #define F_VI                    "/feature/vi"
+#define F_ENCODING              "/海洋2002/hy3/feature/encoding.lpc"
+#define F_GEMS                  "/海洋2002/hy3/feature/gems.lpc"
+#define S_WEAPON                "/海洋2002/hy3/inherit/gems/weapon.lpc"
+#define S_ROBE                  "/海洋2002/hy3/inherit/gems/robe.lpc"
+#define S_RING                  "/海洋2002/hy3/inherit/gems/ring.lpc"
 #define MAILDIR "/data/mail/"
 // Profiling switches
 //
