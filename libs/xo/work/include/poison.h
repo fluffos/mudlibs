@@ -62,10 +62,10 @@ void SetPlace(string argPlace)
 
 void SetDamage(int m_wound,int m_hurt,int m_woundp,int m_hurtp)
 {
-    damage_start_wound=m_wound;
-    damage_start_hurt=m_hurt;
-    damage_wound_point=m_woundp;
-    damage_hurt_point=m_hurtp;
+    poison->damage_start_wound=m_wound;
+    poison->damage_start_hurt=m_hurt;
+    poison->damage_wound_point=m_woundp;
+    poison->damage_hurt_point=m_hurtp;
 }
 
     
