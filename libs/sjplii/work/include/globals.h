@@ -51,6 +51,7 @@
 #define SECURITY_D              "/adm/daemons/securityd"
 #define UPDATE_D                "/adm/daemons/updated"
 #define VIRTUAL_D               "/adm/daemons/virtuald"
+#define BINGQI_D(x)             ("/clone/weapon/" + x)
 #define WEAPON_D                "/adm/daemons/weapond"
 #define WHO_D			"/adm/daemons/whod"
 #define NEWNPC_D	 	"/adm/daemons/newnpc_d"
