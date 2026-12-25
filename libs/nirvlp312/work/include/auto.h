@@ -11,6 +11,7 @@
 #define NIRVLP312_AUTO_H
 
 #define status int
+#define closure function
 
 varargs string extract(string s, int from, int to) {
     if (!stringp(s))

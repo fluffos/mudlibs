@@ -9,5 +9,6 @@
 #define THISP this_player()
 
 #define __MASTER_OBJECT__ "/catalog/master"
+#define closure function
 
 #endif
