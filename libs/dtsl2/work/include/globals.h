@@ -210,3 +210,4 @@
 #define SPELL_D "/adm/daemons/spelld"
 #define COLOR_D "/adm/daemons/colord"
 
+#define JOBSYS_D "/adm/daemons/jobsysd"

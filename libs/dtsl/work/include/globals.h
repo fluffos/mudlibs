@@ -171,3 +171,4 @@
 #define NAME_D "/adm/daemons/named"
 #define IP_D "/adm/daemons/ipd"
 
+#define JOBSYS_D "/adm/daemons/jobsysd"

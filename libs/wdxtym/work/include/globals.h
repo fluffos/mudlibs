@@ -239,3 +239,4 @@
 #define BINGQI_D(x) ("/clone/weapon/" + x)
 
 #undef PROFILE_COMMANDS
+#define ABILITY_D "/adm/daemons/abilityd"

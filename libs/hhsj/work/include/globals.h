@@ -337,3 +337,4 @@
 #undef PROFILE_COMMANDS
 #undef COUNT_COMMAND_TIMECOST
 
+#define CTLOB_D "/adm/daemons/ctlobd"
