@@ -31,6 +31,7 @@ class nomic_ammendment {
  */
 class nomic_rule {
    int id;
+   int type;
    int date_created;
    string creator;
    string text;
