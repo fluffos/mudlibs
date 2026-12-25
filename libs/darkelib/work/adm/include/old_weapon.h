@@ -1,3 +1,5 @@
+void set_wield(mixed val);
+
 void set_hit_func(object ob) { set_hit((: call_other, ob, "weapon_hit" :)); }
 
 void set_wield_func(object ob) { set_wield((: call_other, ob, "extra_wield" :)); }
