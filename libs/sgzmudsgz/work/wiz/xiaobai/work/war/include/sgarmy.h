@@ -20,7 +20,7 @@ class SGarmy
 
 	int m_nFood;  // 粮草
 	int m_nGold;  // 金
-	string m_strCaptive  // 俘虏名单 
+	string m_strCaptive;  // 俘虏名单 
 
 	int m_nCntTroop;  // troop 数目的计数器
 	
