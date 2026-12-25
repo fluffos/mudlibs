@@ -63,6 +63,8 @@
 #define PROFILE_D		"/adm/daemons/profiled"
 #define RANK_D			"/adm/daemons/rankd"
 #define SECURITY_D		"/adm/daemons/securityd"
+#define STORY_D			"/adm/daemons/storyd"
+#define STORY_DIR		"/story/"
 #define SPELL_D		        "/adm/daemons/spelld"
 #define MONEY_D        "adm/daemons/moneyd"
 #define UPDATE_D		"/adm/daemons/updated"
