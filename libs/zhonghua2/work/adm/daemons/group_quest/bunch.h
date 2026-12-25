@@ -1,6 +1,6 @@
 string place = "";
 string the_nation = "";
-string the_party = "";
+string the_bunch = "";
 string the_enemy = "";
 int all = 0;
 string name1,name2,name3;
