@@ -24,6 +24,7 @@
 #define FINGER_D                "/adm/daemons/fingerd"
 #define INQUIRY_D               "/adm/daemons/inquiryd"
 #define LOGIN_D                 "/adm/daemons/logind"
+#define MONEY_D                 "/adm/daemons/moneyd"
 #define NATURE_D                "/adm/daemons/natured"
 #define PROFILE_D               "/adm/daemons/profiled"
 #define RANK_D                  "/adm/daemons/rankd"
