@@ -78,7 +78,7 @@ void move_corpse(object ob)
 
 void corpsemove()
 { 
-  filter_array(filter_objects(all_inventory(), "id", "leiche"), #'move_corpse);
+  filter_array(filter_objects(all_inventory(), "id", "leiche"), (: move_corpse :));
 }
 
 int IsInAstral(object pl)

@@ -30,7 +30,7 @@
 #define CLONETP(x,ob) if ((ob=clone_object(x))->move(TP, M_GET) != 1) \
                          ob->move(TPENV, M_NOCHECK);
 #define CLONE(x,y) clone_object(x)->move(y);
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)
 
 
 #define LOGFILE "/players/andyl/log/andyl.log"

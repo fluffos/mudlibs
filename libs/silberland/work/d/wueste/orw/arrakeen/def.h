@@ -8,6 +8,6 @@
 #define PO5MASTER "/d/wueste/protheg/po5/npc/master.lpc"
 #define KARAVANE "/d/wueste/protheg/karavanen/room/"
 #define KILLMASTER "/players/protheg/killmaster/killmaster"
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)
 
 #include "../def.h"

@@ -22,5 +22,5 @@ int gesMas_aendere_gesinnung( object player, object room, int schrein);
 
         
 // Damit der xemacs weniger Aerger bekommt
-#define CLOSURE( x) #'x
+#define CLOSURE( x) (: x :)
 

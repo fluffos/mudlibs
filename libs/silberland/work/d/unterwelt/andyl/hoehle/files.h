@@ -13,7 +13,7 @@
 #define TK(x) if(find_player("andyl"))tell_object(find_player("andyl"),x)
 #define TT(x) if(find_player("turrican"))tell_object(find_player("turrican"),x)
 
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)
 
 #define LOGFILE "/players/andyl/log/andyl.log"
 #define LOGF LOGFILE

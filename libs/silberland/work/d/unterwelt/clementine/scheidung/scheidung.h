@@ -22,6 +22,6 @@
 #define CTPN capitalize(this_player()->name())
 #define WRITELOG(x) write_file(LOG("scheidung.log"),ctime()+":"+x+".\n")
 
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)
 
 #define ANSCHLUSS_UNTERWELT "/d/unterwelt/basics/central/room/00-02-15"		

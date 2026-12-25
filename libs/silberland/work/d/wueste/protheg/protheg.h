@@ -21,4 +21,4 @@
 	BS("Du stolperst fast!")})[random(4)]); \
     } 
 
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)

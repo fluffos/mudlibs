@@ -15,7 +15,7 @@
 #define KILLMASTER "/players/protheg/killmaster/killmaster"
 #define SUID seteuid(getuid(this_object()))
 #define MOST "/d/wueste/protheg/most/"
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)
 
 #include <defines.h>
 #include <moredef.h>
