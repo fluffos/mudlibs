@@ -21,6 +21,7 @@
 #define ALIAS_D			"/adm/daemons/aliasd"
 #define BAN_D     	        "/adm/daemons/band.lpc"
 #define CHANNEL_D		"/adm/daemons/channeld"
+#define COLOR_D			"/adm/daemons/colord"
 #define CHAR_D			"/adm/daemons/chard"
 #define CHINESE_D		"/adm/daemons/chinesed"
 #define COMBAT_D		"/adm/daemons/combatd"
