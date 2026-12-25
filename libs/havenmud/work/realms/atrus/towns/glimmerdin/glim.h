@@ -3,3 +3,5 @@
 #define GLIM_OBJ   ROME_DIR "obj/"
 #define GLIM_ROOM  ROME_DIR "room/"
 #define G_OBJ "/realms/atrus/towns/glimmerdin/obj/"
+#define G_NPC "/realms/atrus/towns/glimmerdin/npc/"
+#define G_ROOM "/realms/atrus/towns/glimmerdin/room/"
