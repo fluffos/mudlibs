@@ -19,6 +19,8 @@
 #define SMTP_SERVER             ((string) CONFIG_D->query_string("smtp server"))
 #define SMTP_DOMAIN             ((string) CONFIG_D->query_string("smtp domain"))
 #define SENDER                  ((string) CONFIG_D->query_string("smtp sender"))
+#define PUBLIC_MUD_MAIL         SENDER
+#define MUD_WEB                 ""
 
 // 所有监听的节点
 #define MUDLIST_DNS1            ((string) CONFIG_D->query_string("mudlist1"))

@@ -10,6 +10,7 @@
 #define INTERMUD_MUD_CNAME      "金庸梦"
 #define CHINESE_MUD_NAME        "JinYongMeng"
 #define MUD_ADMIN		"miss8@163.com"
+#define PUBLIC_MUD_MAIL		MUD_ADMIN
 #define MUD_WEB			"http://muder.70bb.com"
 
 #endif
