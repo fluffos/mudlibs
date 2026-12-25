@@ -7,6 +7,29 @@ Last Update By Yanyan@dt 2003.9.9
 #endif
 #define JOBNPC_D "/adm/daemons/jobnpcd.lpc"
 
+// Default job reward constants for callers that include <job_money.h>
+#ifndef BUTOU_JOB
+#define BUTOU_JOB 500
+#endif
+#ifndef JIANGJING
+#define JIANGJING 500
+#endif
+#ifndef FEIMA_JOB
+#define FEIMA_JOB 500
+#endif
+#ifndef LI_DEFENCE_JOB
+#define LI_DEFENCE_JOB 500
+#endif
+#ifndef QIANGJIE_JOB
+#define QIANGJIE_JOB 500
+#endif
+#ifndef RONG_JOB
+#define RONG_JOB 500
+#endif
+#ifndef SONGXIN_JOB
+#define SONGXIN_JOB 500
+#endif
+
 
 //此函数为奖励帮会的储备。
 void add_shili(object me,int exp,int money)
