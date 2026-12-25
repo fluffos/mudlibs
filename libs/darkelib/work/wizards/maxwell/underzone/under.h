@@ -14,3 +14,4 @@
 #define BOAT    "/wizards/maxwell/boats/inherit/"
 #define BOATR   "/wizards/maxwell/boats/rooms/"
 #define UNBOAT  "/wizards/maxwell/boats/"
+#define UNTHIEF "/d/damned/guilds/thief/"

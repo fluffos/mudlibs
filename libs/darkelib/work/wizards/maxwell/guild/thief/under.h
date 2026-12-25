@@ -13,3 +13,4 @@
 #define GUILDR "/wizards/maxwell/underzone/"
 #define UNTHIEF "/d/damned/guilds/thief/"
 #define STDTHIEF "/d/damned/guilds/join_rooms/"
+#define JOIN "/d/damned/guilds/join_rooms/"
