@@ -1,14 +1,14 @@
-bunch place = "";
-bunch the_nation = "";
-bunch the_party = "";
-bunch the_enemy = "";
+string place = "";
+string the_nation = "";
+string the_party = "";
+string the_enemy = "";
 int all = 0;
-bunch name1,name2,name3;
+string name1,name2,name3;
 mixed *story;
 
 int select_quest();
-bunch create_tiaoxin();
-bunch jiuming();
+string create_tiaoxin();
+string jiuming();
 int not_wizard(object ob);
 
 nosave mixed *all_story = ({
