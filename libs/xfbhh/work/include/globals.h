@@ -153,6 +153,7 @@
 #define TIME_D                  "/adm/daemons/timed"
 #define TOPTEN_D                "/adm/daemons/toptend"
 #define ULTRA_QUEST_D           "/adm/daemons/ultra_questd"
+#define ULTRA_D                 ULTRA_QUEST_D
 #define UPDATE_D                "/adm/daemons/updated"
 #define VERSION_D               "/adm/daemons/versiond"
 #define VIRTUAL_D               "/adm/daemons/virtuald"
