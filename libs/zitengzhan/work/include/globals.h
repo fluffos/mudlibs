@@ -251,3 +251,5 @@
 
 #define PROFILE_COMMANDS
 #undef PROFILE_COMMANDS
+
+#define SDS_D "/adm/daemons/sdsd"
