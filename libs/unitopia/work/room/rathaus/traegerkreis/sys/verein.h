@@ -51,7 +51,7 @@
 
 // Die etwas merkwuerdigen Bezeichnungen sind noetig,
 // damit es keine Probleme mit den anderen Defines gibt!
-#define CHEF_NAMEN liste(map(VORSTAND,#'capitalize))
-#define FUFFI_NAMEN liste(map(ADMINS,#'capitalize))
-#define GRUENDER_NAMEN liste(map(GRUENDER,#'capitalize))
+#define CHEF_NAMEN liste(map(VORSTAND,(: capitalize :)))
+#define FUFFI_NAMEN liste(map(ADMINS,(: capitalize :)))
+#define GRUENDER_NAMEN liste(map(GRUENDER,(: capitalize :)))
 

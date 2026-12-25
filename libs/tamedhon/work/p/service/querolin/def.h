@@ -5,7 +5,7 @@
  *
  */
 
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)
 #define BS(x)  break_string(x, 78)
 #define TO     this_object()
 #define TP     this_player()
