@@ -155,7 +155,7 @@ int give_quest()
         }
         else if (quest["quest_type"] == "送")
         {
-        tell_object(me,"把这封信送给『"+吧。\n" NOR);
+        tell_object(me,"把这封信送给『"+quest["quest"]+"』吧。\n" NOR);
         xin=new("/quest/menpaijob/xin");
         xin->set("target",quest["quest"]);
         xin->set("score",quest["score"]);
