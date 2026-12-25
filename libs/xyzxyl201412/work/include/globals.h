@@ -234,3 +234,6 @@
 // If you changed any of these defines, you'll need reboot to make it
 // in effect.
 #undef PROFILE_COMMANDS
+
+#define SCHEDULE_D "/adm/daemons/scheduled"
+#define FAMILY_D   "/adm/daemons/familyd"
