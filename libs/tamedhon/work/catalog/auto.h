@@ -10,5 +10,6 @@
 #define MUDNAME "Tamedhon"
 
 #define __HOST_NAME__ "localhost"
+#define closure function
 
 #endif

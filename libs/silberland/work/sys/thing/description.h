@@ -139,7 +139,7 @@
 // detail handling
 void AddDetail(mixed *keys, mixed descr);
 void RemoveDetail(mixed *keys);
-void AddSpecialDetail(mixed keys, string function);
+void AddSpecialDetail(mixed keys, string fun);
 void RemoveSpecialDetail(mixed keys);
 void AddReadDetail(mixed keys, string descr);
 void RemoveReadDetail(mixed keys);

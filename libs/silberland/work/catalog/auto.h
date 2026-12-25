@@ -7,5 +7,6 @@
 
 #define THISO this_object()
 #define THISP this_player()
+#define closure function
 
 #endif

@@ -56,7 +56,7 @@
 // prototypes
 void AddExit(mixed cmd, mixed room);
 void RemoveExit(mixed cmd);
-void AddSpecialExit(mixed cmd, mixed function);
+void AddSpecialExit(mixed cmd, mixed fun);
 void RemoveSpecialExit(mixed cmd);
 void AddGuardedExit(mixed cmd, mixed room, string id, mixed fail_msg);
 void RemoveGuardedExit(mixed cmd);
