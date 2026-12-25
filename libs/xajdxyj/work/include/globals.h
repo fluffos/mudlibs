@@ -38,6 +38,7 @@
 #define PROFILE_D      "/adm/daemons/profiled"
 #define RANK_D         "/adm/daemons/rankd"
 #define SECURITY_D     "/adm/daemons/securityd"
+#define SPELL_D        "/adm/daemons/spelld"
 #define UPDATE_D       "/adm/daemons/updated"
 #define VIRTUAL_D      "/adm/daemons/virtuald"
 #define WEAPON_D       "/adm/daemons/weapond"
