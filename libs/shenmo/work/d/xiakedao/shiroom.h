@@ -89,7 +89,7 @@ int do_study(string arg)
 	}
 	//改成string * 模式
 	if (arrayp( me->query("xkd/skill")) && 
-	sizeof(me->query("xkd/skill")) >= SCBORN_D->query_scborn_times(me)+1 &&
+	sizeof(me->query("xkd/skill")) >= ((int)me->query("scborn/times"))+1 &&
 	member_array(skill_name[item],me->query( "xkd/skill" )) == -1	)
 	{
 		write( "学武最忌三心二意，你还是专心钻研" + to_chinese( me->query( "xkd/skill" )[0] ) + "去吧。\n" );
