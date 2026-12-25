@@ -147,57 +147,57 @@ mapping familys = ([
         ]),
         "桃花岛" : ([
                 "place" : ({ "/d/taohua/wofang", "/d/taohua/hyjuchu", "/d/taohua/changlang2",
-                             "/d/taohua/changlang", "/d/taohua/shuilong", "/d/taohua/jingshe"
-                             "/d/taohua/haitan", "/d/taohua/tuqiu", "/d/taohua/zhulin"
-                             "/d/taohua/road1", "/d/taohua/xiangzhong", "/d/taohua/taolin"
-                             "/d/taohua/road2", "/d/taohua/road3", "/d/taohua/road4",})
-                "generation" : 10
+                             "/d/taohua/changlang", "/d/taohua/shuilong", "/d/taohua/jingshe",
+                             "/d/taohua/haitan", "/d/taohua/tuqiu", "/d/taohua/zhulin",
+                             "/d/taohua/road1", "/d/taohua/xiangzhong", "/d/taohua/taolin",
+                             "/d/taohua/road2", "/d/taohua/road3", "/d/taohua/road4",}),
+                "generation" : 10,
                 "master_id" : "huang yaoshi",
                 "master_place" : "/d/taohua/dating"
-        ])
+        ]),
         "血刀门" : ([
                 "place" : ({ "/d/xuedao/sroad7", "/d/xuedao/sroad8", "/d/xuedao/shandong1",
-                             "/d/xuedao/wangyougu", "/d/xuedao/sroad9", "/d/xuedao/shandong2"
-                             "/d/xuedao/shandong3", })
-                "generation" : 3
+                             "/d/xuedao/wangyougu", "/d/xuedao/sroad9", "/d/xuedao/shandong2",
+                             "/d/xuedao/shandong3", }),
+                "generation" : 3,
                 "master_id" : "xuedao laozu",
                 "master_place" : "/d/xuedao/shandong3"
-        ])
+        ]),
         "关外胡家" : ([
                 "place" : ({ "/d/guanwai/caoguduo", "/d/guanwai/baihe", "/d/guanwai/xiaoyuan",
-                             "/d/guanwai/milin1", "/d/guanwai/xiaowu", "d/guanwai/houyuan"
-                             "/d/guanwai/liangonge", "/d/guanwai/liangong", "/d/guanwai/jingxiu",})
-                "generation" : 4
+                             "/d/guanwai/milin1", "/d/guanwai/xiaowu", "/d/guanwai/houyuan",
+                             "/d/guanwai/liangonge", "/d/guanwai/liangong", "/d/guanwai/jingxiu",}),
+                "generation" : 4,
                 "master_id" : "hu fei",
                 "master_place" : "/d/guanwai/xiaowu"
-        ])
+        ]),
         "神龙教" : ([
                 "place" : ({ "/d/shenlong/zoulang", "/d/shenlong/zhulin", "/d/shenlong/jushi",
-                             "/d/shenlong/road2", "/d/shenlong/road", "/d/shenlong/kongdi"
-                             "/d/shenlong/xiaowu", "/d/shenlong/caodi", "/d/shenlong/haitan",})
-                "generation" : 3
+                             "/d/shenlong/road2", "/d/shenlong/road", "/d/shenlong/kongdi",
+                             "/d/shenlong/xiaowu", "/d/shenlong/caodi", "/d/shenlong/haitan",}),
+                "generation" : 3,
                 "master_id" : "hong antong",
                 "master_place" : "/d/shenlong/dating"
-        ])
+        ]),
         "慕容世家" : ([
                 "place" : ({ "/d/yanziwu/shuwu", "/d/yanziwu/lanyue", "/d/yanziwu/shuwu",
-                             "/d/yanziwu/zuijing", "/d/yanziwu/canheju", "/d/yanziwu/qiushuan"
-                             "/d/yanziwu/huayuan", "/d/yanziwu/jiashan", "/d/yanziwu/jiashan"
-                             "/d/yanziwu/longfeng", "/d/yanziwu/yimen", "/d/yanziwu/dannuo"
-                             "/d/yanziwu/cuixia", "/d/yanziwu/chuantang", "/d/yanziwu/lixiang",})
-                "generation" : 8
+                             "/d/yanziwu/zuijing", "/d/yanziwu/canheju", "/d/yanziwu/qiushuan",
+                             "/d/yanziwu/huayuan", "/d/yanziwu/jiashan", "/d/yanziwu/jiashan",
+                             "/d/yanziwu/longfeng", "/d/yanziwu/yimen", "/d/yanziwu/dannuo",
+                             "/d/yanziwu/cuixia", "/d/yanziwu/chuantang", "/d/yanziwu/lixiang",}),
+                "generation" : 8,
                 "master_id" : "murong bo",
                 "master_place" : "/d/yanziwu/canheju"
-        ])
+        ]),
         "逍遥派" : ([
                 "place" : ({ "/d/xiaoyao/mubanlu", "/d/xiaoyao/liangong", "/d/xiaoyao/xiaodao4",
-                             "/d/xiaoyao/muwu1", "/d/xiaoyao/xiaodao5", "/d/xiaoyao/qingcaop"
-                             "/d/xiaoyao/muwu2", "/d/xiaoyao/xiaodao3", "/d/xiaoyao/xiaodao1"
-                             "/d/xiaoyao/xiaodao2", "/d/xiaoyao/wuchang2", "/d/xiaoyao/bingqif",})
-                "generation" : 10
+                             "/d/xiaoyao/muwu1", "/d/xiaoyao/xiaodao5", "/d/xiaoyao/qingcaop",
+                             "/d/xiaoyao/muwu2", "/d/xiaoyao/xiaodao3", "/d/xiaoyao/xiaodao1",
+                             "/d/xiaoyao/xiaodao2", "/d/xiaoyao/wuchang2", "/d/xiaoyao/bingqif",}),
+                "generation" : 10,
                 "master_id" : "su xinghe",
                 "master_place" : "/d/xiaoyao/qingcaop"
-        ])
+        ]),
         "华山剑宗" : ([
                 "place" : ({ "/d/huashan/jzroad1", "/d/village/hsroad2", "/d/huashan/jzroad1",
                              "/d/huashan/jzroad2", "/d/huashan/jzroad3", "/d/huashan/jzroad4", 
@@ -205,7 +205,7 @@ mapping familys = ([
                 "generation" : 3,
                 "master_id" : "feng buping",
                 "master_place" : "/d/huashan/xiaowu"
-        ])
+        ]),
        
         "日月神教" : ([
                 "place" : ({ "/d/heimuya/linjxd1", "/d/heimuya/guang", "/d/heimuya/linjxd2",
