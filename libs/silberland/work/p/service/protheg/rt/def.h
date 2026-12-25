@@ -35,4 +35,4 @@
 #include <guard.h>
 
 #define MOST "/d/wueste/protheg/most/"
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)

@@ -190,4 +190,4 @@
 
 #define TEST_PRINT(who, x) if(who->QueryProp(P_TESTPLAYER) || IS_LEARNER(who)) tell_object(who, x);
 
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)

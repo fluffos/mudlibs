@@ -10,16 +10,16 @@
 
                                    // this is what (s)printf() calls it
 #define CL_INDEX CL_L_INDEX
-#define CL_L_INDEX #'[             // #'index
-#define CL_R_INDEX #'[<            // #'rindex
+#define CL_L_INDEX #'[             // (: index :)
+#define CL_R_INDEX #'[<            // (: rindex :)
 #define CL_ARRAY #'({              // #'aggregate
-#define CL_MAPPING #'([            // #'m_caggregate
+#define CL_MAPPING #'([            // (: m_caggregate :)
 #define CL_RANGE CL_LL_RANGE
 #define CL_LL_RANGE #'[..]         // #'..
-#define CL_LR_RANGE #'[..<]        // #'nr_range
-#define CL_RL_RANGE #'[<..]        // #'rn_range
-#define CL_RR_RANGE #'[<..<]       // #'rr_range
-#define CL_L_RANGE #'[..           // #'extract2
+#define CL_LR_RANGE #'[..<]        // (: nr_range :)
+#define CL_RL_RANGE #'[<..]        // (: rn_range :)
+#define CL_RR_RANGE #'[<..<]       // (: rr_range :)
+#define CL_L_RANGE #'[..           // (: extract2 :)
 #define CL_R_RANGE #'[<..          // #'[<..      (operator *puzzle*)
 
 #define CL_MAPPING_INDEX #'[,]     // indexing in mappings with width > 1

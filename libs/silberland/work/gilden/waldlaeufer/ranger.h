@@ -510,5 +510,5 @@
 #define MASTERABILITY_FILE MEMBERS "master_abilities"
 #define P_RANGER_BOND_EFFECT "ranger_bond_effect"
 
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)
 
