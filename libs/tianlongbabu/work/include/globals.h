@@ -68,6 +68,7 @@
 #define NPC				"/std/char/npc"
 #define POWDER			"/std/medicine/powder"
 #define ROOM			"/std/room"
+#define OBJ_ROOM		"/std/room"
 #define SKILL			"/std/skill"
 #define SSERVER			"/std/sserver"
 
