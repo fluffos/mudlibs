@@ -46,7 +46,7 @@
 #define FINGER_D    "/adm/daemons/fingerd"
 #define CLOSE_D   "/adm/daemons/closed"
 #define INQUIRY_D   "/adm/daemons/inquiryd"
-//#define SHOP_D   "/adm/daemons/shopd"
+#define SHOP_D   "/adm/daemons/shopd"
 #define LOGIN_D     "/adm/daemons/logind"
 #define RNAME_D		"/adm/daemons/rnamed"
 #define MONEY_D     "/adm/daemons/moneyd"
