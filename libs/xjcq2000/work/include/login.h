@@ -35,4 +35,11 @@
 // enter the mud. Note players has wiz_level 0.
 #define WIZ_LOCK_LEVEL 0
 
+#ifndef GAOSHOU
+#define GAOSHOU "/adm/etc/gaoshou"
+#endif
+#ifndef RICHMAN
+#define RICHMAN "/adm/etc/richman"
+#endif
+
 #endif
