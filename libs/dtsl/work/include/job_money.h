@@ -2,7 +2,9 @@
 
 Last Update By Yanyan@dt 2003.9.9
 */
+#ifndef JOBSYS_D
 #define JOBSYS_D "/adm/daemons/jobsysd.lpc"
+#endif
 #define JOBNPC_D "/adm/daemons/jobnpcd.lpc"
 
 
