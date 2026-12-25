@@ -65,7 +65,8 @@
 #define NAME_D	        "/adm/daemons/named"
 #define PIG_D		"/adm/daemons/pigd"
 #define PROFILE_D	"/adm/daemons/profiled"
-#define QUESTS_D        "/adm/daemons/questd"
+#define QUESTH_D(x)     ("/quest/qhlist" + x)
+#define QUESTS_D(x)     ("/quest/qslist" + x)
 #define RANK_D		"/adm/daemons/rankd"
 #define REGBAN_D	"/adm/daemons/regband"
 #define REGI_D		"/adm/daemons/regid"
