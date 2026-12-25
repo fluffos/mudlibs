@@ -43,9 +43,9 @@
 
 // Makros zur Passwortueberpruefung:
 // (str = unverschluesselte Eingabe, pass = verschluesseltes Passwort)
-#define PASSWD_CONVERT(str, pass) ((strlen(pass) < 32 && hash(TLS_HASH_MD5, str[..7])) || pass)
-#define PASSWD_CRYPT(str)         hash(TLS_HASH_MD5, str)
+#define PASSWD_CONVERT(str, pass) ((strlen(pass) < 32 && hash("md5", str[0..7])) || pass)
+#define PASSWD_CRYPT(str)         hash("md5", str)
 #define PASSWD_CHECK(str, pass)   (str && ((crypt(str, pass) == pass) || \
-                                  (hash(TLS_HASH_MD5, str) == pass) || hash(TLS_HASH_MD5, str[..7]) == pass))
+                                  (hash("md5", str) == pass) || hash("md5", str[0..7]) == pass))
 
 #endif // PASSWD_H
