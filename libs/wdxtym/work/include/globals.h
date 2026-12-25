@@ -63,6 +63,9 @@
 #define MEMBER_D	"/adm/daemons/memberd"
 #define TEMPLATE_DIR	"/template/"
 #define TEMPLATE_D	"/adm/daemons/templated"
+#define X_NameD	"/adm/daemons/x_named"
+#define ZHOUTIAN_D	"/adm/daemons/zhoutiand"
+#define FILE_EXTENSION	".lpc"
 #define ULTRA_QUEST_D	"/adm/daemons/ultra_questd"
 #define ULTRA_D	ULTRA_QUEST_D
 #define VIP_D	   "/adm/daemons/vipd"
