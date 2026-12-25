@@ -36,6 +36,7 @@
 #define CHAR_D      "/adm/daemons/chard"
 #define CHINESE_D   "/adm/daemons/chinesed"
 #define COMBAT_D    "/adm/daemons/combatd"
+#define DBASE_D     "/adm/daemons/dbased"
 #define COMMAND_D   "/adm/daemons/commandd"
 #define CHOOSE_D     "/adm/daemons/choosed"
 #define EMOTE_D     "/adm/daemons/emoted"
