@@ -45,6 +45,8 @@
 #define MEMORY_D     "/adm/daemons/memoryd"
 #define MAP_D     "/adm/daemons/mapd"
 #define MAZE_D    "/adm/daemons/mazed"
+#define SCHEDULE_D "/adm/daemons/scheduled"
+#define VRM_SERVER "/adm/daemons/vrm_server"
 #define MESSAGE_D       "/adm/daemons/network/messaged"
 #define NATURE_D    "/adm/daemons/natured"
 #define NPC_D     "/adm/daemons/npcd"
