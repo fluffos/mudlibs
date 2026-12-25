@@ -241,6 +241,7 @@
 #define TIME_D     "/adm/daemons/timed"
 #define MAZE_D     "/adm/daemons/mazed"
 #define WAR_D      "/adm/daemons/ward"
+#define VRM_SERVER "/adm/daemons/vrm_server"
 
 #define PLANTVEG_D "/adm/daemons/plantvegd"
 #define HOUSE_D "/u/lonely/syzfhouse/adm/daemons/housed"
