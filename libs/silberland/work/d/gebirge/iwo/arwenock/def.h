@@ -38,7 +38,7 @@
 #define TMI(x) if(find_player("iwo")) tell_object(find_player("iwo"), break_string(x, 78, "ARWENOCK: "))
 
 // by PROtheG
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)
 
 // by -Crea-
 

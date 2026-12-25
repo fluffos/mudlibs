@@ -29,4 +29,4 @@
 
 #define BODY_PART_NAMES ({"Torso", "linker Arm", "rechter Arm", "linkes Bein", "rechtes Bein", "Hirn"})
 
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)

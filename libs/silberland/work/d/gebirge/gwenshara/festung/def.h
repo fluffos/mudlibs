@@ -3,4 +3,4 @@
 
 #define ANSCHLUSS_GEBIRGE "/d/gebirge/dante/friedhof/room/pfad2"
 
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)

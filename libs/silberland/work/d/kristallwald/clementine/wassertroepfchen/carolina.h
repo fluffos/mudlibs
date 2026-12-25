@@ -29,4 +29,4 @@
 #define QUESTNAME "Hustensaft fuer Wassertroepfchen"
 #define ANSCHLUSS_KRISTALLWALD "/d/kristallwald/sargola/wald/room/1102"
 
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)

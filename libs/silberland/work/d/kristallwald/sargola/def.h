@@ -15,4 +15,4 @@
 // by PROtheG 
 #define PRO(x) if (find_player("protheg")) tell_object(find_player("protheg"), BS(x))
 
-#define CLOSURE(x) #'x
+#define CLOSURE(x) (: x :)

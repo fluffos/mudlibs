@@ -28,7 +28,7 @@ AddDetail("strand", "Soweit Dein Auge reicht kannst Du nur weissen Sand "	\
 //AddDetail("sand","Der Sand ist so weiss, dass man fast die Augen ein wenig "	\
 //  "schliessen muss, damit man noch etwas sehen kann. Er besteht aus feinen "	\
 //  "Koernern, die durch die Sonne erwaermt sind.");				\
-AddDetail("sand",#'sand_check);							\
+AddDetail("sand",(: sand_check :));							\
 AddDetail( ({"strahlen","sonne"}),"Ihre Strahlen erwaermen den Strand und "	\
   "laden so zum Baden ein.");							\
 AddDetail("baden", "*Grummel* Baden ist kein Hauptwort.");			\
@@ -56,7 +56,7 @@ AddDetail( ({"wasser","meerwasser"}), "Das Wasser ist unglaublich rein und "	\
   "Du fuehlst Dich wohl hier.");						\
 AddDetail("farbe", "Die ist gruenblau.");					\
 AddDetail("ufer","Du stehst am Ufer des Meeres.");				\
-AddDetail("koerner",#'koerner);							\
+AddDetail("koerner",(: koerner :));							\
 //AddDetail("koerner","Der Sand ist sehr feinkoernig, das macht es noch an"	\
 //  "genehmer, hier barfuss herumzuspazieren.");				\
 AddDetail("auge", "Du blickst Dir lange in die Augen und bist zutiefst "	\
