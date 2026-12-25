@@ -24,6 +24,7 @@
 #define EMOTE_D			"/adm/daemons/emoted"
 #define FINGER_D		"/adm/daemons/fingerd"
 #define INQUIRY_D		"/adm/daemons/inquiryd"
+#define LANGUAGE_D		"/adm/daemons/new/languaged"
 #define LOGIN_D			"/adm/daemons/logind"
 #define NATURE_D		"/adm/daemons/natured"
 #define PROFILE_D		"/adm/daemons/profiled"
@@ -42,7 +43,11 @@
 
 // Clonable/Non-inheritable Standard Objects
 
+#define CASH_OB			"/obj/money/thousand-cash"
 #define COIN_OB			"/obj/money/coin"
+#define GOLD_OB			"/obj/money/gold"
+#define NPC_VOID_OB		"/obj/npc_void"
+#define TENCASH_OB		"/obj/money/tenthousand-cash"
 #define CORPSE_OB		"/obj/corpse"
 #define LOGIN_OB		"/obj/login"
 #define MASTER_OB		"/adm/obj/master"
