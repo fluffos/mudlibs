@@ -40,6 +40,7 @@
 #define PROFILE_D               "/adm/daemons/profiled"
 #define RANK_D                  "/adm/daemons/rankd"
 #define QUEST_D                 "/adm/daemons/questd"
+#define REMOVE_D                "/adm/daemons/removed"
 #define SECURITY_D              "/adm/daemons/securityd"
 #define SPELL_D                 "/adm/daemons/spelld"
 #define UPDATE_D                "/adm/daemons/updated"
