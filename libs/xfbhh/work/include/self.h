@@ -53,4 +53,5 @@ void killer_reward(object me, object victim)
         ITEM_D->killer_reward(me, victim, this_object());
 }
 
+string short();
 string long() { return short() + query("long") + (query("makeinfo")?query("makeinfo"):""); }
