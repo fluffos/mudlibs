@@ -44,6 +44,7 @@
 #define MONEY_D     "/adm/daemons/moneyd"
 #define MEMORY_D     "/adm/daemons/memoryd"
 #define MAP_D     "/adm/daemons/mapd"
+#define MAZE_D    "/adm/daemons/mazed"
 #define MESSAGE_D       "/adm/daemons/network/messaged"
 #define NATURE_D    "/adm/daemons/natured"
 #define NPC_D     "/adm/daemons/npcd"

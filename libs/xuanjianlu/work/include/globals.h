@@ -48,6 +48,7 @@
 #define ALIAS_D		"/adm/daemons/aliasd"
 #define BAN_D		"/adm/daemons/band"
 #define CHANNEL_D	"/adm/daemons/channeld"
+#define CLOSE_D		"/adm/daemons/closed"
 #define CHAR_D		"/adm/daemons/chard"
 #define CHINESE_D	"/adm/daemons/chinesed"
 #define COMBAT_D	"/adm/daemons/combatd"
