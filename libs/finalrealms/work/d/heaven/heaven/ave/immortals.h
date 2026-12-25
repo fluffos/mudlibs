@@ -1,1 +1,1 @@
-#define SHIELDCITY "players"
+#include "immort.h"
