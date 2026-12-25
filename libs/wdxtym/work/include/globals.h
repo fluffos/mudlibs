@@ -75,6 +75,9 @@
 #define PK_D	    "/adm/daemons/pkd"
 #define PROFILE_D       "/adm/daemons/profiled"
 #define QUEST_D	 	"/adm/daemons/questd"
+#define QUESTH_D(x)             ("/quest/qhlist" + x)
+#define QUESTS_D(x)             ("/quest/qslist" + x)
+#define QUESTW_D(x)             ("/quest/qwlist" + x)
 #define SECURITY_D      "/adm/daemons/securityd"
 #define STORY_D	 	"/adm/daemons/storyd"
 #define TOP_D	 	"/adm/daemons/topd"
