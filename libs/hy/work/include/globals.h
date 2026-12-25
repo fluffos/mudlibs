@@ -126,6 +126,11 @@
 #define S_WEAPON                "/海洋2002/hy3/inherit/gems/weapon.lpc"
 #define S_ROBE                  "/海洋2002/hy3/inherit/gems/robe.lpc"
 #define S_RING                  "/海洋2002/hy3/inherit/gems/ring.lpc"
+#define CONVERT_D               "/海洋2002/hy3/adm/daemons/convertd"
+#define LANGUAGE_D              "/海洋2002/hy3/adm/daemons/languaged"
+#define SKILL_MODEL_UNARMED     "/海洋2002/hy3/maxim/skill_model_unarmed.lpc"
+#define SKILL_MODEL_WEAPON      "/海洋2002/hy3/maxim/skill_model_weapon.lpc"
+#define SKILL_MODEL_DEFAULT     "/海洋2002/hy3/maxim/skill_model_default.lpc"
 #define MAILDIR "/data/mail/"
 // Profiling switches
 //
