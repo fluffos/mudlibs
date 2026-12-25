@@ -27,6 +27,7 @@
 #define LANG_D               (DIR_SECURE_DAEMONS+"/lang_d")
 #define LETTER_D             (DIR_DAEMONS+"/letter")
 #define LIBRARY_D            (DIR_DAEMONS+"/library_d")
+#define LIVING_D             (DIR_DAEMONS+"/living_d")
 #define LOCALPOST_D          (DIR_DAEMONS+"/localpost")
 #define MULTI_ALT_D              (DIR_DAEMONS+"/multi_alt_d")
 #define MULTI_D              (DIR_DAEMONS+"/multi_d")
