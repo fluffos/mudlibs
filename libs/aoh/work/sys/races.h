@@ -1,7 +1,7 @@
 #ifndef RACES_H
 #define RACES_H
 
-#include <secure/config.h>
+#include <config.h>
 
 /* Definitions for races and the race-objects */
 
