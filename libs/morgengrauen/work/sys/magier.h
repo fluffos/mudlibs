@@ -214,10 +214,10 @@
 #define _MAGIER_H_PROTOS_
 protected string *parseargs(string cmdline,int flags,string opts,int build_fn);
 protected varargs void asynchron(mixed* array, closure cmd, mixed data, mixed flags, int c);
-nosave varargs mixed *file_list(string *files, int mode, int recursive, string dest, string mask);
-nosave string to_filename(string str);
-nosave int _verfolge(string str);
-nosave string glob2regexp(string str);
+protected varargs mixed *file_list(string *files, int mode, int recursive, string dest, string mask);
+protected string to_filename(string str);
+protected int _verfolge(string str);
+protected string glob2regexp(string str);
 
 varargs public void More(string txt, int file,mixed ctrl, mixed *ctrlargs, int flags);
 #endif // _MAGIER_H_PROTOS_

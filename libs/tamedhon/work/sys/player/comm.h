@@ -91,7 +91,7 @@
 // prototypes
 
 varargs int Message(string msg, int flag);
-nosave void modify_prompt();
+protected void modify_prompt();
 
 #endif // __PLAYER_COMM_H_PROTO__
 
