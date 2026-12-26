@@ -245,7 +245,7 @@ protected void inaugurate_master(int i)
     set_limits(LIMIT_MEMORY, 100000000);
     set_limits(LIMIT_EVAL, 1000000);
 #else
-    int* limits = ({LIMIT_KEEP}) * LIMIT_MAX;
+    int* limits = allocate(LIMIT_MAX, LIMIT_KEEP);
     limits[LIMIT_MEMORY] = 100000000;
     limits[LIMIT_EVAL]   = 1000000;
     configure_driver(DC_DEFAULT_RUNTIME_LIMITS, limits);

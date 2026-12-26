@@ -395,12 +395,12 @@ private void do_info_objekt(object obj)
     if (sizeof(auto=obj->query_all_v_items()))
     {
 	W(LINE2("V-Items"));
-	auto = transpose_array(({ ({0})*sizeof(auto), auto }));
+	auto = transpose_array(({ allocate(sizeof(auto)), auto }));
 	while(sizeof(auto))
 	{
 	    WLN("  "*auto[0][0] + Ein(auto[0][1]));
 	    if(sizeof(auto[0][1]["v_item"]))
-		auto = transpose_array(({ ({auto[0][0]+1})*sizeof(auto[0][1]["v_item"]), auto[0][1]["v_item"]}))
+		auto = transpose_array(({ allocate(sizeof(auto[0][1]["v_item"]), auto[0][0]+1), auto[0][1]["v_item"]}))
 		     + auto[1..<1];
 	    else
 		auto = auto[1..<1];

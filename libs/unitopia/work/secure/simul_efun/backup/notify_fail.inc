@@ -59,7 +59,7 @@ void command_start()
         if(sizeof(prios)>=csd)
             prios=prios[0..csd-2]+({FAIL_NOT_CMD});
         else
-            prios=prios+({FAIL_NOT_CMD})*(csd-sizeof(prios));
+            prios=prios+allocate(csd-sizeof(prios), FAIL_NOT_CMD);
     }
 }
 
