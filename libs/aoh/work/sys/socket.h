@@ -123,8 +123,8 @@ void   sendbuf(int ufd, int* data, int off);
 void   socket_cb(int* msg, int ufd);
 int           socket_close(int fd);
 string to_ascii(int* msg);
-nosave string to_mudmode(mixed data);
-nosave int    valid_socket(object ob);
+string to_mudmode(mixed data);
+int    valid_socket(object ob);
 
 #endif // __SOCKET_H_PROTO__
 #endif // NEED_PROTOTYPES
