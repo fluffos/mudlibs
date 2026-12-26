@@ -118,7 +118,7 @@ protected void string_create()
         filter(m_indices(umlaute),(:sizeof($1)>1:)),
         (: sizeof($1)<sizeof($2) :)),"|") + "|[^\t\n -~]";
 
-    umlaute_konversion = lambda( ({'a}), ({#'||, ({#'[, umlaute, 'a}), ""}) );
+    umlaute_konversion = (: umlaute[$1] || "" :);
 }
 
 /* --- Simul-Efuns: --- */
@@ -564,7 +564,7 @@ GRUPPEN: string, simul_efun
 */
 varargs string escape_string(mixed str, int mode)
 {
-#define ESCAPE_LAMBDA(x) lambda( ({'s}), ({#'||, ({#'[, x, 's}), "\\\\&"}) )
+#define ESCAPE_LAMBDA(x) (: (x)[$1] || "\\\\&" :)
 
     mixed ret;
 

@@ -56,14 +56,12 @@ private string *expand_path(string str)
     if (!sizeof(tmp))
     	return ({ str });
     
-    tmp = map(tmp,lambda(({'file,'path,'rest}),
-    	({#'+, ({#'+, 'path, 'file}), 'rest})),path,rest);
+    tmp = map(tmp, (: $2 + $1 + $3 :), path, rest);
 
     ret = ({});
 
     for (i = 0; i < sizeof(tmp); i++)
-        ret += filter(expand_path(tmp[i]),lambda(({'x}),
-		({#'>, ({#'file_size, 'x}), 0})));
+        ret += filter(expand_path(tmp[i]), (: file_size($1) > 0 :));
     return ret;
 }
 
