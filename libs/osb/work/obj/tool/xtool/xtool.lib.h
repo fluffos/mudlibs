@@ -29,7 +29,7 @@ string *new_explode(string str, string del);
 string *strip_explode(string str, string del);
 string *long_get_dir(string pat, int all);
 int string_compare(string str1, string str2);
-string string_replace(string str, string old, string new);
+string string_replace(string str, string old, string new_s);
 string lit_string(string str);
 string mixed_to_string(mixed mix, int level);
 int is_player(object obj);
