@@ -53,7 +53,7 @@ int LiesDeps(string str);
 int Expire(string str);
 
 //von den AddCmd-Funs gerufen
-nosave string _LiesNotiz(int id);
+string _LiesNotiz(int id);
 
 //sonst. Funktionen, z.B. fuer Debugzwecke
 mapping QueryNotizen();
@@ -61,16 +61,16 @@ string QueryOwner();
 varargs int remove(int silent);
 
 //int. Funktionen
-nosave status sort_prio(int key1, int key2);
-nosave nomask status check_allowed();
+status sort_prio(int key1, int key2);
+nomask status check_allowed();
 protected int restore_me();
 varargs protected void save_me(int delay);
-nosave string query_autoloadobj();
-nosave string set_autoloadobj(mixed arg);
-varargs nosave int checkStatus(int nocache);
-nosave string update_deps(string str,int id);
-nosave int note_filter(int id,int filterstate);
-nosave int aelter_als(int id,int zeit);
+string query_autoloadobj();
+string set_autoloadobj(mixed arg);
+varargs int checkStatus(int nocache);
+string update_deps(string str,int id);
+int note_filter(int id,int filterstate);
+int aelter_als(int id,int zeit);
 nosave int *getUnresolvedDeps(int id);
 nosave int *getDeps(int id,int rec);
 

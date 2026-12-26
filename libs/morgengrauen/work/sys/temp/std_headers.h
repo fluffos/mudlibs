@@ -3,7 +3,7 @@
 
 //LANGUAGE
 void SetArticle( int fl );
-nosave int QueryAFlag();
+int QueryAFlag();
 public varargs string QueryArticle( int casus, int dem, int force );
 public varargs int SuggestArticle( string myname );
 public varargs string QueryPossPronoun( int what, int casus, int number );

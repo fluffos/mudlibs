@@ -104,8 +104,8 @@ int QueryGuest();
 int invis(string inform);
 int vis(string inform);
 
-varargs nosave void stop_heart_beats(mixed obs);
-nosave void restart_heart_beats();
+varargs void stop_heart_beats(mixed obs);
+void restart_heart_beats();
 
 nomask int query_hc_play();
 varargs nomask void set_hc_play(string str, int val);

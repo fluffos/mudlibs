@@ -72,13 +72,13 @@ public void UpdateAttributes();
 public status TestLimitViolation(mapping check);
 
 // Set- und Query-Methoden
-nosave mapping _set_attributes(mapping arr);
-nosave mapping _query_attributes();
-nosave mapping _set_attributes_offsets(mapping arr);
-nosave mapping _query_attributes_offsets();
-nosave mixed   _set_attributes_modifier(mixed arr);
-nosave mapping _query_attributes_modifier();
-nosave mixed _query_timed_attr_mod();
+mapping _set_attributes(mapping arr);
+mapping _query_attributes();
+mapping _set_attributes_offsets(mapping arr);
+mapping _query_attributes_offsets();
+mixed   _set_attributes_modifier(mixed arr);
+mapping _query_attributes_modifier();
+mixed _query_timed_attr_mod();
 
 // internal
 nomask protected void attribute_hb();

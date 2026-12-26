@@ -60,26 +60,26 @@ varargs string QueryPronoun(int casus);
 public  int    DoDecay(int silent);
 
 // internal functions
-nosave    void    check_leave();
+void    check_leave();
 protected void    DoDecayMessage(int oldamount, int zerfall);
 
 // Query- und Set-Methoden
-nosave  int    _query_plural();
-nosave  int    _query_total_weight();
-nosave  int    _query_u_req();
-nosave  int    _query_value();
-nosave  int    _query_weight();
-nosave  mixed _query_name();
-nosave  int    _set_amount(int am);
-nosave  mixed _set_name(mixed names);
-nosave  int    _set_weight(int num);
-nosave  int    _set_value(int num);
-nosave  int    _query_unit_decay_interval();
-nosave  int    _set_unit_decay_interval(int zeit);
-nosave  int    _query_unit_decay_quota();
-nosave  int    _set_unit_decay_quota(int quota);
-nosave  int    _query_unit_decay_min();
-nosave  int    _query_unit_decay_flags();
+int    _query_plural();
+int    _query_total_weight();
+int    _query_u_req();
+int    _query_value();
+int    _query_weight();
+mixed _query_name();
+int    _set_amount(int am);
+mixed _set_name(mixed names);
+int    _set_weight(int num);
+int    _set_value(int num);
+int    _query_unit_decay_interval();
+int    _set_unit_decay_interval(int zeit);
+int    _query_unit_decay_quota();
+int    _set_unit_decay_quota(int quota);
+int    _query_unit_decay_min();
+int    _query_unit_decay_flags();
 
 #endif // _UNIT_H_PROTYPES_
 #endif // NEED_PROTOTYPES
