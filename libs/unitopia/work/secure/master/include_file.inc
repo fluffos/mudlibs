@@ -171,15 +171,15 @@ private string search_file(string file, string compiled_file)
 
 int no_include_file(string inc_file, string comp_file)
 {
-    foreach(string dir : NO_INCLUDE_DIRS)
+    foreach(string dir in NO_INCLUDE_DIRS)
 	if (strstr(inc_file,dir) >= 0)
 	    return 1;
 
-    foreach(string dir : NO_INCLUDE_TOPLEVEL_DIRS)
+    foreach(string dir in NO_INCLUDE_TOPLEVEL_DIRS)
 	if (!strstr(inc_file, dir) && strstr(comp_file, dir))
 	    return 1;
 
-    foreach(string dir : SECURE_TOPLEVEL_DIRS)
+    foreach(string dir in SECURE_TOPLEVEL_DIRS)
 	if (!strstr(inc_file, dir))
 	{
 	    int secure;
@@ -187,7 +187,7 @@ int no_include_file(string inc_file, string comp_file)
 	    if(member(SECURE_EXCEPTIONS, inc_file)>=0)
 		break;
 	    
-	    foreach(string cdir: SECURE_TOPLEVEL_DIRS)
+	    foreach(string cdir in SECURE_TOPLEVEL_DIRS)
 		if (!strstr(comp_file, cdir))
 		{
 		    secure = 1;

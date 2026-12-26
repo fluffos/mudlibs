@@ -184,7 +184,7 @@ protected mixed prepare_destruct(object ob)
     {
 	// Erst alles rausbewegen und dann den Rest zerstoeren.
 	// (Hilft bei Objekten, die anderen Objekten folgen.)
-	foreach(inv: all_inventory(ob))
+	foreach(inv in all_inventory(ob))
 	    if(inv && environment(inv)==ob &&
 		tmp = CATCH(inv->move(super)))
 	    {

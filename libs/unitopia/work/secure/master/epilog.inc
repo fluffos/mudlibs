@@ -93,7 +93,7 @@ string *epilog(int load_empty)
 	if (lines[i][0] == '+')
 	{
 	    int j = i;
-	    foreach(string subfile: expand_path(lines[i][1..<1]))
+	    foreach(string subfile in expand_path(lines[i][1..<1]))
 	    {
 		string *sublines = explode(read_file(subfile)||"", "\n") - ({""});
 		lines[j+1..j] = sublines;

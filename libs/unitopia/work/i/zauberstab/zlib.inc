@@ -435,7 +435,7 @@ static int set_param(string was, mixed par)
 	case "plugins":
 	{
 	    int num = sizeof(par);
-	    foreach(string pl : par)
+	    foreach(string pl in par)
 		catch((msg = add_plugin(pl,par[pl])) && write(msg); reserve (get_eval_cost()-25000)/num*(--num)+10000);
 	    return 1;
 	}

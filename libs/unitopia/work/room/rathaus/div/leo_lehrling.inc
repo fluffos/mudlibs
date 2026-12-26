@@ -118,7 +118,7 @@ private int teste_lehrling(object ob)
    chars ||= ({});
    chars -= ({ob->query_real_name()});
 
-   foreach(string char : chars)
+   foreach(string char in chars)
    {
        if(LVL_LEARNER >= BANISHD->query_banished(char))
            REJECT("sage Der oberste Rat des Pantheons moechte Dich nicht ohne"
@@ -434,7 +434,7 @@ private int teste_zweitie(object who, string name)
         string * chars = PLAYER_SECOND->query_second_chars(name);
         chars ||= ({name});
 
-        foreach(string char : chars)
+        foreach(string char in chars)
         {
             // Gott & Testie und Banish abfangen
             if(LVL_LEARNER >= BANISHD->query_banished(char))

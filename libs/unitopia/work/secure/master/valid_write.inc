@@ -487,7 +487,7 @@ mixed valid_write_acl(string file, string eff_user, string func, object caller)
 		   file_size(destfile)<0)
 		{
 		    string fulldir="/var";
-		    foreach(string dir: path[0..<2])
+		    foreach(string dir in path[0..<2])
 		    {
 			fulldir += "/" + dir;
 			mkdir(fulldir);

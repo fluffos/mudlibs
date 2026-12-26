@@ -690,7 +690,7 @@ private string dump_acl_node(string datei, int node)
     mixed *entry;
     int j;
     ergebnis = "";
-    foreach(mixed dir:sort_array(ACL[node],(:$1[ACL_PATH]>$2[ACL_PATH]:))) {
+    foreach(mixed dir in sort_array(ACL[node],(:$1[ACL_PATH]>$2[ACL_PATH]:))) {
         entry = dir[ACL_RIGHTS_LIST];
         if (pointerp(entry)) {
             // Falls entry kein Array ist, so bedeutet dies, dass
@@ -789,7 +789,7 @@ private mixed* query_node_for_a_group(string datei, string gruppe, int node)
 
     ergebnis = ({});
 
-    foreach(mixed dir:sort_array(ACL[node],(:$1[ACL_PATH]>$2[ACL_PATH]:)))
+    foreach(mixed dir in sort_array(ACL[node],(:$1[ACL_PATH]>$2[ACL_PATH]:)))
     {
         entry = dir[ACL_RIGHTS_LIST];
         if (pointerp(entry)) {
@@ -898,7 +898,7 @@ mixed dump_entries_for_a_group(string datei, string gruppe)
     if(nodes)
     {
 	ret = "";
-	foreach(mixed node: nodes)
+	foreach(mixed node in nodes)
 	    ret += my_wrap_say(node[0], ACLmask2str(node[1]));
     }
     
@@ -1150,7 +1150,7 @@ private void check_acl(mixed *stack, string *ret, mapping groupnames)
 	    if(!pointerp(acl[ACL_RIGHTS_LIST]))
 		ret += ({prefix+"Rechteliste ist kein Array."});
 	    else
-		foreach(mixed right: acl[ACL_RIGHTS_LIST])
+		foreach(mixed right in acl[ACL_RIGHTS_LIST])
 		{
 		    string holder = right[ACL_RIGHTS_WHO];
 		    int rights;
@@ -1213,7 +1213,7 @@ private void check_acl(mixed *stack, string *ret, mapping groupnames)
 	string *str = ({});
 	if(!sizeof(ret))
 	    efun::write("Alles okay.\n");
-	foreach(string err: sort_array(ret,#'>))
+	foreach(string err in sort_array(ret,#'>))
 	    str += explode(sprintf("%s%-=70s\n",err[0..7],err[8..<1]),"\n")[0..<2];
 	this_player()->more(str);
     }

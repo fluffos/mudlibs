@@ -146,7 +146,7 @@ private string get_apps_uid(string name)
 
 int no_load_file(string file)
 {
-    foreach(string dir : NO_LOAD_DIRS)
+    foreach(string dir in NO_LOAD_DIRS)
 	if (strstr(file,dir) >= 0)
 	    return 1;
 #ifndef TestMUD
@@ -176,7 +176,7 @@ int no_load_file(string file)
 
 int no_clone_file(string file)
 {
-    foreach(string dir : NO_CLONE_DIRS)
+    foreach(string dir in NO_CLONE_DIRS)
 	if (strstr(file,dir) >= 0)
 	    return 1;
     if (strstr(file,"/obj/") >= 0)
@@ -244,7 +244,7 @@ mixed get_load_uid(string str, int from_hook)
 			return 0;
 		
 		    // Inherits testen	
-		    foreach(mixed inh: efun::inherit_list(ob,INHLIST_TREE))
+		    foreach(mixed inh in efun::inherit_list(ob,INHLIST_TREE))
 		    {
 			string inhname = stringp(inh)?inh:(inh[0]);
 			if(strstr(inhname,"/d/Levitanis/i/") &&

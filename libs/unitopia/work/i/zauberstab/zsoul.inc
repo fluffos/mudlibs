@@ -1007,7 +1007,7 @@ int f_kneble(string str)
 
     if (player->query_knebel_exists())
     {
-	foreach(int f: player->query_forbids())
+	foreach(int f in player->query_forbids())
 	{
     	    msg=(string)player->query_forbid(f);
             if (msg) write((PATH->query_option(f)||f)+": "+msg+"\n");
@@ -1150,7 +1150,7 @@ private int handle_zauberstab_options(string str)
 		    if(sizeof(str) && member("+-", str[0])<0)
 			set_param("zfe-groups", ([]));
 			
-		    foreach(string name: regexplode(str,"[ ,;]")-({""," ",",",";"}))
+		    foreach(string name in regexplode(str,"[ ,;]")-({""," ",",",";"}))
 		    {
 			if(member("+-", name[0])>=0)
 			{

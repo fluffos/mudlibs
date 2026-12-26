@@ -1863,7 +1863,7 @@ int z_client(string str)
     
     if (str == "-a")
     {
-        foreach (pl : sort_array(users(),
+        foreach (pl in sort_array(users(),
                 (: $1->query_real_name() > $2->query_real_name() :) ))
         {
             W(sprintf("%11s: %s\n",capitalize(pl->query_real_name()),

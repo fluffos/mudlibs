@@ -33,7 +33,7 @@
 
 private int no_shadow_path(string *path)
 {
-    foreach (string s: NO_SHADOW_DIRS)
+    foreach (string s in NO_SHADOW_DIRS)
     {
 	if (member(path,s) != -1)
 	{

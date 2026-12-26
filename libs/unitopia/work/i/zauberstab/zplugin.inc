@@ -82,12 +82,12 @@ private string search_plugin(string plugin, int flag)
 private int list_plugins(int flag)
 {
     W("Plugins:\n");
-    foreach(mixed *plugin : plugin_commands)
+    foreach(mixed *plugin in plugin_commands)
     {
 	W(plugin[0] + "\n");
 	if (flag)
 	{
-	    foreach(mixed *cmd : plugin[1])
+	    foreach(mixed *cmd in plugin[1])
 		W(sprintf("    %-15s %3d\n",cmd[PL_VERB],cmd[PL_FLAG]));
 	}
     }
@@ -152,7 +152,7 @@ private string get_plugin_help(object plugin)
     else
     {
 	ret += "\nDefinierte Kommandos:\n" + LINE;
-	foreach(mixed *com : coms)
+	foreach(mixed *com in coms)
 	    ret = sprintf("%s%-15s %3d\n%s" LINE,ret,com[PL_VERB],com[PL_FLAG],
 		    plugin->query_plugin_help(com[PL_VERB]) || "");
     }
@@ -179,7 +179,7 @@ private string add_plugin(string file, mixed args)
     if (!sizeof(coms))
 	return "Plugin '" + object_name(ob) + "' definiert keine Kommandos.\n";
     plugin_commands += ({ ({ object_name(ob), coms }) });
-    foreach(mixed *com : coms)
+    foreach(mixed *com in coms)
 	add_action("do_plugin_command",com[PL_VERB],com[PL_FLAG]);
     // Als Plugin eintragen
     params["plugins"][object_name(ob)] = args;
@@ -253,7 +253,7 @@ int z_plugin(string str)
 	    {
 		if (plugin_commands[i][0] == file)
 		{
-		    foreach(mixed *com : plugin_commands[i][1])
+		    foreach(mixed *com in plugin_commands[i][1])
 			remove_action(com[PL_VERB]);
 		    plugin_commands = arr_delete(plugin_commands,i);
 		    break;
@@ -325,10 +325,10 @@ private string *get_plugin_commands(string verb)
     string *ret, plugin;
 
     ret = ({});
-    foreach(mixed *comm : plugin_commands)
+    foreach(mixed *comm in plugin_commands)
     {
 	plugin = comm[0];
-	foreach(mixed *com : comm[1])
+	foreach(mixed *com in comm[1])
 	{
 	    if (com[PL_FLAG] == 0)
 	    {
@@ -489,14 +489,14 @@ private void print_plugin_commands(int quiet, object plugin, int withhelp, closu
 	    "-------------------------------------------------------------------------------"
 	});
 
-	foreach(mixed *com : coms)
+	foreach(mixed *com in coms)
 	    text += ({ sprintf("%-15s %3d", com[PL_VERB], com[PL_FLAG]) })
 		 +  (explode(plugin->query_plugin_help(com[PL_VERB]) || "","\n")[0..<2])
 		 +  ({ "-------------------------------------------------------------------------------" });
     }
     else
     {
-	foreach(mixed *com : coms)
+	foreach(mixed *com in coms)
 	    text += ({ sprintf("%-15s %3d", com[PL_VERB], com[PL_FLAG]) });
     }
     
@@ -667,7 +667,7 @@ private int handle_active_plugin_options(string str, string plugin)
 		for (int i = sizeof(plugin_commands); i--; )
 		    if (plugin_commands[i][0] == plugin)
 		    {
-			foreach(mixed *com : plugin_commands[i][1])
+			foreach(mixed *com in plugin_commands[i][1])
 			    remove_action(com[PL_VERB]);
 			plugin_commands = arr_delete(plugin_commands,i);
 			break;

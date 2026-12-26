@@ -1128,7 +1128,7 @@ int z_erneuere(string str)
     if(opt["t"] || opt["T"])
     {
 	savethem = map(list,#'[, 0);
-	foreach(string name: savethem)
+	foreach(string name in savethem)
 	    if(name+".c" == SIMUL_EFUN || name+".c"==SPARE_SIMUL_EFUN)
 	    {
 		WLN("Die simul_efun darf nicht mit '-t' erneuert werden!");
@@ -1167,7 +1167,7 @@ int z_erneuere(string str)
     else if(!opt["u"] && !opt["d"])
     {
 	savethem = ({});
-	foreach(string name: map(list,#'[, 0))
+	foreach(string name in map(list,#'[, 0))
 	{
 	    object o = find_object(name);
 	    if(o && sizeof(
@@ -1203,7 +1203,7 @@ int z_erneuere(string str)
     if(savethem)
 	MASTER_OB->save_objects_for_renewal(savethem);
 
-    foreach(mixed l:list)
+    foreach(mixed l in list)
     {
 	object o;
 	if(sizeof(list)==1 && strstr(l[1]," ")<0)

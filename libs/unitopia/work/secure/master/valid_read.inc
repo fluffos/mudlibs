@@ -116,7 +116,7 @@ int valid_read_in_w(string* path, string wiz)
     if(priv<1) priv = 1;
     dir = "/"+implode(path[0..priv-1],"/");
     
-    foreach(string subdir: path[priv..])
+    foreach(string subdir in path[priv..])
     {
 	string tmp;
 	

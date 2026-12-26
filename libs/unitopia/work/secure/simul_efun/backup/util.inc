@@ -391,7 +391,7 @@ varargs object cond_deep_present(string was, object wo, int flags, mixed fun, va
 	    }
 	    break;
 	case CDP_FLAT:
-	    foreach(object ob: all_inventory(wo))
+	    foreach(object ob in all_inventory(wo))
 		if((!was || ob->id(was)) && apply(fun, ob, args))
 		    return ob;
 	    break;
@@ -400,7 +400,7 @@ varargs object cond_deep_present(string was, object wo, int flags, mixed fun, va
 	    while(sizeof(stack))
 	    {
 		mixed inv = all_inventory(stack[0]);
-		foreach(object ob:inv)
+		foreach(object ob in inv)
 		    if((!was || ob->id(was)) && apply(fun, ob, args))
 			return ob;
 		stack = inv + stack[1..<1];
@@ -589,7 +589,7 @@ mixed call_proved(mixed ob, mixed fun, varargs mixed *par)
 	if(objectp(ob))
 	{
 	    res = copy(fun);
-	    foreach(string f, mixed p: fun)
+	    foreach(string f, mixed p in fun)
 	    {
 		res[f]=0;
 		if(!apply((: call_resolved :), &(res[f]), ob, f, p))
@@ -603,7 +603,7 @@ mixed call_proved(mixed ob, mixed fun, varargs mixed *par)
 	    for(int i=0;i<sizeof(ob);i++)
 	    {
 		res[i] = copy(fun);
-		foreach(string f, mixed p: fun)
+		foreach(string f, mixed p in fun)
 		{
 		    res[i][f]=0;
 		    if(!apply((: call_resolved :), &(res[i][f]), ob[i], f, p))
@@ -715,7 +715,7 @@ mixed foldl(mixed *array, mixed startwert, closure func, varargs mixed * args)
 {
     mixed wert = startwert;
 
-    foreach(mixed elem: array)
+    foreach(mixed elem in array)
 	wert = apply(func, wert, elem, args);
 
     return wert;

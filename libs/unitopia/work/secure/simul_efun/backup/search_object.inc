@@ -253,7 +253,7 @@ varargs mixed search_object(string str, int flag)
 	if (!ob)
 	{
 	    mapping plugins = (mapping)PLUGIN_MASTER->query_plugins();
-	    foreach(string pl: plugins || ([]))
+	    foreach(string pl in plugins || ([]))
 		if (explode(pl,"/")[<1] == strs[0])
 		{
 		    ob = find_object(pl);

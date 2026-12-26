@@ -324,7 +324,7 @@ private void abort_renewal(string err_ob)
 	    	destruct(ob);
 	}
 	    
-	foreach(string name:objects_to_renew)
+	foreach(string name in objects_to_renew)
 	{
 	    object ob, nob;
 
@@ -375,7 +375,7 @@ void save_objects_for_renewal(string *names)
 
     object_to_destruct = 0;
     objects_to_renew = ({});
-    foreach(string name:names)
+    foreach(string name in names)
 	if(ob=find_object(name))
 	{
 	    ob->prepare_renewal();
@@ -404,7 +404,7 @@ void finish_renewal(int failure, object new_clone)
 
     if(sizeof(objects_to_renew))
     {
-	foreach(string name:objects_to_renew)
+	foreach(string name in objects_to_renew)
 	{
 	    object ob, nob;
 
@@ -735,7 +735,7 @@ private void add_runtime_error(mapping error)
     {
 	string msg;
 
-	foreach(string wiz: zus)
+	foreach(string wiz in zus)
 	{
 	    object wiz_ob = find_player(wiz);
 	    
@@ -1080,7 +1080,7 @@ void do_log_error(string err, string prg, string curobj, int line, string *debug
     {
 	string *tmps = map(debugger,"valid_debugger",ERROR_DB) - ({0});
 	debugger = ({});
-	foreach(string deb: tmps)
+	foreach(string deb in tmps)
 	    if(member(debugger,deb) == -1)
 		debugger += ({deb});
     }

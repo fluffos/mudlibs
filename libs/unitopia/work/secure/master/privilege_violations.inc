@@ -155,7 +155,7 @@ private void get_privis()
     if(!file)
         return;
     granted = ([]);
-    foreach(string line:explode(file,"\n"))
+    foreach(string line in explode(file,"\n"))
     {
         line = trim(line);
         if(!sizeof(line) || line[0]=='#')
@@ -240,7 +240,7 @@ varargs int mudlib_privilege_violation(string what, object who, mixed args...)
             }
 
             // Ausnahmeregelungen (absolute Verzeichnisse, laengste zuerst):
-            foreach(tmp : ({"/room/"}))
+            foreach(tmp in ({"/room/"}))
             {
                 if(strstr(ob, tmp) == 0)
                 {
@@ -252,7 +252,7 @@ varargs int mudlib_privilege_violation(string what, object who, mixed args...)
             ob2 ||= ob;
 
             // Restrictions (Teilverzeichnisse):
-            foreach(tmp : ({"/room/", "/apps/", "/i/"}))
+            foreach(tmp in ({"/room/", "/apps/", "/i/"}))
             {
                 if(strstr(ob2, tmp) != -1)
                 {
@@ -472,7 +472,7 @@ varargs int mudlib_privilege_violation(string what, object who, mixed args...)
             }
         
             // Wir ignorieren who und schauen alle Shadows durch.
-            foreach(object po: caller_stack()[1..])
+            foreach(object po in caller_stack()[1..])
                 if(member(granted["ah_dont_die"], load_name(po)))
                     return 1;
             do_log_error(sprintf(
@@ -593,7 +593,7 @@ varargs int mudlib_privilege_violation(string what, object who, mixed args...)
             // trace[<2]: let_not_in (in /obj/player_con.c)
             // trace[<3]: move
             // trace[<n]: Aufrufende Funktion z_erneuere.
-            foreach (onet : trace)
+            foreach (onet in trace)
             {
                 if (!pointerp(onet)) continue;
                 ob = add_slash(onet[TRACE_OBJECT]);

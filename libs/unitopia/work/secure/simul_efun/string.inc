@@ -173,7 +173,7 @@ varargs string * unliste(string str, mixed paddings...)
 
     if(paddings[0])
     {
-        foreach(pad : paddings)
+        foreach(pad in paddings)
         {
             str = implode(explode(str, pad), ",");
         }

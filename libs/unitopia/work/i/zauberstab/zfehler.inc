@@ -199,7 +199,7 @@ private mixed get_info_text(int errnr, int errflag)
         return "Zu diesem Fehler gibt es keine Debug-Infos.\n";
     }    
     strs = ({});
-    foreach(string key:sort_array(m_indices(info),#'>))
+    foreach(string key in sort_array(m_indices(info),#'>))
     strs += explode(
         sprintf("%-=11s %-=66s\n", key+":",
         stringp(info[key])?info[key]:mixed2str(info[key])),
@@ -359,7 +359,7 @@ private varargs void _update_new_wiz_errors(int *exclude, int *include)
                     ));
         wdiff = filter(new[EDB_WIEDERVORLAGE],
                 (: $1 < $3 :), time());
-        foreach(int t2,int *e2list : wdiff)
+        foreach(int t2,int *e2list in wdiff)
         {
             errneu += mkmapping(e2list);
         }
@@ -420,7 +420,7 @@ private mapping provide_privgroups(int flags, mapping options)
     }
     if ((flags & 1) != 0)
     {
-        foreach(errnum,pg : params["zfe-privgroups"] ||([]))
+        foreach(errnum,pg in params["zfe-privgroups"] ||([]))
         {
             if (!_is_still_new_error(errnum))
             {
@@ -428,7 +428,7 @@ private mapping provide_privgroups(int flags, mapping options)
                 continue;
             }
             errnums = (errnums - ({ errnum })) + ({ errnum });
-            foreach(string str : pg)
+            foreach(string str in pg)
             {
                 if (member(zust,str))
                 {
@@ -931,7 +931,7 @@ private int cmd_add_debugger(int * errnums, string str)
     debugger = ({ });
     pdebugger = ({ });
     name = this_player()->query_real_name() + ":";
-    foreach(string deb:strs)
+    foreach(string deb in strs)
     {
         string vdeb;
         if (deb == EDB_BACKUP_GROUP)
@@ -977,7 +977,7 @@ private int cmd_add_debugger(int * errnums, string str)
         int changeflag = 0;
         int debflag;
         pdebugger = map(pdebugger, (: $1[0] :));
-        foreach (int errnum : errnums)
+        foreach (int errnum in errnums)
         {
             string * pg = privgroups[errnum] || ({});
             if (!sizeof(pg))
@@ -1161,7 +1161,7 @@ private int cmd_hide_debugger(int * errnums, string zust)
     {
         mapping privgroups = params["zfe-privgroups"] || ([]);
         
-        foreach (int errnum : errnums)
+        foreach (int errnum in errnums)
         {
             string* pg = privgroups[errnum]; // -({rn})+({rn});
             string * debs = regexp(pg||({}),pzreg);
@@ -1337,7 +1337,7 @@ int limited_z_fehler(string str)
         tmp_args -= ({ " ", "," });
         errnums = ({ });
         bereiche = ({ });
-        foreach(string argstr : tmp_args)
+        foreach(string argstr in tmp_args)
         {
             if(!str2int(argstr, &i))
             {
@@ -1926,7 +1926,7 @@ static mixed zfe_top_groups_init(mapping old)
     {
         mapping pzust = options[EDB_OPT_ADD_W_GROUP];
         mapping sammel = ([ ]);
-        foreach(string pzus,int * perrnums : pzust)
+        foreach(string pzus,int * perrnums in pzust)
         {
             sammel += mkmapping(perrnums);
         }
@@ -3157,7 +3157,7 @@ private string _format_runtime_subtypes(mixed * subtype)
     int first = 1;
     if (!pointerp(subtype) || !sizeof(subtype))
         return "";
-    foreach(mapping suberr: subtype)
+    foreach(mapping suberr in subtype)
     {
         if (first)
         {
@@ -4149,7 +4149,7 @@ static string * zfe_archive_list_display(mapping menue)
     int i;
     // ({ ({ errnum, opend, changed }), ... })
     i = menue[B_CURRENT_LINE];
-    foreach (mixed * erra : data)
+    foreach (mixed * erra in data)
     {
         list += ({ sprintf("%4d %s %6d %s %s",
                       ++i, 
@@ -4511,7 +4511,7 @@ static mixed zfe_abstract_init(mapping old)
     alldata = ({ ZFE_MORE_LINE_HF });
 
     // TODO Groessenbegrenzung Arrays beruecksichtigen
-    foreach (int errnum : errnums)
+    foreach (int errnum in errnums)
     {
         edata = 0;
         if (!pointerp(eheader = ERROR_DB->query_error_header(errnum)))

@@ -223,7 +223,7 @@ private int browser_options(mapping opts, string spec, string sort,
          mixed gtmp=sort_array(m_indices(groups),#'>);
 	 W("Kuerzel Formatierung                                  Sortierung\n"
 	   "------- --------------------------------------------- --------------------\n");
-         foreach(string k:gtmp)
+         foreach(string k in gtmp)
             W(sprintf("%-7s %-45s %-20s\n",k,groups[k,0],groups[k,1]||""));
       }
       PRINT;
