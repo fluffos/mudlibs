@@ -1,7 +1,7 @@
 #ifndef l_bait_h
 #define l_bait_h
 
-nosave void create();
+void create();
 
 mixed indirect_bait_obj_with_obj();
 
@@ -12,7 +12,7 @@ mixed eventBait(object who, object pole);
 
 /* virtual functions */
 
-nosave mixed AddSave(mixed *vars);
+mixed AddSave(mixed *vars);
 string GetShort();
 int eventDestruct();
 
