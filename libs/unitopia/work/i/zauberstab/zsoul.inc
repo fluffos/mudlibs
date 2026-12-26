@@ -1031,7 +1031,7 @@ private varargs void print_zauberstab_options(int quiet)
 "   -  Ab "+query_max_output()+" Zeilen wird (m)ore genutzt.",
     }) + (explode(sprintf(
 "   -  Folgende Fe(h)lergruppen beobachten: %-=36s\n",
-	    strlen(str=implode(sort_array(unmkmapping(params["zfe-groups"])[0],1),", "))?str:("_"*35)
+	    strlen(str=implode(sort_array(unmkmapping(params["zfe-groups"])[0],1),", "))?str:repeat_string("_", 35)
 	),"\n")[0..<2]) + ({
 "      (Hinzufuegen: h+ <gruppe>, Entfernen: h- <gruppe>, Setzen: h <gruppen>)",
 "",

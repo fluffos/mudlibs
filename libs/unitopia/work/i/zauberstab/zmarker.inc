@@ -312,23 +312,23 @@ int z_zerstoere(string str)
     if (!opt["f"] && sizeof(filter(all_inventory(what),
 	(: playerp($1) && !wizp($1) && !testplayerp($1) :))))
     {
-	WLN("-"*79);
+	WLN(repeat_string("-", 79));
 	W("ACHTUNG: Zerstoerung wurde nicht durchgefuehrt!\n\n");
 	W(wrap("Grund: Es befindet sich noch mindestens ein Spieler "
 	    "(kein Gott oder Testie) in diesem Raum. Diesen Test kannst Du "
 	    "mit -f ausschalten."));
-	WLN("-"*79);
+	WLN(repeat_string("-", 79));
 	PRINT;
 	return 1;
     }
     
     if(!opt["f"] && playerp(what)) // what == OWN, wegen oben
     {
-	WLN("-"*79);
+	WLN(repeat_string("-", 79));
 	W("ACHTUNG: Zerstoerung wurde nicht durchgefuehrt!\n\n");
 	W(wrap("Grund: Es soll ein Spieler zerstoert werden. "
 	    "Diese Ueberpruefung kannst Du mit -f ausschalten."));
-	WLN("-"*79);
+	WLN(repeat_string("-", 79));
 	PRINT;
 	return 1;
     }
@@ -1149,7 +1149,7 @@ int z_erneuere(string str)
 		    !(opt["T"] &&
 		    (MAY_WRITE(map2domain(name,1) || (name+".c"),TO) || adminp(OWN))))
 		{
-		    WLN("-"*79);
+		    WLN(repeat_string("-", 79));
 		    W("ACHTUNG: Erneuerung wurde nicht durchgefuehrt!\n\n");
 		    W(wrap("Grund: Das Objekt '"+name+"' soll auf sichere Weise "
 			"erneuert werden, besitzt aber mindestens eine der "
@@ -1157,7 +1157,7 @@ int z_erneuere(string str)
 			"abort_renewal nicht"+
 			(opt["T"]?" und Du hast keine Schreibrechte darauf.":".")
 		    ));
-		    WLN("-"*79);
+		    WLN(repeat_string("-", 79));
 		    PRINT;
 		    return 1;
 	        }
@@ -1181,12 +1181,12 @@ int z_erneuere(string str)
     if (!opt["f"] && sizeof(filter(all_inventory(ob),
 	(: playerp($1) && !wizp($1) && !testplayerp($1) :))))
     {
-	WLN("-"*79);
+	WLN(repeat_string("-", 79));
 	W("ACHTUNG: Erneuerung wurde nicht durchgefuehrt!\n\n");
 	W(wrap("Grund: Es befindet sich noch mindestens ein Spieler "
 	    "(kein Gott oder Testie) in diesem Raum. Diesen Test kannst Du "
 	    "mit -f ausschalten."));
-	WLN("-"*79);
+	WLN(repeat_string("-", 79));
 	PRINT;
 	return 1;
     }

@@ -397,7 +397,7 @@ private void do_info_objekt(object obj)
 	auto = transpose_array(({ allocate(sizeof(auto)), auto }));
 	while(sizeof(auto))
 	{
-	    WLN("  "*auto[0][0] + Ein(auto[0][1]));
+	    WLN(repeat_string("  ", auto[0][0]) + Ein(auto[0][1]));
 	    if(sizeof(auto[0][1]["v_item"]))
 		auto = transpose_array(({ allocate(sizeof(auto[0][1]["v_item"]), auto[0][0]+1), auto[0][1]["v_item"]}))
 		     + auto[1..<1];

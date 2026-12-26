@@ -424,7 +424,7 @@ varargs string space(string str, int n, string pad)
     if (n < 1)
 	n = 1;
     if (!pad)
-	return regreplace(trim(str),"[ \t]+"," " * n,1);
+	return regreplace(trim(str),"[ \t]+",repeat_string(" ", n),1);
     return regreplace(trim(str),"[ \t]+",pad * n,1);
 }
 
