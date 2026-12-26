@@ -11,5 +11,11 @@
 #ifndef __INT_MAX__
 #define __INT_MAX__ 2147483647
 #endif
+#ifndef __HEART_BEAT_INTERVAL__
+#define __HEART_BEAT_INTERVAL__ 2
+#endif
+#ifndef __MASTER_OBJECT__
+#define __MASTER_OBJECT__ "/secure/master"
+#endif
 
 #endif
