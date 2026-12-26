@@ -22,7 +22,7 @@
 "der Steinstadt"
 */
 
-#define LANG_1\
+#define LANG_1 \
 ([1:"Du befindest Dich inmitten eines steinernen Waldes. ",\
 2:"Du bist inmitten eines Steinwaldes. ",\
 3:"Du bist hier inmitten eines Steinwaldes. ",\
@@ -31,7 +31,7 @@
 5:"Du bist hier mitten in einem Steinwald. ",\
 6:"Du stehst inmitten eines riesigen, gewaltigen Steinwaldes. "])
 
-#define LANG_2\
+#define LANG_2 \
 ([1:"Um Dich herum erheben sich majestaetische Baeume, die allesamt "\
    +"hoch zur Decke ragen. ",\
 2:"Die majestaetischen Baeume erheben sich rundherum bis hoch zur "\
@@ -43,7 +43,7 @@
 6:"Die Steinbaeume, die durchaus majestaetisch wirken, ragen sich "\
    +"bis weit zur Decke hinauf. "])
     
-#define LANG_3\
+#define LANG_3 \
 ([1:"Inmitten dieser riesigen Hoehle ist die Decke im Schein "\
   +"Deiner Lichtquelle nicht auszumachen. ",\
 2:"Die Decke ist inmitten dieser riesigen Hoehle im Schein "\
