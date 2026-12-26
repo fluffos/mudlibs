@@ -10,6 +10,7 @@
 
 #define __MASTER_OBJECT__ "/catalog/master"
 #define closure function
+#define status int
 #ifndef __INT_MAX__
 #define __INT_MAX__ 2147483647
 #endif

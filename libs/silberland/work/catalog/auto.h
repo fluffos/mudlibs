@@ -9,5 +9,6 @@
 #define THISP this_player()
 #define __HOST_NAME__ "localhost"
 #define closure function
+#define status int
 
 #endif
