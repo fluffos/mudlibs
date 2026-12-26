@@ -65,8 +65,8 @@
 #undef DEBUG
 #endif
 //#define DEBUG(x)
-#define DEBUG(x)  if (funcall(symbol_function('find_player),"zesstra"))\
-        tell_object(funcall(symbol_function('find_player),"zesstra"),\
+#define DEBUG(x)  if (find_player("zesstra"))\
+        tell_object(find_player("zesstra"),\
         "EDBG: "+x+"\n")
 
 //Wer pflegt das Ding hier gerade?
