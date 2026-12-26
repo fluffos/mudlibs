@@ -10,8 +10,8 @@
 #define CH_ROOM CH_STDDIR"room"
 #define CH_LOGGER "/d/ebene/carador/ridu/lib/logger"
 
-#include CH_SYSDIR"message.h"
-#include CH_SYSDIR"grammar.h"
+#include "/d/ebene/carador/ridu/sys/message.h"
+#include "/d/ebene/carador/ridu/sys/grammar.h"
 
 #define CH_HOME "/d/ebene/carador/choice/"
 #define CH_LIBDIR CH_HOME"lib/"
