@@ -178,7 +178,7 @@
 #define FAILW(x)  return (notify_fail(wrap(x))||0)
 #define FAILP(x,p)   return (notify_fail(x,p)||0)
 #define FAILPW(x,p)  return (notify_fail(wrap(x),p)||0)
-#define FAILWP(x,p)  return (notify_fail(wrap(x),p)||0)
+#define FAILWP(x,p)  return (notify_fail(wrap(x))||0)
 #define CAP(x)    capitalize(x)
 #define LOW(x)    lower_case(x)
 #define UPP(x)    upper_case(x)
