@@ -477,7 +477,7 @@ private string *merge_array(string *a, string *b)
 }
 
 // Wrapperfunktion fuer limited mit weniger als den normalen Evals
-private mixed limited_eval(closure c, int evals, varargs mixed* arg)
+private varargs mixed limited_eval(closure c, int evals, mixed arg...)
 {
     return limited( (: apply(#'limited, $1,({$2}), $3) :),
 	    ({LIMIT_UNLIMITED}), c, evals, arg);

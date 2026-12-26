@@ -93,7 +93,7 @@ private void setup_driver_hooks()
 #undef  PROPERTY_ROOT_MASTER
 #define PROPERTY_ROOT_MASTER "/apps/properties"
     set_driver_hook(H_DEFAULT_METHOD,
-        function int(mixed result, object ob, string fun, varargs mixed* args)
+        function int(mixed result, object ob, string fun, mixed args...)
         {
             if(fun == "query_room")
                 return 0;

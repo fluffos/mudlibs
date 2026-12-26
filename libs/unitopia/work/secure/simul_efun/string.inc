@@ -161,7 +161,7 @@ an, so wird gar nicht erst nach einem solchen gesucht.
 VERWEISE: liste
 GRUPPEN: string, simul_efun
 */
-string * unliste(string str, varargs mixed * paddings)
+varargs string * unliste(string str, mixed paddings...)
 {
     string * res;
     string pad;

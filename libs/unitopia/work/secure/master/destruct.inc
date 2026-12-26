@@ -77,7 +77,7 @@
 #define CATCH(cmd) ((get_eval_cost()>__CATCH_EVAL_COST__+7)?catch(cmd):"*Not enough eval time left for catch()\n")
 #endif
 
-private void destruct_error(object ob, object sh, varargs mixed *args)
+private varargs void destruct_error(object ob, object sh, mixed args...)
 {
     string msg;
 

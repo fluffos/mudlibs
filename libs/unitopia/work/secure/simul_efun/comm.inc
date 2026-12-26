@@ -80,7 +80,7 @@ nomask void write(string str)
 	    	previous_object(),str);
 }
 
-nomask varargs void printf(varargs mixed *args)
+nomask varargs void printf(mixed args...)
 {
     if (this_player())
 	write(apply(#'sprintf,args));

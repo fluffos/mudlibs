@@ -45,7 +45,7 @@
 
 #include "/sys/input_to.h"
 
-varargs void input_to(mixed fun, int flag, varargs mixed *args)
+varargs void input_to(mixed fun, int flag, mixed args...)
 {
     closure cl;
 

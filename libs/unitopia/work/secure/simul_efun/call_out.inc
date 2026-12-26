@@ -51,7 +51,7 @@ string bad_uid = 0;
 #define CALL_OUT_SYS_LOG_HEADER(x) \
     "----------\n"+timestr(time())+"\n"+x+"\n"
 
-private void __call_out (varargs mixed args)
+private varargs void __call_out (mixed args...)
 {
     mixed I, *coi;
     object *objs, *clones, *sameuid, calling;
@@ -171,7 +171,7 @@ private void __call_out (varargs mixed args)
 
 }
 
-nomask void call_out (varargs mixed args)
+nomask varargs void call_out (mixed args...)
 {
     // Ueber LIMIT_UNLIMITED springen, damit die
     // Testevals nicht dem Aufrufer angelastet werden.

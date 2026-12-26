@@ -214,7 +214,7 @@ private string* previous_program(int n, mixed trace)
  * 1 zurueck, ansonsten 0. who ist das offensichtlich verantwortliche
  * Objekt.
  */
-int mudlib_privilege_violation(string what, object who, varargs mixed *args)
+varargs int mudlib_privilege_violation(string what, object who, mixed args...)
 {
     string tolog="";
     mixed trace,onet;

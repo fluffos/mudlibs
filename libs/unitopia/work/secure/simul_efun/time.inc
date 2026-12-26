@@ -650,7 +650,7 @@ strftime() dokumentiert.
 GRUPPEN: simul_efun, zeit
 VERWEISE: strftime, vtime, vtimestr, vtimearray, array_to_vtime
 */
-string strfvtime(varargs mixed *args)
+varargs string strfvtime(mixed args...)
 {
     string fmt, res;
     int clock, sommerzeit;

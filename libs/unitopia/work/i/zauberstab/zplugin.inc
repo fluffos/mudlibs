@@ -977,7 +977,7 @@ void do_plugin_input_to(mixed fun, int flags, mixed* pars)
 closure do_create_callback(mixed fun)
 {
     if (plugin_exists(object_name(previous_object())))
-	return function mixed(varargs mixed* args) :
+	return function mixed(mixed args...) :
 	    string plugin = object_name(previous_object())
 	{
 	    if(plugin_exists(plugin))

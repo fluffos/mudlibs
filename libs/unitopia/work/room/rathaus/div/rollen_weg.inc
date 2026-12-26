@@ -22,12 +22,12 @@
 // Hiermit werden die Rollen und die chat Funktionen und alle Funktionen,
 // welche irgendwelche frei waehlbaren Funktionen aufrufen, deaktiviert.
 
-mixed do_fun_call(mixed ob, string funktion, varargs mixed *parameter) {}
-mixed do_efun_call(string funktion, varargs mixed *parameter) {}
+varargs mixed do_fun_call(mixed ob, string funktion, mixed parameter...) {}
+varargs mixed do_efun_call(string funktion, mixed parameter...) {}
 void rolle_v2() {}
 void rolle() {}
 varargs int beginne_rolle(mapping r, string label) {}
-varargs int starte_rolle(string rollenname, string label, varargs mixed *params) {}
+varargs int starte_rolle(string rollenname, string label, mixed params...) {}
 
 void add_a_chats(mixed msgs) {}
 void add_chats(mixed msgs) {}

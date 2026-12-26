@@ -295,7 +295,7 @@ cond_deep_present(was, wo, CDP_FLAT, fun, ...) verhaelt sich voellig identisch.
 VERWEISE: cond_deep_present, present
 GRUPPEN: simul_efun
 */
-varargs object cond_present(string was, object wo, varargs mixed args)
+varargs object cond_present(string was, object wo, mixed args...)
 {
    closure cl;
    object *obs;
@@ -355,7 +355,7 @@ von 'wo' suchen, dann rekursiv in den einzelnen Containern von 'wo' suchen.
 VERWEISE: cond_present, present
 GRUPPEN: simul_efun
 */
-varargs object cond_deep_present(string was, object wo, int flags, mixed fun, varargs mixed args)
+varargs object cond_deep_present(string was, object wo, int flags, mixed fun, mixed args...)
 {
     mixed stack;
     
@@ -550,7 +550,7 @@ bzw. ein Array mit den Ergebnissen jeder Funktion.
 VERWEISE: call_other, call_resolved, call_with_this_player
 GRUPPEN: Objekt
 */
-mixed call_proved(mixed ob, mixed fun, varargs mixed *par)
+varargs mixed call_proved(mixed ob, mixed fun, mixed par...)
 {
     object to = this_object();
     mixed res;
@@ -664,7 +664,7 @@ es lebt) oder 0 (falls es nicht lebt) gesetzt.
 VERWEISE: call_other, call_proved, funcall, apply
 GRUPPEN: Monster
 */
-mixed call_with_this_player(mixed fun, varargs mixed *args)
+varargs mixed call_with_this_player(mixed fun, mixed args...)
 {
     object to = this_object();
     object old_tp = this_player();
@@ -711,7 +711,7 @@ sondern auch die ersten beiden Parameter an die Closure vertauscht.
 VERWEISE: foldr, map, filter, funcall, apply
 GRUPPEN: simul_efun, array
 */
-mixed foldl(mixed *array, mixed startwert, closure func, varargs mixed * args)
+varargs mixed foldl(mixed *array, mixed startwert, closure func, mixed args...)
 {
     mixed wert = startwert;
 
@@ -747,7 +747,7 @@ sondern auch die ersten beiden Parameter an die Closure vertauscht.
 VERWEISE: foldl, map, filter, funcall, apply
 GRUPPEN: simul_efun, array
 */
-mixed foldr(mixed *array, mixed startwert, closure func, varargs mixed * args)
+varargs mixed foldr(mixed *array, mixed startwert, closure func, mixed args...)
 {
     mixed wert = startwert;
     

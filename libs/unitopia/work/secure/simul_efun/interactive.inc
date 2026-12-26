@@ -41,7 +41,7 @@ int caller_stack_depth()
     return efun::caller_stack_depth() - 1;
 }
 
-int interactive(varargs mixed* args)
+varargs int interactive(mixed args...)
 {
     object ob = sizeof(args) ? args[0] : previous_object();
     if(efun::interactive(ob))
@@ -87,7 +87,7 @@ void remove_interactive(object ob)
         efun::remove_interactive(ob);
 }
 
-mixed set_prompt(mixed prompt, varargs object* args)
+varargs mixed set_prompt(mixed prompt, object args...)
 {
     object ob = sizeof(args) ? args[0] : this_player();
     if(load_name(ob) == PORTAL_GUEST && ob->is_intermud_guest())
