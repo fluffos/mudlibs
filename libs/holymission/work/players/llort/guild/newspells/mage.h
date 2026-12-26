@@ -113,13 +113,19 @@ int HITPL(object x,int dam,int kind,int *typ)
    return res;
 }
 
+private int _mage_loop001(int a, int b, int c)
+{
+   while (a) {
+      a--;
+      c += random(b) + 1;
+   }
+   return c;
+}
+
 reset(a)
 {
    if(a) return;
-   loop001=lambda( ({'a, 'b, 'c }), ({ #'while, 'a, 'c, 
-                ({#',, ({ #'=, 'a, ({ #'-, 'a, 1 }) }),
-                ({#'=, 'c, ({ #'+, 'c, ({ #'+, ({ (: random :), 'b }), 1 }) }) })
-                }) }) );
+   loop001 = (: _mage_loop001 :);
 }
 
 abort_spell(pl)
