@@ -12,7 +12,7 @@
 /*------------------------------------------*/
 
 #ifndef MASTER
-#define MASTER __MASTER_OBJECT__
+#define MASTER master()
 #endif
 
 #define VOID "/room/void"

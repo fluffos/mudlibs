@@ -12,7 +12,7 @@
 #define __TOOLLIB_H__ 1
 
 #ifndef MASTER
-#define MASTER __MASTER_OBJECT__
+#define MASTER master()
 #endif
 
 #define is_obj(x)         ((x)&&objectp(x))
