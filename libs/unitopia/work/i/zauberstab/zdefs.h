@@ -131,5 +131,5 @@ string null_or_string(int i)
 {
     return i?to_string(i):"";
 }
-#define CX(x) lambda(({'w}),({#'call_other,'w,"query_"x}))
-#define CXS(x) lambda(({'w}),({#'null_or_string,({#'call_other,'w,"query_"x})}))
+#define CX(x) (: call_other($1, "query_"x) :)
+#define CXS(x) (: null_or_string(call_other($1, "query_"x)) :)

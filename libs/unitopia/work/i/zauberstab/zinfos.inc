@@ -1653,8 +1653,7 @@ int z_idle(string str)
       idleout *= 60;
 
    if(userlist = sort_array(users(),
-      lambda(({'a,'b}), ({ #'<, ({ #'call_other, 'a, "query_real_name" }),
-				({ #'call_other, 'b, "query_real_name" }) }))))
+      (: strcmp($1->query_real_name() || "", $2->query_real_name() || "") :)))
       for(i = sizeof(userlist); i--;)
 	 if(rname = userlist[i]->query_real_name())
 	    if(!interactive(userlist[i]))
