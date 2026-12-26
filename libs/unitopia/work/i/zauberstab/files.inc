@@ -732,7 +732,7 @@ int z_sort (string str)
     if (!t = read_file(str))
         FAIL("Datei nicht gefunden.\n");
     s = explode(t,"\n");
-    s = sort_array(s, #'>);
+    s = sort_array(s, (: $1 > $2 ? 1 : ($1 < $2 ? -1 : 0) :));
     t = implode(s,"\n");
     rm(str+".sorted");
     write_file(str + ".sorted",t);

@@ -1213,7 +1213,7 @@ private void check_acl(mixed *stack, string *ret, mapping groupnames)
 	string *str = ({});
 	if(!sizeof(ret))
 	    efun::write("Alles okay.\n");
-	foreach(string err in sort_array(ret,#'>))
+	foreach(string err in sort_array(ret, (: $1 > $2 ? 1 : ($1 < $2 ? -1 : 0) :)))
 	    str += explode(sprintf("%s%-=70s\n",err[0..7],err[8..<1]),"\n")[0..<2];
 	this_player()->more(str);
     }
