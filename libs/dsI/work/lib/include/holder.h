@@ -1,7 +1,7 @@
 #ifndef l_holder_h
 #define l_holder_h
 
-nosave void create();
+void create();
 varargs void reset(int count);
 int inventory_accessible();
 int inventory_visible();

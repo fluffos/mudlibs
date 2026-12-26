@@ -1,8 +1,8 @@
 #ifndef l_barkeep_h
 #define l_barkeep_h
 
-nosave void create();
-nosave void init();
+void create();
+void init();
 int cmdBuy(object who, string cmd, string args);
 int cmdList(object who, string cmd, string args);
 string SetLocalCurrency(string str);

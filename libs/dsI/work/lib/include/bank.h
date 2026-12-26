@@ -1,7 +1,7 @@
 #ifndef l_bank_h
 #define l_bank_h
  
-nosave void create();
+void create();
  
 mixed CanBank(object who, string currency);
  

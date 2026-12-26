@@ -1,7 +1,7 @@
 #ifndef l_unwield_h
 #define l_unwield_h
 
-nosave void create();
+void create();
 
 mixed can_unwield_obj(string verb);
 
