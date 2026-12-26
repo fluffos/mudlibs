@@ -86,7 +86,7 @@ varargs object SelectEnemy(object *here);
 object QueryEnemy();
 mixed QueryEnemies();
 mapping GetEnemies();
-mapping SetEnemies(mixed * *myenemies);
+mapping SetEnemies(mixed *myenemies);
 
 #endif // __LIVING_COMBAT_H_PROTO__
 
