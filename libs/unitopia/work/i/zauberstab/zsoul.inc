@@ -706,7 +706,7 @@ private string make_sperre(string richtung, mapping info)
 	schranke->remove();
     }
     else
-	result = ([:1]);
+	result = ([]);
 
     m_add(result, richtung, info);
     altxt = save_value(result);

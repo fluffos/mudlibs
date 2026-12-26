@@ -402,7 +402,7 @@ private object call_vc(mixed vc, string file, string path)
 }
 
 int last_compiled_objects_time;
-mapping last_compiled_objects = ([:0]);  // Ein Mapping mit den Namen aller zu ladenden Dateien, um Rekursionen zu finden.
+mapping last_compiled_objects = ([]);  // Ein Mapping mit den Namen aller zu ladenden Dateien, um Rekursionen zu finden.
 
 object compile_object(string str)
 {

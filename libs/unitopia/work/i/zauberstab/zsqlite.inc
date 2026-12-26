@@ -79,7 +79,7 @@ int z_sqlite(string str)
 
     if(!mappingp(sqlite))
     {
-        sqlite = ([:1]);
+        sqlite = ([]);
         set_param("zsqlite", sqlite);
     }
 

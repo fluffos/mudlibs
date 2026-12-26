@@ -163,7 +163,7 @@ private void get_privis()
         if(line[0]=='[' && line[<1]==']')
         {
             section = line[1..<2];
-            granted[section] = ([:0]);
+            granted[section] = ([]);
         }
         else if(!section)
             write("Master: Fehler beim Lesen von "PRIVI_FILE"!\n");

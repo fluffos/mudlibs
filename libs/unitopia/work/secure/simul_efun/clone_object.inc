@@ -62,7 +62,7 @@ mapping clones;
 /* --- Initialisierung: --- */
 protected void clone_object_create()
 {
-    clones = global_info["clones"] ||= ([:3]);
+    clones = global_info["clones"] ||= ([]);
 }
 
 protected void clone_object_reset()
@@ -71,7 +71,7 @@ protected void clone_object_reset()
     mixed type;
     mapping c = clones;
 
-    clones = global_info["clones"] = ([:3]);
+    clones = global_info["clones"] = ([]);
 
     foreach(object ob, string creator, int line, string trace : c)
     {

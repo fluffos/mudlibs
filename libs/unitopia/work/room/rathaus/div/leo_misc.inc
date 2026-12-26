@@ -151,7 +151,7 @@ int orkschlaechter(object ob,object woher)
     }
 }
 
-mapping gegruesst = ([:0]);
+mapping gegruesst = ([]);
 
 void gruss(string str)
 {
