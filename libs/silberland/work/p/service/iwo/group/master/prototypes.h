@@ -33,10 +33,10 @@ varargs void RecalcXp       (string pl, int value, string grp);
 varargs void RunTask        (string pid, int next, int type, int delay, int count, string function, mixed *args);
 void RegisterGobj  (object gobj);
 void UnRegisterGobj(object gobj);
-private nosave void FindAllGobjs  ();
-private nosave void CheckGobjs    ();
-private nosave void ResetAllGobjs ();
-private nosave void NotifyGobjs   ();
+private void FindAllGobjs  ();
+private void CheckGobjs    ();
+private void ResetAllGobjs ();
+private void NotifyGobjs   ();
 
 // status.c
 int IsInGroup       (object pl);
@@ -53,8 +53,8 @@ int GroupAvgLvl     (string grp);
 string QueryLeader (string grp);
 string GroupAffiliation (object pl);
 string *GroupMembers (string grp);
-private nosave int ListGroups          (object pl);
-private nosave int HasGroupAbility     (object pl);
+private int ListGroups          (object pl);
+private int HasGroupAbility     (object pl);
 void NotifyHpChange (string grp, object pl);
 
 
@@ -65,7 +65,7 @@ varargs int ShoutMembers    (object pl, string txt, int emote);
 varargs int GroupMsg(string grp, string txt, string indent, int emote);
 varargs int ShoutHist       (object pl, mixed len);
 int TellHelp        (object pl);
-private nosave int TellMasterHelp      (object pl);
+private int TellMasterHelp      (object pl);
 int MasterInfo      (string txt);
 
 
@@ -87,7 +87,7 @@ int ExecuteAttackCommand (object pl);
 
 // admin.c
 int ToggleGobjDestruct    (object pl);
-private nosave int ListTasks ();
-private nosave int EnableGroupAbility  (string s_pl);
-private nosave int DisableGroupAbility (string s_pl);
+private int ListTasks ();
+private int EnableGroupAbility  (string s_pl);
+private int DisableGroupAbility (string s_pl);
 

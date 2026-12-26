@@ -150,7 +150,7 @@ AddSmell(({"lichtung","wind"}),						\
 
 
 #define BLUMEN								\
-nosave int pfluecken(string str) \
+int pfluecken(string str) \
 { \
   object blume; \
  \

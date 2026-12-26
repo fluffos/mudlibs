@@ -5,7 +5,7 @@
 }
 
 
-nosave int CheckZone(object u)
+int CheckZone(object u)
 {
   if (!(ENV(u))) return 0;      // gerade einloggende Spieler...
   if (stringp(ENV(u)->QueryProp(P_ZONE)) &&
@@ -94,7 +94,7 @@ int IsInAstral(object pl)
   return 1;
 }
 
-nosave int astral_shout(string str) 
+int astral_shout(string str) 
 {
   int i, no_msg, invis,lvl, emote;
   object *members;
@@ -145,7 +145,7 @@ nosave int astral_shout(string str)
   return 1;
 }
 
-nosave varargs int astral_history(mixed number) 
+varargs int astral_history(mixed number) 
 {
   int i;
   string *msgs;

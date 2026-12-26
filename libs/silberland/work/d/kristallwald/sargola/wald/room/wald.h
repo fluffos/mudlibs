@@ -164,7 +164,7 @@ AddCmd(CMD_KLETTERN,"kletter");
 
 
 #define RAUF								\
-nosave int greife (string str)						\
+int greife (string str)						\
 {									\
    notify_fail(BS("Wonach willst Du denn greifen?"));			\
    if(!str) return 0;							\
@@ -180,7 +180,7 @@ nosave int greife (string str)						\
    return 0;								\
 }									\
 									\
-nosave int springe(string str)						\
+int springe(string str)						\
 {									\
    notify_fail(BS("Wohin willst Du denn springen?"));			\
    if(!str) return 0;							\
@@ -220,7 +220,7 @@ nosave int springe(string str)						\
    return 0;								\
 }									\
 									\
-nosave int knuepfe(string str)						\
+int knuepfe(string str)						\
 {									\
   notify_fail("WAS willst Du denn WORAN knuepfen?\n");		\
   if(!str) return 0;						\
@@ -259,7 +259,7 @@ nosave int knuepfe(string str)						\
   return 1;							\
 }									\
 									\
-nosave int kletter(string str)						\
+int kletter(string str)						\
 {									\
   notify_fail("Wohin moechtest Du denn klettern?\n");		\
   if(!str) return 0;						\

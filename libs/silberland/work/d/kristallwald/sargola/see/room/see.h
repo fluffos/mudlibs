@@ -201,7 +201,7 @@ AddDetail("boden",							\
 //Schwimmen gehen - mit variablem Text im .c file 
 //******************************************************* 
 #define SCHWIMMEN							\
-nosave int springe(string str)						\
+int springe(string str)						\
 { \
   object ob;									\
    notify_fail(BS("Wohin willst Du denn springen?"));			\
@@ -217,7 +217,7 @@ nosave int springe(string str)						\
    return 0; 								\
 } 									\
       									\
-nosave int baden_gehen(string str) 						\
+int baden_gehen(string str) 						\
 { \
    object ob;								\
 \
@@ -233,7 +233,7 @@ nosave int baden_gehen(string str) 						\
    return 0; 								\
 } 									\
  									\
-nosave int quest_schwimmen(string str, object ob) 				\
+int quest_schwimmen(string str, object ob) 				\
 {	int zaehler; 							\
 					 				\
 	notify_fail(BS("Worin willst Du baden?")); 			\
