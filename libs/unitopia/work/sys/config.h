@@ -184,7 +184,7 @@
 #    define EMAIL   ""
 #  endif
 #  ifndef HOST_NAME
-#    define HOST_NAME __HOST_NAME__ "." __DOMAIN_NAME__
+#    define HOST_NAME "localhost"
 #  endif
 #endif
 

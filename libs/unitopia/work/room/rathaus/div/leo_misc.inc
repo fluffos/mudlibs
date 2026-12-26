@@ -351,7 +351,7 @@ void monster_init_ca(object wer)
        lower_case(wer->query_name()) != rn)
          return;
     ma[rn]--;
-    if(!ma[rn]) ma-=([rn]);
+    if(!ma[rn]) map_delete(ma, rn);
     rm(LEO_MISC_SAVE); write_file(LEO_MISC_SAVE,save_value(ma));
     switch(random(5))
     {
