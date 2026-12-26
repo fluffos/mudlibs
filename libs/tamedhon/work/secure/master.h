@@ -29,8 +29,8 @@
 
 #define DEBUG(x)
 #ifndef DEBUG
-#define DEBUG(x)	if (funcall(symbol_function('find_player),"debugger"))\
-        tell_object(funcall(symbol_function('find_player),"debugger"),x)
+#define DEBUG(x)	if (find_player("debugger"))\
+        tell_object(find_player("debugger"),x)
 #endif
 
 #define log_file(file,str) write_file("/log/"+file, str)
