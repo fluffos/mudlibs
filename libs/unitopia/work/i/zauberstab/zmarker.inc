@@ -481,7 +481,8 @@ int z_call(string str)
 static void start_lpc()
 {
     object ob;
-    int *ru1, *ru2, eval;
+    mapping ru1, ru2;
+    int eval;
     mixed got;
 
     if (ob = find_object(LPC_FILE))
@@ -521,9 +522,9 @@ static void start_lpc()
     }
     if (eval_lpc)
 	WLN("Eval-Cost: " + eval +
-		"   Time: " + (ru2[0] - ru1[0] + ru2[1] - ru1[1]) +
-		"   User-Time: " + (ru2[0] - ru1[0]) +
-		"   Sys-Time: " + (ru2[1] - ru1[1]));
+		"   Time: " + (ru2["utime"] - ru1["utime"] + ru2["stime"] - ru1["stime"]) +
+		"   User-Time: " + (ru2["utime"] - ru1["utime"]) +
+		"   Sys-Time: " + (ru2["stime"] - ru1["stime"]));
     destruct(ob);
     PRINT;
 }
