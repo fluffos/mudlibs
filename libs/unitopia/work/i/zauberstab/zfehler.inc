@@ -2196,14 +2196,14 @@ static mixed zfe_groups_init(mapping old)
     {
         string rn = this_player()->query_real_name();
         // Ergaenzung privater Gruppen:
-        zust -= ([ rn ]);
+        map_delete(zust, rn);
         zust += filter(options[EDB_OPT_ADD_W_GROUP],
                     (: strstr($1,$3)==0 :), rn);
     } else if (member(options,EDB_OPT_HIERACHY_2))
     {
         string rn = this_player()->query_real_name();
         // Ergaenzung privater Gruppen
-        zust -= ([ rn ]);
+        map_delete(zust, rn);
         zust += options[EDB_OPT_ADD_W_GROUP];
     }
     mixed * data = map(sort_array(m_indices(zust),#'>),
