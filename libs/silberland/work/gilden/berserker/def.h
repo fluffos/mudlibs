@@ -54,4 +54,4 @@
 // Friday, June 04 2010: angrox: Fuer blinde Spieler keine Abfrage auf P_WIMPY
 #define NOWIMPYPLAYERS ({"mendra", "lirandra", "uck", "glaurum", "elonea", "gitana", "kandamir", "rivana", "luther", "celmak" })
 
-#define CL(x) #'x
+#define CL(x) (: x :)

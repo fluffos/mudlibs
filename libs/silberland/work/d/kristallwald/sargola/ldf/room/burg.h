@@ -47,7 +47,7 @@ AddDetail("kreuzboegen","Die Boegen kreuzen sich in der Mitte. Dort "	\
 AddDetail("ornament","Es stellt vermutlich ein Wappen dar.");		\
 AddDetail("wappen","Das Wappen von Ritter Kato. \nKalte Schauer des "	\
   "Schreckens laufen ueber Deinen Ruecken.");				\
-AddDetail(({"schauer", "schrecken", "ruecken"}),#'schrecken);		\
+AddDetail(({"schauer", "schrecken", "ruecken"}),(: schrecken :));		\
 AddDetail(({"ritter", "kato", "ritter kato"}), "Er kann nicht weit "	\
   "entfernt sein... wuuaah.");						\
 AddDetail(({"wand", "waende"}),"Die Waende sind aus kalten, harten "	\
