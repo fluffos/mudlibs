@@ -72,7 +72,7 @@
 #pragma strict_types
 
 #if __VERSION__ > "3.3.559"
-#define CATCH(cmd) catch(cmd; reserve 5000)
+#define CATCH(cmd) catch(cmd)
 #else
 #define CATCH(cmd) ((get_eval_cost()>__CATCH_EVAL_COST__+7)?catch(cmd):"*Not enough eval time left for catch()\n")
 #endif

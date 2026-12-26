@@ -142,7 +142,7 @@ protected void disconnect(object ob)
 /* Diese Funktion wird anstatt player->quit() aufgerufen */
 protected void remove_player(object victim)
 {
-    catch(victim->quit(); publish);
+    catch(victim->quit());
     if (victim)
 	destruct(victim);
 }

@@ -167,7 +167,7 @@ private string add_plugin(string file, mixed args)
 
     if (ret = PLUGIN_MASTER->query_plugin_replacement(file))
         file = ret;
-    ret = catch(ob = touch(file); reserve 5000);
+    ret = catch(ob = touch(file));
     if (ret)
 	return "Fehler beim Laden des Plugins '" + file + "': "+ ret;
     if (!ob)
@@ -184,7 +184,7 @@ private string add_plugin(string file, mixed args)
     // Als Plugin eintragen
     params["plugins"][object_name(ob)] = args;
     OWN->set_zauberstab_info(params);
-    ret = catch(ob->do_plugin_initialize(); reserve 3000);
+    ret = catch(ob->do_plugin_initialize());
     if (ret)
         do_error2("Fehler beim Initialisieren des Plugins: "+ret,file,file,0); 
     return 0;
@@ -977,7 +977,7 @@ void do_plugin_input_to(mixed fun, int flags, mixed* pars)
 closure do_create_callback(mixed fun)
 {
     if (plugin_exists(object_name(previous_object())))
-	return function mixed(mixed args...) :
+	return function(mixed args...) :
 	    string plugin = object_name(previous_object())
 	{
 	    if(plugin_exists(plugin))

@@ -53,7 +53,7 @@ private varargs void z_sqlite_prompt(string str, string buffer)
         string error;
         mixed * result;
 
-        error = catch(result = sl_exec(buffer); nolog);
+        error = catch(result = sl_exec(buffer));
 
         if(error)
             write(error);
@@ -84,7 +84,7 @@ int z_sqlite(string str)
     }
 
     /* Falls vorher etwas schief ging: */
-    error = catch(sl_close(); nolog);
+    error = catch(sl_close());
 
     if(!error)
         write("Alte Datenbank war noch aktiv. Closed.\n");
@@ -115,7 +115,7 @@ int z_sqlite(string str)
         FAIL("zsqlite: Datei existiert nicht.\n"
              "         Benutze -i um sie zu erstellen.\n");
 
-    error = catch(sl_open(file); nolog);
+    error = catch(sl_open(file));
 
     if(error)
         FAIL(error);

@@ -391,7 +391,7 @@ private object call_vc(mixed vc, string file, string path)
 
     if(stringp(vc))
     {
-        catch(vc = load_object(vc); publish);
+        catch(vc = load_object(vc));
 
         if(!objectp(vc))
             vc = 0;

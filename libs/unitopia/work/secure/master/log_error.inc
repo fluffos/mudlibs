@@ -628,10 +628,10 @@ private void add_error(mapping error)
 	
 	if(this_interactive())
 	    catch(m_add(error, EDB_E_WHO, sprintf("this_interactive(): %O",
-		this_interactive())); reserve 10000);
+		this_interactive())));
 	else if(this_player())
 	    catch(m_add(error, EDB_E_WHO, sprintf("this_player(): %O",
-		this_player())); reserve 10000);
+		this_player())));
 	else if(pointerp(stack=error["__stack"]) && sizeof(stack)>1)
 	{
 	    mixed ob = stack[<2];
@@ -639,13 +639,13 @@ private void add_error(mapping error)
 		ob = find_object(add_slash(ob));
 	    if(objectp(ob))
 		catch(m_add(error, EDB_E_WHO, sprintf("previous_object(): %O",
-		    ob)); reserve 10000);
+		    ob)));
 	}
     }
     
     m_delete(error, "__stack");
     
-    ca_msg = catch(ERROR_DB->add_error(error); reserve 2000);
+    ca_msg = catch(ERROR_DB->add_error(error));
     if (ca_msg)
         write_file("/log/sys/ERROR_DB",time()
             +": Fehler bei add_error: ("+get_eval_cost()+") "+ca_msg);
@@ -676,7 +676,7 @@ private void add_obj_error(mapping error)
     object ob = error[EDB_E_OBJ] && find_object(error[EDB_E_OBJ]);
 
     if (ob)
-        catch(error = update_obj_error(error,ob); reserve 5000);
+        catch(error = update_obj_error(error,ob));
         // call others ueber catch absichern.
     
     add_error(error);
@@ -757,8 +757,7 @@ private void add_runtime_error(mapping error)
 			error[EDB_E_OBJ], error[EDB_E_ERROR],
 			prev_ob);
 		}
-		catch(EVENT_MASTER->talk(wiz_ob, "Runtime", target, msg);
-		    reserve 20000);
+		catch(EVENT_MASTER->talk(wiz_ob, "Runtime", target, msg));
 	    }
 	}
     }

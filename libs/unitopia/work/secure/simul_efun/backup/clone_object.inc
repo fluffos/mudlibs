@@ -88,7 +88,7 @@ protected void clone_object_reset()
         type = 1;
         catch(type = (mixed)(ob->query_type("nocleanup") ||
                      ob->query_type("repraesentant") ||
-                     ob->query_type("umgebung")); publish);
+                     ob->query_type("umgebung")));
 
         if(type)
         {
@@ -110,8 +110,8 @@ protected void clone_object_reset()
         do_warning2(sprintf("Clone hatte keine Umgebung und wurde daher "
                             "zerstoert.\nTrace:\n%s", trace),
                     creator, object_name(ob), line);
-        catch(ob->remove(); publish);
-        catch(destruct(ob); publish);
+        catch(ob->remove());
+        catch(destruct(ob));
     }
 }
 
