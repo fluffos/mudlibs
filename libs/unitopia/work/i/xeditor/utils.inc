@@ -104,7 +104,7 @@ private string Screen()
    int max_y;
    closure extr;
    
-   extr=lambda(({'str}),({#'[..],'str,0,options["cur_max_x"]-2}));
+   extr=(: $1[0..$(options["cur_max_x"]-2)] :);
 #  define IMP(x,y) (sizeof(x) ? ("\n"+y+implode(x,"\n")) : y)
 
    if( block_begin <= block_end &&
