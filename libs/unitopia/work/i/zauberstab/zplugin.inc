@@ -775,7 +775,7 @@ private int handle_plugin_info_options(string str, closure callback)
 
 private void handle_plugin_info_end(string str, closure callback)
 {
-    if(!member((["q","z"]),str))
+    if((member(({"q","z"}),str) < 0))
 	funcall(callback, 1);
 }
 

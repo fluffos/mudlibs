@@ -99,7 +99,7 @@ int z_acl(string str)
     HELP_NO_STR("zacl");
     wunsch = explode (str," ")-({""});
     if ((sizeof (wunsch) == 1) ||
-            ((sizeof (wunsch) == 2) && member((["?","??"]),wunsch[1]))) {
+            ((sizeof (wunsch) == 2) && (member(({"?","??"}),wunsch[1]) >= 0))) {
         if(wunsch[0]=="/")
           FAIL("Fuer das Stammverzeichnis gibt es keine ACLs\n");
         ergebnis=OWN->add_path(wunsch[0]);

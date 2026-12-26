@@ -23,7 +23,7 @@ private void sqlite_print(mixed * result);
 private varargs void z_sqlite_prompt(string str, string buffer)
 {
     /* Abbruch: */
-    if(member((["**","~q"]), str))
+    if((member(({"**","~q"}), str) >= 0))
     {
         sl_close();
         return;
