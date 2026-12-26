@@ -968,9 +968,9 @@ void do_plugin_input_to(mixed fun, int flags, mixed* pars)
     if (plugin_exists(object_name(previous_object())))
     {
 	if(flags & INPUT_PROMPT)
-	    input_to(#'plugin_input_to_proxy, flags, pars[0], object_name(previous_object()), fun, pars[1..<1]);
+	    input_to((: plugin_input_to_proxy :), flags, pars[0], object_name(previous_object()), fun, pars[1..<1]);
 	else
-	    input_to(#'plugin_input_to_proxy, flags, object_name(previous_object()), fun, pars);
+	    input_to((: plugin_input_to_proxy :), flags, object_name(previous_object()), fun, pars);
     }
 }
 
