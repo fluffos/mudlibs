@@ -17,8 +17,12 @@
 #define PI 3.141592654
 
 #ifdef __INT_MAX__
+#ifndef MAX_INT
 #define MAX_INT __INT_MAX__
+#endif
+#ifndef MIN_INT
 #define MIN_INT __INT_MIN__
+#endif
 #else
 #define MAX_INT 2147483647
 #define MIN_INT -2147483648
