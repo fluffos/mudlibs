@@ -194,7 +194,7 @@ private void erschaffe_engel(string str)
     do_command("sage Engel "+this_player()->query_cap_name()+", "
        "Deine Aufgabe ist es nun, Lyrion den Schutzengel auf seiner Wolke "
        "im Himmel aufzusuchen!");
-    call_out(#'tell_him, 2);
+    call_out((: tell_him :), 2);
 }
 
 //
@@ -219,5 +219,5 @@ void engel(string str)
    do_command("sage Nun gut. Bist Du bereit fuer diesen bedeutungsvollen "
 	       "Schritt? So antworte mit ja oder nein, Sterblich"+
 	      (this_player()->query_gender()=="weiblich"?"e":"er")+"!");
-   input_to(#'erschaffe_engel, INPUT_PROMPT, "[ja/nein] ? ");
+   input_to((: erschaffe_engel :), INPUT_PROMPT, "[ja/nein] ? ");
 }

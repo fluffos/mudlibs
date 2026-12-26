@@ -479,7 +479,7 @@ private string *merge_array(string *a, string *b)
 // Wrapperfunktion fuer limited mit weniger als den normalen Evals
 private varargs mixed limited_eval(closure c, int evals, mixed arg...)
 {
-    return limited( (: apply(#'limited, $1,({$2}), $3) :),
+    return limited( (: apply((: limited :), $1,({$2}), $3) :),
 	    ({LIMIT_UNLIMITED}), c, evals, arg);
 }
 
@@ -600,7 +600,7 @@ string *query_debugger(string file)
     if (!stringp(file))
     	return ROOT_DEB;
 
-    return limited_eval(#'query_debugger_new, EV_LIMIT_ERROR, file);
+    return limited_eval((: query_debugger_new :), EV_LIMIT_ERROR, file);
 }
 
 // private // wird vom Zauberstab aufgerufen, daher nicht private.
@@ -1024,7 +1024,7 @@ private void log_runtime_error(string err, string prg, string curobj,
 // Wird bei einem Runtime-Fehler aufgerufen
 protected void runtime_error(string err, string prg, string curobj, int line, mixed culprit, int caught)
 {
-    limited_eval(#'log_runtime_error, EV_LIMIT_ERROR,
+    limited_eval((: log_runtime_error :), EV_LIMIT_ERROR,
 	err, add_slash(prg), add_slash(curobj), line,
 #if __EFUN_DEFINED__(driver_info)
 	reverse(map(efun::driver_info(DI_TRACE_LAST_ERROR)[1..<1],#'[,TRACE_OBJECT)),
@@ -1036,7 +1036,7 @@ protected void runtime_error(string err, string prg, string curobj, int line, mi
 
 protected void runtime_warning(string err, string curobj, string prg, int line, int caught)
 {
-    limited_eval(#'log_runtime_error, EV_LIMIT_ERROR,
+    limited_eval((: log_runtime_error :), EV_LIMIT_ERROR,
 	err, add_slash(prg), add_slash(curobj), line,
 	caller_stack(), -1, caught, 1);
 }

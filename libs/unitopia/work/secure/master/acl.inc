@@ -1107,7 +1107,7 @@ void rename_group (string old, string new)
 {
     if (object_name(previous_object()) != "/apps/groups")
         return;
-    walk_mapping (ACL,#'rename_groups_in_entry, old, new);
+    walk_mapping (ACL,(: rename_groups_in_entry :), old, new);
     SAVE_ACLS;
 }
 
@@ -1207,7 +1207,7 @@ private void check_acl(mixed *stack, string *ret, mapping groupnames)
 	    ret += ({prefix+"ACL-Eintrag ist unnoetig."});
     }
     if(sizeof(stack))
-	call_out(#'check_acl, 2, stack, ret, groupnames);
+	call_out((: check_acl :), 2, stack, ret, groupnames);
     else
     {
 	string *str = ({});

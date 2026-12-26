@@ -176,7 +176,7 @@ private void get_privis()
             {
                 if(!widthof(granted[section]))
                     granted[section] = m_reallocate(granted[section], 1);
-                granted[section][line[0..i-1]] = map(explode(line[i+1..<1],","),#'trim);
+                granted[section][line[0..i-1]] = map(explode(line[i+1..<1],","),(: trim :));
             }
         }
     }

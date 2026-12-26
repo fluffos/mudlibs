@@ -174,7 +174,7 @@ object clone_object(mixed toclone)
     if (udlname)
 	clone = (object)MASTER_OB->build_udl_object(udlname);
     else
-        clone = funcall(#'clone_object_set_this_object,toclone,previous_object());
+        clone = funcall((: clone_object_set_this_object :),toclone,previous_object());
 
     if(clone)
     {

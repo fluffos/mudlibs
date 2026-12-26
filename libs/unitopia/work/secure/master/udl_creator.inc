@@ -72,7 +72,7 @@ object build_udl_object(string f_name)
     // Weiterhin sollte man evtl. eine Pfaderweiterung wie in
     // master::inherit_file() machen, damit man keine globalen Pfade angeben
     // muss.
-    ob = funcall(#'clone_object_set_this_object,udl_type,po);
+    ob = funcall((: clone_object_set_this_object :),udl_type,po);
     /*
     set_this_object(po);
     ob = clone_object(udl_type);

@@ -21,14 +21,14 @@
 
 #if __BOOT_TIME__ < 1363380000
 
-#define CONTROLLER_CALL_OB(ob,fun)  ("/apps/description_container"->do_bind_with_args_ignore_n(#'call_other, 1, (ob), (fun)))
-#define CONTROLLER_CALL(fun)  ("/apps/description_container"->do_bind_with_args_ignore_n(#'call_other, 1, object_name(), (fun)))
+#define CONTROLLER_CALL_OB(ob,fun)  ("/apps/description_container"->do_bind_with_args_ignore_n((: call_other :), 1, (ob), (fun)))
+#define CONTROLLER_CALL(fun)  ("/apps/description_container"->do_bind_with_args_ignore_n((: call_other :), 1, object_name(), (fun)))
 
 #else
 
 #include "apps.h"
-#define CONTROLLER_CALL_OB(ob,fun)  (CLOSURE_CONTAINER->do_bind_with_args_ignore_n(#'call_other, 1, (ob), (fun)))
-#define CONTROLLER_CALL(fun)  (CLOSURE_CONTAINER->do_bind_with_args_ignore_n(#'call_other, 1, object_name(), (fun)))
+#define CONTROLLER_CALL_OB(ob,fun)  (CLOSURE_CONTAINER->do_bind_with_args_ignore_n((: call_other :), 1, (ob), (fun)))
+#define CONTROLLER_CALL(fun)  (CLOSURE_CONTAINER->do_bind_with_args_ignore_n((: call_other :), 1, object_name(), (fun)))
 
 #endif
 

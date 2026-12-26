@@ -784,7 +784,7 @@ private int editor_load_keyrc()
                "Fehlerhafter/fehlender Tastaturcode.\n");
             return 0;
          }
-         add_key(id,map(tmp,#'to_int),keys);
+         add_key(id,map(tmp,(: to_int :)),keys);
          all_keys=m_delete(all_keys,id);
       }
    }

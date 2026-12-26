@@ -138,9 +138,9 @@
 #define PO        previous_object()
 
 // previous_player: Letzter Player im caller_stack
-#define PP        (filter(caller_stack(1),#'playerp)+({this_player()}))[0]
+#define PP        (filter(caller_stack(1),(: playerp :))+({this_player()}))[0]
 // previous_living: Letztes Lebewesen im caller_stack
-#define PL        (filter(caller_stack(1),#'living)+({this_player()}))[0]
+#define PL        (filter(caller_stack(1),(: living :))+({this_player()}))[0]
 
 #define TI        this_interactive()
 #define QSO       query_shadow_owner()
@@ -150,9 +150,9 @@
 // naechster umgebender Raum
 #define ENVR(x)   (filter_objects(all_environment(x)||({}),"query_room")+({0}))[0]
 // naechster umgebender Spieler
-#define ENVP(x)   (filter(all_environment(x)||({}),#'playerp)+({0}))[0]
+#define ENVP(x)   (filter(all_environment(x)||({}),(: playerp :))+({0}))[0]
 // naechstes umgebendes Lebewesen
-#define ENVL(x)   (filter(all_environment(x)||({}),#'living)+({0}))[0]
+#define ENVL(x)   (filter(all_environment(x)||({}),(: living :))+({0}))[0]
 // naechster umgebender Raum oder Spieler
 #define ENVRP(x)  (filter(all_environment(x)||({}),(:$1->query_room() || playerp($1):))+({0}))[0]
 // naechster umgebender Raum oder Lebewesen

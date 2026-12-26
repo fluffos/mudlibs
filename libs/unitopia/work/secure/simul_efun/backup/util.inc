@@ -286,7 +286,7 @@ Ist hier jemand oder etwas im Raum aggressiv ?
    cond_present(0, room, "query_aggressive")
 
 Gibts ein Lebewesen im Raum?
-   cond_present(0, room, #'living)
+   cond_present(0, room, (: living :))
 
 
 Dies und noch mehr kann cond_deep_present.
@@ -302,7 +302,7 @@ varargs object cond_present(string was, object wo, varargs mixed args)
    int i,end;
 
    if (stringp(args[0]))
-      cl = #'call_other;
+      cl = (: call_other :);
    else if (closurep(args[0]))
    {
       cl = args[0];
@@ -362,7 +362,7 @@ varargs object cond_deep_present(string was, object wo, int flags, mixed fun, va
     if(stringp(fun))
     {
 	args = ({fun}) + args;
-	fun = #'call_other;
+	fun = (: call_other :);
     }
     else if(!closurep(fun))
 	fun = 1;
@@ -563,7 +563,7 @@ mixed call_proved(mixed ob, mixed fun, varargs mixed *par)
     {
 	if(objectp(ob))
 	{
-	    if(!apply(#'call_resolved,&res, ob, fun, par))
+	    if(!apply((: call_resolved :),&res, ob, fun, par))
 		raise_error(sprintf("Function '%s' does not exist in %s.\n",
 		    fun, object_name(ob)));
 	}
@@ -572,7 +572,7 @@ mixed call_proved(mixed ob, mixed fun, varargs mixed *par)
 	    res = allocate(sizeof(ob));
 	    for(int i=0;i<sizeof(ob);i++)
 	    {
-		if(!apply(#'call_resolved, &(res[i]), ob[i], fun, par))
+		if(!apply((: call_resolved :), &(res[i]), ob[i], fun, par))
 		    raise_error(sprintf("Function '%s' does not exist in %s.\n",
 			fun, object_name(ob[i])));
 	    }
@@ -592,7 +592,7 @@ mixed call_proved(mixed ob, mixed fun, varargs mixed *par)
 	    foreach(string f, mixed p: fun)
 	    {
 		res[f]=0;
-		if(!apply(#'call_resolved, &(res[f]), ob, f, p))
+		if(!apply((: call_resolved :), &(res[f]), ob, f, p))
 		    raise_error(sprintf("Function '%s' does not exist in %s.\n",
 			f, object_name(ob)));
 	    }
@@ -606,7 +606,7 @@ mixed call_proved(mixed ob, mixed fun, varargs mixed *par)
 		foreach(string f, mixed p: fun)
 		{
 		    res[i][f]=0;
-		    if(!apply(#'call_resolved, &(res[i][f]), ob[i], f, p))
+		    if(!apply((: call_resolved :), &(res[i][f]), ob[i], f, p))
 			raise_error(sprintf("Function '%s' does not exist in %s.\n",
 			    f, object_name(ob[i])));
 		}
@@ -624,7 +624,7 @@ mixed call_proved(mixed ob, mixed fun, varargs mixed *par)
 	    res = allocate(sizeof(fun));
 	    for(int j=0;j<sizeof(fun);j++)
 	    {
-		if(!apply(#'call_resolved, &(res[j]), ob, fun[j][0], fun[j][1..<1]))
+		if(!apply((: call_resolved :), &(res[j]), ob, fun[j][0], fun[j][1..<1]))
 		    raise_error(sprintf("Function '%s' does not exist in %s.\n",
 			fun[j][0], object_name(ob)));
 	    }
@@ -637,7 +637,7 @@ mixed call_proved(mixed ob, mixed fun, varargs mixed *par)
 		res[i] = allocate(sizeof(fun));
 		for(int j=0;j<sizeof(fun);j++)
 		{
-		    if(!apply(#'call_resolved, &(res[i][j]), ob[i], fun[j][0], fun[j][1..<1]))
+		    if(!apply((: call_resolved :), &(res[i][j]), ob[i], fun[j][0], fun[j][1..<1]))
 			raise_error(sprintf("Function '%s' does not exist in %s.\n",
 			    fun[j][0], object_name(ob)));
 		}
@@ -674,7 +674,7 @@ mixed call_with_this_player(mixed fun, varargs mixed *args)
     set_this_object(previous_object());	// Damit auch static-Funs gehen.
 
     if(stringp(fun))
-        ret = apply(#'call_other, previous_object(), fun, args);
+        ret = apply((: call_other :), previous_object(), fun, args);
     else
         ret = apply(fun, args);
 

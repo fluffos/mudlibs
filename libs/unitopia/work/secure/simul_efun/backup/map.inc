@@ -243,7 +243,7 @@ private object limited_touch(string ob, int flag, object previous)
 	set_this_object(to);
 	return ret;
 	*/
-	return funcall(#'load_object_set_this_object,ob,previous);
+	return funcall((: load_object_set_this_object :),ob,previous);
     }
     else if (sizeof(path) > 1)		/* Virtual-Compiler starten */
     {
@@ -302,7 +302,7 @@ varargs object touch(mixed ob, int flag)
 
     if(playerp(this_player()) && this_player()->query_wiz_level() &&
        get_eval_cost() > 500000)
-        return limited(#'limited_touch, ({500000}), ob, flag, previous_object());
+        return limited((: limited_touch :), ({500000}), ob, flag, previous_object());
     else
         return limited_touch(ob, flag, previous_object());
 }

@@ -132,7 +132,7 @@ private int do_zfe_more_action(string str, int more_line, int max_line,
 private int zfe_more_action(string str, int more_line, int max_line, 
                                 mixed more_id)
 {
-    return limited(#'do_zfe_more_action, ({__MAX_EVAL_COST__ * 4}),
+    return limited((: do_zfe_more_action :), ({__MAX_EVAL_COST__ * 4}),
                    str, more_line, max_line, more_id);
 }
 
@@ -355,7 +355,7 @@ private varargs void _update_new_wiz_errors(int *exclude, int *include)
         errlist = map(errlist, (: $1[EDB_ERRLIST_ERRNUM] :));
         errneu = mkmapping(errlist)
                + mkmapping(
-                    filter(new[EDB_NEW_WIZ_ERRORS],#'_is_still_new_error
+                    filter(new[EDB_NEW_WIZ_ERRORS],(: _is_still_new_error :)
                     ));
         wdiff = filter(new[EDB_WIEDERVORLAGE],
                 (: $1 < $3 :), time());
@@ -1125,7 +1125,7 @@ private int cmd_hide_debugger(int * errnums, string zust)
         z=regexplode(zust,"[ ,;]")-({""," ",",",";"});
 
         nz = map(z, (: !strstr($1,"!") && $1[1..<1] :)) - ({0});
-        z = filter(z, #'strstr, "!");
+        z = filter(z, (: strstr :), "!");
         pz = filter(z,   (: strstr($1,$2)==0 :), rn);
         pnz = filter(nz, (: strstr($1,$2)==0 :), rn);
         z -= pz;
@@ -1584,7 +1584,7 @@ int limited_z_fehler(string str)
 
     new = this_player()->query_new_wiz_errors();
     new[EDB_NEW_WIZ_ERRORS] =
-      filter(new[EDB_NEW_WIZ_ERRORS],#'_is_existing_error,pro);
+      filter(new[EDB_NEW_WIZ_ERRORS],(: _is_existing_error :),pro);
     this_player()->set_new_wiz_errors(new);
     _update_new_wiz_errors();
     if (opt["n"])
@@ -1614,7 +1614,7 @@ int limited_z_fehler(string str)
 
 int z_fehler(string str)
 {
-    return limited(#'limited_z_fehler, ({__MAX_EVAL_COST__ * 4}), str);
+    return limited((: limited_z_fehler :), ({__MAX_EVAL_COST__ * 4}), str);
     //return limited_z_fehler(str);
 }
 

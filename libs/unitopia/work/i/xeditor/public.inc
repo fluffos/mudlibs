@@ -175,7 +175,7 @@ varargs int edit_command(string str, closure call_at_end)
       {
          buffer=({});
          start_editor();
-         file_browser(#'editor_load_2, 0, 0, 
+         file_browser((: editor_load_2 :), 0, 0, 
             opt["O"] ? options["filename"] : 0);
          return 1;
       }

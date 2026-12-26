@@ -139,7 +139,7 @@ GRUPPEN: virtuell
 	?((closurep((ob)[x])&&get_type_info((ob)[x],1)==2)							\
 	    ?funcall((ob)[x]):member((x),':')>=0									\
 	        ?(ob)["v_item_master"]->query_v_item_property((ob),(x),(pars)):apply((ob)[x],(ob),(pars)))	\
-	:(apply(#'call_other,ob,"query_"+(x),(pars)) || apply(#'call_other,ob,"query",(x),(pars))))
+	:(apply((: call_other :),ob,"query_"+(x),(pars)) || apply((: call_other :),ob,"query",(x),(pars))))
 
 /*
 FUNKTION: HAS_ID

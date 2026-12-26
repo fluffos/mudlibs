@@ -45,7 +45,7 @@ private varargs void z_sqlite_prompt(string str, string buffer)
         if(buffer[<1] != ';')
         {
             /* Eingabe eines mehrzeiligen Befehls. */
-            input_to(#'z_sqlite_prompt, INPUT_PROMPT|INPUT_APPEND, "   ...> ", buffer+"\n");
+            input_to((: z_sqlite_prompt :), INPUT_PROMPT|INPUT_APPEND, "   ...> ", buffer+"\n");
             return;
         }
 
@@ -63,7 +63,7 @@ private varargs void z_sqlite_prompt(string str, string buffer)
     }
 
     /* Neuer Prompt: */
-    input_to(#'z_sqlite_prompt, INPUT_PROMPT|INPUT_APPEND, "sqlite> ");
+    input_to((: z_sqlite_prompt :), INPUT_PROMPT|INPUT_APPEND, "sqlite> ");
 }
 
 int z_sqlite(string str)
@@ -121,7 +121,7 @@ int z_sqlite(string str)
         FAIL(error);
 
     write("SQL abschliessen mit ;, Abbruch mit ~q, Hilfe mit '.help'.\n");
-    input_to(#'z_sqlite_prompt, INPUT_PROMPT|INPUT_APPEND, "sqlite> ");
+    input_to((: z_sqlite_prompt :), INPUT_PROMPT|INPUT_APPEND, "sqlite> ");
 
     return 1;
 }
@@ -217,7 +217,7 @@ private void sqlite_command(string str)
     }
 
     set_param("zsqlite", sqlite);    
-    input_to(#'z_sqlite_prompt, INPUT_PROMPT|INPUT_APPEND, "sqlite> ");
+    input_to((: z_sqlite_prompt :), INPUT_PROMPT|INPUT_APPEND, "sqlite> ");
 }
 
 private void sqlite_print(mixed * result)
@@ -226,8 +226,8 @@ private void sqlite_print(mixed * result)
     {
         case 0:
         default:
-            result = map(result, #'map, #'to_string);
-            result = map(result, #'implode, sqlite["separator"] || "|");
+            result = map(result, (: map :), (: to_string :));
+            result = map(result, (: implode :), sqlite["separator"] || "|");
     }
 
     this_player()->more(result, 0, 0, M_AUTO_END);

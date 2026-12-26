@@ -485,7 +485,7 @@ object compile_object(string str)
 
 	if (vc)
 	{
-	    ob = funcall(#'call_vc,vc,path[<1],tmp + "/");
+	    ob = funcall((: call_vc :),vc,path[<1],tmp + "/");
 	    //set_this_object(previous_object());
 	    //ob = (object)vc->virtual_compiler(path[<1],tmp + "/");
 	    //set_this_object(to);

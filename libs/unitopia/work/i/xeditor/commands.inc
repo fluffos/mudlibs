@@ -243,7 +243,7 @@ varargs private int cursor_goto_line_2(string _line, int x, int dx)
 
 private void cursor_goto_line()
 {
-   qst("Zeile anspringen (^C fuer Abbruch)","",#'cursor_goto_line_2);
+   qst("Zeile anspringen (^C fuer Abbruch)","",(: cursor_goto_line_2 :));
 }
 
 private void cursor_delete(int backspace)
@@ -556,7 +556,7 @@ private varargs int editor_save_2(string fname, mixed save_block)
 
    if( res > 0 )
       ask("Datei existiert schon. Soll sie ueberschrieben werden",
-         #'editor_save_3,({abs_fname,fname,save_block}));
+         (: editor_save_3 :),({abs_fname,fname,save_block}));
    else
       return editor_save_3(ANSWER_YES,({abs_fname,fname,save_block}));
 
@@ -565,7 +565,7 @@ private varargs int editor_save_2(string fname, mixed save_block)
 
 private void editor_save()
 {
-   qst("Speichern - Dateiname",options["filename"],#'editor_save_2);
+   qst("Speichern - Dateiname",options["filename"],(: editor_save_2 :));
 }
 
 private int editor_load_3(int res, mixed extra)
@@ -597,7 +597,7 @@ varargs private int editor_load_2(string fname)
 
    if( !fname || fname == "" )
    {
-      file_browser(#'editor_load_2,0);
+      file_browser((: editor_load_2 :),0);
       return 0;
    }
    
@@ -608,14 +608,14 @@ varargs private int editor_load_2(string fname)
 
    if( sizeof(buffer-({""})) )
       ask("Soll der aktuelle Text wirklich ueberschrieben werden",
-         #'editor_load_3,({abs_fname,_buffer,fname}));
+         (: editor_load_3 :),({abs_fname,_buffer,fname}));
    else
       editor_load_3(ANSWER_YES,({abs_fname,_buffer,fname}));
 }
 
 private void editor_load()
 {
-   qst("Laden - Dateiname (Ret.=Browser)","",#'editor_load_2);
+   qst("Laden - Dateiname (Ret.=Browser)","",(: editor_load_2 :));
 }
 
 private int editor_merge_2(string str, int template)
@@ -626,7 +626,7 @@ private int editor_merge_2(string str, int template)
 
    if( !str || str == "" )
    {
-      file_browser(#'editor_merge_2,
+      file_browser((: editor_merge_2 :),
          template, template ? "template_dir" : 0);
       return 0;
    }
@@ -667,12 +667,12 @@ private int editor_merge_2(string str, int template)
 
 private void editor_merge()
 {
-   qst("Einfuegen - Dateiname (Ret.=Browser)","",#'editor_merge_2);
+   qst("Einfuegen - Dateiname (Ret.=Browser)","",(: editor_merge_2 :));
 }
 
 private void editor_template()
 {
-   qst("Schablone Einfuegen - Dateiname (Ret.=Browser)","",#'editor_merge_2,1);
+   qst("Schablone Einfuegen - Dateiname (Ret.=Browser)","",(: editor_merge_2 :),1);
 }
 
 private void editor_mark_begin()
@@ -797,7 +797,7 @@ private void editor_block_save()
    if( block_begin >= block_end )
       msg("Keinen Block markiert.");
    else
-      qst("Block Speichern - Dateiname","",#'editor_save_2,1);
+      qst("Block Speichern - Dateiname","",(: editor_save_2 :),1);
 }
 
 private int editor_end_3(int res)
@@ -816,17 +816,17 @@ private int editor_end_2(int res)
    else
    {
       owner_wants_quit=1;
-      qst("Speichern - Dateiname",options["filename"],#'editor_save_2);
+      qst("Speichern - Dateiname",options["filename"],(: editor_save_2 :));
    }
 }
 
 private void editor_end(int with_save)
 {
    if( options["mode"] == EDITOR_MODE_BUFFER )
-      ask("Soll der Text abgeschickt werden",#'editor_end_3);
+      ask("Soll der Text abgeschickt werden",(: editor_end_3 :));
    else
    if( with_save )
-      ask("Editor verlassen - aktuellen Text abspeichern",#'editor_end_2);
+      ask("Editor verlassen - aktuellen Text abspeichern",(: editor_end_2 :));
    else
       quit_editor(0,0);
 }
@@ -975,9 +975,9 @@ private void editor_find_next(int backward)
    if( !suc )
    {
       if( backward )
-         ask("Suchbegriff nicht gefunden - Am Ende weitersuchen",#'editor_fn_2b);
+         ask("Suchbegriff nicht gefunden - Am Ende weitersuchen",(: editor_fn_2b :));
       else
-         ask("Suchbegriff nicht gefunden - Am Anfang weitersuchen",#'editor_fn_2);
+         ask("Suchbegriff nicht gefunden - Am Anfang weitersuchen",(: editor_fn_2 :));
       return;
    }
 
@@ -1020,7 +1020,7 @@ private void editor_find_next(int backward)
          buffer[buffer_y][delta_x+cur_x-1..delta_x+options["cur_max_x"]-2]+
          S_norm);
 
-      ask("Ersetzen", #'editor_replace_it);
+      ask("Ersetzen", (: editor_replace_it :));
    }
 }
 
@@ -1046,7 +1046,7 @@ private int editor_find_3(string cmd)
    else
    if( strstr(cmd, "e") == 0 )
    {
-      qst("Ersetzen durch", options["replace_expr"]||"", #'editor_replace);
+      qst("Ersetzen durch", options["replace_expr"]||"", (: editor_replace :));
    }
    else
       msg("Suche abgebrochen (nur V, R und E sind gueltig)!");
@@ -1059,7 +1059,7 @@ private int editor_find_2(string expr)
    else
    {
       options["find_expr"]=expr;
-      qst("(V)orwaerts (R)ueckwaerts (E)rsetzen", "", #'editor_find_3);
+      qst("(V)orwaerts (R)ueckwaerts (E)rsetzen", "", (: editor_find_3 :));
    }
 }
 
@@ -1083,6 +1083,6 @@ private void editor_find(int quick)
 #else
    qst("Suchen (^C fuer Abbruch)",
 #endif
-      options["find_expr"]||"",quick ? #'editor_find_quick : #'editor_find_2);
+      options["find_expr"]||"",quick ? (: editor_find_quick :) : (: editor_find_2 :));
 }
 

@@ -384,7 +384,7 @@ private string i_position(object who)
    if(wizp(who))
       return implode(
         (adminp(who)?({"Admin"}):({}))
-       +map(DOMAIN_INFOS->query_domains_of(rn)+FILED->query_auth_of(rn),#'capitalize)
+       +map(DOMAIN_INFOS->query_domains_of(rn)+FILED->query_auth_of(rn),(: capitalize :))
        +map(DOMAIN_INFOS->query_domainhelfer_of(rn),#'+," (DH)")
        +GILDEN_OB->query_programmed_gilden(rn)
        ,", ");
@@ -459,7 +459,7 @@ private mapping query_volk_infos()
 	   "i" : ({ #'i_query_ip_number,0,"-", 15, "s", "IP-Adresse", "IP-Adresse" }),
 	   "k" : ({ #'i_room_domain,0,  "-", 12, "s", "Kon.", "Kontinent" }),
 	   "l" : ({ CX("level"),0,      "",   2, "d", "Lv", "Level" }),
-	   "l+": ({ CX("level"),#'r_lvl,"",   4, "s", "Lvl.", "Level/Gildenkuerzel+Rang"   }),
+	   "l+": ({ CX("level"),(: r_lvl :),"",   4, "s", "Lvl.", "Level/Gildenkuerzel+Rang"   }),
 	   "l*": ({ #'i_lvlp,#'r_lvlp,"",  4, "s", "Lvl.", "Posten+Level/Gilde+Rang"}),
 	   "l-": ({ #'i_lvltext,#'r_lvltext,"-",  9, "s", "Level", "Level als Klartext"}),
 	   "n" : ({ #'i_name,0,		"-",  10,"s", "Name","Name"}),

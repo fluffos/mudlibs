@@ -65,24 +65,24 @@ private varargs void __call_out (mixed args...)
     // Treiberversion)
 
     if (bad_object && (calling == bad_object)) {
-	limited (#'efun::destruct,({LIMIT_FOR_DESTRUCT}),calling);
+	limited ((: efun::destruct :),({LIMIT_FOR_DESTRUCT}),calling);
 	return;
     }
 
     if (bad_clone && (load_name (calling) == bad_clone)) {
-	limited (#'efun::destruct,({LIMIT_FOR_DESTRUCT}),calling);
+	limited ((: efun::destruct :),({LIMIT_FOR_DESTRUCT}),calling);
 	objs = map (call_out_info (), (: $1[0] || to_object($1[1]) :));
 	clones = filter (objs, (: load_name ($1) == $2 :), bad_clone);
-	limited (#'efun::map, ({LIMIT_FOR_DESTRUCT}), clones, #'efun::destruct);
+	limited ((: efun::map :), ({LIMIT_FOR_DESTRUCT}), clones, (: efun::destruct :));
 	bad_clone = 0;
 	return;
     }
 
     if (bad_uid && (getuid (calling) == bad_uid)) {
-	limited (#'efun::destruct,({LIMIT_FOR_DESTRUCT}),calling);
+	limited ((: efun::destruct :),({LIMIT_FOR_DESTRUCT}),calling);
 	objs = map (call_out_info (), (: $1[0] || to_object($1[1]) :));
 	sameuid = filter (objs, (: getuid ($1) == $2 :), bad_uid);
-	limited (#'efun::map, ({LIMIT_FOR_DESTRUCT}), sameuid, #'efun::destruct);
+	limited ((: efun::map :), ({LIMIT_FOR_DESTRUCT}), sameuid, (: efun::destruct :));
 	bad_uid = 0;
 	return;
     }
@@ -112,7 +112,7 @@ private varargs void __call_out (mixed args...)
 		    mixed2str(args[0])),
 		name, name, 0);
 	    sys_log ("CALL_OUT",CALL_OUT_SYS_LOG_HEADER(stemp));
-	    limited (#'efun::destruct,({LIMIT_FOR_DESTRUCT}),calling);
+	    limited ((: efun::destruct :),({LIMIT_FOR_DESTRUCT}),calling);
 	    return;
 	}
 	if (count > CALLOUT_LIMIT_TWO) {
@@ -130,7 +130,7 @@ private varargs void __call_out (mixed args...)
 			mixed2str(args[0])),
 		    name, name, 0);
 		sys_log ("CALL_OUT",CALL_OUT_SYS_LOG_HEADER(stemp));
-		limited (#'efun::map, ({LIMIT_FOR_DESTRUCT}), clones, #'efun::destruct);
+		limited ((: efun::map :), ({LIMIT_FOR_DESTRUCT}), clones, (: efun::destruct :));
 		bad_clone = 0;
 		return;
 	    }
@@ -152,7 +152,7 @@ private varargs void __call_out (mixed args...)
 		    name, name, 0);
 		sys_log ("CALL_OUT",CALL_OUT_SYS_LOG_HEADER(stemp));
 		sameuid = filter (objs, (: getuid ($1) == $2 :), uid);
-		limited (#'efun::map, ({LIMIT_FOR_DESTRUCT}), sameuid, #'efun::destruct);
+		limited ((: efun::map :), ({LIMIT_FOR_DESTRUCT}), sameuid, (: efun::destruct :));
 		bad_uid = 0;
 		return;
 	    }
@@ -166,7 +166,7 @@ private varargs void __call_out (mixed args...)
 
     I = this_object ();
     set_this_object (calling);
-    apply (#'efun::call_out, args);
+    apply ((: efun::call_out :), args);
     set_this_object (I);
 
 }
@@ -175,8 +175,8 @@ nomask varargs void call_out (mixed args...)
 {
     // Ueber LIMIT_UNLIMITED springen, damit die
     // Testevals nicht dem Aufrufer angelastet werden.
-    limited(#'limited, ({ LIMIT_UNLIMITED}),
-	#'efun::apply, ({500000}), #'__call_out, args);
+    limited((: limited :), ({ LIMIT_UNLIMITED}),
+	(: efun::apply :), ({500000}), (: __call_out :), args);
 }
 
 #endif

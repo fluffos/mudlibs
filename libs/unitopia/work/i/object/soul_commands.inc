@@ -1244,7 +1244,7 @@ int gruppenumarmung_bekannt_test (object wer)
 void gruppenumarmung_ueberstanden ()
 {
     while (remove_call_out ("gruppenumarmung_co") != -1);
-    owner->delete_controller("notify_move",#'gruppenumarmung_ueberstanden);
+    owner->delete_controller("notify_move",(: gruppenumarmung_ueberstanden :));
 }
 
 int gruppenumarmung ()
@@ -1254,13 +1254,13 @@ int gruppenumarmung ()
         notify_fail ("Du nimmst doch bereits an einer Gruppenumarmung teil.\n");
         return 0;
     }
-    mitspieler = filter (all_inventory (environment (this_player())), #'living)
+    mitspieler = filter (all_inventory (environment (this_player())), (: living :))
         - ({this_player()});
     if (!sizeof (mitspieler)) {
         notify_fail ("Es ist niemand da, der bei der Gruppenumarmung mitmachen koennte.\n");
         return 0;
     }
-    teilnehmer = filter (mitspieler, #'gruppenumarmung_teilnahme_test);
+    teilnehmer = filter (mitspieler, (: gruppenumarmung_teilnahme_test :));
     if (sizeof (teilnehmer)) {
         // an Gruppenumarmung teilnehmen
         owner->do_command ("sage Au ja, Gruppenumarmung!");
@@ -1276,10 +1276,10 @@ int gruppenumarmung ()
         map_objects (mitspieler,"notify_soul",owner,"gruppenumarmung_start",0);
     }
     gruppenumarmung_bekannt = 1;
-    owner->add_controller("notify_move",#'gruppenumarmung_ueberstanden);
+    owner->add_controller("notify_move",(: gruppenumarmung_ueberstanden :));
     msg_write (MT_LOOK, MA_EMOTE, "Du breitest Deine Arme weit aus, bereit zur Gruppenumarmung.");
     // unwissende ueber Gruppenumarmung informieren
-    unwissende = mitspieler - filter (mitspieler, #'gruppenumarmung_bekannt_test);
+    unwissende = mitspieler - filter (mitspieler, (: gruppenumarmung_bekannt_test :));
     for (int i = sizeof (unwissende); i--;) {
         msg_to (unwissende[i], MT_NOTIFY, MA_UNKNOWN,
             "Um an der Gruppenumarmung teilzunehmen gib einfach \"gruppenumarmung\" "
@@ -1294,8 +1294,8 @@ void gruppenumarmung_co ()
 {
     object *mitspieler, *teilnehmer, *zuschauer, seele;
     string msg;
-    mitspieler = filter (all_inventory (environment (this_player())), #'living);
-    teilnehmer = ({owner}) + filter (mitspieler, #'gruppenumarmung_teilnahme_test);
+    mitspieler = filter (all_inventory (environment (this_player())), (: living :));
+    teilnehmer = ({owner}) + filter (mitspieler, (: gruppenumarmung_teilnahme_test :));
     if (sizeof (teilnehmer)<2) {
         msg_to (owner, MT_NOTIFY, MA_FEEL,
             "Es macht leider niemand bei der Gruppenumarmung mit. "
@@ -1307,7 +1307,7 @@ void gruppenumarmung_co ()
     }
     for (int i = sizeof (teilnehmer); i--;) {
         msg_to (teilnehmer[i], MT_FEEL, MA_FEEL,
-            "Du umarmst "+liste(map (arr_delete(teilnehmer,i),#'den))
+            "Du umarmst "+liste(map (arr_delete(teilnehmer,i),(: den :)))
            +" gleichzeitig gegenseitig durcheinander miteinander in "
             "einem wirren Knoten aus Armen. Nach einiger Zeit gelingt es "
             "Euch, Euch wieder zu entknoten.");
@@ -1315,7 +1315,7 @@ void gruppenumarmung_co ()
             seele->gruppenumarmung_ueberstanden ();
     }
     msg_say (MT_LOOK, MA_FEEL,
-        capitalize (liste (map (teilnehmer, #'der)))+
+        capitalize (liste (map (teilnehmer, (: der :))))+
         " umarmen sich gleichzeitig durcheinander gegenseitig miteinander "
         "in einem wirren Knoten aus Armen. Nach einiger Zeit gelingt "
         "es ihnen wieder, sich zu entknoten.",

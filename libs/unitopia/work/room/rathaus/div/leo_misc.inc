@@ -316,7 +316,7 @@ void admin(string str)
        exec_command("bewundere",this_player());
        call_out("exec_command",2,
          "sage zu",this_player(),"Da wende dich am besten mal direkt "
-         "vertrauensvoll an "+liste(map(ADMINS,#'capitalize)," oder ")+".");
+         "vertrauensvoll an "+liste(map(ADMINS,(: capitalize :))," oder ")+".");
        return;
     }
     if(find_call_out("do_admin")<0)
@@ -378,7 +378,7 @@ void do_sequence(mixed *arr)
   if(!this_player() || !present(this_player(),environment()) ||
     IS_INVIS(this_player()) || !sizeof(arr))
       return;
-  apply(#'exec_command,arr[0]);
+  apply((: exec_command :),arr[0]);
   call_out("do_sequence",2+random(3),arr[1..<1]);
 }
 
@@ -528,13 +528,13 @@ void notify_seele(object wer, mixed wen, mixed what, string adverb, int align,
   if(wen==this_object())
   {
     if(!member(personal_soul_reactions,what)) what=align;
-    apply(#'call_out,#'exec_command,1+random(4),
+    apply((: call_out :),(: exec_command :),1+random(4),
       map(personal_soul_reactions[what]
         [random(sizeof(personal_soul_reactions[what]))],
         (:$1||$2:),wer));
   }
   else if((!wen) && member(soul_reaction_wp,what))
-    apply(#'call_out,#'exec_command,1+random(4),
+    apply((: call_out :),(: exec_command :),1+random(4),
       map(soul_reaction_wp[what][random(sizeof(soul_reaction_wp[what]))],
         (:$1||$2:),wer));
 }

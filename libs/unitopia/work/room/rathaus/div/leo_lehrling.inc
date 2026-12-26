@@ -531,7 +531,7 @@ private void name_zweitie(string str, object who, string erstie)
 
     if(teste_zweitie(who, str))
     {
-        input_to(#'name_lehrmeister, INPUT_PROMPT, "Name des Lehrmeisters: ",
+        input_to((: name_lehrmeister :), INPUT_PROMPT, "Name des Lehrmeisters: ",
                  who, erstie, str);
     }
 }
@@ -545,7 +545,7 @@ private void name_erstie(string str, object who)
 
     if(teste_zweitie(who, str))
     {
-        input_to(#'name_zweitie, INPUT_PROMPT, "Name des Zweities: ",
+        input_to((: name_zweitie :), INPUT_PROMPT, "Name des Zweities: ",
                  who, str);
     }
 }
@@ -565,7 +565,7 @@ static void zweitie(string str)
             "Dann brauche ich von Dir die Namen des Ersties und des "
             "Zweities, sowie den des Lehrmeisters.");
 
-        input_to(#'name_erstie, INPUT_PROMPT,
+        input_to((: name_erstie :), INPUT_PROMPT,
     	    "Name des Ersties: ", this_player());
 
         return;
