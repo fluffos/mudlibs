@@ -116,7 +116,7 @@ protected void string_create()
 
     umlaute_regexp = implode(sort_array(
         filter(m_indices(umlaute),(:sizeof($1)>1:)),
-        (: sizeof($1)<sizeof($2) :)),"|") + "|[^\t\n -~]";
+        (: sizeof($2) - sizeof($1) :)),"|") + "|[^\t\n -~]";
 
     umlaute_konversion = (: umlaute[$1] || "" :);
 }
