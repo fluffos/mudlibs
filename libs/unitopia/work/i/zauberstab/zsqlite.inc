@@ -38,7 +38,7 @@ private varargs void z_sqlite_prompt(string str, string buffer)
 
     /* SQL-Query: */
     buffer = (buffer || "") + str;
-    buffer = trim(buffer, TRIM_RIGHT, " \t\n");
+    buffer = rtrim(buffer, " \t\n");
 
     if(strlen(buffer))
     {
@@ -131,7 +131,7 @@ private void sqlite_command(string str)
     string cmd, arg;
     mixed * r;
 
-    str = trim(str, TRIM_LEFT);
+    str = ltrim(str);
 
     if(member(str, ' ') > 1)
     {
