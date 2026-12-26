@@ -713,7 +713,7 @@ nosave int add_table P1(cst **, table)
     return 0;
 }				/* end of add_table() */
 
-nosave int get_curpos() {
+int get_curpos() {
     char *p1, *p2;
     
     if (!sprintf_state->obuff.buffer) return 0;

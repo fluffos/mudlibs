@@ -54,7 +54,7 @@ void clear_state()
 }				/* clear_state() */
 
 #if 0
-nosave void report_holes() {
+void report_holes() {
     if (current_object && current_object->name)
 	debug_message("current_object is /%s\n", current_object->name);
     if (command_giver && command_giver->name)
@@ -202,7 +202,7 @@ void backend()
  * There are some problems if the object self-destructs in clean_up, so
  * special care has to be taken of how the linked list is used.
 */
-nosave void look_for_objects_to_swap()
+void look_for_objects_to_swap()
 {
     nosave int next_time;
 #ifndef NO_IP_DEMON
@@ -372,7 +372,7 @@ void CDECL alarm_loop P1(void *, ignore)
 }				/* alarm_loop() */
 #endif
 
-nosave void call_heart_beat()
+void call_heart_beat()
 {
     object_t *ob;
     heart_beat_t *curr_hb;

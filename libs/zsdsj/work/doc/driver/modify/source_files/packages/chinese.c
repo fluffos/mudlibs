@@ -210,7 +210,7 @@ void f_B2G PROT((void))
 }
 #endif
 
-nosave void g2b(char *s)
+void g2b(char *s)
 {
   unsigned int i;
 
@@ -236,7 +236,7 @@ nosave void g2b(char *s)
   s[1] = GtoB_bad2;
 }
 
-nosave void b2g(char *s)
+void b2g(char *s)
 {
   unsigned int i;
 
@@ -269,7 +269,7 @@ nosave void b2g(char *s)
   s[1] = BtoG_bad2;
 }
 
-nosave void Big2GB(char *istr, char *ostr, int inlen)
+void Big2GB(char *istr, char *ostr, int inlen)
 {
   unsigned char s[2];
 
@@ -303,7 +303,7 @@ nosave void Big2GB(char *istr, char *ostr, int inlen)
   *ostr = '\0';
 }
 
-nosave void GB2Big(char *istr, char *ostr, int inlen)
+void GB2Big(char *istr, char *ostr, int inlen)
 {
   unsigned char s[2];
 

@@ -641,7 +641,7 @@ void f_heart_beats PROT((void)) {
 #define TC_FIRST_CHAR '%'
 #define TC_SECOND_CHAR '^'
 
-nosave int at_end(int i, int imax, int z, int *lens) {
+int at_end(int i, int imax, int z, int *lens) {
     if (z + 1 != lens[i])
 	return 0;
     for (i++; i < imax; i++) {

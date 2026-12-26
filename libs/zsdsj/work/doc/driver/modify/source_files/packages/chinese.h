@@ -34,10 +34,10 @@ Boston, MA  02111-1307, USA.
 #define	c1 (unsigned char)(s[0])
 #define	c2 (unsigned char)(s[1])
 
-nosave void Big2GB(char *, char *, int);
-nosave void GB2Big(char *, char *, int);
-nosave void g2b(char *);
-nosave void b2g(char *);
+void Big2GB(char *, char *, int);
+void GB2Big(char *, char *, int);
+void g2b(char *);
+void b2g(char *);
 
 unsigned char GtoB[] = {
 0xa1,0x40, 0xa1,0x42, 0xa1,0x43, 0xa1,0x4f, 0xa1,0xc2, 0xa1,0xbc, 0xa1,0x4c,

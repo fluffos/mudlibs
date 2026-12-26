@@ -304,7 +304,7 @@ nosave void _count_blanks P2(char *, str, int, blanks)
 
 /*	ckglob.c	*/
 
-nosave int ckglob()
+int ckglob()
 {
     regexp *glbpat;
     char c, delim, *lin;
@@ -832,7 +832,7 @@ nosave int getnum P1(int, first)
 #define FIRST 1
 #define NOTFIRST 0
 
-nosave int getone()
+int getone()
 {
     int c, i, num;
 
@@ -857,7 +857,7 @@ nosave int getone()
 }				/* getone */
 
 
-nosave int getlst()
+int getlst()
 {
     int num;
 
@@ -1132,7 +1132,7 @@ nosave regexp *optpat()
     return P_OLDPAT = regcomp((unsigned char *)str, P_EXCOMPAT);
 }
 
-nosave int set()
+int set()
 {
     char word[16];
     int i;
@@ -1200,7 +1200,7 @@ void relink P4(LINE *, a, LINE *, x, LINE *, y, LINE *, b)
 #endif
 
 
-nosave void set_ed_buf()
+void set_ed_buf()
 {
     relink(&P_LINE0, &P_LINE0, &P_LINE0, &P_LINE0);
     P_CURLN = P_LASTLN = 0;
@@ -1700,7 +1700,7 @@ nosave void indent P1(char *, buf)
     }
 }
 
-nosave int indent_code()
+int indent_code()
 {
     char s[STACKSZ];
     int i[STACKSZ];
@@ -2117,7 +2117,7 @@ nosave int docmd P1(int, glob)
 }				/* docmd */
 
 /*	doglob.c	*/
-nosave int doglob()
+int doglob()
 {
     int lin, status = 0;
     char *cmd;
@@ -2575,7 +2575,7 @@ is a regular expression, so things like .*][() have to be preceded by a \\.\n");
     }
 }
 
-nosave void print_help2()
+void print_help2()
 {
     P_MORE = 0;
     ED_OUTPUT(ED_DEST, "j\tjoin lines together\n");
@@ -2646,7 +2646,7 @@ ed_buffer_t *find_ed_buffer P1(object_t *, ob) {
     return p;
 }
 
-nosave void object_free_ed_buffer() {
+void object_free_ed_buffer() {
     ed_buffer_t **p = &ed_buffer_list;
     ed_buffer_t *tmp;
 

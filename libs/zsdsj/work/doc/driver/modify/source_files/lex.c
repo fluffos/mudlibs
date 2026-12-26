@@ -829,7 +829,7 @@ get_text_block P1(char *, term)
     return res;
 }
 
-nosave void skip_line()
+void skip_line()
 {
     unsigned char c;
     register char *yyp = outp;
@@ -841,7 +841,7 @@ nosave void skip_line()
     outp = yyp;
 }
 
-nosave void skip_comment()
+void skip_comment()
 {
     unsigned char c = '*';
     register char *yyp = outp;
@@ -999,7 +999,7 @@ int correct_read(int handle, char *buf, unsigned int count)
 #define correct_read read
 #endif
 
-nosave void refill_buffer() {
+void refill_buffer() {
     if (cur_lbuf != &head_lbuf) {
 	if (outp >= cur_lbuf->buf_end && 
 	    cur_lbuf->term_type == TERM_ADD_INPUT) {
@@ -1137,7 +1137,7 @@ void pop_function_context() {
     last_function_context--;
 }
 
-nosave int old_func() {
+int old_func() {
     add_input(" ");
     add_input(yytext);
     push_function_context();
@@ -1149,7 +1149,7 @@ nosave int old_func() {
 
 /* To halt execution when a #breakpoint line is encountered, set a breakpoint
    at this function */
-nosave void lex_breakpoint() {
+void lex_breakpoint() {
 }
 
 int yylex()
@@ -2240,7 +2240,7 @@ nosave void int_add_instr_name P3(char *, name, int, n, short, t)
 }
 #endif
 
-nosave void init_instrs()
+void init_instrs()
 {
     int i, n;
 
@@ -2433,7 +2433,7 @@ nosave void init_instrs()
     } else lexerror(e);\
     *q++ = 0
 
-nosave int cmygetc()
+int cmygetc()
 {
     int c;
 
@@ -2451,7 +2451,7 @@ nosave int cmygetc()
     }
 }
 
-nosave void refill()
+void refill()
 {
     char *p;
     unsigned char c;
@@ -2691,7 +2691,7 @@ nosave void add_predefine P3(char *, name, int, nargs, char *, exps)
     }
 }
 
-nosave void free_defines()
+void free_defines()
 {
     defn_t *p, *q;
     int i;
@@ -2969,7 +2969,7 @@ int expand_define PROT((void))
 */
 #define SKPW 	do c = *outp++; while(is_wspace(c)); outp--
 
-nosave int exgetc()
+int exgetc()
 {
     unsigned char c;
     char *yyp;
