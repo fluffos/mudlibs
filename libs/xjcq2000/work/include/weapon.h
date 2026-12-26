@@ -1,8 +1,9 @@
 // weapon.h
 
-#include "/inherit/weapon/poisoned_weapon.lpc"
 #ifndef __WEAPON__
 #define __WEAPON__
+
+#include "/inherit/weapon/poisoned_weapon.lpc"
 
 #define DEFAULT_WEAPON_LIMB "右手"
 
