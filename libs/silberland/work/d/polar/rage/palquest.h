@@ -13,12 +13,5 @@
 #define QLOG "d/polar/rage/log"
 
 #define AddGenderDetail(det,male,female) \
-  AddDetail( det, lambda( 0, \
-          ({ \
-             #'?, ({ #'==, \
-                     ({ #'call_other, \
-                        ({ #'this_player }), "QueryProp", "gender" }), \
-                     FEMALE \
-                  }), \
-                  ({ #'return, female }), \
-                  ({ #'return, male }) }) ) )
+  AddDetail( det, (: this_player()->QueryProp("gender") == FEMALE \
+                     ? (female) : (male) :) )
