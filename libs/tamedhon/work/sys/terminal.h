@@ -22,7 +22,7 @@
 #define BEEP		"\a"
 #define ESC		"\e"
 #define VTAB		"\011"  // Ascii <VT> oktal 013
-#define FORMFEED	"\f"
+#define FORMFEED	"\x0c"
 #define NL		"\n"
 #define CR              "\r"
 #define CLS             ESC"[2J"ESC"[H"

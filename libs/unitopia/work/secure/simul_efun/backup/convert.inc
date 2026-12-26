@@ -75,7 +75,7 @@ string mixed2str(mixed arr)
 	arr = regreplace(arr,"\a","\\\\a",1);
 	arr = regreplace(arr,"\b","\\\\b",1);
 	arr = regreplace(arr,"\e","\\\\e",1);
-	arr = regreplace(arr,"\f","\\\\f",1);
+	arr = regreplace(arr,"\x0c","\\\\f",1);
 	arr = regreplace(arr,"\n","\\\\n",1);
 	arr = regreplace(arr,"\r","\\\\r",1);
 	arr = regreplace(arr,"\t","\\\\t",1);

@@ -195,7 +195,7 @@ private string convert_string(string str) {
     str=regreplace(str,"\\\\a","\a",1);   /* wegen ^G */
     str=regreplace(str,"\\\\b","\b",1);   /* wegen BS */
     str=regreplace(str,"\\\\e","\e",1);   /* wegen ESC */
-    str=regreplace(str,"\\\\f","\f",1);   /* wegen FF */
+    str=regreplace(str,"\\\\f","\x0c",1);   /* wegen FF */
     str=regreplace(str,"\\\\n","\n",1);   /* wegen Zeilenumbruch */
     str=regreplace(str,"\\\\r","\r",1);   /* wegen CR */
     str=regreplace(str,"\\\\t","\t",1);   /* wegen Tabs */
