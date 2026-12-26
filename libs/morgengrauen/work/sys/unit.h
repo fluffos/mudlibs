@@ -46,7 +46,7 @@ varargs int    move(mixed dest, int method);
         int    *QueryGramsPerUnits();
 varargs int remove(int silent);
 varargs string long();
-varargs string|<string>* name(int fall, int demo);
+varargs mixed name(int fall, int demo);
 varargs string QueryPronoun(int casus);
         string short();
         void   AddAmount(int am);
