@@ -71,7 +71,7 @@ protected mixed give_uid_to_object(string datei, mixed po);
 protected mixed load_uid_hook(string datei);
 protected mixed clone_uid_hook(object bluep, string new_name);
 protected mixed lwo_uid_hook(object bluep);
-protected mixed call_sefun(string sefun, varargs mixed args);
+protected varargs mixed call_sefun(string sefun, mixed args...);
 protected void  save_wiz_file();
 
 // aus domains.c
