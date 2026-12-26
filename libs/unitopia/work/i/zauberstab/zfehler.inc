@@ -199,7 +199,7 @@ private mixed get_info_text(int errnr, int errflag)
         return "Zu diesem Fehler gibt es keine Debug-Infos.\n";
     }    
     strs = ({});
-    foreach(string key in sort_array(m_indices(info),#'>))
+    foreach(string key in sort_array(m_indices(info),1))
     strs += explode(
         sprintf("%-=11s %-=66s\n", key+":",
         stringp(info[key])?info[key]:mixed2str(info[key])),
@@ -1914,7 +1914,7 @@ static mixed zfe_top_groups_init(mapping old)
             this_player()->query_real_name(),
             options);
     old[ZFE_OPTIONS] = options;
-    mixed * data = map(sort_array(m_indices(zust),#'>),
+    mixed * data = map(sort_array(m_indices(zust),1),
         (: ({ $1, sizeof($2[$1]),sizeof($2[$1] & $3) }) :),zust,newerrs );
     if (sizeof(data)==0)
     {
@@ -2206,7 +2206,7 @@ static mixed zfe_groups_init(mapping old)
         map_delete(zust, rn);
         zust += options[EDB_OPT_ADD_W_GROUP];
     }
-    mixed * data = map(sort_array(m_indices(zust),#'>),
+    mixed * data = map(sort_array(m_indices(zust),1),
         (: ({ $1, sizeof($2[$1]),sizeof($2[$1] & $3) }) :),zust,newerrs );
     if (!sizeof(data))
     {
@@ -2392,7 +2392,7 @@ static mixed zfe_wiedervorlage_init(mapping old)
         return B_QUIT;
     }
 
-    mixed * data = map(sort_array(m_indices(zust),#'>),
+    mixed * data = map(sort_array(m_indices(zust),1),
         (: ({ $1, sizeof($2[$1]) }) :),zust );
     old[ZFE_OPTIONS][EDB_OPT_NEW_ERRNUMS] = _query_new_wiz_errors();
     old[B_DATA] = data;

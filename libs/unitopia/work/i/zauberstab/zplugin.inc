@@ -108,7 +108,7 @@ private string show_plugins(string str, int flag)
     pls = PLUGIN_MASTER->query_plugins();
 
     if (str == "-n")
-	names = sort_array(m_indices(pls),#'<);
+	names = sort_array(m_indices(pls),-1);
     else if (str == "-l")
 	names = sort_array(m_indices(pls),#'sort_plugins,pls,1);
     else
@@ -435,7 +435,7 @@ private varargs void print_plugin_options(int quiet)
 "",
 " Eingetragene Plugins:",
         })+
-	foldl(map(sort_array(m_indices(params["plugins"]),#'>),
+	foldl(map(sort_array(m_indices(params["plugins"]),1),
 	(:
 	    explode(sprintf("  %*d: %-=*s\n", length, ++$2, 74-length, $1),"\n")[0..<2]
 	:), &i),({}),#'+),
@@ -572,7 +572,7 @@ private int handle_plugin_options(string str)
 
     if(!str2int(str, &nr))
     {
-	string *plugins = sort_array(m_indices(params["plugins"]),#'>);
+	string *plugins = sort_array(m_indices(params["plugins"]),1);
 
 	if(nr<1 || nr>sizeof(plugins))
 	    return NOTHING;

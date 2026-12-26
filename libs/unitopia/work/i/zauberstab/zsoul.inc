@@ -392,7 +392,7 @@ int f_blitze(string str)
         obs=pars[PARSE_OBS];
     }
 
-    if(sizeof(filter(obs, #'interactive)))
+    if(sizeof(filter(obs, (: interactive($1) :))))
     {
         input_to("blitze2", INPUT_PROMPT,
 	    "Bist Du sicher, dass Du Spieler TOETEN willst? (j/N) ",
@@ -1031,7 +1031,7 @@ private varargs void print_zauberstab_options(int quiet)
 "   -  Ab "+query_max_output()+" Zeilen wird (m)ore genutzt.",
     }) + (explode(sprintf(
 "   -  Folgende Fe(h)lergruppen beobachten: %-=36s\n",
-	    strlen(str=implode(sort_array(unmkmapping(params["zfe-groups"])[0],#'>),", "))?str:("_"*35)
+	    strlen(str=implode(sort_array(unmkmapping(params["zfe-groups"])[0],1),", "))?str:("_"*35)
 	),"\n")[0..<2]) + ({
 "      (Hinzufuegen: h+ <gruppe>, Entfernen: h- <gruppe>, Setzen: h <gruppen>)",
 "",

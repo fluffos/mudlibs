@@ -180,7 +180,7 @@ private int browser_options(mapping opts, string spec, string sort,
    }
    if(opts["h"])	// SHOW_FORMAT_INFO?
    {
-      for(i = sizeof(infos_idxs = sort_array(m_indices(infos), #'<)); i--;)
+      for(i = sizeof(infos_idxs = sort_array(m_indices(infos), -1)); i--;)
       {
 	 info = infos[infos_idxs[i]];
 	 W(sprintf(" %-2s : %-8s %s\n", infos_idxs[i],
@@ -219,7 +219,7 @@ private int browser_options(mapping opts, string spec, string sort,
          W("Keine Formatierungen eingetragen.\n");
       else
       {
-         mixed gtmp=sort_array(m_indices(groups),#'>);
+         mixed gtmp=sort_array(m_indices(groups),1);
 	 W("Kuerzel Formatierung                                  Sortierung\n"
 	   "------- --------------------------------------------- --------------------\n");
          foreach(string k in gtmp)

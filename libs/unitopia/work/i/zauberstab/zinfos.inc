@@ -1758,7 +1758,7 @@ int z_trace(string str)
    WLN("--------------------- ---- ---- ----------------- ---------- "
        "------------------");
    traces = obj->query_traces() || m_allocate(0, TRT_WIDTH);
-   for(i = sizeof(idxs = sort_array(m_indices(traces),#'<)); i--;)
+   for(i = sizeof(idxs = sort_array(m_indices(traces),-1)); i--;)
    {
       W(sprintf("%-=21s %4d %4s %s %-=10s %-=18s\n",
          format_trace(idxs[i], 0),

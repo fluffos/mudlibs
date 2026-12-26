@@ -1935,9 +1935,9 @@ int z_licht(string str)
                             build_table(
                                 ({
                                     ({"Nr", "-"})+nr,
-                                    ({"out", "-"})+map(obs->query_outer_light(),#'to_string),
-				    ({"own", "-"})+map(obs->query_own_light(),#'to_string),
-				    ({"in",  "-"})+map(obs->query_inner_light(),#'to_string),
+                                    ({"out", "-"})+map(obs->query_outer_light(),(: to_string($1) :)),
+				    ({"own", "-"})+map(obs->query_own_light(),(: to_string($1) :)),
+				    ({"in",  "-"})+map(obs->query_inner_light(),(: to_string($1) :)),
                                     ({"Objekt", "-"})+
                                         map(obs, (: "  "*(sizeof(all_environment($1))-$2)+sprintf("%O", $1) :),
 					    sizeof(all_environment(ob))),
