@@ -1,8 +1,8 @@
 #ifndef l_item_h
 #define l_item_h
 
-nosave void create();
-nosave void init();
+void create();
+void init();
 varargs void reset(int count);
 mixed direct_bury_obj_with_obj();
 mixed indirect_give_liv_obj(object target);
@@ -27,7 +27,7 @@ varargs mixed eventThrow(object who, object target);
 mixed eventPoison(object who, object agent, int strength);
 varargs mixed eventRepair(object who, int strength, int type);
 
-nosave int Destruct();
+int Destruct();
 
 string GetWornDescription();
 string GetItemCondition();

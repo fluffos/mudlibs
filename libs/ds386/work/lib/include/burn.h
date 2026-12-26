@@ -1,8 +1,8 @@
 #ifndef l_burn_h
 #define l_burn_h
 
-nosave void create();
-nosave void heart_beat();
+void create();
+void heart_beat();
 
 mixed direct_burn_obj_with_obj();
 mixed indirect_burn_obj_with_obj(object target, object source);
@@ -18,15 +18,15 @@ mixed eventLight(object who, object what);
 
 int GetBurning();
 int GetBurnRate();
-nosave int SetBurnRate(int x);
+int SetBurnRate(int x);
 int GetBurntValue();
-nosave int SetBurntValue(int x);
+int SetBurntValue(int x);
 int GetFuelRequired();
-nosave int SetFuelRequired(int x);
+int SetFuelRequired(int x);
 int GetHeat();
-nosave int SetHeat(int x);
+int SetHeat(int x);
 int GetMinHeat();
-nosave int SetMinHeat(int x);
+int SetMinHeat(int x);
 
 /* pure virtual */ string GetShort();
 /* pure virtual */ int SetValue(int x);
