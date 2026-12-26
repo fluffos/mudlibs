@@ -1,7 +1,7 @@
 #ifndef __LIMB_H__
 #define __LIMB_H__
 
-nosave void create();
+void create();
 
 int eventDecay();
 

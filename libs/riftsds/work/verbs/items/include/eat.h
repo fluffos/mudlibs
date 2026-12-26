@@ -1,7 +1,7 @@
 #ifndef l_eat_h
 #define l_eat_h
 
-nosave void create();
+void create();
 
 mixed can_eat_obj(string verb);
 

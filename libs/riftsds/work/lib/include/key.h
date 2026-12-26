@@ -1,7 +1,7 @@
 #ifndef l_key_h
 #define l_key_h
 
-nosave void create();
+void create();
 mixed indirect_lock_obj_with_obj(object target, object key, string id);
 mixed indirect_unlock_obj_with_obj(object target, object key, string id);
 
