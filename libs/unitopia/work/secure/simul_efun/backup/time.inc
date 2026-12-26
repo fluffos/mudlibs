@@ -737,7 +737,7 @@ if(this_player() && "gnomi"==(string)this_player()->query_real_name())
     
     res = strftime(fmt, (clock%SEC_IN_28_YEARS)*TIMEWARP, args...);
     return regreplace(res, "\e\e|\e[1-5][0-9]*\e0",
-	function string(string txt) : int diff = 28*(clock/SEC_IN_28_YEARS) - 1970
+	function(string txt) : int diff = 28*(clock/SEC_IN_28_YEARS) - 1970
 	{
 	    int nr;
 	    

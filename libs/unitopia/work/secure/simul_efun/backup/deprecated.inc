@@ -61,7 +61,7 @@ varargs int cat(string file, int start, int num)
 
 varargs int tail(string file)
 {
-    string result = funcall(function string() : int ex_call = extern_call()
+    string result = funcall(function() : int ex_call = extern_call()
     {
         int fs;
         string txt;

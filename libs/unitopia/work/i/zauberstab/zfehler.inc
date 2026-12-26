@@ -622,7 +622,7 @@ private int cmd_add_comment(int errnum, string str, mixed * menues)
     if (!str || str == "")
     {
         this_player()->mini_ed(
-            function void(string *text):
+            function(string *text):
             int err_num = errnum
             {
             if(text)
@@ -805,7 +805,7 @@ private int cmd_add_feedback(int errnum, int q, string str, mixed * menues)
     if (!str || str == "")
     {
         this_player()->mini_ed(
-            function void(string *text):
+            function(string *text):
             int err_num = errnum
             {
             if(text)
@@ -3793,7 +3793,7 @@ static mixed zfe_single_action(string str, mapping * menues)
                 return B_NOTHING;
             
         // lambda, damit keine Parameter uebergeben werden.
-            if(edit_file(name, function void(string *buffer,int esc_key)
+            if(edit_file(name, function(string *buffer,int esc_key)
                 {
                     menues[<1][B_FLAGS] |= BF_DIRTY;
                     dynamic_browse(menues); // Wiedereinstieg ins Menu

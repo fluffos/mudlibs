@@ -93,7 +93,7 @@ private void setup_driver_hooks()
 #undef  PROPERTY_ROOT_MASTER
 #define PROPERTY_ROOT_MASTER "/apps/properties"
     set_driver_hook(H_DEFAULT_METHOD,
-        function int(mixed result, object ob, string fun, mixed args...)
+        function(mixed result, object ob, string fun, mixed args...)
         {
             if(fun == "query_room")
                 return 0;
@@ -132,7 +132,7 @@ private void setup_driver_hooks()
 #endif
 
     set_driver_hook(H_PRINT_PROMPT,
-	function void(string prompt)
+	function(string prompt)
 	{
 	    mixed res;
 	    
@@ -141,7 +141,7 @@ private void setup_driver_hooks()
 	});
 
     set_driver_hook(H_TELNET_NEG, "got_telnet");
-    set_driver_hook(H_NOECHO, function void(int flag, object ob)
+    set_driver_hook(H_NOECHO, function(int flag, object ob)
 	{
 	    if(ob) ob->set_noecho(flag);
 	});
@@ -157,7 +157,7 @@ private void setup_driver_hooks()
 
 #ifdef H_MSG_DISCARDED
     set_driver_hook(H_MSG_DISCARDED,
-	function string(object who)
+	function(object who)
 	{
 	    if(load_name(who) == RPC_CONNECTION)
 	    {

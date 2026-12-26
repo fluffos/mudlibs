@@ -716,7 +716,7 @@ varargs string escape_string(mixed str, int mode)
 
         if(mode & ESCAPE_NOCASE)
         {
-            escape_regexp_nocase ||= function string (string s)
+            escape_regexp_nocase ||= function(string s)
             {
                 // Diese Zeile sieht so kryptisch aus weil sie von Gnomi ist
                 return ("["+implode(map(transpose_array(({explode(upper_case(s),""),explode(lower_case(s),"")})),#'implode,""),"][")+"]");
