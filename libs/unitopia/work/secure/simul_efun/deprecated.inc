@@ -149,7 +149,7 @@ string query_load_average()
 
 #if ! __EFUN_DEFINED__(set_combine_charset)
 
-void set_combine_charset(int *|string charset)
+void set_combine_charset(mixed charset)
 {
     object ob = efun::this_interactive();
     if(!efun::interactive(ob))
@@ -161,7 +161,7 @@ void set_combine_charset(int *|string charset)
         efun::configure_interactive(ob, IC_COMBINE_CHARSET_AS_ARRAY, charset);
 }
 
-int *|string get_combine_charset(int mode)
+mixed get_combine_charset(int mode)
 {
     object ob = efun::this_interactive();
     if(!efun::interactive(ob))
@@ -223,7 +223,7 @@ object shadow(object ob, int flag)
 
 #if ! __EFUN_DEFINED__(query_editing)
 
-int|object query_editing(object ob)
+mixed query_editing(object ob)
 {
     if(!efun::interactive(ob))
         return 0;

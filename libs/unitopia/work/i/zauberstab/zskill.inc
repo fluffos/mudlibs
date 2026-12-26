@@ -41,7 +41,7 @@ private void write_skill(mixed *node,int tab) {
 	}
 }
 
-private string|mixed* subskill(mixed *skillst,string skillpfad) {
+private mixed subskill(mixed *skillst,string skillpfad) {
     int i;
     string *skill;
 
@@ -102,7 +102,7 @@ int z_skillalles(string str) {
 
 int z_skill(string str) {
     string obst, pfad;
-    string|mixed* skillstruc;
+    mixed skillstruc;
     object ob;
 
     SECURE;
