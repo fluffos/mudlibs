@@ -14,7 +14,7 @@ object *compare(string my_skill, string their_skill, object *compare) {
 #endif /* LDMUD */
 }
 
-nosave status comp(object ob, string *skills) {
+status comp(object ob, string *skills) {
   int my_skill, their_skill;
 
   if(!ob || ob == this_player()) return 0;
