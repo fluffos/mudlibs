@@ -62,7 +62,7 @@ private string* internal_search_plugin(string plugin, int flag)
     if (member(pls,tmp))
 	return ({tmp});
 
-    return filter(m_indices(pls),#'compare_plugin_name,plugin);
+    return filter(m_indices(pls), (: compare_plugin_name($1, $2) :), plugin);
 }
 
 private string search_plugin(string plugin, int flag)
@@ -110,9 +110,9 @@ private string show_plugins(string str, int flag)
     if (str == "-n")
 	names = sort_array(m_indices(pls),-1);
     else if (str == "-l")
-	names = sort_array(m_indices(pls),#'sort_plugins,pls,1);
+	names = sort_array(m_indices(pls), (: sort_plugins($1, $2, $(pls), 1) :));
     else
-	names = sort_array(m_indices(pls),#'sort_plugins,pls,0);
+	names = sort_array(m_indices(pls), (: sort_plugins($1, $2, $(pls), 0) :));
     
     ret = "Plugin                                    registriert         Letzte Nutzung\n";
     if (flag)
@@ -420,7 +420,7 @@ private void do_plugin_remove(string plugin)
 private void plugins_remove()
 {
     if (params)
-	map(params["plugins"],#'do_plugin_remove);
+	map(params["plugins"], (: do_plugin_remove($1) :));
 }
 
 private varargs void print_plugin_options(int quiet)

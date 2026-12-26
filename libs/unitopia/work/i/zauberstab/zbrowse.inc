@@ -433,7 +433,7 @@ private int volk_options(mapping opts, object *pls, string spec, string sort,
       else if(opts["g"])	// WIZ_FILTER?
 	 pls  = filter_objects(pls, "query_wiz_level");
       else if(opts["G"])
-	 pls = filter(pls, #'is_guest);
+	 pls = filter(pls, (: is_guest($1) :));
       else if(opts["P"])
 	 pls = filter(pls, "f_level", TO, LVL_PLAYER, LVL_PLAYER);
       if(data = opts["l"])	// LEVEL_FILTER?

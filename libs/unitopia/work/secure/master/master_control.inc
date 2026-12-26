@@ -124,8 +124,8 @@ protected void notify_shutdown(string crash_reason)
 
 protected void external_master_reload()
 {
-    filter(efun::users(),#'efun::tell_object,
-	"\nGame-Driver bruellt: Maschinen-Reboot!\n\n");
+    filter(efun::users(), (: efun::tell_object($1,
+	"\nGame-Driver bruellt: Maschinen-Reboot!\n\n") :));
     "/room/rathaus/div/shut"->shut(5);
 }
 
@@ -143,8 +143,8 @@ protected void slow_shut_down(int minutes)
 
     write_file("/log/sys/SHUT","Calling slow_shut_down: " + ctime() +
 	    " (with argument: " + minutes + ")\n");
-    filter(efun::users(),#'efun::tell_object,
-	"\nGame-Driver bruellt: Der Speicher wird knapp!\n\n");
+    filter(efun::users(), (: efun::tell_object($1,
+	"\nGame-Driver bruellt: Der Speicher wird knapp!\n\n") :));
     "/room/rathaus/div/shut"->shut(minutes || 5);
 
     MAILD->send_to_admin("Shutdown in "+minutes+" Minuten",
