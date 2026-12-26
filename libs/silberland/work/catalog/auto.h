@@ -8,6 +8,9 @@
 #define THISO this_object()
 #define THISP this_player()
 #define __HOST_NAME__ "localhost"
+#ifndef __MASTER_OBJECT__
+#define __MASTER_OBJECT__ "/catalog/master"
+#endif
 #define closure function
 #define status int
 
