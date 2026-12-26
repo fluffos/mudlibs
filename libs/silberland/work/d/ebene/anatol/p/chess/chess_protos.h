@@ -26,7 +26,7 @@ public varargs void ViewFormular(int flags, int last,int nonansi);
 /*
 public void create();
 public int query_prevent_shadow(); 
-public int clean_up(int ref);
+public int clean_up(int refs);
 public int remove();
 public string GetExits();
 public void heart_beat();
