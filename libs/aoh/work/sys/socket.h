@@ -113,7 +113,7 @@
 object        ___debug(int on);
 protected void   accept_cb(int* msg, int ufd);
 protected void   callback(int ufd, int action, mixed args);
-void   debug(varargs mixed* x);
+varargs void   debug(mixed x...);
 void   flush(int fd);
 void   looked_up(int* msg, int ufd);
 void   lookup(string host, closure cb);
