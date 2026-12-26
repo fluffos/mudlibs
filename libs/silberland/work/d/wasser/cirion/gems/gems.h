@@ -95,7 +95,7 @@
    ,"":\
    */
 
-#define ARMOURSTAT\
+#define ARMOURSTAT \
   (["name":"panzer"\
    ,"short":"Ein "+CAP(gemtype)+"panzer"\
    ,"gender":MALE\
@@ -108,7 +108,7 @@
     "stellt "\
    ,"name_presay":""\
     ])                 
-#define HELMETSTAT\
+#define HELMETSTAT \
   (["name":"helm"\
    ,"short":"Ein "+CAP(gemtype)+"helm"\
    ,"gender":MALE\
@@ -120,7 +120,7 @@
     "zu behindern. Eine filigrane Gravur an der Stirnseite stellt "\
    ,"name_presay":""\
     ])                 
-#define BRACERSSTAT\
+#define BRACERSSTAT \
   (["name":"armschienen"\
    ,"short":"Ein Paar "+CAP(gemtype)+"armschienen"\
    ,"gender":NEUTER\
@@ -132,7 +132,7 @@
     "an der Seite der linken Schiene stellt "\
    ,"name_presay":"Paar "\
    ])                 
-#define TROUSERSSTAT\
+#define TROUSERSSTAT \
   (["name":"beinschienen"\
    ,"short":"Ein Paar "+CAP(gemtype)+"beinschienen"\
    ,"gender":NEUTER\
@@ -145,7 +145,7 @@
     "stellt "\
    ,"name_presay":"Paar "\
    ])                 
-#define SHIELDSTAT\
+#define SHIELDSTAT \
   (["name":"schild"\
    ,"short":"Ein "+CAP(gemtype)+"schild"\
    ,"gender":NEUTER\
@@ -157,7 +157,7 @@
     "aber filigrane Gravur auf der Aussenseite des Schildes stellt "\
    ,"name_presay":""\
    ])                 
-#define GLOVESTAT\
+#define GLOVESTAT \
   (["name":"handschuhe"\
    ,"short":"Ein Paar "+CAP(gemtype)+"handschuhe"\
    ,"gender":NEUTER\
@@ -170,7 +170,7 @@
     "Schutz. Eine kleine Gravur auf dem Handruecken stellt "\
    ,"name_presay":"Paar "\
    ])                 
-#define MISCSTAT\
+#define MISCSTAT \
   (["name":"ruestung"\
    ,"short":"Eine "+CAP(gemtype)+"ruestung"\
    ,"gender":FEMALE\

@@ -39,7 +39,7 @@
 
 #define BARD_GROUP(pl) "/gilden/bardengilde/master/bardenmaster"->GetBardGroup(pl)
 
-#define TRAVEL_GOALS\
+#define TRAVEL_GOALS \
   (["midas":"/d/ebene/Midas/room/room_c5",\
     "kyranda":"/d/ebene/lamuerte/burg/weg/13x9y",\
     "feenschloss":"/d/ebene/ronja/feenquest/room/turm19",\

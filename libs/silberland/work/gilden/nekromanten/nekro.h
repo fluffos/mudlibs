@@ -101,16 +101,16 @@
 // -------------
 
 
-#define XP_PER_LEVEL\
+#define XP_PER_LEVEL \
   ({200000,500000,1000000,1500000,2500000,5000000,15000000})
 
-#define BLOOD_PER_LEVEL\
+#define BLOOD_PER_LEVEL \
   ({1000,2500,3500,5000,10000,20000,40000})
 
-#define LXP_PER_LEVEL\
+#define LXP_PER_LEVEL \
   ({50000,200000,400000,1000000,2000000,4000000,5000000})
 
-#define KILLS_PER_INNERCIRCLE\
+#define KILLS_PER_INNERCIRCLE \
   ({40,80,100,175,300,400,600})
 // von > auf  
 //  1  2  3   4   5   6   7  
@@ -120,7 +120,7 @@
 #define BLOODCOST 50
 
 // Security
-#define UID_ALLOWED\
+#define UID_ALLOWED \
   ({"GUILD.nekromanten", "GUILD.nekro_spells"})+MASTER_MAGES
 
 

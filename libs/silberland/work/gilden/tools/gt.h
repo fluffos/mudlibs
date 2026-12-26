@@ -6,7 +6,7 @@
 #define ZECHPRELLER_DIR(x) GUILD_DIR+"zechpreller/"+x
 #define NEKROMANTEN_DIR(x) GUILD_DIR+"nekromanten/"+x
 
-#define SPELLBOOKS\
+#define SPELLBOOKS \
        (["druidenzirkel":"/spellbooks/druiden_spells",\
         "berserker":"/spellbooks/berserker_spells",\
         "paladine":"/spellbooks/pal_spells",\
@@ -16,7 +16,7 @@
         "dunkelelfen":"/spellbooks/darkelf_spells",\
         "amazonen":"/spellbooks/amazonen_spells"])
 
-#define GILDENMASTER\
+#define GILDENMASTER \
        (["druidenzirkel":"/gilden/druidenzirkel/master/druidenmaster",\
         "berserker":"/gilden/berserker/master/berserkermaster",\
         "paladine":"/gilden/paladine/master/paladinmaster",\

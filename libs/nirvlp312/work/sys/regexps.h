@@ -76,11 +76,11 @@
                              "\\\\."
 #define REGEXP_CHAR "\'(" REGEXP_INNER_CHAR ")\'"
 #define REGEXP_PREP "\n#[^\n]*[^\\\\]\n"  // preprocessor directive lines
-#define REGEXP_COMMENT_OR_STRING\
+#define REGEXP_COMMENT_OR_STRING \
              REGEXP_COMMENT\
           "|"\
              REGEXP_STRING
-#define REGEXP_COMMENT_OR_STRING_OR_CHAR\
+#define REGEXP_COMMENT_OR_STRING_OR_CHAR \
              REGEXP_COMMENT_OR_STRING\
           "|"\
              REGEXP_CHAR

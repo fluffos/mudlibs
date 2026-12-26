@@ -4,7 +4,7 @@
  * by Impulz@SL
  */
 
-#define LANG_1\
+#define LANG_1 \
 ([1:"Du befindest Dich auf einem langsam ansteigenden Pfad, der ins Gebirge "
     "fuehrt. ",\
   2:"Der ansteigende Pfad, den Du entlangstiefelst, fuehrt hoch ins Gebirge. "

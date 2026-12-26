@@ -57,7 +57,7 @@
 6:"Die Decke der Hoehle ist nicht zu erkennen, und dass, obwohl "\
   +"Du eine Lichtquelle bei Dir traegst. "])
 
-#define LANG_4\
+#define LANG_4 \
 ([1:"Neben den Steinbaeumen gibt es hier noch andere Pflanzen, "\
    +"die ebenfalls versteinert sind. Du siehst Buesche, Graeser "\
    +"und andere Gewaechse. ",\
@@ -77,7 +77,7 @@
    +"sind ebenfalls versteinert. Der Boden ist mit Gras "\
    +"bedeckt, dass ebenfalls sehr versteinert aussieht. "])
 
-#define LANG_5\
+#define LANG_5 \
 ([1:"Der erfrischende Wind scheint von ueberall her zu wehen, "\
    +"jedoch fuehlst Du ihn hier weit intensiver als in "\
    +"der Steinstadt. ",\
@@ -102,13 +102,13 @@ schein, lichtquelle, buesche, {(graeser,gras}), pflanzen,
 wind, stadt, steinstadt, stein, gewaechse
 */
 
-#define D_GEWAECHSE\
+#define D_GEWAECHSE \
 ([1:"Buesche, Baeume, Graeser.",\
   2:"Hier sind Baeume, Buesche, Graeser.",\
   3:"Viele Gewaechse sind hier: Graeser, Baeume, "\
    +"Buesche."]) 
  
-#define D_STEINWALD\
+#define D_STEINWALD \
 ([1:"Der Steinwald hat ein ganz besonderes, eigenes Flair: "\
    +"Die versteinerten Baeume verleihen der ganzen "\
    +"Szenerie einen recht unheimlichen Eindruck. ",\
@@ -121,7 +121,7 @@ wind, stadt, steinstadt, stein, gewaechse
 /* Neue Details: flair, eindruck, szenerie */
 
  
-#define D_BAEUME\
+#define D_BAEUME \
 ([1:"Die Baeume sind voellig versteinert. Die Blaetter und "\
    +"Aeste der Baeume sind teilweise rasiermesserscharf.",\
   2:"Die Baeume bestehen vollkommen aus kalten Stein. Die "\
@@ -133,7 +133,7 @@ wind, stadt, steinstadt, stein, gewaechse
 
 /* Neue Details: blaetter, aeste, vorsicht(?) */
 
-#define D_BUESCHE\
+#define D_BUESCHE \
 ([1:"Die Buesche sind, genauso wie der Rest hier, total "\
    +"versteinert. Die Aeste der Buesche sehen gefaehrlich "\
    +"aus.",\
@@ -143,7 +143,7 @@ wind, stadt, steinstadt, stein, gewaechse
 3:"Die Buesche sind total versteinert und bestehen aus "\
    +"kalten, leblosen Fels."])
 
-#define D_PFLANZEN\
+#define D_PFLANZEN \
 ([1:"Die Pflanzen hier - Buesche, Baeume, Graeser, ... - "\
    +"sind versteinert.",\
   2:"Alle Pflanzen hier sind vollkommen versteinert.",\
@@ -151,7 +151,7 @@ wind, stadt, steinstadt, stein, gewaechse
    +"versteinert."])
 
 
-#define D_GRAS\
+#define D_GRAS \
 ([1:"Das Gras ist, so wie alles hier, versteinert. Der "\
   +"Stein ist hart und scharfkantig, so dass Du aufpassen "\
   +"musst, Dich nicht zu verletzen.",\
@@ -161,7 +161,7 @@ wind, stadt, steinstadt, stein, gewaechse
   +"versteinerte. Du musst hier ziemlich aufpassen, um "\
   +"Dich nicht zu verletzen."])
 
-#define D_WIND\
+#define D_WIND \
 ([1:"Der Wind hier herunten ist erfrischend wie sonst "\
   +"nirgends.",\
   2:"Der Wind scheint hier herunten von ueberall "\
@@ -170,7 +170,7 @@ wind, stadt, steinstadt, stein, gewaechse
   3:"Hier herunten ist der Wind weitaus erfrischender als "\
   +"in der Steinstadt. Er scheint von ueberall herzuwehen."])
 
-#define D_BODEN\
+#define D_BODEN \
 ([1:"Der Boden ist mit Gras bedeckt - mit versteinertem "\
   +"Gras, welches empfindlich scharfkantig und hart "\
   +"aussieht. Du siehst noch etliche andere Pflanzen.",\
@@ -179,14 +179,14 @@ wind, stadt, steinstadt, stein, gewaechse
   3:"Am Boden waechst - oder besser wuchs - Gras, welches "\
   +"sich nun in scharfkantiges Gestein verwandelt hat."])
 
-#define D_DECKE\
+#define D_DECKE \
 ([1:"Du kannst sie im Schein Deiner Lichtquelle nicht "\
   +"erkennen.",\
   2:"Du kannst sie nicht erkennen.",\
   3:"Trotz Deiner Lichtquelle kannst Du sie nicht erkennen."])
 
 
-#define D_HOEHLE\
+#define D_HOEHLE \
 ([1:"Die Hoehle ist riesengross, so gross, dass Du "\
   +"im Schein Deiner Lampe die Decke nicht ausmachen "\
   +"kannst. In ihr befindet sich ein Wald, der "\
@@ -198,24 +198,24 @@ wind, stadt, steinstadt, stein, gewaechse
   +"ihr befindet sich ein Wald, der aus Stein zu bestehen "\
   +"scheint."])
 
-#define D_SCHEIN\
+#define D_SCHEIN \
 ([1:"Na, der Schein Deiner Lichtquelle!",\
   2:"Naja, der Schein der Lichtquelle, die Du bei Dir traegst.",\
   3:"Deiner Lichtquelle."])
 
-#define D_LICHTQUELLE\
+#define D_LICHTQUELLE \
 ([1:"Die hast Du bei Dir,oder?",\
   2:"Na, die hast Du bei Dir.",\
   3:"Die, die Du bei Dir traegst."])
 
-#define D_STADT\
+#define D_STADT \
 ([1:"Die Steinstadt hast Du bereits hinter Dir gelassen.",\
   2:"Du siehst hier keine Steinstadt. Diese liegt schon "\
    +"hinter Dir ...",\
   3:"Die Steinstadt liegt bereits zurueck, Du kannst sie "\
    +"von hier nicht erkennen."])
 
-#define D_STEIN\
+#define D_STEIN \
 ([1:"Alles hier besteht aus weissem Stein. Der Stein ist "\
    +"seltsam erwaermt.",\
   2:"Der Stein ist grau und erwaermt. Alles hier, die "\
@@ -225,7 +225,7 @@ wind, stadt, steinstadt, stein, gewaechse
   +"und seltsam erwaermt. Alles hier in dieser Hoehle "\
   +"besteht aus diesem Stein."])
   
-#define D_FLAIR\
+#define D_FLAIR \
 ([1:"Hier herrscht ein eigentuemliches Flair ... noch "\
    +"nie zuvor hast Du so etwas wie hier gesehen ...",\
   2:"Das Flair ist sehr eigentuemlich ... alles wirkt "\
@@ -234,7 +234,7 @@ wind, stadt, steinstadt, stein, gewaechse
    +"faziniert Dich eher als das es Dich abschreckt."])
 
   /*Szenerie == Eindruck*/
-#define D_EINDRUCK\
+#define D_EINDRUCK \
 ([1:"Obwohl das alles hier einen unheimlichen "\
    +"Eindruck vermittelt, hast Du keine Angst.",\
   2:"Das alles hier sieht recht unheimlich aus, doch "\
@@ -244,12 +244,12 @@ wind, stadt, steinstadt, stein, gewaechse
 
   /* Neues Detail: Angst */
    
-#define D_ANGST\
+#define D_ANGST \
 ([1:"Du hast keine Angst.",\
   2:"Du verspuerst keinerlei Angst.",\
   3:"Komisch ... Du verspuerst nicht die geringste Angst."])
 
-#define D_BLAETTER\
+#define D_BLAETTER \
 ([1:"Die Blaetter der Baeume sind rasiermesserscharf. "\
    +"Du musst schon sehr aufpassen, dass Du Dich nicht "\
    +"an ihnen verletzt.",\
@@ -260,7 +260,7 @@ wind, stadt, steinstadt, stein, gewaechse
   3:"Die extrem scharfen Blaetter koennen Dich leicht "\
    +"verletzen!"])
 
-#define D_AESTE\
+#define D_AESTE \
 ([1:"Die Aeste sind durch die Versteinerung extrem spitz "\
    +"geworden. Du kannst Dich leicht an ihnen verletzen, "\
    +"wenn Du nicht aufpasst.",\
@@ -271,12 +271,12 @@ wind, stadt, steinstadt, stein, gewaechse
 
  /* Neues Detail: Versteinerung */
 
-#define D_VERSTEINERUNG\
+#define D_VERSTEINERUNG \
 ([1:"Alles hier wurde irgendwie versteinert ... aber wie?",\
   2:"Irgenwie wurde hier alles versteinert ... seltsam,oder?",\
   3:"Hier wurde alles zu Stein."]);
 
-#define D_VORSICHT\
+#define D_VORSICHT \
 ([1:"Du musst vorsichtig sein, sonst wirst Du Dich hier "\
    +"furchtbar verletzen.",\
   2:"Die Aeste und Blaetter sind hier sehr gefaehrlich, Du "\

@@ -79,7 +79,7 @@
 #define DHIST_LEN 40
 
 #define DRUID_ENHANCEMENT 1.10
-#define XP_PER_LEVEL\
+#define XP_PER_LEVEL \
 ({10000, 25000, 50000, 100000, 200000, 300000, 500000, 750000,\
  1000000, 1250000, 1700000, 2200000, 2800000, 3500000, 5500000})
   
@@ -136,7 +136,7 @@
 #define E_GAFFO ({ ({EIS, FEUER}), ({HUMUS, WASSER})})
 
 // Verknuepfungen
-#define ELEMENT2TERRAIN\
+#define ELEMENT2TERRAIN \
      ([FEUER: TT_FEUER,\
        WASSER:TT_WASSER,\
        HUMUS: TT_HUMUS,\
@@ -146,7 +146,7 @@
        GEIST: TT_GEIST,\
        "default": ({})])
 
-#define ELEMENT2DOMAINS\
+#define ELEMENT2DOMAINS \
      ([FEUER: D_FEUER,\
        WASSER:D_WASSER,\
        HUMUS: D_HUMUS,\
@@ -157,7 +157,7 @@
        "default": ({})])
        
 // COLORS
-#define ELEMENT_COLORS\
+#define ELEMENT_COLORS \
       ([WASSER: ANSI_BLUE,\
         FEUER:  ANSI_RED,\
         HUMUS:  ANSI_GREEN,\
@@ -168,7 +168,7 @@
       ])
 
 // Elemente und ihre Schaeden
-#define ELEMENT_DAMAGE\
+#define ELEMENT_DAMAGE \
      ([FEUER: DT_FIRE,\
        WASSER:DT_WATER,\
        HUMUS: DT_POISON,\
@@ -178,7 +178,7 @@
        GEIST:DT_MAGIC\
       ]) 
 
-#define COMPLEMENT_ELEMENTS\
+#define COMPLEMENT_ELEMENTS \
      ([FEUER: WASSER,\
        WASSER: FEUER,\
        HUMUS: EIS,\
@@ -189,7 +189,7 @@
        "default":"default"])
 
 /* Erlaubte Ziele des Luftelementars */
-#define LUFT_ZIELE\
+#define LUFT_ZIELE \
   (["midas":({"/d/ebene/Midas/room/room_c5"}),\
     "kyranda":({"/d/ebene/lamuerte/burg/weg/13x9y"}),\
     "feenschloss":({"/d/ebene/ronja/feenquest/room/turm19"}),\
@@ -225,7 +225,7 @@
 ])
 
 /* Erlaubte Ziele des Erzelementars */
-#define ERZ_TRANSPORT\
+#define ERZ_TRANSPORT \
 ([\
     "midas":({"/d/ebene/Midas/room/room_c5"}),\
     "dhrkion":({"/d/unterwelt/zordan/dhrkion/room/weg-b5"}),\

@@ -319,5 +319,5 @@ protected void save();
 //               string description)      Beschreibung des Tasks fuer Debug
 
 /** predefined calls */
-#define QCALL_SOLVED\
+#define QCALL_SOLVED \
   ({QM,"OnSolved"})

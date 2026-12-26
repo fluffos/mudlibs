@@ -1,4 +1,4 @@
-#define LANG_1\
+#define LANG_1 \
   ([0: "Du stehst in einem dunklen Raum des Gewoelbes, alles ist richtig "\
        "unheimlich hier. ",\
     1: "Du befindest Dich in einem unheimlichen Gewoelbe, hier ist es "\
@@ -10,7 +10,7 @@
     4: "Dieser Raum des Gewoelbes ist richtig unheimlich und "\
        "unangenehm. "])
 
-#define LANG_2\
+#define LANG_2 \
   ([0: "Die Waende hier sind schon alt, und an allen Seiten broeckelt schon "\
        "der Zement heraus. ",\
     1: "Die Waende sehen schon ziemlich mitgenommen aus, der Zement ist nur "\
@@ -23,7 +23,7 @@
        "herausfliesst, liegt wohl daran, dass alles hier schon sehr alt "\
        "ist. "])
 
-#define LANG_3\
+#define LANG_3 \
   ([0: "Ausserdem riecht es hier ganz verfault, der schwache Luftzug "\
        "traegt die Faeulnis durch alle Gaenge. ",\
     1: "Du spuerst einen schwachen Luftzug, der die verfaulte Stimmung "\
@@ -35,7 +35,7 @@
     4: "Hier in dem Gang riecht es sehr stark nach etwas Verfaultem. Auch "\
        "spuerst Du einen schwachen Windzug. "])
 
-#define LANG_4_LICHT\
+#define LANG_4_LICHT \
   ([0: "Eine schwache Lichtquelle erhellt den Raum ein wenig, damit kannst "\
        "Du auch einiges sehen. ",\
     1: "An der Wand haengt eine Fackel, die den Raum ein wenig heller "\
@@ -47,7 +47,7 @@
     4: "Ein schwacher Lichtschein, eine Fackel an der Wand, erhellt diesen "\
        "finsteren Raum ein wenig. "])
 
-#define LANG_5\
+#define LANG_5 \
   ([0: "Am Boden liegt lauter Dreck und Staub, hier hat sicher schon lange "\
        "keiner mehr sauber gemacht. ",\
     1: "Wenn nicht soviel Dreck und Staub hier ueberall umher liegen "\
@@ -59,7 +59,7 @@
     4: "Der Dreck und Staub, der hier ueberall herumliegt, macht den Raum "\
        "hier nicht gerade sehr gemuetlich. "])
 
-#define D_RAUM\
+#define D_RAUM \
   ([0: "Der Raum hier ist mehr als Gang zu definieren. Ueberall Waende, "\
        "Dreck und Staub.",\
     1: "Hier liegt ueberall Dreck und Staub herum, ausserdem ist der Raum "\
@@ -67,7 +67,7 @@
     2: "In diesem Raum hier, der mehr aussieht wie ein Gang, liegt ein "\
        "Haufen Dreck und Staub. "])
 
-#define D_GEWOELBE\
+#define D_GEWOELBE \
   ([0: "Ja genau, Du stehts hier in einem Raum des Gewoelbes, richtig "\
        "unheimlich hier. ",\
     1: "Dieses unterirdische Gewoelbe vermittelt einen unguten Eindruck. "\
@@ -75,7 +75,7 @@
     2: "Hier in diesem geheimen Gewoelbe herrscht eine komische "\
        "Atmosphaere, richtig unheimlich ..."])
 
-#define D_DUNKELHEIT\
+#define D_DUNKELHEIT \
   ([0: "Hier ist es ziemlich duester, der Raum ist nicht gerade gut "\
        "erleuchtet. ",\
     1: "Die Dunkelheit ist sehr beaengstigend. Ausserdem ist hier alles "\
@@ -84,7 +84,7 @@
        "ist hier schlecht beleuchtet und das Gefuehl ist richtig "\
        "unangenehm. "])
 
-#define D_WAND\
+#define D_WAND \
   ([0: "Die Waende hier sind sehr alt und sehen schon ziemlich mitgenommen "\
        "aus, sie sind sehr staubig und ueberall rinnt schon der Zement "\
        "herunter. ",\
@@ -93,13 +93,13 @@
     2: "Viel Zement rinnt an den Waenden herunter, sie sind sehr "\
        "staubig und in wirklich keinen guten Zustand mehr. "])
 
-#define D_SEITE\
+#define D_SEITE \
   ([0: "Auf allen Seiten, ist Dreck und Staub. Egal wohin Du schaust, Dein "\
        "Gefuehl wird nicht besser. ",\
     1: "Du schaust nach allen Seiten, was suchst Du eigentlich? ",\
     2: "Die Seiten sind voller Dreck und Staub, richtig ungemuetlich. "])
 
-#define D_ZEMENT\
+#define D_ZEMENT \
   ([0: "Der Zement rinnt an der Wand herunter, zwischen den Steinen "\
        "broeckelt genug davon heraus. ",\
     1: "Zwischen den Mauersteinen rinnt der Zement heraus und an der Wand "\
@@ -108,7 +108,7 @@
     2: "Viel von diesem Zement rinnt an der Wand entlang runter und bleibt "\
        "am Boden liegt, dort sammelt sich der ganze Staub. "])
 
-#define D_STAUB\
+#define D_STAUB \
   ([0: "Der Staub ist richtig ungut, man hat kaum genug Luft, um richtig "\
        "zu atmen. Ueberall am Boden liegt Staub und Dreck. ",\
     1: "Der Boden ist voll davon, nur Staub und Dreck, auch die Luft wirkt "\
@@ -116,7 +116,7 @@
     2: "Egal wo Du hinblickst, ueberall am Boden liegt Dreck und Staub, "\
        "auch die Luft ist nicht die Beste. "])
 
-#define D_STEIN\
+#define D_STEIN \
   ([0: "Die Mauern und Waende hier bestehen gaenzlich aus Steinen, "\
        "irgendwer hat sich da viel Arbeit gemacht, das alles aufzubauen. ",\
     1: "Das gesamte Gewoelbe hier besteht aus diesen Steinen, sie sind "\
@@ -124,7 +124,7 @@
     2: "Alle Mauern sind aus den Steinen gebaut, sie sind zwar dreckig, "\
        "aber doch noch einigermassen stabil. "])
 
-#define D_LUFT\
+#define D_LUFT \
   ([0: "Die Luft ist ziemlich unrein, voller Staub, Du tust Dir mit dem "\
        "Atmen schwer. ",\
     1: "Also hier drinnen, ist die Luft nicht sehr gut, sie ist voller "\
@@ -132,7 +132,7 @@
     2: "Als Luft kann man das hier unten nicht mehr bezeichnen, das ist "\
        "mehr Dreck als Atemvorrat. "])
 
-#define D_ZUG\
+#define D_ZUG \
   ([0: "Du spuerst einen schwachen Luftzug durch die Gaenge fegen, der "\
        "einen komischen Gestank verbreitet. ",\
     1: "Der schwache Luftzug ist das einzige, was einigermassen frische "\
@@ -140,14 +140,14 @@
     2: "Die Luft ist trotz des schwachen Luftzuges, der wenig neue Luft "\
        "zum atmen bringt, voll mit Staub. "])
 
-#define D_GANG\
+#define D_GANG \
   ([0: "Das ganze Gewoelbe hier besteht aus dreckigen Gaengen, die sich "\
        "weit verzweigen. ",\
     1: "Hier gibt es viele Gaenge, sehr duester und dreckig. Ist halt so "\
        "ueblich in einem Gewoelbe. ",\
     2: "Die Gaenge hier sind recht dreckig und weit verzweigt. "])
 
-#define D_LICHT\
+#define D_LICHT \
   ([0: "Die Lichtquelle macht es ein wenig heller hier, hier ist es ohnehin "\
        "sehr duester. ",\
     1: "Die Dunkelheit wird etwas durch das Licht erhellt, aber man sieht "\
@@ -155,7 +155,7 @@
     2: "Wenn hier kein Licht waere, wuerdest Du voellig im Dunkeln stehen, "\
        "schrecklich dies vorzustellen. "])
 
-#define D_BODEN\
+#define D_BODEN \
   ([0: "Der Boden ist furchtbar, alles ist voller Staub und Dreck, hier "\
        "sollte mal wer den Dreck wegraeumen. ",\
     1: "Am Boden liegt lauter Schmutz und Dreck, ein sehr ungemuetlicher "\
@@ -163,14 +163,14 @@
     2: "Ueberall am Boden verstreut findest Du Staub und Dreck, das muss "\
        "alles schon sehr alt hier sein. "])
 
-#define D_FAUL\
+#define D_FAUL \
   ([0: "Der faule Geruch wird durch die Gaenge getragen, vielleicht riechst "\
        "Du mehr. ",\
     1: "Diesen faulen Geruch kann man nicht beschreiben, Du solltest besser "\
        "daran riechen. ",\
     2: "Mit riechen bist Du sicher besser dran. "])
 
-#define D_EINDRUCK\
+#define D_EINDRUCK \
   ([0: "Der Eindruck des Gewoelbes ist nicht gerade gut. Hier ist es "\
        "ziemlich ungemuetlich, und Dein Gefuehl sagt Dir auch nichts "\
        "besseres. ",\
@@ -179,7 +179,7 @@
     2: "Furchtbar, dieser Eindruck, und erst das Gefuehl, am liebsten "\
        "willst Du nach Hause. "])
 
-#define D_ZUSTAND\
+#define D_ZUSTAND \
   ([0: "Der Zustand der Mauern ist nicht gerade der Beste, aber sie "\
        "scheinen noch relativ stabil zu sein. ",\
     1: "Die Waende hier sind nicht gerade in einem Traumzustand, aber es "\
@@ -187,7 +187,7 @@
     2: "In einem guten Zustand sind die Waende und Mauern nicht, aber sie "\
        "erfuellen wenigstens Sinn und Zweck. "])
 
-#define D_SINN\
+#define D_SINN \
   ([0: "Der Sinn und Zweck der Mauern ist es, eine kleine Ordnung in das "\
        "Gewoelbe hier zu bringen.",\
     1: "Die Mauer haben als Sinn und Zweck, dass man nicht gleich ueberall "\
@@ -195,28 +195,28 @@
     2: "Wenn die Mauern nicht da waeren, haette das Gewoelbe hier keinen "\
        "wirklichen Sinn. "])
 
-#define D_DECKE\
+#define D_DECKE \
   ([0: "Die Decke ist finster und staubig, wie alles hier. ",\
     1: "An der Decke siehst Du nichts besonderes, ausser viel Staub und "\
        "Dreck. Nicht viel besser als auf dem Boden. ",\
     2: "Wenn es nicht so finster an der Decke waere, wuerdest Du auch mehr "\
        "erkennen koennen. "])
 
-#define SM_DEFAULT\
+#define SM_DEFAULT \
   ([0: "Die Luft riecht ziemlich stark nach irgendetwas Verfaultem, ist "\
        "aber nicht naeher zu definieren. ",\
     1: "Hier stinkt es nach Faeulnis, Pfui. ",\
     2: "Alles was Du riechen kannst ist der Gestank, den der Wind "\
        "hereintraegt. "])
 
-#define SM_VERFAULTES\
+#define SM_VERFAULTES \
   ([0: "Stinkt wirklich furchtbar, da koennte einem ja ziemlich schlecht "\
        "werden. ",\
     1: "Das stinkt wie verfaulte Knochen und so, grauenhaft. ",\
     2: "Widerlich der Geruch, wie wenn sich jemand 100 Jahre nicht "\
        "gewaschen haette. "])
 
-#define SO_DEFAULT\
+#define SO_DEFAULT \
   ([0: "Du hoerst nur ganz schwach den Luftzug durch das Gewoelbe blasen. ",\
     1: "Das einzige das Du zu vernehmen vermagst, ist der schwache "\
        "Luftzug, der den Gestank durch das Gewoelbe traegt. ",\

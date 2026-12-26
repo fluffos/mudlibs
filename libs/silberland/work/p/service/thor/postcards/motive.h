@@ -1,4 +1,4 @@
-#define MOTIVE\
+#define MOTIVE \
 ([ "elch":\
    "\n"\
    "   ^-^-^-@@-^-^-^ \n"\
@@ -100,7 +100,7 @@
    "    (___)                                \n"\
    "\n"])
 
-#define MOTIVE2\
+#define MOTIVE2 \
 ([ "kerze":\
    "\n"\
    "               /\\         \n"\
@@ -161,7 +161,7 @@
    "                   ~~~~---------~~~~                      \n"\
    "\n" ])
 
-#define MOTIVE3\
+#define MOTIVE3 \
 ([ "schwan":\
    "\n"\
    "                             ...,ooooooooo......                     \n"\
@@ -242,7 +242,7 @@
    "             V       \n"\
    "\n" ])
 
-#define MOTIVE4\
+#define MOTIVE4 \
 ([ "liebe":\
    "\n"\
    "                  ________________                           \n"\
@@ -308,7 +308,7 @@
    "       '...(____)z z(____)...'       \n"\
    "\n" ])
 
-#define MOTIVE_GRATS\
+#define MOTIVE_GRATS \
 ([ "storch":\
    "\n"\
    "                  _.--.                             \n"\

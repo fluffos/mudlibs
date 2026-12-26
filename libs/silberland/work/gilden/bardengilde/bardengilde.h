@@ -57,14 +57,14 @@
 
 // MUSS ERST NOCH RICHTIG GESETZT WERDEN
 
-#define XP_PER_LEVEL\
+#define XP_PER_LEVEL \
 ({10000, 25000, 50000, 100000, 200000, 300000, 500000, 750000,\
  1000000, 1250000, 1700000, 2200000, 2800000, 3500000, 5500000})
 
-#define UID_ALLOWED\
+#define UID_ALLOWED \
   ({"GUILD.bardengilde", "GUILD.barden_spells", "andyl"})
 
-#define FN_TASK_ALLOWED\
+#define FN_TASK_ALLOWED \
   ({"/d/ebene/andyl/scharlatan/room/fakegilde",\
    "/d/gebirge/angrox/npc/skelett",\
    "/d/gebirge/angrox/npc/zombie",\

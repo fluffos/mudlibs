@@ -107,7 +107,7 @@
         GOD_LVL:                                "Gott"\
   ])
 
-#define WIZ_FEMALE_TITLES\
+#define WIZ_FEMALE_TITLES \
   ([    PLAYER_LVL:                             "Spielerin",\
         SEER_LVL:                               "Seherin",\
         ARCHSEER_LVL:                           "Erzseherin",\

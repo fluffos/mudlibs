@@ -79,13 +79,13 @@
 #define write_paladin_log(x,y) write_file(LOG(x), ctime()+": "+y)
 #define write_error_log(x)  write_file(LOG("paladine.error"), ctime()+": "+x)
 
-#define MONEY_PER_LEVEL\
+#define MONEY_PER_LEVEL \
   ({10000, 20000, 30000, 40000, 50000, 75000, 100000, 125000,\
         200000, 300000, 400000, 500000, 750000, 1000000, 15000000})
-#define XP_PER_LEVEL\
+#define XP_PER_LEVEL \
   ({10000, 25000, 50000, 100000, 150000, 250000, 300000, 350000,\
 	400000, 450000, 500000, 1000000, 2000000, 3500000, 5000000})
-#define UID_ALLOWED\
+#define UID_ALLOWED \
   ({"GUILD.paladine", "GUILD.pal_spells", "zordan", "angrox"})
 
 #define KETZER_AMULETT "/d/dschungel/feyaria/tijara/armour/amulett"
@@ -93,7 +93,7 @@
 #define DIEB_DOLCH ({"/d/ebene/lamuerte/burg/obj/dolch",\
                      "/d/ebene/lamuerte/burg/obj/dolch_normal"})
   
-#define FN_TASK_ALLOWED\
+#define FN_TASK_ALLOWED \
   ({"/d/gebirge/angrox/npc/ghoul",\
    "/d/gebirge/angrox/npc/skelett",\
    "/d/gebirge/angrox/npc/zombie",\
