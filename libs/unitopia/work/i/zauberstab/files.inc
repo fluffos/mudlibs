@@ -84,7 +84,6 @@
 // Hoffentlich nirgends doppelt und nirgends zu wenig.
 //
 
-#pragma strong_types
 
 private mixed *expand_wildcards(string str) {
     string *wild_files, *files, *ret;

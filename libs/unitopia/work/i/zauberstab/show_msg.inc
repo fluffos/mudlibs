@@ -25,7 +25,6 @@
 // Hoffentlich nirgends doppelt und nirgends zu wenig.
 //
 
-#pragma strong_types
 
   W("Design:\n");
   W("-------\n");

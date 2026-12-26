@@ -223,7 +223,6 @@
 
 #include <inherit_list.h>
 
-#pragma strong_types
 #pragma verbose_errors
 
 int z_markiere(string str)

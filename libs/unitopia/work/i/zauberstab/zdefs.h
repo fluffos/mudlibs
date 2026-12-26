@@ -37,7 +37,6 @@
 // Hoffentlich nirgends doppelt und nirgends zu wenig.
 //
 
-#pragma strong_types
 
 #undef DEBUG
 

@@ -100,7 +100,6 @@
 // Hoffentlich nirgends doppelt und nirgends zu wenig.
 //
 
-#pragma strong_types
 #pragma verbose_errors
 
 private string expand_controls(string strc)

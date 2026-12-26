@@ -54,7 +54,6 @@
 // Hoffentlich nirgends doppelt und nirgends zu wenig.
 //
 
-#pragma strong_types
 
 // infos struct
 #define I_FUNC 0

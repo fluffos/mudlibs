@@ -7,7 +7,6 @@
 //              Parsec  (27.06.00) MAX_SUM_WISSEN -> query_soll_wissen()
 
 
-#pragma strong_types
 
 private int max_quest, max_game, soll_wissen;
 

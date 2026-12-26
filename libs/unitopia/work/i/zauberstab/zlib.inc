@@ -105,7 +105,6 @@
 // Hoffentlich nirgends doppelt und nirgends zu wenig.
 //
 
-#pragma strong_types
 
 string check_invis(int i, string str) {
     if (i==V_VIS)

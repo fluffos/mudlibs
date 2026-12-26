@@ -17,7 +17,6 @@
 // Hoffentlich nirgends doppelt und nirgends zu wenig.
 //
 
-#pragma strong_types
 
 private string j_name(object what)
 {

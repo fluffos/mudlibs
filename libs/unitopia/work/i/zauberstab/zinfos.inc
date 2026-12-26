@@ -227,7 +227,6 @@
 #include <level.h>
 #include <notify_fail.h>
 
-#pragma strong_types
 
 private string get_map_file(string str)
 {
