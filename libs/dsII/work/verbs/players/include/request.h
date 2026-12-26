@@ -1,7 +1,7 @@
 #ifndef l_request_h
 #define l_request_h
 
-nosave void create();
+void create();
 
 mixed can_request();
 mixed can_request_str_from_liv(string str, object who);

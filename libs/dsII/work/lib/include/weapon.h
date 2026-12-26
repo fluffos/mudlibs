@@ -1,8 +1,8 @@
 #ifndef l_weapon_h
 #define l_weapon_h
 
-nosave void create();
-nosave void init();
+void create();
+void init();
 mixed direct_remove_obj();
 mixed direct_unwield_obj();
 mixed direct_wear_obj();

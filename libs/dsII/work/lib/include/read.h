@@ -1,7 +1,7 @@
 #ifndef l_read_h
 #define l_read_h
 
-nosave void create();
+void create();
 
 mixed direct_read_obj();
 mixed direct_read_str_word_obj(string str);

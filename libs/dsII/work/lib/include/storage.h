@@ -1,7 +1,7 @@
 #ifndef l_storage_h
 #define l_storage_h
 
-nosave void create();
+void create();
 varargs void reset(int count);
 
 mixed direct_close_obj(object ob, string id);
