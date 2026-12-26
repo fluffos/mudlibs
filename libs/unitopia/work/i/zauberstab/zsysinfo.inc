@@ -96,7 +96,7 @@ int z_sysinfo(string str)
     W(sprintf("voluntary context switches:       %10d\n",us[14]));
     W(sprintf("involuntary context switches:     %10d\n",us[15]));
 
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
     {
 	W(sprintf("Anzahl Objekte:                   %10d (%10d)\n",
 	        efun::driver_info(DI_NUM_OBJECTS_IN_LIST),

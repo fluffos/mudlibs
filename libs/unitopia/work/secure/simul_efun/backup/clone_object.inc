@@ -179,7 +179,7 @@ object clone_object(mixed toclone)
     if(clone)
     {
         clones[clone,0] = efun::load_name(previous_object());
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
         clones[clone,1] = efun::driver_info(DI_TRACE_CURRENT)[<2][TRACE_LOC];
         clones[clone,2] = efun::driver_info(DI_TRACE_CURRENT_AS_STRING);
 #else

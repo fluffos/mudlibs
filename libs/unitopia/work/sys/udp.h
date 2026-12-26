@@ -49,7 +49,7 @@
 #define LOCAL_NAME	MUD_NAME
 
 /* #define LOCAL_UDP_PORT	SECURITY->do_debug("udp_port");  // CD */
-#if __EFUN_DEFINED__(query_udp_port)
+#if 0 /* __EFUN_DEFINED__(query_udp_port) */
 #define LOCAL_UDP_PORT  query_udp_port()
 #else
 #include "driver_info.h"

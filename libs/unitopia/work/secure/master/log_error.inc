@@ -365,7 +365,7 @@ void save_objects_for_renewal(string *names)
     object ob;
     
     if(strstr(object_name(previous_object()),"/obj/zauberstab#") ||
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
 	efun::driver_info(DI_TRACE_CURRENT)[<2][TRACE_PROGRAM] !=
 #else
 	efun::debug_info(DINFO_TRACE, DIT_CURRENT)[<2][TRACE_PROGRAM] !=
@@ -388,7 +388,7 @@ void save_objects_for_renewal(string *names)
 void finish_renewal(int failure, object new_clone)
 {
     if(strstr(object_name(previous_object()),"/obj/zauberstab#") ||
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
 	efun::driver_info(DI_TRACE_CURRENT)[<2][TRACE_PROGRAM] !=
 #else
 	efun::debug_info(DINFO_TRACE, DIT_CURRENT)[<2][TRACE_PROGRAM] !=
@@ -925,7 +925,7 @@ private void log_runtime_error(string err, string prg, string curobj,
 			      int line, mixed* stack, mixed culprit, int caught, int warn)
 {
     if(warn)
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
 	debug_message(efun::driver_info(DI_TRACE_CURRENT_AS_STRING), DMSG_STDOUT | DMSG_LOGFILE | DMSG_STAMP);
 #else
 	debug_message(efun::debug_info(DINFO_TRACE,DIT_STR_CURRENT),
@@ -964,7 +964,7 @@ private void log_runtime_error(string err, string prg, string curobj,
     // Objekt suchen, da diese meist daran Schuld haben
     if(!warn && curobj && (curobj + ".c" == SIMUL_EFUN || curobj[0..4] == "/obj/"))
     {
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
 	mixed* error_trace = efun::driver_info(DI_TRACE_LAST_ERROR);
 #else
 	mixed* error_trace = efun::debug_info(DINFO_TRACE, DIT_ERROR);
@@ -992,7 +992,7 @@ private void log_runtime_error(string err, string prg, string curobj,
     }
     else if(!warn && (curobj == object_name() || curobj == "/apps/control"))
     {
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
 	mixed* error_trace = efun::driver_info(DI_TRACE_LAST_ERROR);
 #else
 	mixed* error_trace = efun::debug_info(DINFO_TRACE, DIT_ERROR);
@@ -1026,7 +1026,7 @@ protected void runtime_error(string err, string prg, string curobj, int line, mi
 {
     limited_eval((: log_runtime_error :), EV_LIMIT_ERROR,
 	err, add_slash(prg), add_slash(curobj), line,
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
 	reverse(map(efun::driver_info(DI_TRACE_LAST_ERROR)[1..<1],#'[,TRACE_OBJECT)),
 #else
 	reverse(map(efun::debug_info(DINFO_TRACE, DIT_ERROR)[1..<1],#'[,TRACE_OBJECT)),
@@ -1066,7 +1066,7 @@ void do_log_error(string err, string prg, string curobj, int line, string *debug
     debug_message("do_error: " + err,DMSG_STDOUT|DMSG_LOGFILE|DMSG_STAMP);
     debug_message("program: " + prg + ", object: " + curobj + " line " +
 	    line + "\n",DMSG_STDOUT|DMSG_LOGFILE|DMSG_STAMP);
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
     debug_message(efun::driver_info(DI_TRACE_CURRENT_AS_STRING),
 	    DMSG_STDOUT | DMSG_LOGFILE);
 #else

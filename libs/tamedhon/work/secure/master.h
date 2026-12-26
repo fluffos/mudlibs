@@ -145,7 +145,7 @@ string      *mk_rec_list(string str);
 void        udp_query(string query,string host,int port);
 
 // Fuer ldmud 3.5.3
-#if ! __EFUN_DEFINED__(strlen)
+#if 0 /* ! __EFUN_DEFINED__(strlen) */
 #define strlen(s) \
     sizeof(s)
 #endif
@@ -156,12 +156,12 @@ void        udp_query(string query,string host,int port);
     efun::object_info(ob, OI_ONCE_INTERACTIVE)
 #endif
 
-#if ! __EFUN_DEFINED__(seteuid)
+#if 0 /* ! __EFUN_DEFINED__(seteuid) */
 #define seteuid(s) \
     (efun::configure_object(efun::this_object(), OC_EUID, s), efun::geteuid() == s)
 #endif
 
-#if ! __EFUN_DEFINED__(disable_commands)
+#if 0 /* ! __EFUN_DEFINED__(disable_commands) */
 #define disable_commands() \
     efun::configure_object(efun::this_object(), OC_COMMANDS_ENABLED, 0)
 #endif

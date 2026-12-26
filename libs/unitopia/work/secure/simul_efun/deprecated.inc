@@ -1,4 +1,4 @@
-#if ! __EFUN_DEFINED__(strlen)
+#if 0 /* ! __EFUN_DEFINED__(strlen) */
 int strlen(string str)
 {
     return sizeof(str);
@@ -103,7 +103,7 @@ varargs int tail(string file)
     return 1;
 }
 
-#if ! __EFUN_DEFINED__(enable_commands)
+#if 0 /* ! __EFUN_DEFINED__(enable_commands) */
 
 void enable_commands()
 {
@@ -115,7 +115,7 @@ void enable_commands()
 
 #endif
 
-#if ! __EFUN_DEFINED__(disable_commands)
+#if 0 /* ! __EFUN_DEFINED__(disable_commands) */
 
 void disable_commands()
 {
@@ -136,7 +136,7 @@ varargs int* query_limits(int def)
 
 #endif
 
-#if ! __EFUN_DEFINED__(query_load_average)
+#if 0 /* ! __EFUN_DEFINED__(query_load_average) */
 
 string query_load_average()
 {
@@ -179,7 +179,7 @@ int *|string get_combine_charset(int mode)
 
 #endif
 
-#if ! __EFUN_DEFINED__(set_heart_beat)
+#if 0 /* ! __EFUN_DEFINED__(set_heart_beat) */
 
 int set_heart_beat(int flag)
 {
@@ -196,7 +196,7 @@ int set_heart_beat(int flag)
 
 #endif
 
-#if ! __EFUN_DEFINED__(query_shadowing)
+#if 0 /* ! __EFUN_DEFINED__(query_shadowing) */
 
 object query_shadowing(object ob)
 {

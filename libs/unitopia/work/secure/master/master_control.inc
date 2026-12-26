@@ -157,7 +157,7 @@ protected void slow_shut_down(int minutes)
 		"Frei:                            %d\n\n",
 		minutes, MUD_NAME, ctime(time()+30*60),
 		MAX_MALLOC_SIZE, __MAX_MALLOC__,
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
 		efun::driver_info(DI_SIZE_SYS_ALLOCATED_BLOCKS),
 		efun::driver_info(DI_SIZE_MEMORY_USED) + efun::driver_info(DI_SIZE_MEMORY_OVERHEAD),
 		efun::driver_info(DI_SIZE_MEMORY_UNUSED))
@@ -175,7 +175,7 @@ protected void slow_shut_down(int minutes)
 #ifdef MAX_MALLOC_SIZE
 void reset()
 {
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
     if (efun::driver_info(DI_SIZE_MEMORY_USED) >= MAX_MALLOC_SIZE)
 #else
     if (efun::debug_info(DINFO_DATA, DID_MEMORY)[DID_MEM_ALLOCATED] >= MAX_MALLOC_SIZE)
@@ -241,7 +241,7 @@ protected void inaugurate_master(int i)
     read_variables("all");
 #if __VERSION__ > "3.5.0-3000"
     // 100 MB should be enough for everyone. ;-)
-#if __EFUN_DEFINED__(set_limits)
+#if 0 /* __EFUN_DEFINED__(set_limits) */
     set_limits(LIMIT_MEMORY, 100000000);
     set_limits(LIMIT_EVAL, 1000000);
 #else

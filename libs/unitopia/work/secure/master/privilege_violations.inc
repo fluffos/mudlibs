@@ -282,7 +282,7 @@ varargs int mudlib_privilege_violation(string what, object who, mixed args...)
             else if(objectp(args[0]))
                 dest = args[0];
     
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
             if(dest && efun::object_info(dest, OI_SHADOW_PREV))
 #else
             if(dest && query_shadowing(dest))
@@ -306,7 +306,7 @@ varargs int mudlib_privilege_violation(string what, object who, mixed args...)
             // Genauerer Test notwendig, da z_call im selben Objekt und Include
             // wie z_erneuere ist.
             
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
             trace = efun::driver_info(DI_TRACE_CURRENT);
 #else
             trace = efun::debug_info(DINFO_TRACE, DIT_CURRENT);
@@ -512,7 +512,7 @@ varargs int mudlib_privilege_violation(string what, object who, mixed args...)
         case "query_ip":
         // who: Der Aufrufer
     
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
             trace = efun::driver_info(DI_TRACE_CURRENT);
 #else
             trace = efun::debug_info(DINFO_TRACE, DIT_CURRENT);
@@ -583,7 +583,7 @@ varargs int mudlib_privilege_violation(string what, object who, mixed args...)
         case "player_con":
         // who: das Objekt, das in den Player_container will
         // args: 0
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
             trace = efun::driver_info(DI_TRACE_CURRENT);
 #else
             trace = efun::debug_info(DINFO_TRACE, DIT_CURRENT);

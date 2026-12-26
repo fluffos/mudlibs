@@ -1656,7 +1656,7 @@ int z_dbg(string str)
     if (!obj)
 	return 0;
 
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
     if(nr == 0)
     {
         W(sprintf("O_HEART_BEAT      : %s\n", efun::object_info(obj, OC_HEART_BEAT)       ? "TRUE" : "FALSE"));
@@ -2261,7 +2261,7 @@ int z_vl(string str)
     ob = search_object(s1);
     if (!ob)
 	return 0;
-#if __EFUN_DEFINED__(variable_list)
+#if 0 /* __EFUN_DEFINED__(variable_list) */
     vars  = efun::variable_list(ob,RETURN_FUNCTION_NAME);
     flags = efun::variable_list(ob,RETURN_FUNCTION_FLAGS);
     types = efun::variable_list(ob,RETURN_FUNCTION_TYPE);

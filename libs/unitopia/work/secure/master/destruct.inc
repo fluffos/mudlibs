@@ -97,7 +97,7 @@ private varargs void destruct_error(object ob, object sh, mixed args...)
         write("Vor dir tut sich ein ganzer Riss im Raum-Zeit-Gefuege auf.\n"
               "Dieser Fehler MUSS sofort behoben werden!!!\n");
 	debug_message("FATAL: prepare_destruct(): " + msg + "\n", DMSG_STDOUT | DMSG_LOGFILE | DMSG_STAMP);
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
 	debug_message(efun::driver_info(DI_TRACE_CURRENT_AS_STRING), DMSG_STDOUT | DMSG_LOGFILE | DMSG_STAMP);
 #else
 	debug_message(efun::debug_info(DINFO_TRACE,DIT_STR_CURRENT), DMSG_STDOUT | DMSG_LOGFILE | DMSG_STAMP);
@@ -159,7 +159,7 @@ protected mixed prepare_destruct(object ob)
 	else
 	    tmp = "/room/void";
 	while (ob && (inv = first_inventory(ob)))
-#if __EFUN_DEFINED__(query_once_interactive)
+#if 0 /* __EFUN_DEFINED__(query_once_interactive) */
 	    if (query_once_interactive(inv))
 #else
 	    if (efun::object_info(inv, OI_ONCE_INTERACTIVE))

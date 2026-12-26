@@ -89,7 +89,7 @@ private varargs void __call_out (mixed args...)
 
 //    count = sizeof (coi = call_out_info ());
 
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
     count = efun::driver_info(DI_NUM_CALLOUTS);
 #else
     count = efun::debug_info (DINFO_DATA, DID_STATUS,

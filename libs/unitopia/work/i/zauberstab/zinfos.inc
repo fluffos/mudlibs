@@ -345,7 +345,7 @@ private void do_info_inherit_file(object obj, int flag)
     if (sh = query_shadowing(obj))
 	SHOW("Shadowing", FN(sh));
     type = "";
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
     if (object_info(obj, OC_HEART_BEAT))
 #else
     if (object_info(obj,OINFO_BASIC)[OIB_HEART_BEAT])

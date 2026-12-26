@@ -128,7 +128,7 @@ void sys_log(string fil, string mess)
     }
     else
     {
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
 	mixed trace = efun::driver_info(DI_TRACE_CURRENT);
 #else
 	mixed trace = efun::debug_info(DINFO_TRACE,DIT_CURRENT);

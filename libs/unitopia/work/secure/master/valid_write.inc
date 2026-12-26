@@ -503,7 +503,7 @@ mixed valid_write_acl(string file, string eff_user, string func, object caller)
                     sprintf("time: %d, file: %s, eff_user: %s, " 
                             "func: %s, caller: %O\n",
                             time(),file,eff_user,func,caller)+
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
                     efun::driver_info(DI_TRACE_CURRENT_AS_STRING)+"\n");
 #else
                     efun::debug_info(DINFO_TRACE,DIT_STR_CURRENT)+"\n");

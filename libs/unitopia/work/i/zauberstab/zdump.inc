@@ -75,7 +75,7 @@ static mixed dump_print(object ob, object tp, mixed ret)
 // Gibt den Namen und die Große des Objektes aus.
 static mixed dump_print_size(object ob, object tp, mixed ret)
 {
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
     mixed size = efun::object_info(ob, OI_DATA_SIZE);
 #else
     mixed size = efun::object_info(ob, OINFO_MEMORY, OIM_DATA_SIZE);
@@ -111,14 +111,14 @@ static mixed dump_size(object ob, object tp, mixed ret)
 	tmp = find_object(program_name(ob));
 	if (tmp && program_time(ob) <= program_time(tmp))
 	{
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
 	    return ret + efun::object_info(ob, OI_DATA_SIZE);
 #else
 	    return ret + object_info(ob,2)[OIM_DATA_SIZE];
 #endif
 	}
     }
-#if __EFUN_DEFINED__(driver_info)
+#if 0 /* __EFUN_DEFINED__(driver_info) */
     return ret + efun::object_info(ob, OI_DATA_SIZE)
                + efun::object_info(ob, OI_PROG_SIZE_TOTAL);
 #else
@@ -382,7 +382,7 @@ private object *get_next_obs(object *obs, object tp)
     if (!(i=sizeof(obs)))
 	return 0;
 
-#if __EFUN_DEFINED__(objects)
+#if 0 /* __EFUN_DEFINED__(objects) */
     object *next = efun::objects(obs[<1], 30-i);
     if (sizeof(next) < 30-i) /* wrap around */
         next += efun::objects(0, 30-i-sizeof(next));

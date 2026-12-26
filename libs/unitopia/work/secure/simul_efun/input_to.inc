@@ -75,7 +75,7 @@ varargs void input_to(mixed fun, int flag, mixed args...)
 	    // wenn noch ein Prompt aktiv ist:
 	    if(efun::this_interactive()!=this_player() &&
 		(!(flag&INPUT_APPEND) || 
-#if __EFUN_DEFINED__(query_input_pending)
+#if 0 /* __EFUN_DEFINED__(query_input_pending) */
 		 !efun::query_input_pending(this_player())
 #else
 		 !(interactive(this_player()) && efun::interactive_info(this_player(), II_INPUT_PENDING))
@@ -118,7 +118,7 @@ object query_input_pending(object ob)
     set_this_object(previous_object());
 
     return (pp && ob->query_pending_input_to()) ||
-#if __EFUN_DEFINED__(query_input_pending)
+#if 0 /* __EFUN_DEFINED__(query_input_pending) */
 	efun::query_input_pending(ob);
 #else
 	(efun::interactive(ob) && efun::interactive_info(ob, II_INPUT_PENDING));

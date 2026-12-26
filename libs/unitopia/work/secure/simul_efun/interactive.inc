@@ -57,7 +57,7 @@ int query_idle(object ob)
 {
     if(!efun::interactive(ob) && ob->is_intermud_guest())
         return (int)ob->query_intermud_idle();
-#if __EFUN_DEFINED__(interactive_info)
+#if 0 /* __EFUN_DEFINED__(interactive_info) */
     return efun::interactive_info(ob, II_IDLE);
 #else
     return efun::query_idle(ob);
@@ -66,7 +66,7 @@ int query_idle(object ob)
 
 int query_once_interactive(object ob)
 {
-#if __EFUN_DEFINED__(query_once_interactive)
+#if 0 /* __EFUN_DEFINED__(query_once_interactive) */
     if(efun::query_once_interactive(ob))
 #else
     if(efun::object_info(ob, OI_ONCE_INTERACTIVE))
@@ -137,7 +137,7 @@ object *users()
        + ((object*)PORTAL_SERVER->query_guests() || ({}));
 }
 
-#if __EFUN_DEFINED__(interactive_info)
+#if 0 /* __EFUN_DEFINED__(interactive_info) */
 nomask mixed interactive_info(object ob, int what)
 {
     switch(what)

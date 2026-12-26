@@ -66,7 +66,7 @@ protected object connect()
 #ifndef AUX_PORT
 #define AUX_PORT 33033
 #endif
-#if __EFUN_DEFINED__(query_mud_port)
+#if 0 /* __EFUN_DEFINED__(query_mud_port) */
     int port = efun::query_mud_port();
 #else
     int port = efun::interactive_info(this_player(), II_MUD_PORT);

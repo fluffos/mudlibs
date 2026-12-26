@@ -49,12 +49,12 @@ nomask void shutdown() {}
 #endif
 
 /*
-#if __EFUN_DEFINED__(set_next_reset)
+#if 0 /* __EFUN_DEFINED__(set_next_reset) */
 nomask int set_next_reset(int delay) {}
 #endif
 */
 
-#if __EFUN_DEFINED__(heart_beat_info)
+#if 0 /* __EFUN_DEFINED__(heart_beat_info) */
 nomask object *heart_beat_info() {}
 #endif
 
@@ -70,27 +70,27 @@ nomask void move_object(object ob1, object ob2) {}
 nomask void set_this_player(object ob) {}
 #endif
 
-#if __EFUN_DEFINED__(set_environment)
+#if 0 /* __EFUN_DEFINED__(set_environment) */
 nomask void set_environment(object ob1, object ob2) {}
 #endif
 
-#if __EFUN_DEFINED__(efun308)
+#if 0 /* __EFUN_DEFINED__(efun308) */
 nomask void efun308(object ob1, object ob2) {}
 #endif
 
-#if __EFUN_DEFINED__(swap)
+#if 0 /* __EFUN_DEFINED__(swap) */
 nomask void swap(object ob) {}
 #endif
 
-#if __EFUN_DEFINED__(break_point)
+#if 0 /* __EFUN_DEFINED__(break_point) */
 nomask void break_point() {}
 #endif
 
-#if __EFUN_DEFINED__(query_actions)
+#if 0 /* __EFUN_DEFINED__(query_actions) */
 nomask mixed *query_actions(mixed ob, mixed flag) {}
 #endif
 
-#if __EFUN_DEFINED__(garbage_collection)
+#if 0 /* __EFUN_DEFINED__(garbage_collection) */
 nomask varargs void garbage_collection(string filename) {}
 #endif
 
@@ -98,43 +98,43 @@ nomask varargs void garbage_collection(string filename) {}
 nomask int command(string str) {}
 #endif
 
-#if __EFUN_DEFINED__(last_instructions)
+#if 0 /* __EFUN_DEFINED__(last_instructions) */
 nomask varargs string *last_instructions(int len, int verbose) {}
 #endif
 
-#if __EFUN_DEFINED__(command_stack)
+#if 0 /* __EFUN_DEFINED__(command_stack) */
 nomask mixed *command_stack() {}
 #endif
 
-#if __EFUN_DEFINED__(command_stack_depth)
+#if 0 /* __EFUN_DEFINED__(command_stack_depth) */
 nomask int command_stack_depth() {}
 #endif
 
-#if __EFUN_DEFINED__(set_buffer_size)
+#if 0 /* __EFUN_DEFINED__(set_buffer_size) */
 nomask int set_buffer_size(int size) {}
 #endif
 
 /*
-#if __EFUN_DEFINED__(restore_value)
+#if 0 /* __EFUN_DEFINED__(restore_value) */
 nomask mixed restore_value(string str) {}
 #endif
 
-#if __EFUN_DEFINED__(save_value)
+#if 0 /* __EFUN_DEFINED__(save_value) */
 nomask string save_value(mixed m) {}
 #endif
 */
 
 /*
-#if __EFUN_DEFINED__(clones)
+#if 0 /* __EFUN_DEFINED__(clones) */
 nomask varargs object *clones(mixed m, int i) {}
 #endif
 */
 
-#if __EFUN_DEFINED__(set_connection_charset)
+#if 0 /* __EFUN_DEFINED__(set_connection_charset) */
 nomask void set_connection_charset(mixed a, int i) {}
 #endif
 
-#if __EFUN_DEFINED__(binary_message)
+#if 0 /* __EFUN_DEFINED__(binary_message) */
 nomask varargs int binary_message(mixed m, int i) {}
 #endif
 
@@ -152,20 +152,20 @@ nomask varargs string query_ip_name(object who)
 }
 #endif
 
-#if __EFUN_DEFINED__(variable_list)
+#if 0 /* __EFUN_DEFINED__(variable_list) */
 nomask varargs mixed *variable_list(object ob, int flag) {}
 #endif
 
-#if __EFUN_DEFINED__(input_to_info)
+#if 0 /* __EFUN_DEFINED__(input_to_info) */
 nomask mixed *input_to_info(object ob) {}
 #endif
 
-#if __EFUN_DEFINED__(dump_driver_info)
+#if 0 /* __EFUN_DEFINED__(dump_driver_info) */
 varargs int dump_driver_info(int what, string filename) {}
 #endif
 
 /*
-#if __EFUN_DEFINED__(query_command)
+#if 0 /* __EFUN_DEFINED__(query_command) */
 nomask string query_command() {}
 #endif
 */

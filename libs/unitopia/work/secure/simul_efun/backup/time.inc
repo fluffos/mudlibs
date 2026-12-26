@@ -574,7 +574,7 @@ int *vtimearray(int clock)
     return t[0..TM_YDAY];
 }
 
-#if __EFUN_DEFINED__(mktime)
+#if 0 /* __EFUN_DEFINED__(mktime) */
 /*
 FUNKTION: array_to_time
 DEKLARATION: int array_to_time(int* arr)
