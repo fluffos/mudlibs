@@ -101,7 +101,19 @@ nosave int send_erq(int req, mixed data, closure cb)
     return res;
 }
 
-nosave void lookup(string host, closure cb)
+nosave private void _lookup_cb(int *a, closure cb)
+{
+    if (a[0] == ERQ_OK)
+#ifdef FIX_REPLY
+		funcall(cb, map(a[1..4], (: $1 & 255 :)));
+#else
+		funcall(cb, a[1..4]);
+#endif
+    else
+		funcall(cb, 0);
+}
+
+void lookup(string host, closure cb)
 {
     int *a;
 	debug("lookup("+host+")","socketd");
@@ -110,18 +122,7 @@ nosave void lookup(string host, closure cb)
 		funcall(cb, a);
 		return;
     }
-    send_erq(ERQ_LOOKUP, host, lambda(({'a}),
-	      ({ #'?,
-    	    ({ (: $1 == $2 :), ({ #'[, 'a, 0 }), ERQ_OK }),
-			({ #'funcall, cb,
-#ifdef FIX_REPLY
-			  ({ #'map, ({ #'[..], 'a, 1, 4 }), #'&, 255 })
-#else
-			  ({ #'[..], 'a, 1, 4 })
-#endif
-			}),
-			({ #'funcall, cb, 0 })
-	      }) ));
+    send_erq(ERQ_LOOKUP, host, (: _lookup_cb($1, $(cb)) :));
 }
 
 nosave void socket_cb(int *a, int fd)
@@ -206,8 +207,7 @@ int socket_listen(int port, closure cb)
 		return -1;
     used_fd[fd]=1;
     sockets+=([ fd:0; S_LISTEN; 0; "127.0.0.1"; port; cb; ob ]);
-    send_erq(ERQ_LISTEN, ({ port/256, port&255 }), lambda(({'a}),
-      ({ #'socket_cb, 'a, fd })));
+    send_erq(ERQ_LISTEN, ({ port/256, port&255 }), (: socket_cb($1, $(fd)) :));
     return fd;
 }
 
@@ -235,8 +235,7 @@ varargs int socket_accept(int fd, closure cb, int opts)
 		return -1;
     used_fd[new_ob]=1;
     sockets+=([ new_ob:0; S_ACCEPT; opts; 0; 0; cb; ob ]);
-    send_erq(ERQ_ACCEPT, sockets[fd, S_TICKET], lambda(({'a}),
-      ({ #'socket_cb, 'a, new_ob })));
+    send_erq(ERQ_ACCEPT, sockets[fd, S_TICKET], (: socket_cb($1, $(new_ob)) :));
     return new_ob;
 }
 
@@ -295,17 +294,10 @@ varargs int socket_connect(string host, int port, closure cb, int opts)
     used_fd[fd]=1;
     sockets+=([ fd:0; S_CONNECTED; opts; host; port; cb; ob ]);
 
-    lookup(host, lambda(({'a}),
-      ({ #'?, 'a,
-        ({ #',,
-	  		({ #'send_erq, ERQ_OPEN_TCP,
-	    		({ (: $1 + $2 :), 'a, '({ port/256, port&255 }) }), lambda(({'a}),
-	      	({ #'socket_cb, 'a, fd })) }),
-          	({ #'=,
-	    		({ #'[, ({ #'sockets }), fd, S_HOST }),
-	    		({ #'apply, #'sprintf, "%d.%d.%d.%d", 'a }) }) }),
-		({ #'callback, fd, SOCKET_ERROR, '({ ERQ_E_NOTFOUND, 0 }) })
-      }) ));
+    lookup(host, (: $1 ? (
+	  		send_erq(ERQ_OPEN_TCP, $1 + ({ $(port)/256, $(port)&255 }), (: socket_cb($1, $(fd)) :)),
+	  		sockets[$(fd), S_HOST] = sprintf("%d.%d.%d.%d", $1...)
+		) : callback($(fd), SOCKET_ERROR, ({ ERQ_E_NOTFOUND, 0 })) :));
     return fd;
 }
 
