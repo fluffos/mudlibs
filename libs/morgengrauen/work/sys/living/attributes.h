@@ -69,7 +69,7 @@ public int QueryAttributeOffset(string attr);
 
 public void UpdateAttributes();
 
-public status TestLimitViolation(mapping check);
+public int TestLimitViolation(mapping check);
 
 // Set- und Query-Methoden
 mapping _set_attributes(mapping arr);
