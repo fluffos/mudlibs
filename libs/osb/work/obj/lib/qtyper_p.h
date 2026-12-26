@@ -23,8 +23,8 @@ void get_data();
 void qmode_on (int mode);
 void qmode_off (int mode);
 int qmode (int mode); return qmode & mode; }
-nosave string DoHistory (string line);
-nosave string DoAlias (string arg);
+string DoHistory (string line);
+string DoAlias (string arg);
 /* void */ NotifyForce (string command);
 varargs int CommandScan (string arg, int isline);
 int q_alias (string arg);
