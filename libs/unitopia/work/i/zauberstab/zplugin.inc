@@ -684,7 +684,7 @@ private int handle_active_plugin_options(string str, string plugin)
 		if(ob->has_plugin_options())
 		{
 		    ob->do_plugin_options(
-			lambda(({'quiet}),({#'print_active_plugin_options, 'quiet, plugin})));
+			(: print_active_plugin_options($1, $(plugin)) :));
 		    return END_MORE;
 		}
 		break;
@@ -696,7 +696,7 @@ private int handle_active_plugin_options(string str, string plugin)
 		    return NOTHING;
 		}
 		print_plugin_commands(0, ob, 0,
-		    lambda(({'quiet}),({#'print_active_plugin_options,'quiet,plugin})));
+		    (: print_active_plugin_options($1, $(plugin)) :));
 		return END_MORE;
 
 	    case 'i': // Befehle mit Hilfe anzeigen
@@ -706,7 +706,7 @@ private int handle_active_plugin_options(string str, string plugin)
 		    return NOTHING;
 		}
 		print_plugin_commands(0, ob, 1,
-		    lambda(({'quiet}),({#'print_active_plugin_options,'quiet,plugin})));
+		    (: print_active_plugin_options($1, $(plugin)) :));
 		return END_MORE;
 
 	    case 'v': // Variablen anzeigen
@@ -729,7 +729,7 @@ private int handle_active_plugin_options(string str, string plugin)
 	    	       "...--------------------------------------------------------------------- (MORE)"
 		    }), 0, M_AUTO_END|M_FRAME,
 		    (["id":"Plugins:Info",
-		      "callback": lambda(({'quiet}),({#'print_active_plugin_options,'quiet,plugin}))]));
+		      "callback": (: print_active_plugin_options($1, $(plugin)) :)]));
 		    return END_MORE;
 		}
 
@@ -887,7 +887,7 @@ private int handle_inactive_plugin_options(string str, string plugin)
 		    return NOTHING;
 		}
 		print_plugin_commands(0, ob, 0,
-		    lambda(({'quiet}),({#'print_inactive_plugin_options,'quiet,plugin})));
+		    (: print_inactive_plugin_options($1, $(plugin)) :));
 		return END_MORE;
 
 	    case 'i': // Befehle mit Hilfe anzeigen
@@ -897,7 +897,7 @@ private int handle_inactive_plugin_options(string str, string plugin)
 		    return NOTHING;
 		}
 		print_plugin_commands(0, ob, 1,
-		    lambda(({'quiet}),({#'print_inactive_plugin_options,'quiet,plugin})));
+		    (: print_inactive_plugin_options($1, $(plugin)) :));
 		return END_MORE;
 
 	    case 'q':

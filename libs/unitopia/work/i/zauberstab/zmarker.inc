@@ -1722,7 +1722,7 @@ int z_dbg(string str)
                                         efun::object_info(obj, OI_DATA_SIZE_TOTAL)));
     }
 #else
-    OWN->show_func_result(lambda(0,({#'efun::debug_info, nr, obj})));
+    OWN->show_func_result((: efun::debug_info($(nr), $(obj)) :));
 #endif
 
     PRINT;
@@ -2057,7 +2057,7 @@ int z_msg(string str)
     if (!ob)
 	return 0;
     
-    OWN->mini_ed(lambda(({'text}),({#'z_msg_text,'text,object_name(ob)})), 0,
+    OWN->mini_ed((: z_msg_text($1, $(object_name(ob))) :), 0,
         (file_size("/w/"+OWN->query_real_name()+"/priv")==FSIZE_DIR)
             ?"/w/"+OWN->query_real_name()+"/priv/ZMSG_TEXT"
             :"/w/"+OWN->query_real_name()+"/ZMSG_TEXT",

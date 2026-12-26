@@ -106,7 +106,7 @@ private mixed *expand_wildcards(string str) {
 		path="/";
 
 	    if ((files=get_dir(path+last)) && sizeof(files-=({".",".."})))
-		ret+=map(files,lambda(({'x}),({#'+,path,'x})));
+		ret+=map(files,(: $(path) + $1 :));
 	    else
 		ret+=({path+last});
 	    }

@@ -739,7 +739,7 @@ void f_sperre_wizinfo(string *text, string dir, mapping info)
     if(sizeof(text-({""})))
 	m_add(info, "wizinfo", implode(text,"\n")+"\n");
 
-    OWN->mini_ed(lambda(({'text}),({#'f_sperre_plinfo, 'text, dir, info})),
+    OWN->mini_ed((: f_sperre_plinfo($1, $(dir), $(info)) :),
 	0, 0,
     ([
 	MINI_ED_START_TEXT:
@@ -769,7 +769,7 @@ void f_sperre_typ(string str, string dir, mapping info)
 	return;
     }
     
-    OWN->mini_ed(lambda(({'text}),({#'f_sperre_wizinfo, 'text, dir, info})),
+    OWN->mini_ed((: f_sperre_wizinfo($1, $(dir), $(info)) :),
 	0, 0,
     ([
 	MINI_ED_START_TEXT:
