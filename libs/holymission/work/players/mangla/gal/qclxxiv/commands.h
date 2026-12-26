@@ -33,7 +33,7 @@ drop_all() {
     }
 }
 
-nosave get_all(from) {
+get_all(from) {
     object ob, next_ob;
     ob = first_inventory(from);
     while(ob) {
@@ -82,7 +82,7 @@ pick_up(str) {
     return 1;
 }
 
-nosave pick_item(obj) {
+pick_item(obj) {
     object ob;
     int i;
     obj = lower_case(obj);
@@ -101,7 +101,7 @@ nosave pick_item(obj) {
     return 1;
 }
 
-nosave drop_thing(obj) {
+drop_thing(obj) {
     string tmp;
     string tmp2;
     int i;
@@ -128,7 +128,7 @@ nosave drop_thing(obj) {
     return 1;
 }
 
-nosave give_object(str) {
+give_object(str) {
     string item, dest;
     object item_ob, dest_ob;
     int weight;
