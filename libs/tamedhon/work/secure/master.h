@@ -150,7 +150,7 @@ void        udp_query(string query,string host,int port);
     sizeof(s)
 #endif
 
-#if ! __EFUN_DEFINED__(query_once_interactive)
+#if 0 /* ! __EFUN_DEFINED__(query_once_interactive) */
 #include "/sys/object_info.h"
 #define query_once_interactive(ob) \
     efun::object_info(ob, OI_ONCE_INTERACTIVE)
