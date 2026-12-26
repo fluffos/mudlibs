@@ -1,8 +1,8 @@
 #ifndef __MONEY_H__
 #define __MONEY_H__
 
-nosave void create();
-nosave void init();
+void create();
+void init();
 
 int eventMove(mixed dest);
 

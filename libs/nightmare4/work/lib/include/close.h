@@ -1,7 +1,7 @@
 #ifndef l_close_h
 #define l_close_h
 
-nosave void create();
+void create();
 int inventory_accessible();
 int inventory_visible();
 mixed direct_close_obj(object target, string id);

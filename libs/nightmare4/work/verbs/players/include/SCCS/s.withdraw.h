@@ -12,7 +12,7 @@
 #ifndef l_withdraw_h
 #define l_withdraw_h
 
-nosave void create();
+void create();
 mixed can_withdraw();
 mixed do_withdraw();
 
