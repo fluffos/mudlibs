@@ -1,15 +1,15 @@
 #ifndef l_farming_h
 #define l_farming_h
 
-nosave void create();
-nosave void init();
-nosave void heart_beat();
+void create();
+void init();
+void heart_beat();
 
 mixed CanStop(object who, string str);
 mixed CanCast(object who, string str);
 
 mixed eventCast(object who, object pole, string str);
-nosave void eventCatch(object who, string farm, object pole);
+void eventCatch(object who, string farm, object pole);
 mixed eventStop(object who, string str);
 
 int SetChance(int x);

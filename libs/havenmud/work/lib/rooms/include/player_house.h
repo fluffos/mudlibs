@@ -60,4 +60,4 @@ void SetupHouseDesc(string);
 void DepositFunds(string);
 void WithdrawFunds(string);
 void ChooseAmount(string, string);
-nosave void LoadInventory();
+void LoadInventory();

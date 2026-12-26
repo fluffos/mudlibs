@@ -1,4 +1,4 @@
-nosave void create();
+void create();
 mixed can_stealth();
 mixed can_stealth_wrd();
 mixed do_stealth_wrd(string args);

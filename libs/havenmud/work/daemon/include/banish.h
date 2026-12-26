@@ -1,4 +1,4 @@
-nosave private int valid_access(object ob);
+private int valid_access(object ob);
 void register_site(string str);
 void temporary_register(string str, int time);
 string query_temp_sites();
@@ -24,9 +24,9 @@ string *query_illegal_substrings();
 void add_guest(string str);
 void remove_guest(string str);
 string *query_guests();
-nosave private void save_banish();
-nosave private void restore_banish();
+private void save_banish();
+private void restore_banish();
 int GetGuest(string str);
 int valid_name(string str);
 int eventConnect(string nom, string ip);
-nosave private int match_ip(string ip, string *sites);
+private int match_ip(string ip, string *sites);

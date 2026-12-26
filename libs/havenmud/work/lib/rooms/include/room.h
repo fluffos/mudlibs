@@ -1,9 +1,9 @@
 #ifndef l_room_h
 #define l_room_h
 
-nosave void create();
+void create();
 varargs void reset(int count);
-nosave void init();
+void init();
 int id(string str);
 
 varargs mixed eventHearTalk(
@@ -19,7 +19,7 @@ varargs int eventPrint(string msg, mixed arg2, mixed arg3);
 varargs int eventShow(object who, string str);
 int CanAttack(object attacker, object who);
 
-nosave void LoadInventory();
+void LoadInventory();
 
 int GetAmbientLight();
 void SetShort(string str);
@@ -41,12 +41,12 @@ float GetGravity();
 mapping SetInventory(mapping mp);
 mapping GetInventory();
 int GetDayLight();
-nosave int SetDayLight(int x);
+int SetDayLight(int x);
 int GetNightLight();
-nosave int SetNightLight(int x);
+int SetNightLight(int x);
 int SetNoReplace(int x);
 int GetNoReplace();
 int GetShade();
-nosave int SetShade(int x);
+int SetShade(int x);
 
 #endif /* l_room_h */

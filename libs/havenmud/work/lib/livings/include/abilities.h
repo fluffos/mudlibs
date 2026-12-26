@@ -1,7 +1,7 @@
 #ifndef l_abilities_h
 #define l_abilities_h
 
-nosave void create();
+void create();
 varargs void SetSkill(string skill, int level, int classes);
 varargs int AddSkill(string skill, int classes);
 mapping GetSkill(string skill);

@@ -9,8 +9,8 @@ class GuildClass {
   string skill;
 }
 
-nosave void create();
-nosave void init();
+void create();
+void init();
 
 
 
