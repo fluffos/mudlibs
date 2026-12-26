@@ -9,5 +9,8 @@
 #define THISP this_player()
 #define closure function
 #define status int
+#ifndef __INT_MAX__
+#define __INT_MAX__ 2147483647
+#endif
 
 #endif

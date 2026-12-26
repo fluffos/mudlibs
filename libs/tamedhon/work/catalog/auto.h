@@ -11,5 +11,8 @@
 
 #define __HOST_NAME__ "localhost"
 #define closure function
+#ifndef __INT_MAX__
+#define __INT_MAX__ 2147483647
+#endif
 
 #endif

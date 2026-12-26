@@ -7,6 +7,7 @@
 
 #define THISO this_object()
 #define THISP this_player()
+#define __HOST_NAME__ "localhost"
 #define closure function
 
 #endif

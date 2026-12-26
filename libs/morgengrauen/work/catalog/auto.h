@@ -8,5 +8,8 @@
 #define THISO this_object()
 #define THISP this_player()
 #define closure function
+#ifndef __INT_MAX__
+#define __INT_MAX__ 2147483647
+#endif
 
 #endif
