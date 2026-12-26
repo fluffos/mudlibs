@@ -14,5 +14,8 @@
 #ifndef __INT_MAX__
 #define __INT_MAX__ 2147483647
 #endif
+#ifndef __MAX_EVAL_COST__
+#define __MAX_EVAL_COST__ 30000000
+#endif
 
 #endif
