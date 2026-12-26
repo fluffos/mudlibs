@@ -15,5 +15,14 @@
 #ifndef __INT_MAX__
 #define __INT_MAX__ 2147483647
 #endif
+#ifndef __BOOT_TIME__
+#define __BOOT_TIME__ 0
+#endif
+#ifndef __ALARM_TIME__
+#define __ALARM_TIME__ 0
+#endif
+#ifndef __MAX_EVAL_COST__
+#define __MAX_EVAL_COST__ 2000000
+#endif
 
 #endif
