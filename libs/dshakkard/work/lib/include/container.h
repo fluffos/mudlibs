@@ -8,11 +8,11 @@ int eventReceiveObject();
 int eventReleaseObject();
 
 int GetAmbientLight();
-nosave int SetAmbientLight(int x);
+int SetAmbientLight(int x);
 string GetInternalLong();
-nosave string SetInternalLong(string str);
+string SetInternalLong(string str);
 string GetInternalShort();
-nosave string SetInternalShort(string str);
+string SetInternalShort(string str);
 int GetOpacity();
 int SetOpacity(int x);
 int GetRadiantLight(int ambient);

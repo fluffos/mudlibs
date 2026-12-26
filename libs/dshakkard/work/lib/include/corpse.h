@@ -1,7 +1,7 @@
 #ifndef l_corpse_h
 #define l_corpse_h
 
-nosave void create();
+void create();
 
 int eventDecay();
 int eventDestruct();
