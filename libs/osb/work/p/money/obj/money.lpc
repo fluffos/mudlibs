@@ -5,21 +5,22 @@
  * All Rights Reserved.
  * Permission granted for non-commercial use.
  *--------------------------------------------------------------------------
- */      
+ */
 
 #include <daemons.h>
 #include <moving.h>
 #include <money.h>
 #include <properties.h>
+#include <classes.h>
 #include <secure/wizlevels.h>
 
 #define VERSION "2.1b7"
+
 
 inherit "/std/base";
 inherit "/std/thing/moving";
 inherit "/p/money/obj/money/description";
 inherit "/p/money/obj/money/smallfuns";
-
 nosave object too_much, new_env;
 
 varargs object NewMoneyObject(mixed amnt, string type);
@@ -31,8 +32,9 @@ public void create()
   ::create();
   if(!is_clone()) return;
   seteuid(getuid());
+  AddClassId(C_MONEY);
   money = ([]);
-  Set(P_NOBUY,1);
+  Set(P_NOBUY, "Are you trying to exchange currencies?");
 }
 
 public void init()
@@ -41,7 +43,7 @@ public void init()
   if(IS_WIZARD(this_player())) add_action("mmm","money");
 }
 
-public int remove()
+public varargs int remove()
 {
   money_rearrange(1);
   if(!this_object()) return 1;
@@ -53,7 +55,7 @@ string QueryHelpMsg()
 {
   return "Money values:\n" +
 	  implode(map(sort_array(m_indices(IS_WIZARD(this_player())?
-						 MONEY_DEMON->QueryCoinTypes():
+						 (mixed)MONEY_DEMON->QueryCoinTypes():
 						 money)
 				       ,(: compare_value :))
 			    ,(: valuestring :)),"\n") + "\n";
@@ -93,15 +95,15 @@ private void get_types(string type, mixed m_array)
 
 public mapping subid(string str)
 {
-  int    count;
+  mixed  count;
   string tmp, *types, *strs;
   mixed  m_array;
 
   if(!str || str == "") return ([]);
   str = implode(strs = explode(str," ")-({""})," ");
-  if(tmp = MONEY_DEMON->SingularCoin(str,money) ||
+  if(tmp = (string)MONEY_DEMON->SingularCoin(str,money) ||
      (QueryRemaining() &&
-      tmp = MONEY_DEMON->SingularCoin(str, QueryRemaining()->QueryMoney())))
+      tmp = (string)MONEY_DEMON->SingularCoin(str, (mixed)QueryRemaining()->QueryMoney())))
     return ([tmp:1]);
   /* First we look, if the string means a single coin */
 
@@ -115,23 +117,22 @@ public mapping subid(string str)
     if(!intp(count)) {
       count = -1;
       tmp = str;
-    } else { 
+    } else {
       if (count <= 0)
 	return 0;
-      if(sizeof(strs) > 1) 
+      if(sizeof(strs) > 1)
 	tmp = implode(strs[1..], " ");
     }
     /* Last possibility: It means a specified amount */
   }
-  if(!(str = MONEY_DEMON->PresentMoney(tmp,money))) {
-    if(!sizeof(types = MONEY_DEMON->PresentTypes(tmp,money))) return 0;
+  if(!(str = (string)MONEY_DEMON->PresentMoney(tmp,money))) {
+    if(!sizeof(types = (string *)MONEY_DEMON->PresentTypes(tmp,money))) return 0;
     if(count == -1) {
       m_array = ([]);
-      filter(types,lambda(({'type}),({#'=,({#'[,m_array,'type}),
-						({#'[,money,'type})})));
+      map(types, (: m_array[$1] = money[$1] :));
     } else {
       m_array = ({([]),count});
-      filter(types,(: get_types :),&m_array);
+      filter(types,(: get_types :) /*'*/,&m_array);
       if(m_array[1]) return 0;
       m_array = m_array[0];
     }
@@ -139,7 +140,7 @@ public mapping subid(string str)
     if(count > money[str]) return 0;
     m_array = ([str:(count == -1)?money[str]:count]);
   }
-  m_array = MONEY_DEMON->CleanMoney(m_array);
+  m_array = (mixed)MONEY_DEMON->CleanMoney(m_array);
   if(!sizeof(m_array)) return 0;
   return m_array;
 }
@@ -161,28 +162,28 @@ public int id(string str)
     }
     return 1;
   }
-  
+
   /* Check, if there is money in the environment of the player.
    * So you use the money in the environment by default */
 /*
    if(query_verb() != "drop" && this_player() == environment() &&
-     environment(this_player()) &&	
+     environment(this_player()) &&
      (new_money = present(str,environment(this_player()))) &&
      new_money->id(str)) return 0;
  */
   // Parse the (remaining) money for the amount of coins demanded.
   if (QueryRemaining())
-    m_array = QueryRemaining()->subid(str);
+    m_array = (mapping)QueryRemaining()->subid(str);
   else
     m_array = subid(str);
-  if (!m_array || !sizeof(m_array = MONEY_DEMON->CleanMoney(m_array)))
+  if (!m_array || !sizeof(m_array = (mapping)MONEY_DEMON->CleanMoney(m_array)))
     return 0;
-  
+
   if (QueryRemaining()) {
-    walk_mapping(m_array, (: subtract_from_remaining :));
+    walk_mapping(m_array, (: subtract_from_remaining :) /*'*/);
     AdjustMoney(m_array);
   } else {
-    walk_mapping(money,(: subtract_from_value :),&m_array);
+    walk_mapping(money,(: subtract_from_value :) /*'*/,&m_array);
     if(m_array && sizeof(m_array))
       SetRemaining(NewMoneyObject(m_array));
   }
@@ -200,40 +201,39 @@ varargs int AdjustMoney2(string type, int amnt, int flag)
 {
   int    wei;
   object oldenv;
-  mixed  dummy;
-  
-  if((wei = MONEY_DEMON->QueryCoinWeight(type)) && environment()) {
+
+  if((wei = (int)MONEY_DEMON->QueryCoinWeight(type)) && environment()) {
     /* We have to take care about the moneyweight! */
-    if(environment()->MayAddWeight(wei * amnt))
+    if((int)environment()->MayAddWeight(wei * amnt))
       environment()->AddIntWeight(wei * amnt);
     /* We can add it without problems, ok */
     else {
       int small_amount;
-      
+
       if(!(new_env = find_environment(oldenv = environment(),wei * amnt))) {
 	object *prev;
 	int i;
-	
+
 	prev = ({});
 	while(previous_object(i)) prev += ({previous_object(i++)});
 	log_file(MONEY_ERRORLOG,
 		 sprintf("--\n%s: No room for money. Value: %d Command: %s\n\
 List of previous objects:\n%s\n",
 			 ctime(time()),
-			 amnt * MONEY_DEMON->QueryCoinValue(type),
+			 amnt * (int)MONEY_DEMON->QueryCoinValue(type),
 			 query_verb() || "",
 			 implode(map(prev,(: object_name :)),"\n")));
 	return 0;
       } /* We don't find any environment we can put the money into.
 	 * Log it as an error. */
-      
+
       if(small_amount = get_max_number(wei)) {
 	amnt -= small_amount;
 	money[type] += small_amount;
 	environment()->AddIntWeight(small_amount * wei);
 	/* We add the amount of coins we can carry and correct the weight */
       }
-      
+
       /* We try to find out the amount of coins we can still carry */
       if(!too_much) {
         /* Are we already saving the money? */
@@ -246,7 +246,7 @@ List of previous objects:\n%s\n",
       } else
         money[type] += amnt;
       /* We are already storing the old money, so just add the new */
-      
+
       if(!flag) /* We aren't called by AdjustMoney() */
         move_too_much(&too_much, new_env, oldenv);
       /* We add the weight we just set by changing the money mapping */
@@ -254,12 +254,12 @@ List of previous objects:\n%s\n",
       return 1;
     }
   }
-  if((int)money[type] < -amnt) return 0;
+  if(money[type] < -amnt) return 0;
   money[type] += amnt;
   if(!money[type]) money = m_delete(money,type); /* Erasing empty coins */
-  
+
   MONEYLOG_D->new_money("AdjustMoney2",
-			  amnt * MONEY_DEMON->QueryCoinValue(type));
+			  amnt * (int)MONEY_DEMON->QueryCoinValue(type));
   return 1;
 }
 
@@ -267,28 +267,28 @@ varargs int AdjustMoney(mixed amnt, string type)
 {
   if(!amnt && !type) return 0;
   /* Oops? No arguments? */
-  
+
   if(pointerp(amnt))
     amnt = MakeMapping(amnt);
   /* First convert them to a mapping! */
-  
+
   if(mappingp(amnt)) {
-    walk_mapping(amnt,(: AdjustMoney2 :),1);
+    walk_mapping(amnt,(: AdjustMoney2 :) /*'*/,1);
     if(too_much) move_too_much(&too_much, new_env, environment());
     return 1;
   }
   /* Ah! A moneymapping! */
-  
+
   if(stringp(amnt) && intp(type))
-    return AdjustMoney2((string)amnt, (int)type);
-  
+    return AdjustMoney2(amnt, (int)type);
+
   if(!stringp(type))
     return 0;
   /* No string? Sorry! */
-  
+
   if(!amnt) return 1;
   /* No amount of coins? Ready! */
-  
+
   return AdjustMoney2(type, amnt);
 }
 
@@ -298,27 +298,27 @@ public int mmm(string str)
 {
   int    amnt;
   string type;
-  
+
   if(!str || environment() != this_interactive()) return 0;
-  if(str == "update") 
+  if(str == "update")
     return update_money();
   if(2 != sscanf(str, "%s %d", type, amnt)) {
     notify_fail("** Usage: money <kind> <amount> to create new money\n\
           money update          to update the money objects\n");
     return 0;
   }
-  if(!MONEY_DEMON->QueryCoinValue(type)) {
+  if(!(int)MONEY_DEMON->QueryCoinValue(type)) {
     notify_fail("** Money without value.\n");
     return 0;
   }
   if(!amnt) {
     write("Ok.\n");
     return 1;
-  }    
+  }
   if(!AdjustMoney2(type, amnt)) {
     if(amnt < 0)
       notify_fail("You haven't enough " +
-		  MONEY_DEMON->QueryMoneyString(([type:2]))[2..] + ".\n");
+		  ((string)MONEY_DEMON->QueryMoneyString(([type:2])))[2..] + ".\n");
     else
       notify_fail("Strange things happened. Ask Sique to fix it.\n");
     return 0;
@@ -336,7 +336,7 @@ private int new_value(mixed type, mixed mon)
 }
 
 /* SetMoney() only for compatibility */
-     
+
 varargs int SetMoney(mixed newmoney, string type)
 {
   MONEYLOG_D->remove_money("SetMoney",QueryValue());
@@ -345,8 +345,8 @@ varargs int SetMoney(mixed newmoney, string type)
   if(!mappingp(newmoney))
     return 0;
   if(money) {
-    AdjustMoney(map_indices(money,(: new_value :), newmoney));
-    newmoney = map_indices(newmoney,(: new_value :), newmoney);
+    AdjustMoney(map_indices(money,(: new_value :) /*'*/, newmoney));
+    newmoney = map_indices(newmoney,(: new_value :) /*'*/, newmoney);
   }
 
   return AdjustMoney(newmoney);
@@ -354,32 +354,32 @@ varargs int SetMoney(mixed newmoney, string type)
 
 /* NewMoneyObject() clones a new money object, adjusts its value and the value
  * of this_object(), and returns it. */
-     
+
 varargs object NewMoneyObject(mixed amnt, string type)
 {
-  object new;
+  object new_ob;
   mixed  tmp;
-  
+
   if(intp(amnt)) {
     if(amnt < 0) return 0;
     if(money[type] < amnt) return 0;
     money[type] -= amnt;
     if(environment())
-      environment()->AddIntWeight(- MONEY_DEMON->QueryCoinWeight(type) * amnt);
+      environment()->AddIntWeight(- (int)MONEY_DEMON->QueryCoinWeight(type) * amnt);
   } else {
     if(pointerp(amnt)) amnt = MakeMapping(amnt);
     if(!mappingp(amnt)) return 0;
     tmp = ({money + ([]),0});
-    walk_mapping(amnt,(: subtract_value :),&tmp);
+    walk_mapping(amnt,(: subtract_value :) /*'*/,&tmp);
     if(tmp[1]) return 0;
     money = tmp[0];
     if(environment())
-      environment()->AddIntWeight(- MONEY_DEMON->QueryMoneyWeight(amnt));
+      environment()->AddIntWeight(- (int)MONEY_DEMON->QueryMoneyWeight(amnt));
   }
-  new = clone_object(MONEY);
-  new->AdjustMoney(amnt, type);
-  MONEYLOG_D->move_money("NewMoneyObject",new->QueryValue());
-  return new;
+  new_ob = clone_object(MONEY);
+  new_ob->AdjustMoney(amnt, type);
+  MONEYLOG_D->move_money("NewMoneyObject",(int)new_ob->QueryValue());
+  return new_ob;
 }
 
 /* The moving... maybe the most complicate thing in the moneyobject,
@@ -389,13 +389,13 @@ varargs int move(mixed dest, int method, mixed extra)
 {
   int    res;
   object oldenv;
-  
+
   oldenv = environment();
   if(this_player()) this_player()->RegisterCmdFun("money_rearrange",0);
   else call_out("money_rearrange",0);
   /* We try to let the player do the money_rearrange() call.
    * Otherwise we need an asynchronous call in some cases */
-  
+
   if((res = ::move(dest, method, extra)) == ME_OK)
     MONEYLOG_D->move_money("move",QueryValue(),oldenv,environment());
 
