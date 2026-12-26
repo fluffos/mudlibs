@@ -65,11 +65,7 @@
 
 // Sternchen fuer die Klasse
 
-#define QCLASS_STARS(n) funcall(lambda(  ({ 'x, 's }),  \
-  ({#'while, ({#'>, 'x, 0}), \
-             's, ({#', ,({#'=, 'x, ({#'-, 'x, 1}) }),  \
-                        ({#'=, 's, ({#'+, 's, "*" }) }) \
-     }) }) ), n, "") /* ' */ 
+#define QCLASS_STARS(n) replace_string(sprintf("%*s", ((n) > 0 ? (n) : 0), ""), " ", "*")
 
 
 // Attribute der Quests
