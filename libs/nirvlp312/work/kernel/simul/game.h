@@ -12,7 +12,7 @@ int query_light(object ob);
 #endif
 varargs mixed with_player(object player,closure code,mixed args);
 varargs status accessible(object ob,object to,string container_id,int flags);
-varargs int notify_fail(mixed message,varargs mixed prio);
+varargs int notify_fail(mixed message, mixed prio...);
 nomask string query_verb();
 nomask void set_verb(string v);
 nomask varargs int command(string comm, object who, status without_alias);

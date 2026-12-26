@@ -24,7 +24,7 @@ int rmdir(string path);
 nomask status send_imp(string host,int port,string message);
 nomask status send_udp(string host,int port,string message);
 #endif
-varargs void input_to(mixed fun, int onoff, varargs mixed *args);
+varargs void input_to(mixed fun, int onoff, mixed args...);
 
 #endif
 
