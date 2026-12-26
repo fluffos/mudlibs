@@ -12,5 +12,8 @@
 #ifndef __INT_MAX__
 #define __INT_MAX__ 2147483647
 #endif
+#ifndef __MASTER_OBJECT__
+#define __MASTER_OBJECT__ "/catalog/master"
+#endif
 
 #endif
