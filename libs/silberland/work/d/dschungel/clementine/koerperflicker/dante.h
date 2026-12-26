@@ -1,4 +1,3 @@
-#pragma strong_types
 #define GEBIET "koerperflicker"
 #include "../def.h"
 

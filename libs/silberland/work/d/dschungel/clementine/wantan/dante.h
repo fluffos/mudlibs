@@ -1,4 +1,3 @@
-#pragma strong_types
 #define GEBIET "wantan"
 #include "../def.h"
 

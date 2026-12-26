@@ -1,5 +1,4 @@
 
-#pragma strong_types
 #define GEBIET "polstadt"
 #include "../def.h" 
 

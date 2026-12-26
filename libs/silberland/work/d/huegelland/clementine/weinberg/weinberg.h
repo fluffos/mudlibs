@@ -1,5 +1,4 @@
 
-#pragma strong_types
 
 #define GEBIET "weinberg"
 #include "../def.h"

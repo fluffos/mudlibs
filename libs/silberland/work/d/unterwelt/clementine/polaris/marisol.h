@@ -1,6 +1,5 @@
 
 
-#pragma strong_types
 
 #include <defines.h>
 #include <moredef.h>
