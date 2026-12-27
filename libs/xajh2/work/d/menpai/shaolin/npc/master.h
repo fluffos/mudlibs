@@ -59,7 +59,7 @@ int valid_teach(object me, string skill)
                     "也无能为力了.阿弥陀佛");
     }
     if (! me->query("family/master_id") )
-        return notify_fail("慧轮摇头道：“少林武功最重根基，这门功夫待你过了木人巷，成为\n本寺入室弟子再来精研也不迟。?);
+        return notify_fail("慧轮摇头道：“少林武功最重根基，这门功夫待你过了木人巷，成为\n本寺入室弟子再来精研也不迟。");
 
 /*    switch(skill){
         case "guanyin-shou":
