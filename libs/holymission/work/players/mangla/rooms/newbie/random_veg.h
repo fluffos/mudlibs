@@ -27,7 +27,7 @@ int DUG, DONE;
 
 int _search(string arg) {
 
-  if (!arg && (arg != "garden")) return 0;
+  if (!arg || (arg != "garden")) return 0;
 
   if (DUG && !DONE) {
     printf("You bend down and rummage through the loose garden soil until you find\n");
