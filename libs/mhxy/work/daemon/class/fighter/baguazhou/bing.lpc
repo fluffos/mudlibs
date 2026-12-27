@@ -33,7 +33,7 @@ environment(me));
         }
 
         seteuid(getuid());
-        soldier = new("/obj/npc/qingbing");
+        soldier = new("/obj/npc/qinbing");
         soldier->move(environment(me));
         soldier->invocation(me);
 	soldier->set_temp("invoker",me);
