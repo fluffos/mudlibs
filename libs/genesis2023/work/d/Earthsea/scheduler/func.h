@@ -42,8 +42,8 @@ mixed *is_valid_datetime(string str)
  if(strlen(s_day)!=2 || strlen(s_month)!=2 || strlen(s_year)!=4 || 
    strlen(s_hrs)!=2 || strlen(s_mins)!=2) return 0;
 
- if(!is_number(s_day) || !is_number(s_day) || !is_number(s_day) || 
-   !is_number(s_day) || !is_number(s_day) || !is_number(s_day))
+ if(!is_number(s_day) || !is_number(s_month) || !is_number(s_year) || 
+   !is_number(s_hrs) || !is_number(s_mins))
      return 0;
 
  year=atoi(s_year);
