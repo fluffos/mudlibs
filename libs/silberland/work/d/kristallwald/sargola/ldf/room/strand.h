@@ -103,7 +103,7 @@ int baden(string str)								\
 {										\
   notify_fail("Was moechtest Du worin tun?\n");					\
   if(!str) return 0;								\
-  if(str!="in wasser"||str!="in meer")						\
+  if(str!="in wasser"&&str!="in meer")						\
     return 0;									\
   										\
   write("Du reisst erfreut Deine Sachen vom Leib und stuerzt Dich ins "		\
@@ -119,7 +119,7 @@ int trinken(string str)								\
 {										\
   notify_fail("Was moechtest Du trinken?\n");					\
   if(!str) return 0;								\
-  if(str!="wasser"||str!="meerwasser")						\
+  if(str!="wasser"&&str!="meerwasser")						\
     return 0;									\
   										\
   write("Waeh! Rein ist das Wasser ja, aber so salzig....");			\
