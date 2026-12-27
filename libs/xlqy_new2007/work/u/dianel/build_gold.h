@@ -154,18 +154,14 @@ void build_armor(object ob,object base)
 	        ob->set("gold/armor4", series_no);
 	else if( !ob->query("gold/armor5") )
 		ob->set("gold/armor5", series_no);
-	else if( !ob->query("gold/armor5") )
-		ob->set("gold/armor6", series_no);
 	else if( !ob->query("gold/armor6") )
-		ob->set("gold/armor7", series_no);
+		ob->set("gold/armor6", series_no);
         else if( !ob->query("gold/armor7") )
 		ob->set("gold/armor7", series_no);
         else if( !ob->query("gold/armor8") )
 		ob->set("gold/armor8", series_no);
 	else if( !ob->query("gold/armor9") )
 		ob->set("gold/armor9", series_no);
-        else if( !ob->query("gold/armor9") )
-		ob->set("gold/armor10", series_no);
 	else if( !ob->query("gold/armor10") )
 		ob->set("gold/armor10", series_no);			
 	else if( !ob->query("gold/armor11") )
