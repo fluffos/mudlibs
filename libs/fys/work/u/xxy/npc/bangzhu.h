@@ -65,7 +65,7 @@ int ask_renwu()
   int t,i;
  string renwu;
 i=check_banghui();
-if (!i==1)   {       command("say 你我不是同一帮会的吧!\n");     return 1;}
+if (i!=1)   {       command("say 你我不是同一帮会的吧!\n");     return 1;}
    local = localtime(time()*60);
 t=local[4];
  renwu=menpai[t+1];
