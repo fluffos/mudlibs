@@ -83,7 +83,7 @@ goblin()
 {
     string noname = TP->query_nonmet_name();
 
-    switch (random(6))
+    switch (random(8))
     {
        case 0 :
            this_object()->command("spit " + OB_NAME(TP));
@@ -119,7 +119,7 @@ hobgoblin()
 {
     string noname = TP->query_nonmet_name();
 
-    switch (random(7))
+    switch (random(9))
     {
        case 0 :
            this_object()->command("spit " + OB_NAME(TP));
