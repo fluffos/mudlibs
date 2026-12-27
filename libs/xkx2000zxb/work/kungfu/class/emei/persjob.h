@@ -48,8 +48,8 @@ string ask_for_job()
         i=random(sizeof(place));
         meet_room=place[i];
         if (me->query("id")=="yasuko") tell_object(me,sprintf("i:%d, area:%s, place:%s \n",i,area[i],meet_room));
-        if (obj=!find_object(meet_room)) obj=load_object(meet_room);
-        room=->obj->query("short");
+        if (!(obj=find_object(meet_room))) obj=load_object(meet_room);
+        room=obj->query("short");
         ob=new("/d/emei/npc/guide");
         ob->move(obj);
         return "好吧，那就相烦"+RANK_D->query_respect(this_player())+"速去"+area[i]+"的"+room+"，那儿有同门等着你接应呢。";
