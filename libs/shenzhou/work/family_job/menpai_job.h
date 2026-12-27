@@ -204,7 +204,7 @@ void create_path(object me, string strName, string strId, string strFName, int i
 
                 dirx = get_dir(strDir);
         
-                j = random(sizeof(dirx) - 1);
+                j = random(sizeof(dirx));
 				roomx = strDir+dirx[j];
                 write(HIC"\n现在的随机房间是"+roomx+"。\n"NOR);
         if ( !(room = find_object(roomx)) )

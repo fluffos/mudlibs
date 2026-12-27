@@ -23,7 +23,7 @@ string swap_word(string str)
     }
     
     if(sizeof(words) < 2) return str;
-    w1 = random(sizeof(words));
+    w1 = random(sizeof(words) - 1);
     
     tmp = words[w1];
     words[w1] = words[w1+1];
