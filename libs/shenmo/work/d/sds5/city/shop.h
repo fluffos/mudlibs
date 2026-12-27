@@ -13,7 +13,7 @@ object *who;
 int i,dayphase = NATURE_D->query_current_day_phase();
 if ( !where ) return;
 who = all_inventory(where);
-if ( sizeof(who)<0 ) return;
+if ( !sizeof(who) ) return;
 
 if ( dayphase>5 )
         {
