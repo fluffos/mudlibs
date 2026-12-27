@@ -68,7 +68,7 @@ do_speed(string str)
 	  return 1;
       }
     
-    if (result = (pl->resolve_task(SPEED_TASK, SPEED_LIST <= 0)))
+    if ((result = pl->resolve_task(SPEED_TASK, SPEED_LIST)) <= 0)
       {
 	  pl->add_mana(SPEED_MANA - SPEED_MANA_FAIL);
 	  write("Despite your best efforts, your prayer is unheard.\n");

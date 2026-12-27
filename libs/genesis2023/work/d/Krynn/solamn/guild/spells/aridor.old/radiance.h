@@ -47,7 +47,7 @@ do_radiance(string arg)
     object ob;
     int level, result;
     
-    if (result = (TP->resolve_task(RADIANCE_TASK, RADIANCE_LIST) <= 0))
+    if ((result = TP->resolve_task(RADIANCE_TASK, RADIANCE_LIST)) <= 0)
       {
 	  write("Despite your best efforts, your prayer is unheard.\n");
 	  return 1;
