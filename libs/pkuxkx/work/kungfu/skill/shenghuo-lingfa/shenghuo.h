@@ -25,7 +25,7 @@ string custom_color(object me)
 	{
 		return NOR;
 	}
-	if (n=member_array(me->query("mingjiao/skill/shenghuo_lingfa/attribute"),attributes)==-1)
+	if ((n=member_array(me->query("mingjiao/skill/shenghuo_lingfa/attribute"),attributes))==-1)
 	{
 		return NOR;
 	}
