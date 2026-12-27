@@ -1,7 +1,7 @@
 #define TPQP this_player()->query_possessive()
 #define SUBLOC "_tattoo_shadow_desc_"
 #define TATTOO_MAX_NUMBER 4
-#define TATTOO_OBJECT "/d/Calia/gelan/tattoos/tattoo"
+#define TATTOO_OBJECT "/d/Calia/gelan/tattoos/tattoo2"
 #define TATTOO_SCAR "/d/Calia/gelan/tattoos/tattoo_scar"
 #define TATTOO_SAVE_DIR "/d/Calia/gelan/tattoos/tattoo_save/"
 #define TATTOO_RECOVER TATTOO_SAVE_DIR+\
