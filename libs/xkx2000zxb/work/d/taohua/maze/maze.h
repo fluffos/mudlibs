@@ -33,7 +33,7 @@ int check_count(object me, int count)
 		me->delete_temp("taohua/count");
 		me->move("/d/taohua/xiangzhong");
         	log_file("Taohua",sprintf("%s(%s) passed Taohua Maze on %s. \n",
-			me->name(), getuid(me)), ctime(time()) );
+			me->name(), getuid(me), ctime(time()));
 	} 
 /*	else if ( qmdj >= 100 ) {
 		me->add_temp("apply/intelligence", lvl);

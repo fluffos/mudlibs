@@ -282,7 +282,7 @@ void xyjob_4()  // 发放奖励
     attackers[i]->remove_all_killer();
     attackers[i]->dismiss_team();
     attackers[i]->clear_condition("job_busy");
-    log_file("job/xyjob", sprintf("%s %s(%s)%d次攻城得到经验%d，潜能%d，通宝%d。\n",
+    log_file("job/xyjob", sprintf("%s %s(%s)%d次攻城得到经验%d，潜能%d。\n",
       ctime(time())[4..19], attackers[i]->name(1), attackers[i]->query("id"), (int)attackers[i]->query("job_time/襄阳攻防"), exp, pot));
   }
   for (i = 0; i < df; i++) {
@@ -316,7 +316,7 @@ void xyjob_4()  // 发放奖励
     defenders[i]->remove_all_killer();
     defenders[i]->dismiss_team();
     defenders[i]->clear_condition("job_busy");
-    log_file("job/xyjob", sprintf("%s %s(%s)%d次守城得到经验%d，潜能%d，天涯通宝%d。\n",
+    log_file("job/xyjob", sprintf("%s %s(%s)%d次守城得到经验%d，潜能%d。\n",
       ctime(time())[4..19], defenders[i]->name(1), defenders[i]->query("id"), (int)defenders[i]->query("job_time/襄阳攻防"), exp, pot));
   }
   remove_call_out("xyjob_4");
