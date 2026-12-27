@@ -73,10 +73,10 @@ message_vision (HIG "$N闭上眼睛想了一下说道：我要"+arg+"吧!\n",me)
 message_vision("$N对着$n说道:"+HIW"好吧,我马上帮你实现愿望.\n"+HIC"神龙闭目冥思,嘴里喃喃的念叨:"+HIR "赞裰龠挲,尼尻喏。 天神赐于我神的力量! 呜玛莫西~~~ \n",this_object(),me);
 message_vision(HIC "$N感觉到一股神气的力量在身体里涌动,慢慢的扩散到全身.立刻,身体发生了微妙的变化!\n\n",me);
 message_vision(HIC "$N对着$n说道:"+HIC+"你实现愿望了.我该回到我的世界了!\n说罢,转身消失在茫茫时空之中.\n\n",this_object(),me);
-            message("channel:rumor",HIG+"【"HIW"龙珠传说"HIG"】"HIC"孙悟空"HIW"：据说"+me->query("name")+"得到了神龙的奖励"。\n"+NOR,users());
+            message("channel:rumor",HIG+"【"HIW"龙珠传说"HIG"】"HIC"孙悟空"HIW"：据说"+me->query("name")+"得到了神龙的奖励。\n"+NOR,users());
 destruct(this_object());
 hihi=hihi+1;
- if (hihi=3) me->set("give",1);
+ if (hihi==3) me->set("give",1);
 return 1;
 }
 void leave()
