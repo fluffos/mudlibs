@@ -59,7 +59,7 @@ int do_open(string arg)
 
 	if( wiz_level(me) < 3 )
 		return notify_fail("只有 (wizard) 以上的巫师才能打开擂台信息。\n");
-   if( !arg && arg != "close" && arg != "open")
+   if( !arg || arg != "close" && arg != "open")
 		return notify_fail("目前的擂台信息状况是："+(open == 0?"close":"open")+"\n");
 
 	if( arg == "open" ){
