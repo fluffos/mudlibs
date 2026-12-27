@@ -572,7 +572,7 @@ int check_result(object me, object ob)
   }
 
   if (pang == 0)
-    pang == find_living ("pang xuanling");
+    pang = find_living ("pang xuanling");
   if (!present(ob, environment()))
   {
     remove_call_out ("pang_execute_fight_result");

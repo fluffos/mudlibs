@@ -198,7 +198,7 @@ parse_markers(string str)
     sz = sizeof(words);
     if (sz == 0)
     {
-        type == MARKER_TYPES[0];
+        type = MARKER_TYPES[0];
     }
     else
     {

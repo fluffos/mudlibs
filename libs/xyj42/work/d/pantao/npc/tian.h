@@ -556,7 +556,7 @@ int check_result(object me, object ob)
   }
 
   if (taibai == 0)
-    taibai == find_living ("tai bai");
+    taibai = find_living ("tai bai");
   if (!present(ob, environment()))
   {
     remove_call_out ("taibai_execute_fight_result");

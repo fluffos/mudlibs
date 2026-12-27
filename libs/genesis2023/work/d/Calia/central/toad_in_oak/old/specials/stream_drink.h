@@ -66,7 +66,7 @@ drink(string input, int pond)
             {
                 if (from == "brook") 
                 {
-                    from == "stream"; 
+                    from = "stream"; 
                 }
 
                 /*  We want the player to get 250 mls. We do it in

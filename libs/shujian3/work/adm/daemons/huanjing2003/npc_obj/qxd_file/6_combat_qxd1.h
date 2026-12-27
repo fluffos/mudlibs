@@ -262,7 +262,7 @@ void fighting()
             if( me->query_temp("hj_hp") < 100 )
             {
                 message_vision( HIY"\n$N"HIY"忽然觉得气息不顺，只好放弃技能攻击，改用空手作战。\n"NOR"\n", me);
-                figh_type == "hand";
+                figh_type = "hand";
                 // 强制给他设置徒手战斗
                 me->set_temp("hj_bei", "hand");
             }
@@ -299,7 +299,7 @@ void fighting()
 
     // 防止未知的错误，理论上来说不会出现
     if( figh_type != "tools" && figh_type != "skills" && figh_type != "pfm" )
-        figh_type == "hand";
+        figh_type = "hand";
     // **********************************
     // 好了，下面根据类型进行攻击
     // 根据玩家的力量，确定基本攻击力
