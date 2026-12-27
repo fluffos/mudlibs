@@ -1030,7 +1030,7 @@ mapping *renwu3=({
 ([	"type":1,	"id":"xie xun",	"name":"谢逊",	"lv":3,	]),
 ([	"type":1,	"id":"yang xiao",	"name":"杨逍",	"lv":5,	]),
 ([	"type":1,	"id":"yin tianzheng","name":"殷天正",	"lv":3,	]),
-([	"type":1,	"id":"yin yewang",	"),
+([	"type":1,	"id":"yin yewang",	"name":"殷野王",	"lv":2,	]),
 
 
 ([      "type":2,       "id":"golden ring",             "name":"金戒指",                "lv":2,]),

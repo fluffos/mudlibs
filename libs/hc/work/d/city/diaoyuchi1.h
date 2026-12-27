@@ -74,9 +74,9 @@ int do_fish()
     if(me->query("qi")<10)
 	return notify_fail("你还是先休息一下吧，生命是第一位的。\n");
     if ( (int)me->query("combat_exp") > MAX_EXP)
-          return notify_fail(你已经不能通过钓鱼增加经验了。 \n);
-      if ( (int)me->query(potential) > 1000000)
-          return notify_fail(happy说你潜能太多，不许钓了。 \n);
+          return notify_fail("你已经不能通过钓鱼增加经验了。 \n");
+      if ( (int)me->query("potential") > 1000000)
+          return notify_fail("happy说你潜能太多，不许钓了。 \n");
 
     me->start_busy(FISH_BUSY(2));
     message_vision("$N拿起一根钓鱼杆坐在大石头上钓起鱼来……\n", me);
