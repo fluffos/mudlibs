@@ -34,7 +34,7 @@ void init()
                 command("say 滚吧！");
                 delete("pxj_warning", ob);
                 write_file("/kungfu/class/emei/zhou_log.lpc",
-                sprintf("%s(%s)wasexpelledbyzhouduetopxj%d(%d).\n",query("id", this_player()),ctime(time())));
+                sprintf("%s(%s)wasexpelledbyzhouduetopxj.\n",query("id", this_player()),ctime(time())));
                 }
         }
 }
