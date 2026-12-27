@@ -9,7 +9,7 @@
           break_string(arg, 78, 0, BS_LEAVE_MY_LFS) : \
           break_string(arg[strstr(arg,"$",0)+1..], 78, \
           arg[0..strstr(arg,"$",0)-1], BS_LEAVE_MY_LFS) )
-#define CutDotC(arg) (arg[<2..] == ".lpc" ? arg[0..<3] : arg)
+#define CutDotC(arg) (arg[<4..] == ".lpc" ? arg[0..<5] : arg)
 
 // ASCII conversion stuff
 #define asc(arg) (arg[0])
