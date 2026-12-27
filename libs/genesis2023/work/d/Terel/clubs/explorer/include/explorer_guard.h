@@ -28,7 +28,7 @@ dowhat()
     string name = TP->query_name(); 
     string noname = TP->query_nonmet_name();
 
-    switch (random(4))
+    switch (random(5))
     {
        case 0 :
            this_object()->command("emote salutes the " + noname +".");

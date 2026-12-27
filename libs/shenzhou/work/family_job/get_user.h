@@ -32,7 +32,7 @@ void get_player()
     int i, j, total, intExp;
 
 
-        switch(random(7))
+        switch(random(8))
         {
         case 0:
                 {
@@ -78,7 +78,7 @@ void get_player()
 
         strJobMsg = strJobMsg + "的天空慢慢的";
 
-        switch(random(4))
+        switch(random(5))
         {
         case 0:
                 {

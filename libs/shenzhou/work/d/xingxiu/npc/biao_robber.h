@@ -6,7 +6,7 @@ void init()
 
         if ( !me->query_temp("said") ) {
              command( "rob" );
-             switch( random(2) )
+             switch( random(3) )
              {
                 case 0:
                         command( "say 留下红镖，老子便饶你狗命！" );

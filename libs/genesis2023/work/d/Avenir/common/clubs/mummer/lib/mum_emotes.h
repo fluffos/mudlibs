@@ -243,7 +243,7 @@ mime_fail()
     string *how   = ({ "above", "around", "behind", "beneath", "on", 
                        "under", "with" });
 
-    switch (random(3))
+    switch (random(4))
     {
         case 0:
            str2 = "be "+ ONEOF(hverb) +" "+ ONEOF(how) +" a "+

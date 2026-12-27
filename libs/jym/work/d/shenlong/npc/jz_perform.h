@@ -26,7 +26,7 @@ int auto_perform()
 		me->map_skill("parry", "huagu-mianzhang");
 		me->reset_action();
 
-		switch( random(1) )
+		switch( random(2) )
 				{
 
 			case 0:
