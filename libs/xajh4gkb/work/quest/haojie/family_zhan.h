@@ -27,7 +27,7 @@ string family_zhan()
 	if ( local[LT_MDAY] == (int)me->query("day_family_zhan_timecd"))	//每天
 		return ""+RANK_D->query_respect(me)+ "想干什么，灭门之战每天只能进行一次。\n"NOR;
 		
-	for(j=0; j<=sizeof(party_names); j++)
+	for(j=0; j<sizeof(party_names); j++)
 	{
 		if (me->query("family/family_name") == party_names[j]) num=j;
 	}

@@ -17,7 +17,7 @@ void destroy_box(object attacker)
     }
 
     //如果抽屉里没有这个对象，则直接尝试直接清空句柄
-    if (!member_array(attacker, do_attack_handle_player_list))
+    if (member_array(attacker, do_attack_handle_player_list) == -1)
     {
         attacker->delete_temp("do_attack_handle");
         attacker->delete_temp("do_attack_attack_number");
