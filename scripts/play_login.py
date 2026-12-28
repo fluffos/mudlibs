@@ -22,7 +22,7 @@ RULES = [
     (r"(?i)(type|enter|input|输入|请输入|请键入|键入)\s*[`'\"“]?new[`'\"”]?\b", "{newword}"),
     (r"(?i)\bor\s+[`'\"“]new[`'\"”]\s+to\s+create", "{newword}"),
     (r"(?i)(请用|请使用|使用|用)\s*[`'\"“]?new[`'\"”]?\s*(来|注册|起用|创建)", "{newword}"),                           # xo, xajh2, wllz3: "这个id还没有登录过，请用new来起用这个id", "[新玩家请使用 new 注册]"                # pd: 'Enter one of these names, or "new" to create a character'
-    (r"(?i)(入|type|enter)\s*[：:]?\s*register\s*(?:\S+@\S+|您的?\s*e-?mail)", "register {email}"),                      # nte, the nitan family: "输入： register player@me.com 即可正确注册"
+    (r"(?i)(入|type|enter)\s*[：:]?\s*(?:register|reg)\s*(?:\S+@\S+|您的?\s*e-?mail)", "register {email}"),                      # nte, the nitan family: "输入： register player@me.com 即可正确注册" / "请输入 reg 您的email地址"
     (r"(?i)login as\s*[`'\"“]new[`'\"”]", "{newword}"),                                                    # majik3/4: "To create a new character: please login as 'new'."
     (r"(?i)\[c\]\s*create new character[\s\S]*(command or name|\[c\])[^\n]*:\s*$", "c"),                        # questmud: "[c] Create new character  [g] Enter as a guest ... Command or Name:"
     (r"(?is)\bpick TOWN\b.*Town:\s*$", "pick haven"),                                                         # havenmud: "pick TOWN - pick a particular town for yourself ... Town:"
