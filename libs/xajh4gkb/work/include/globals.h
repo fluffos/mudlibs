@@ -64,7 +64,7 @@
 #define BR_D        "/adm/daemons/brd"
 #define BACKUP_D    "/adm/daemons/backupd"
 #define CHANNEL_D   "/adm/daemons/channeld"
-#define REMOVE_CMD  "/cmds/std/sleep.lpc"
+#define REMOVE_CMD  "/cmds/std/remove.lpc"
 #define STORY_DIR   "/adm/daemons/story/"
 #define STORY_D     "/adm/daemons/storyd"
 #define MSG_D       "/adm/daemons/msgd"
