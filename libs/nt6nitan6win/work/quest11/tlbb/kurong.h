@@ -45,7 +45,7 @@ void attempt_apprentice(object ob)
 		command("say 我天龙寺武功首推一阳指，我看"+RANK_D->query_respect(ob)+"似乎应在一阳指上多下点功夫。");
 		return;
 	}
-	if((int)ob->query_skill("qiantian-yiyang",1)<160) {
+	if((int)ob->query_skill("kurong-changong",1)<160) {
 		command("say 修练一阳指内功最为重要，我看"+RANK_D->query_respect(ob)+"似乎应在乾天一阳功上多下点功夫。");
 		return;
 	}

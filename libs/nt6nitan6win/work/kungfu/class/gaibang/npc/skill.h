@@ -1,7 +1,7 @@
 //killer's skill by cool 98.6.11
 
 string *k_force =({ 
-        "qiantian-yiyang",
+        "kurong-changong",
         "huntian-qigong",
         "yijin-jing",
         "bihai-chaosheng",
@@ -18,7 +18,7 @@ string *k_force =({
 string *k_dodge =({ 
         "piaoyi-shenfa",
         "suibo-zhuliu",
-        "tianlong-xiang",
+        "tiannan-bu",
         "tiyunzong",
         "shaolin-shenfa",
         "yunu-shenfa",
