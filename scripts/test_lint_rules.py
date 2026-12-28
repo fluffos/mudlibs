@@ -259,8 +259,12 @@ class TestFileLintRules(unittest.TestCase):
     def test_sscanf_cmp_neg_one(self):
         bad = self._run_file_rule("sscanf-cmp-neg-one", "foo", "a.lpc", b'int f(string s, string a) { return sscanf(s, "%s", a) != -1; }\n')
         self.assertEqual(len(bad), 1)
+        bad_nested = self._run_file_rule("sscanf-cmp-neg-one", "foo", "a.lpc", b'int f(string s, string a) { return sscanf(trim(s), "%s", a) == -1; }\n')
+        self.assertEqual(len(bad_nested), 1)
         ok = self._run_file_rule("sscanf-cmp-neg-one", "foo", "a.lpc", b'int f(string s, string a) { return sscanf(s, "%s", a) == 1; }\n')
         self.assertEqual(ok, [])
+        ok_after = self._run_file_rule("sscanf-cmp-neg-one", "foo", "a.lpc", b'int f(string e, string a, string b) { return sscanf(e, "%s@%s", a, b) != 2 || strsrch(b, ".") == -1; }\n')
+        self.assertEqual(ok_after, [])
 
 
 if __name__ == "__main__":

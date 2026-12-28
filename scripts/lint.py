@@ -1391,7 +1391,8 @@ QUERY_CMP_IN_STR_PAT = re.compile(rb'->[ \t]*query(?:_temp)?[ \t]*\([ \t]*"[a-zA
 SIZEOF_LT_ZERO_PAT = re.compile(rb'\b(?:sizeof|strlen)[ \t]*\([^()\n]+\)[ \t]*(?:<[ \t]*0(?![0-9])|[!=]=[ \t]*-1(?![0-9]))')
 ESCAPED_OR_EMPTY_QUOTE_PAT = re.compile(rb'\|\|[ \t]*\\"\\"')
 SSCANF_CORRUPT_ANSI_PAT = re.compile(rb'%s\*sm%s')
-SSCANF_CMP_NEG1_PAT = re.compile(rb'\bsscanf[ \t]*\([^;\n]*\)[ \t]*[!=]=[ \t]*-1(?![0-9])')
+SSCANF_CMP_NEG1_PAT = re.compile(rb'\bsscanf[ \t]*\(')
+CMP_NEG1_AFTER_PAT = re.compile(rb'[ \t]*[!=]=[ \t]*-1(?![0-9])')
 
 
 def check_file_worker(task: tuple[str, dict]) -> list[tuple[str, str, str]]:
@@ -1487,8 +1488,21 @@ def check_file_worker(task: tuple[str, dict]) -> list[tuple[str, str, str]]:
 
     if want("sscanf-cmp-neg-one") and b"sscanf" in b and b"-1" in b and SSCANF_CMP_NEG1_PAT.search(b):
         mk = code_mask(b, heredoc=True)
+        n_b = len(b)
         for m in SSCANF_CMP_NEG1_PAT.finditer(b):
-            if mk[m.start()]:
+            if not mk[m.start()]:
+                continue
+            depth = 1
+            j = m.end()
+            while j < n_b and depth > 0:
+                if mk[j]:
+                    ch = b[j]
+                    if ch == 40:  # '('
+                        depth += 1
+                    elif ch == 41:  # ')'
+                        depth -= 1
+                j += 1
+            if depth == 0 and CMP_NEG1_AFTER_PAT.match(b, j):
                 ln = b.count(b"\n", 0, m.start()) + 1
                 hits.append(("sscanf-cmp-neg-one", f"{path}:{ln}", "impossible `sscanf(...) == -1` / `!= -1` (sscanf returns >= 0)"))
                 break
