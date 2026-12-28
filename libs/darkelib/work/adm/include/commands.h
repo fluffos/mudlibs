@@ -5,3 +5,7 @@
 #define WHO "/cmds/mortal/_who"
 #define MUDLIST "/cmds/mortal/_mudlist2"
 #define TELL "/cmds/mortal/_tell"
+#define CMD_WHO "/cmds/mortal/_who"
+#define CMD_TELL "/cmds/mortal/_tell"
+#define CMD_LOCATE "/cmds/creator/_locate"
+#define CMD_FINGER "/cmds/mortal/_finger"
