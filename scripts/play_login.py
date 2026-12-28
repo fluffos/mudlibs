@@ -289,7 +289,7 @@ def run(args):
             mapping["pw2"] = "O" + mapping["pw"][1:][::-1]
             mapping["lastpw"] = mapping["pw"]
         last = low.rstrip().split("\n")[-1] if low.strip() else ""
-        question = bool(re.search(r"([:：﹕?？﹖\)\]）】；;﹔])\s*$", last)) or relaxed       # a prompt ends in a colon, a question mark, `(again)`, `[y/n]`
+        question = bool(re.search(r"([:：﹕?？﹖\)\]）】』」；;﹔])\s*$", last)) or relaxed       # a prompt ends in a colon, a question mark, `(again)`, `[y/n]`, `『密码』`
         rule_id, reply = None, None
         if NEW_CHAR.search(low) and not used.get("newchar") and not getattr(args, "existing", False):                # Discworld: "F - Finger someone, N - New character, G - Guest character, or enter your character"
             used["newchar"] = 1
