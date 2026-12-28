@@ -186,7 +186,7 @@ mapping *ps = ({
 			"tianluo-diwang": 200,
 			"yunv-jian": 200,
 			"quanzhen-jian": 200,
-			"xuantie-sword": 200,
+			"xuantie-jianfa": 200,
 			"qixing-array": 200,]),
 		"learned": ([ ]),
 		"skill_map": ([
@@ -283,13 +283,13 @@ mapping *ps = ({
 			"ticks": ([ ]),
 			"combat_mode": 0,]),
 		"skills": ([
-			"guiyuan-tunafa": 200,
+			"guiyuan-dafa": 200,
 			"shuishangpiao": 200,
 			"tiezhang-zhangfa": 200,
 			"duanyun-fu": 200,]),
 		"learned": ([ ]),
 		"skill_map": ([
-			"force": "guiyuan-tunafa",
+			"force": "guiyuan-dafa",
 			"dodge": "shuishangpiao",
 			"unarmed": "tiezhang-zhangfa",
 			"strike": "tiezhang-zhangfa",
