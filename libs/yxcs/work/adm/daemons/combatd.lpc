@@ -1733,3 +1733,160 @@ varargs int do_attack_damage(object me, object victim, object weapon) {
   }
   return damage;
 }
+
+varargs string do_damage(object me, object target, mixed type,
+                         int damage, int percent, mixed final) {
+  mapping my;
+  object weapon;
+  object cloth;
+  int apply;
+  int armor;
+  int wound;
+  int jiali;
+  mixed foo;
+  string msg;
+  string skill;
+  string *limbs;
+  string limb;
+  string damage_type;
+  string result;
+  int str;
+  int damage_bonus;
+
+  if (type == 1) {
+    apply = me->query_temp("apply/damage");
+    weapon = me->query_temp("weapon");
+  } else if (type == 0) {
+    apply = me->query_temp("apply/unarmed_damage");
+    weapon = 0;
+  } else {
+    apply = 0;
+    weapon = 0;
+  }
+
+  armor = target->query_temp("apply/armor");
+  damage += apply;
+  msg = "";
+
+  while (type == 0 || type == 1) {
+    if (skill = target->query_skill_mapped("parry")) {
+      foo = SKILL_D(skill)->valid_damage(me, target, damage, weapon);
+      if (stringp(foo)) msg += foo;
+      else if (intp(foo)) damage += foo;
+      else if (mapp(foo)) {
+        msg += foo["msg"];
+        damage += foo["damage"];
+      }
+    }
+
+    if (damage < 1) break;
+    if (cloth = target->query_temp("armor/armor")) {
+      foo = cloth->valid_damage(me, target, damage, weapon);
+      if (stringp(foo)) msg += foo;
+      else if (intp(foo)) damage += foo;
+      else if (mapp(foo)) {
+        msg += foo["msg"];
+        damage += foo["damage"];
+      }
+    } else if (cloth = target->query_temp("armor/cloth")) {
+      foo = cloth->valid_damage(me, target, damage, weapon);
+      if (stringp(foo)) msg += foo;
+      else if (intp(foo)) damage += foo;
+      else if (mapp(foo)) {
+        msg += foo["msg"];
+        damage += foo["damage"];
+      }
+    }
+    break;
+  }
+
+  while (damage > 0) {
+    if (target->is_busy()) target->interrupt_me(target, 4 + random(4));
+
+    if (type == 1 && objectp(weapon))
+      foo = weapon->hit_ob(me, target, damage);
+    else if (type == 0)
+      foo = me->hit_ob(me, target, damage);
+    else if (objectp(type))
+      foo = type->hit_ob(me, target, damage);
+
+    if (stringp(foo)) msg += foo;
+    else if (intp(foo)) damage += foo;
+    else if (mapp(foo)) {
+      msg += foo["msg"];
+      damage += foo["damage"];
+    }
+
+    my = me->query_entire_dbase();
+    if ((jiali = my["jiali"]) > 0 && my["neili"] >= jiali) {
+      my["neili"] -= jiali;
+      if (type == 2) {
+        damage_bonus = jiali * damage / 200;
+      } else {
+        damage_bonus = jiali * damage / 300;
+        skill = target->query_skill_mapped("force");
+        if (stringp(skill)) {
+          foo = SKILL_D(skill)->valid_damage(me, target, damage_bonus);
+          if (stringp(foo)) msg += foo;
+          else if (intp(foo)) damage_bonus += foo;
+          else if (mapp(foo)) {
+            msg += foo["msg"];
+            damage_bonus += foo["damage"];
+          }
+        }
+        damage += damage_bonus;
+      }
+    }
+
+    str = me->query_str() + me->query_temp("str");
+    if (str < 20)
+      damage += damage * str / 50;
+    else if (str < 40)
+      damage += damage * ((str - 20) / 2 + 20) / 50;
+    else
+      damage += damage * ((str - 40) / 4 + 30) / 50;
+
+    if (damage < 1) break;
+
+    if (damage > 1500)
+      damage = (damage - 1500) / 4 + 1000;
+    else if (damage > 500)
+      damage = (damage - 500) / 2 + 500;
+
+    target->receive_damage("qi", damage, me);
+    wound = (damage - random(armor)) * percent / 100;
+    if (target->query("character") == "光明磊落")
+      wound -= wound * 20 / 100;
+    if (wound > 0) target->receive_wound("qi", wound, me);
+    if (functionp(final)) final = evaluate(final);
+    if (stringp(final)) {
+      if (sscanf(final, "%s@%s", final, limb) == 2) {
+        if (sscanf(final, "%s:%s", result, damage_type) != 2) {
+          result = HIR "这招打了个正中！";
+          damage_type = final;
+        }
+        if (sscanf(limb, "?%*s")) {
+          limbs = target->query("limbs");
+          if (!arrayp(limbs)) {
+            limbs = ({ "身体" });
+            target->set("limbs", limbs);
+          }
+          limb = limbs[random(sizeof(limbs))];
+        }
+        final = replace_string(damage_msg(damage, damage_type, target), "$l", limb);
+        final = replace_string(final, "$n", "$n" HIR);
+        final = replace_string(final, "$N", "$N" HIR);
+        final = replace_string(final, "$p", "$p" HIR);
+        final = replace_string(final, "$P", "$P" HIR);
+        if (weapon)
+          final = replace_string(final, "$w", weapon->name() + HIR);
+        final = result + HIR + final + NOR;
+      }
+      msg += final;
+      msg += "( $n" + status_msg(target->query("qi") * 100 / target->query("max_qi")) + ")\n";
+    }
+    break;
+  }
+
+  return msg;
+}
