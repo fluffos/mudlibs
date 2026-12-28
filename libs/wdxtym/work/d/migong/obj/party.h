@@ -386,7 +386,7 @@ mapping *ps = ({
 			"combat_mode": 0,]),
 		"skills": ([
 			"wudu-shengong": 200,
-			"duji": 200,
+			"poison": 200,
 			"wudu-yanluobu": 200,
 			"qianzhu-wandushou": 200,
 			"wudu-goufa": 200,
