@@ -822,7 +822,7 @@ mapping *ps = ({
 			"ticks": ([ ]),
 			"combat_mode": 0,]),
 		"skills": ([
-			"jiuyin-zhengong": 200,
+			"jiuyin-shengong": 200,
 			"daode-jing": 200,
 			"jiuyin-shenfa": 200,
 			"jiuyin-shenzhua": 200,
@@ -832,7 +832,7 @@ mapping *ps = ({
 			"yinlong-bian": 200,]),
 		"learned": ([ ]),
 		"skill_map": ([
-			"force": "jiuyin-zhengong",
+			"force": "jiuyin-shengong",
 			"dodge": "jiuyin-shenfa",
 			"unarmed": "dafumo-quan",
 			"strike": "jiuyin-shenzhang",
