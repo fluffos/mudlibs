@@ -9,6 +9,6 @@
 #include <const.h>
 #include <wa_types.h>
 
-#define ZHENT "/d/Kalad/common/zhent/"
+#define ZHENT "/d/Kalad/common/ruins/"
 #define PASS "/d/Kalad/common/wild/pass/"
 #endif

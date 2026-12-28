@@ -1,4 +1,4 @@
-#include "/d/Kalad/common/zhent/defs.h"
+#include "/d/Kalad/common/ruins/defs.h"
 #include "/d/Kalad/defs.h"
 object ob1;
 object ob2;
