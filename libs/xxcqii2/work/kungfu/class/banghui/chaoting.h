@@ -54,7 +54,7 @@ int do_kou1(string arg)
 		return notify_fail(HIC"恭喜！恭喜！你升官了！\n"NOR);
 	}
 
-	if( rank==5 && rank==4 && me->query("banghui")=="朝廷" ) {
+	if( (rank==5 || rank==4) && me->query("banghui")=="朝廷" ) {
 		command("bow "+me->query("id"));
 		command("say 这位大人如此多礼！");
 		return 1;
