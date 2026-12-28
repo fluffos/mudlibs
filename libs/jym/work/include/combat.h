@@ -16,4 +16,8 @@
 #define SKILL_USAGE_ATTACK		1
 #define SKILL_USAGE_DEFENSE		2
 
+#define UNARMED_ATTACK			0
+#define WEAPON_ATTACK			1
+#define REMOTE_ATTACK			2
+
 #endif
