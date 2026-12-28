@@ -42,7 +42,7 @@ mapping *skill1=({
         (["t_skill" :                "wenjia-quan",
                 "b_skill" :                "cuff",]), 
 /*strike*/
-        (["t_skill" :                "qingyan-zhang",
+        (["t_skill" :                "wuluo-zhang",
                 "b_skill" :                "strike",]),        
         (["t_skill" :                "hanbing-mianzhang",
                 "b_skill" :                "strike",]),        
@@ -192,7 +192,7 @@ mapping *skill2=({
         (["t_skill" :                "wenjia-quan",
                 "b_skill" :                "cuff",]), 
 /*strike*/
-        (["t_skill" :                "qingyan-zhang",
+        (["t_skill" :                "wuluo-zhang",
                 "b_skill" :                "strike",]),        
         (["t_skill" :                "hanbing-mianzhang",
                 "b_skill" :                "strike",]),        
