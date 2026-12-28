@@ -285,3 +285,9 @@ int ask_fight()
 	else command("say 就你也配跟我讨教功夫？！");
 	return 1;
 }
+
+void start_attact(object me)
+{
+        me->delete("busy",1);
+        return;
+}
