@@ -222,6 +222,46 @@ class TestFileLintRules(unittest.TestCase):
         ok = self._run_file_rule("this-object-no-parens", "foo", "a.lpc", b'void f() { object ob; ob = this_object(); }\n')
         self.assertEqual(ok, [])
 
+    def test_mapping_eq_empty(self):
+        for bad_src in (
+            b'int f(mapping m) { return m == ([]); }\n',
+            b'int f(mapping m) { return m != ([ ]); }\n',
+        ):
+            self.assertEqual(len(self._run_file_rule("mapping-eq-empty", "foo", "a.lpc", bad_src)), 1, bad_src)
+        self.assertEqual(self._run_file_rule("mapping-eq-empty", "foo", "a.lpc", b'int f(mapping m) { return !sizeof(m); }\n'), [])
+
+    def test_query_cmp_inside_string(self):
+        bad = self._run_file_rule("query-cmp-inside-string", "foo", "a.lpc", b'int f(object ob) { return ob->query("jing<30"); }\n')
+        self.assertEqual(len(bad), 1)
+        ok = self._run_file_rule("query-cmp-inside-string", "foo", "a.lpc", b'int f(object ob) { return ob->query("jing") < 30; }\n')
+        self.assertEqual(ok, [])
+
+    def test_sizeof_lt_zero(self):
+        for bad_src in (
+            b'int f(mixed a) { return sizeof(a) < 0; }\n',
+            b'int f(string s) { return strlen(s) == -1; }\n',
+        ):
+            self.assertEqual(len(self._run_file_rule("sizeof-lt-zero", "foo", "a.lpc", bad_src)), 1, bad_src)
+        self.assertEqual(self._run_file_rule("sizeof-lt-zero", "foo", "a.lpc", b'int f(mixed a) { return sizeof(a) <= 0; }\n'), [])
+
+    def test_escaped_or_empty_quote(self):
+        bad = self._run_file_rule("escaped-or-empty-quote", "foo", "a.lpc", b'string f(string p) { return read_file(p) || \\"\\"; }\n')
+        self.assertEqual(len(bad), 1)
+        ok = self._run_file_rule("escaped-or-empty-quote", "foo", "a.lpc", b'string f(string p) { return read_file(p) || ""; }\n')
+        self.assertEqual(ok, [])
+
+    def test_sscanf_corrupted_ansi_strip(self):
+        bad = self._run_file_rule("sscanf-corrupted-ansi-strip", "foo", "a.lpc", b'int f(string s, string a, string b) { return sscanf(s, "%s*sm%s", a, b); }\n')
+        self.assertEqual(len(bad), 1)
+        ok = self._run_file_rule("sscanf-corrupted-ansi-strip", "foo", "a.lpc", b'int f(string s, string a, string b) { return sscanf(s, "%s\\e[%*sm%s", a, b); }\n')
+        self.assertEqual(ok, [])
+
+    def test_sscanf_cmp_neg_one(self):
+        bad = self._run_file_rule("sscanf-cmp-neg-one", "foo", "a.lpc", b'int f(string s, string a) { return sscanf(s, "%s", a) != -1; }\n')
+        self.assertEqual(len(bad), 1)
+        ok = self._run_file_rule("sscanf-cmp-neg-one", "foo", "a.lpc", b'int f(string s, string a) { return sscanf(s, "%s", a) == 1; }\n')
+        self.assertEqual(ok, [])
+
 
 if __name__ == "__main__":
     unittest.main()

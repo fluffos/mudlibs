@@ -101,6 +101,12 @@ RULES: list[RuleSpec] = [
     RuleSpec("angle-include-abs-path", "file", "Iter 84", "error", "#include </abs/path> uses angle brackets instead of quotes (angle brackets do not search mudlib root)"),
     RuleSpec("double-arrow-self", "file", "Iter 84", "error", "Copy-paste double-arrow typo (me->me->, ob->ob->, tp->tp->)"),
     RuleSpec("this-object-no-parens", "file", "Iter 84", "error", "Assignment of bare this_object without parentheses (`= this_object;`)"),
+    RuleSpec("mapping-eq-empty", "file", "Iter 174", "error", "Comparison against empty mapping literal (`== ([])` / `!= ([])`) tests pointer identity; use `!sizeof(m)` / `sizeof(m)`"),
+    RuleSpec("query-cmp-inside-string", "file", "Iter 179", "error", "Comparison misplaced inside ->query(\"prop<val\") string literal instead of ->query(\"prop\") < val"),
+    RuleSpec("sizeof-lt-zero", "file", "Iter 169/179", "error", "Impossible sizeof()/strlen() comparison (`< 0` or `== -1`)"),
+    RuleSpec("escaped-or-empty-quote", "file", "Iter 156/160", "error", "Stray escaped empty-string fallback (`|| \\\"\\\"`) outside string literal"),
+    RuleSpec("sscanf-corrupted-ansi-strip", "file", "Iter 179", "error", "Corrupted ANSI-stripper sscanf pattern `%s*sm%s` (should be `%s\\e[%*sm%s`)"),
+    RuleSpec("sscanf-cmp-neg-one", "file", "Iter 171", "error", "Impossible sscanf(...) == -1 / != -1 comparison (sscanf returns >= 0)"),
     # Targeted zero-hit / baseline runtime & compile checks
     RuleSpec("sefun-cat-unguarded", "targeted", "KB 06 §7.297, §7.388", "error", "Active sefun::cat() passing unguarded read_file() to write()/receive()/message()"),
     RuleSpec("sefun-read-file-arity", "targeted", "KB 06 §7.389", "error", "sefun::read_file() lacking varargs or <3 args (drops start_line/number_of_lines)"),
@@ -1380,6 +1386,12 @@ BAD_LINE1_PAT = re.compile(
 ANGLE_ABS_INCLUDE_PAT = re.compile(rb'(?m)^[ \t]*#[ \t]*include[ \t]*<(/[^>\n]+)>')
 DOUBLE_ARROW_SELF_PAT = re.compile(rb'\b(me|ob|tp)->\1->')
 THIS_OBJECT_NO_PARENS_PAT = re.compile(rb'(?<![=!<>])=[ \t]*this_object[ \t]*;')
+MAPPING_EQ_EMPTY_PAT = re.compile(rb'[!=]=[ \t]*\(\[[ \t]*\]\)')
+QUERY_CMP_IN_STR_PAT = re.compile(rb'->[ \t]*query(?:_temp)?[ \t]*\([ \t]*"[a-zA-Z_][a-zA-Z0-9_/]*[ \t]*(?:<=|>=|==|!=|<|>)[ \t]*-?\d+[ \t]*"[ \t]*\)')
+SIZEOF_LT_ZERO_PAT = re.compile(rb'\b(?:sizeof|strlen)[ \t]*\([^()\n]+\)[ \t]*(?:<[ \t]*0(?![0-9])|[!=]=[ \t]*-1(?![0-9]))')
+ESCAPED_OR_EMPTY_QUOTE_PAT = re.compile(rb'\|\|[ \t]*\\"\\"')
+SSCANF_CORRUPT_ANSI_PAT = re.compile(rb'%s\*sm%s')
+SSCANF_CMP_NEG1_PAT = re.compile(rb'\bsscanf[ \t]*\([^;\n]*\)[ \t]*[!=]=[ \t]*-1(?![0-9])')
 
 
 def check_file_worker(task: tuple[str, dict]) -> list[tuple[str, str, str]]:
@@ -1433,6 +1445,52 @@ def check_file_worker(task: tuple[str, dict]) -> list[tuple[str, str, str]]:
             if mk[m.start()]:
                 ln = b.count(b"\n", 0, m.start()) + 1
                 hits.append(("this-object-no-parens", f"{path}:{ln}", "bare `= this_object;` missing parentheses"))
+                break
+
+    if want("mapping-eq-empty") and b"([" in b and MAPPING_EQ_EMPTY_PAT.search(b):
+        mk = code_mask(b, heredoc=True)
+        for m in MAPPING_EQ_EMPTY_PAT.finditer(b):
+            if mk[m.start()]:
+                ln = b.count(b"\n", 0, m.start()) + 1
+                hits.append(("mapping-eq-empty", f"{path}:{ln}", "empty mapping literal `([])` comparison tests pointer identity; use `sizeof()`"))
+                break
+
+    if want("query-cmp-inside-string") and b"query" in b and QUERY_CMP_IN_STR_PAT.search(b):
+        mk = code_mask(b, heredoc=True)
+        for m in QUERY_CMP_IN_STR_PAT.finditer(b):
+            if mk[m.start()]:
+                ln = b.count(b"\n", 0, m.start()) + 1
+                hits.append(("query-cmp-inside-string", f"{path}:{ln}", f"comparison inside string: `{m.group(0).decode('latin-1')}`"))
+                break
+
+    if want("sizeof-lt-zero") and (b"sizeof" in b or b"strlen" in b) and SIZEOF_LT_ZERO_PAT.search(b):
+        mk = code_mask(b, heredoc=True)
+        for m in SIZEOF_LT_ZERO_PAT.finditer(b):
+            if mk[m.start()]:
+                ln = b.count(b"\n", 0, m.start()) + 1
+                hits.append(("sizeof-lt-zero", f"{path}:{ln}", f"impossible size comparison `{m.group(0).decode('latin-1')}`"))
+                break
+
+    if want("escaped-or-empty-quote") and b'||' in b and b'\\"\\"' in b and ESCAPED_OR_EMPTY_QUOTE_PAT.search(b):
+        mk = code_mask(b, heredoc=True)
+        for m in ESCAPED_OR_EMPTY_QUOTE_PAT.finditer(b):
+            if mk[m.start()]:
+                ln = b.count(b"\n", 0, m.start()) + 1
+                hits.append(("escaped-or-empty-quote", f"{path}:{ln}", 'stray escaped `|| \\"\\"` outside string literal'))
+                break
+
+    if want("sscanf-corrupted-ansi-strip") and b"%s*sm%s" in b:
+        for m in SSCANF_CORRUPT_ANSI_PAT.finditer(b):
+            ln = b.count(b"\n", 0, m.start()) + 1
+            hits.append(("sscanf-corrupted-ansi-strip", f"{path}:{ln}", "corrupted ANSI-stripper `%s*sm%s` (expected `%s\\e[%*sm%s`)"))
+            break
+
+    if want("sscanf-cmp-neg-one") and b"sscanf" in b and b"-1" in b and SSCANF_CMP_NEG1_PAT.search(b):
+        mk = code_mask(b, heredoc=True)
+        for m in SSCANF_CMP_NEG1_PAT.finditer(b):
+            if mk[m.start()]:
+                ln = b.count(b"\n", 0, m.start()) + 1
+                hits.append(("sscanf-cmp-neg-one", f"{path}:{ln}", "impossible `sscanf(...) == -1` / `!= -1` (sscanf returns >= 0)"))
                 break
 
     if is_wiz or not active or "海洋2002/hy3/" in rel:
