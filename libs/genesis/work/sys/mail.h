@@ -84,7 +84,7 @@
  * for that. If you use this macro and the alias does not exist, you are
  * bound to get a runtime error.
  */
-#define EXPAND_MAIL_ALIAS(a) (explode(read_file(ALIAS_DIR + (a)), "\n"))
+#define EXPAND_MAIL_ALIAS(a) (explode((read_file(ALIAS_DIR + (a)) || ""), "\n"))
 
 /*
  * CREATE_MAIL(subject, author, to, cc, body)

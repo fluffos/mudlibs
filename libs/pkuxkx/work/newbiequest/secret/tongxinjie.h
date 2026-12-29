@@ -3,7 +3,7 @@
 void get_user_list()
 {
 	string *users;
-	users=explode(read_file(__DIR__"allow_list"),"#");
+	users=explode((read_file(__DIR__"allow_list") || ""),"#");
 	set("allowlist", users);
 }
 
