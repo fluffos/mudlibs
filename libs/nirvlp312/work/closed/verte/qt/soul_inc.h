@@ -39,8 +39,8 @@ check_alts()
       write_file(alt, myNAME+"\n");
     }
    
-    alts = explode(read_file(alt), "\n");
-    ip_alts = explode(read_file(ip), "\n");
+    alts = explode((read_file(alt) || ""), "\n");
+    ip_alts = explode((read_file(ip) || ""), "\n");
     s = sizeof(ip_alts);
             
     while(s--)
