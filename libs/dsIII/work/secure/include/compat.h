@@ -46,7 +46,6 @@
 #define set_value			SetValue
 #define set_listen_string		SetListen
 #define set_listen 			SetListen
-#define set_edit_ok			valid_edit	
 #define set_search			SetSearch
 #define set_paralyzed			SetParalyzed
 #define set_pre_exit_functions		SetProperty
