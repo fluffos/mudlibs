@@ -433,7 +433,7 @@ def run(args):
             continue
         out(f">>> {reply!r}")
         buf = m.cmd(reply, idle=0.9, maxwait=10)
-        if not buf.strip() and not m.closed and slow_waits < 6:                # a slow answer (Dead Souls compiles its player files on the first login; nt1 answers every line 10-30 s late while its first heart beat restores 139 users): wait for it before probing
+        if not buf.strip() and not m.closed and slow_waits < 20:                # a slow answer (Dead Souls compiles its player files on the first login; nt1 answers every line 5-15 s late while its first heart beat restores 139 users): wait for it before probing
             slow_waits += 1
             buf = slow_read(m)
         if rule_id in PW_RULES and reply:
