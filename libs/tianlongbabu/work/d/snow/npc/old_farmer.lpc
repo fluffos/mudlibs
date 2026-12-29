@@ -21,5 +21,4 @@ void create()
 	carry_object(__DIR__"obj/raincoat")->wear();
 	carry_object(__DIR__"obj/sandals")->wear();
 	add_money("coin", 20);
-	replace_program(NPC);
 }

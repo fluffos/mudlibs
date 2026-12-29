@@ -20,5 +20,4 @@ LONG
 
    create_door("south","石门","north", DOOR_CLOSED);
 	setup();
-	replace_program(ROOM);
 }
