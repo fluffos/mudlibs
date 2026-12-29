@@ -56,7 +56,7 @@ int check_access(string name)
 //    file = PDATA_DIR + name[0..0] + "/" + name + SAVE_EXTENSION;
 file = PDATA_DIR + "/" + name + SAVE_EXTENSION;
     return ( file_exists( file ) &&
-           ( sscanf( read_file( file ), "%*swizard 1%*s" ) == 2 ) );
+           ( sscanf( (read_file( file ) || ""), "%*swizard 1%*s" ) == 2 ) );
 #else
     // This is if you require users to have a home directory
     //  in order to use ftp.
