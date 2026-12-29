@@ -128,7 +128,7 @@ parse_song(string type, string which, string *m_arr, string *b_arr, string *p_ar
         }
         for (i=0;i<sizeof(the_arr);i++)
         {
-            if (strlen(read_file(the_dir+the_arr[i],1,1)))
+            if (strlen((read_file(the_dir+the_arr[i],1,1) || "")))
             {
                 if (the_arr == p_arr)
                     title = explode((read_file(the_dir+the_arr[i],1,1) || ""),"**")[1];
