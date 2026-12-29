@@ -57,6 +57,7 @@ RULES = [
     (r"(?i)\(s/n\)|\[s/n\]", "s"),                                    # Spanish: "No entiendo... (s/n)"
     (r"(?i)\(t/n\)|\[t/n\]|\[t\]ak,\s*lub\s*\[n\]ie", "t"),           # Polish (arkadia): "Czy odmiana jest prawidlowa[t/n]:"
     (r"(?i)\(default:\s*[^)\n]*\)\s*[:：]?\s*$", ""),                                                  # foundation1/2: "Please choose a display name (default: sweepzq):"
+    (r"按数字键", "1"),                                                                                 # sgzmudsgz: "按数字键将以相应的模板选择天赋" (before `按.{0,6}键` sends Enter)
     (r"(?i)(press|hit)\s+(\[?enter\]?|\[?return\]?|any key)|\[more\]|--more--|continue\s*[:\.]?\s*$|按.{0,6}(回车|键)|任意键|<return>|\(return\)", ""),
     (r"(?i)(terminal|term type|screen|colou?r|ansi|vt100|client)\b.{0,50}[:?]\s*$", "{term}"),
     (r"例如(?:输入|輸入)?[:：]\s*\d+(?:\s+\d+){2,}[\s\S]*[:：]\s*$", "{example_nums}"),                 # dtsl / dtsl2 / dtslmud: "请输入您想要的属性，四项之和必须等于八十点 ... 例如：20 20 20 20"; shzs: "例如输入: 15 10 10 6 17 2"
@@ -119,6 +120,7 @@ PRIORITY = [
     (r"(?s)(?:创造|創造|建立|注册|註冊)[^\n]{0,12}(?:请输入|請輸入|请键入|請鍵入|请用|請用)\s*[`'\"“]?new[`'\"”]?[^\n]*\n[^\n]*[:：]\s*$", "new", "prio_new_create"),     # revivalworld: "創造新的遊戲角色請輸入 'new'。(允許玩家登入)\n您的英文名字："
     (r"(?is)No character with that name exists.*login as\s*[`'\"“]new[`'\"”]", "new", "prio_new"),                    # majik3/4
     (r"(?s)id@ccb[^\n]*格式[^\n]*\n[^\n]*[:：]\s*$", "tester@ccb", "prio_email_ccb"),                                  # yueyingqiyuan: "电子邮件地址需要是 id@ccb 的格式。"
+    (r"按数字键", "1", "prio_digit_key"),                                                                # sgzmudsgz: "按数字键将以相应的模板选择天赋，h键帮助，q键退出。" (no colon)
     (r"(?s)([A-Za-z0-9])\s*键\s*接受此?天赋[^\n]*$", "{accept_key}", "prio_accept_key"),                              # sgzmudsgz: "以下天赋值满意吗 ... r键接受此天赋，h键帮助，m键返回上级选单，q键退出。" (no colon, so no rule sees a question)
     (r"(?s)例如(?:输入|輸入)?[:：]\s*\d+(?:\s+\d+){2,}[\s\S]*(?:属性|屬性)[^\n]*[:：]\s*$", "{example_nums}", "prio_attr_example"),         # shzs: the help text of the attribute prompt shows `15 10 10 6 17 2`; the prompt line alone only says `h`
     (r"(?is)\[c\]\s*create new character.*(?:command or name|\bname)[^\n]*:\s*$", "c", "prio_create"),                 # questmud: a menu whose last line is the generic `Command or Name:`
