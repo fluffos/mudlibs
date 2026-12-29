@@ -73,7 +73,7 @@ int win()
 		me->set_temp("last_damage_from","跳下断肠崖淹");
 		me->die();
 	}
-	if (me->query_temp("jm_gumu6") && (int)me->query_encumbrance() * 100 / (int)me->query_max_encumbrance() > 50)
+	if (me->query_temp("jm_gumu6") && (int)me->query_encumbrance() * 100 / ((int)me->query_max_encumbrance() > 0 ? (int)me->query_max_encumbrance() : 1) > 50)
 	{
 		message_vision (HIB"$N看见潭底似乎有一道亮光，虽感觉窒息，但仍奋不顾身的下潜。\n"NOR,me);	
 		call_out("tiao_down1", 3);
@@ -94,7 +94,7 @@ int tiao_down1()
 		me->set_temp("last_damage_from","跳下断肠崖淹");
 		me->die();
 	}	
-	if (me->query_temp("jm_gumu6") && (int)me->query_encumbrance() * 100 / (int)me->query_max_encumbrance() > 60)
+	if (me->query_temp("jm_gumu6") && (int)me->query_encumbrance() * 100 / ((int)me->query_max_encumbrance() > 0 ? (int)me->query_max_encumbrance() : 1) > 60)
 	{
 		message_vision (HIB"$N看见潭底似乎有一道亮光，虽感觉窒息，但仍奋不顾身的下潜。\n"NOR,me);	
 		call_out("tiao_down2", 3);
@@ -115,7 +115,7 @@ int tiao_down2()
 		me->set_temp("last_damage_from","跳下断肠崖淹");
 		me->die();
 	}
-	if (me->query_temp("jm_gumu6") && (int)me->query_encumbrance() * 100 / (int)me->query_max_encumbrance() > 70)
+	if (me->query_temp("jm_gumu6") && (int)me->query_encumbrance() * 100 / ((int)me->query_max_encumbrance() > 0 ? (int)me->query_max_encumbrance() : 1) > 70)
 	{
 		message_vision (HIB"$N看见潭底似乎有一道亮光，虽感觉窒息，但仍奋不顾身的下潜。\n"NOR,me);	
 		call_out("tiao_down3", 3);
@@ -139,7 +139,7 @@ int tiao_down3()
 		me->set_temp("last_damage_from","跳下断肠崖淹");
 		me->die();
 	}
-	if (me->query_temp("jm_gumu6") && (int)me->query_encumbrance() * 100 / (int)me->query_max_encumbrance() > 80)
+	if (me->query_temp("jm_gumu6") && (int)me->query_encumbrance() * 100 / ((int)me->query_max_encumbrance() > 0 ? (int)me->query_max_encumbrance() : 1) > 80)
 	{
 		message_vision (HIB"$N看见潭底似乎有一道亮光，虽感觉窒息，但仍奋不顾身的下潜。\n"NOR,me);	
 		call_out("tiao_down4", 3);

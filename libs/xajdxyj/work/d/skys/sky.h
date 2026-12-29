@@ -39,11 +39,11 @@ void init()
 
 	exp = who->query("combat_exp") / 10000;
 	mana = who->query("mana") / 40;
-	kee = who->query("kee") * 100 / who->query("max_kee");
-	sen = who->query("sen") * 100 / who->query("max_sen");
+	kee = who->query("kee") * 100 / (who->query("max_kee") > 0 ? who->query("max_kee") : 1);
+	sen = who->query("sen") * 100 / (who->query("max_sen") > 0 ? who->query("max_sen") : 1);
 	luck = who->query("luck");
 //	weather = WEATHER_D->query_weather(query("outdoors"));
-	encumbrance = (int)who->query_encumbrance() * 100 / (int)who->query_max_encumbrance();
+	encumbrance = (int)who->query_encumbrance() * 100 / ((int)who->query_max_encumbrance() > 0 ? (int)who->query_max_encumbrance() : 1);
 //write(sprintf("kee%d sen%d exp%d mana%d luck%d encum%d delay%d\n", kee, sen, exp, mana, luck, encumbrance, delay));
 //write(sprintf("tatal %d\n", kee + sen + mana + exp + luck + weather - encumbrance));
 	total = kee + sen + mana + exp + luck + weather - encumbrance;

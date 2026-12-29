@@ -76,7 +76,7 @@ int do_jump( string arg )
     int my_dodge_dengji,my_encum;
     me = this_player();
     my_dodge_dengji = me -> query_xiuwei_dengji( "dodge" );
-    my_encum = me->query_encumbrance()*100/me->query_max_encumbrance();
+    my_encum = me->query_encumbrance()*100/(me->query_max_encumbrance() > 0 ? me->query_max_encumbrance() : 1);
 
     if ( arg ) return 0;
     if ( !me->query_temp( "hydra/desert/in_drift" ) ) return 0;

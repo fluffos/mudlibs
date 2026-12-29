@@ -102,9 +102,9 @@ int do_inv(string arg)
         inv = all_inventory(ob);
         temp=query_temp("jiugong_0", ob);
         if (temp > 0)
-                printf("你身上带著下列这些东西(负重%d%%)：\n"+chinese_number(query_temp("jiugong_0", ob))+"株桃花(taohua)\n%s\n",ob->query_encumbrance()*100/ob->query_max_encumbrance(),implode(map_array(inv,"inv_desc",this_object()),"\n"));
+                printf("你身上带著下列这些东西(负重%d%%)：\n"+chinese_number(query_temp("jiugong_0", ob))+"株桃花(taohua)\n%s\n",ob->query_encumbrance()*100/(ob->query_max_encumbrance() > 0 ? ob->query_max_encumbrance() : 1),implode(map_array(inv,"inv_desc",this_object()),"\n"));
         else
-                printf("你身上带著下列这些东西(负重 %d%%)：\n%s\n", (int)ob->query_encumbrance() * 100 / (int)ob->query_max_encumbrance(), implode(map_array(inv, "inv_desc", this_object()), "\n") );
+                printf("你身上带著下列这些东西(负重 %d%%)：\n%s\n", (int)ob->query_encumbrance() * 100 / ((int)ob->query_max_encumbrance() > 0 ? (int)ob->query_max_encumbrance() : 1), implode(map_array(inv, "inv_desc", this_object()), "\n") );
         return 1;
 }
 
