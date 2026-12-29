@@ -117,7 +117,7 @@ int do_teach(string arg) {
       return notify_fail(me->query("name") + "正忙着呢。");
     me->set("teacher", teacher->query("id"));
     me->set("teach", teacher->query("name"));
-    gin_cost = 150 / me->query("int");
+    gin_cost = 150 / (me->query("int") > 0 ? me->query("int") : 1);
     if ((int)me->query("jing") > gin_cost)
       me->receive_damage("jing", gin_cost);
     else {

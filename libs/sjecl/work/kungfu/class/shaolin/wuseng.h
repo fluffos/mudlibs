@@ -133,7 +133,7 @@ int do_teach(string arg) {
     }
   }
   if (!query("teacher")) set("teacher", teacher);
-  gin_cost = 300 / query("int");
+  gin_cost = 300 / (query("int") > 0 ? query("int") : 1);
   if (!living(this_object()) || query("jing") < gin_cost * 3) {
     write(name() + "太累了，现在没有办法学。\n");
     return 1;
