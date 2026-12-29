@@ -71,6 +71,7 @@ RULES = [
     (r"(?i)(?:合法的?值是?|valid(?: values?)?(?: is| are)?|between|range)\s*(\d+)\s*(?:到|to|-|~|至|and)\s*(\d+)", "{range_mid}"),      # "合法值是 10-30"
     (r"[\(\[](\d+)\s*(?:到|to|-|~|至)\s*(\d+)[\)\]]", "{range_mid}"),                 # "(10-30)", "[10-30]"
     (r"(?i)(select|choose|pick|enter|give)\s+(a|an|your)\s+(character\s+)?(name|handle|nickname)\s*[:?]?\s*$", "{name}"),          # lpuni: "Please select a name:" (the menu rule below would answer 1)
+    (r"(?i)\bwhat\s+name\s+do\s+you\s+(?:choose|want|wish|prefer|use)\s*[:?]?\s*$", "{name}"),                                      # shadowgate: "What name do you choose?" (the generic choose rule below would answer 1)
     (r"只能输入数字|请重新设定.{0,8}的值", "{range_mid}"),                                                   # xuanjianlu: "对不起，你只能输入数字。请重新设定膂力的值："
     (r"未完继续|\(\s*(?:n 或 )?<?ENTER>?\s*继续", ""),                                                             # xkm, xyj451: "== 未完继续 43% == (n 或 <ENTER> 继续下一页，q 离开，b 前一页)"
     (r"如果希望由游戏帮助你随机分配请输入\s*0", "0"),                                                              # tianxia: the point-allocation prompt: let the game roll
