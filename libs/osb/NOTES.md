@@ -26,8 +26,8 @@
 - **格式化**：`format-corpus.mjs` 处理全部 18 个活跃文件（12 written, 6 unchanged, 0 errors）；3 类盲区清零；全库 `no_warnings` = 0。
 - **NTFS 路径检查**：`python3 scripts/check_ntfs_paths.py -v libs/osb`：`non_utf8=0 illegal=0 case_file_dups=0 case_dir_dups=0 file_vs_dir=0`。
 - **`lpcc` 编译与 `lpc_warnings.py`**：17 个活跃 FluffOS `.lpc` 文件全部 `PASS`，0 warning / 0 error。
-- **原生驱动实测（临时拷贝 `/home/sunyc/.cache/lpc-scratch/osb-live`，端口 `40496`）**：注册 `testera` → 浏览 `/etc/WELCOME` 与 `mudlibs.fluffos.info` → `/d/login/entrance` `smell` → `instant` → 走遍北区码头、防御塔、造船厂、街道、城门、The Seaman's Rest（`listen song`、`read menu`）、Harbourmaster 办公室（`read map`） → `score` / `quit` → 冷重连密码验证通过；日志零报错。
-- **WASM 实测**：`node scripts/wasm_client.js /home/sunyc/src/fluffos/build-wasm/src libs/osb` 注册 `testerw` 并完整游览、退出通过。
+- **原生驱动实测（临时拷贝 `<scratch>/osb-live`，端口 `40496`）**：注册 `testera` → 浏览 `/etc/WELCOME` 与 `mudlibs.fluffos.info` → `/d/login/entrance` `smell` → `instant` → 走遍北区码头、防御塔、造船厂、街道、城门、The Seaman's Rest（`listen song`、`read menu`）、Harbourmaster 办公室（`read map`） → `score` / `quit` → 冷重连密码验证通过；日志零报错。
+- **WASM 实测**：`node scripts/wasm_client.js <fluffos>/build-wasm/src libs/osb` 注册 `testerw` 并完整游览、退出通过。
 
 ## 分桶目录补全（2026-11-15，KB 06 §7.384）
 

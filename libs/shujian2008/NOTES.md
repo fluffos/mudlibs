@@ -391,7 +391,7 @@ Note: the touched header here (`death2.h`) turned out to be dead/unreferenced co
 
 Targeted resolution of the two items explicitly deferred in the 2026-07-24
 深度功能测试 above ("Explicitly not verified live"). Booted natively
-(`/home/sunyc/src/fluffos/build-debug/src/driver`, PID confirmed against
+(`<fluffos>/build-debug/src/driver`, PID confirmed against
 `work` before kill), watched `log/debug.log` live via a persistent Python
 telnet bridge (validated each response before sending the next command,
 no blind-fired script).

@@ -31,10 +31,10 @@
 - **格式化**：`format-corpus.mjs` 处理全部 `19` 个活跃文件（13 written, 6 unchanged, 0 errors）；3 类盲区（`:\s:\s*`、`case.*//`、`\ [nrt]`）清零；全库 `no_warnings` = 0。
 - **NTFS 路径检查**：`python3 scripts/check_ntfs_paths.py -v libs/unitopia`：`non_utf8=0 illegal=0 case_file_dups=0 case_dir_dups=0 file_vs_dir=0`。
 - **`lpcc` 编译与 `lpc_warnings.py`**：18 个活跃 FluffOS `.lpc` 文件全部 `PASS`，0 warning / 0 error。
-- **原生驱动实测（临时拷贝 `/home/sunyc/.cache/lpc-scratch/unitopia-live`，端口 `40495`）**：
+- **原生驱动实测（临时拷贝 `<scratch>/unitopia-live`，端口 `40495`）**：
   - `gast` 访客登录 → 阅读告示牌 → 进入北塔返回 → `status` / `ende`。
   - 注册 `testera` → 走遍 Rathaustreppe（`lies tafel`）→ Foyer（`lies wegweiser`）→ Spielerratsraeume → Gilden 1–5 → Reinkarnation（`lies platte`）→ Forum → Nische → `status` / `ende` → 冷重连密码验证通过；日志零报错。
-- **WASM 实测**：`node scripts/wasm_client.js /home/sunyc/src/fluffos/build-wasm/src libs/unitopia` 注册 `testerw` 并浏览 WELCOME 与大厅走廊、退出通过。
+- **WASM 实测**：`node scripts/wasm_client.js <fluffos>/build-wasm/src libs/unitopia` 注册 `testerw` 并浏览 WELCOME 与大厅走廊、退出通过。
 ## 深度功能测试（2026-11-29 Readiness Pass Wave 14）
 
 - **全链路登录与漫游**：`play_survey.py` 通过（`in`、启动 0 错、游玩 0 错，德语 LDMud 移植库）；`play_walk_probe.py --moves 30` 0 异常。本轮未发现新增代码缺陷。

@@ -244,7 +244,7 @@ confirming no other un-converted GBK text remains.
 `config.fluffos` adapted from `bin/config.hy` (labeled "MudOS 0.9.20",
 GBK→UTF-8 converted **before** any other edit, per AGENTS.md §5). Port
 changed from the original `8888` to **40057**. `mudlib directory` points
-at `/home/sunyc/src/mudlib/libs/haiyang2/work` (absolute path). `log
+at `<repo>/libs/haiyang2/work` (absolute path). `log
 directory` set to `/log` (resolves relative to the driver's CWD per §6 —
 `libs/haiyang2/log/`, sibling of `config.fluffos`, driver always launched
 via `cd libs/haiyang2 && setsid nohup .../driver config.fluffos`). Tuning

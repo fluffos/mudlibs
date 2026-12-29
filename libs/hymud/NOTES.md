@@ -803,7 +803,7 @@ functionally re-tested live on this lib.
 ## 深度功能测试（2026-08-20，round four — closes the 3 explicitly-flagged
 round-three gaps: real sect join, funded shop purchase, combat/death）
 
-Booted `/home/sunyc/src/fluffos/build-debug/src/driver config.fluffos`
+Booted `<fluffos>/build-debug/src/driver config.fluffos`
 from `libs/hymud/` (native, not WASM), `log/debug.log` tailed
 continuously throughout via a raw Python telnet client (two concurrent
 sessions: the seeded `fluffos`/`Mud@2026` admin, and the round-two

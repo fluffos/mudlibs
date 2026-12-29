@@ -452,7 +452,7 @@ GBK→UTF-8 converted **before** any other edit, per AGENTS.md §5). Original
 `port number : 6666` replaced with **40053** (this project's port
 assignment for archive #59, per the task brief — next free port after
 40051-40052 reserved for archives #57-58). `mudlib directory` points at
-`/home/sunyc/src/mudlib/libs/jhfy/work` (absolute path). All
+`<repo>/libs/jhfy/work` (absolute path). All
 other directives carried over, matching the tuning-knob template used for
 the last several libs in this batch (`wmkj`/`xiakexing3` shape).
 `log/` directory created as a sibling of `config.fluffos` (not inside
@@ -668,7 +668,7 @@ Re-tested against the freshly-rebuilt `build-debug/src/driver`（post
 ## 深度功能测试（round four, 2026-08-20）：拜师 / 购物 / 留言板 + 清单复核
 
 **环境说明**：本轮会话开始时宿主机之前已重启过（archives-side `build-debug/`
-符号链接不存在），实际驱动二进制路径是 `/home/sunyc/src/fluffos/build-debug/src/driver`
+符号链接不存在），实际驱动二进制路径是 `<fluffos>/build-debug/src/driver`
 （不是任务提示里写的 `mudlib/build-debug/src/driver`——那个路径这台机器上
 从未存在过，`lpcc_check.sh` 自己引用的也是 `~/src/fluffos/build-debug/...`），
 从这个路径正常编译启动，端口 40053 正常监听。

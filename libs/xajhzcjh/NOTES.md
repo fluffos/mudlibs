@@ -943,14 +943,14 @@ warning 大小写驱动兼容回退）做的第二轮 §10.7 重测。
 
 ### 环境笔记：`build/src/driver` 在本次会话的宿主 CPU 上崩溃（非本 lib 问题）
 
-`scripts/`/AGENTS.md 惯用的 `/home/sunyc/src/fluffos/build/src/driver`
+`scripts/`/AGENTS.md 惯用的 `<fluffos>/build/src/driver`
 本次会话启动即崩溃：`Illegal instruction` 于
 `evthread_use_pthreads`——反汇编确认该函数被编译成使用 AVX 指令
 （`vmovq`/`vpinsrq`/`vinsertf128`），而本次会话实际落地的宿主 CPU 是
 `Intel(R) Xeon(R) CPU L5520`（Nehalem，2009 年，`/proc/cpuinfo`
 `flags` 里最高只到 `sse4_2`，完全没有 AVX）——一个构建/宿主 CPU 不匹配
 的环境问题，与 xajhzcjh 自身代码无关。改用同仓库另一份构建
-`/home/sunyc/src/fluffos/build-debug/src/driver`（未启用相同的
+`<fluffos>/build-debug/src/driver`（未启用相同的
 AVX 代码生成路径）成功干净启动、监听 40070、完成本轮全部测试。记录此
 坑供后续同一宿主上的 session 参考：如果 `build/src/driver` 启动即
 "Illegal instruction"，先试 `build-debug/src/driver`，不要误判为

@@ -212,7 +212,7 @@ functionally re-tested live on this lib.
 上一轮（2026-08-08）只走完了注册仪式（世外桃源→east→out），从未真正
 玩过游戏本体。本轮用管理员账号 `fluffos`（现场重连，账号早前登记）
 补测了战斗死亡复活、商店购买、拜师三项，外加一遍标准检查清单快速核
-实。全程用 `/home/sunyc/src/fluffos/build-debug/src/driver` 加载
+实。全程用 `<fluffos>/build-debug/src/driver` 加载
 `config.fluffos`，`work/log/debug.log` 全程零 `Error`（只有大量正常
 的懒编译期 `Warning`，不是运行时报错）。
 

@@ -28,8 +28,8 @@
 - **格式化**：`tools/lpc-syntax/bin/format-corpus.mjs` 处理全部 14 个活跃 `.lpc` 文件（10 written, 4 unchanged, 0 errors）；3 类盲区（`:\s:\s*`、`case.*//`、`\ [nrt]`）清零；全库 `no_warnings` = 0。
 - **NTFS 路径检查**：`python3 scripts/check_ntfs_paths.py -v libs/tamedhon`：`non_utf8=0 illegal=0 case_file_dups=0 case_dir_dups=0 file_vs_dir=0`（包含 German umlaut 邮件/存档目录 `mail/ä` 等合法 UTF-8 路径）。
 - **`lpcc` 编译与 `lpc_warnings.py`**：14 个活跃 FluffOS 文件全部 `PASS`，0 warning / 0 error（其余 `/d/`、`/obj/`、`/p/`、`/secure/`、`/spellbooks/`、`/std/`、`/doc/`、`/room/death/`、`/room/netztot` 及 `*_ldmud.lpc` 为保留的 LDMud 源码）。
-- **原生驱动实测（临时拷贝 `/home/sunyc/.cache/lpc-scratch/tamedhon-live`，端口 `40498`）**：注册 `testera` → 落点 Abenteurergilde → `lies liste` / `rieche` / `unt drachenkopf` → Kreuzung → `lies wegweiser` → Lehrlingsbude → MKZ → `druecke 1` → `gott` workroom → Kittchen → `sag hallo` → Debugraum → `umlegen` → Anderswelt → `welt` 回公会 → `score` / `quit` 持久化 → 冷重连密码验证通过；`log/debug.log`、`catch`、`runtime`、`compile` 均为空。
-- **WASM 实测**：`node scripts/wasm_client.js /home/sunyc/src/fluffos/build-wasm/src libs/tamedhon` 注册 `testerw` → 浏览 `WELCOME.localhost` 横幅与 `mudlibs.fluffos.info` 戳记 → `lies liste` → Kreuzung → Lehrlingsbude → Kreuzung → `score` → `quit` 全流程通过。
+- **原生驱动实测（临时拷贝 `<scratch>/tamedhon-live`，端口 `40498`）**：注册 `testera` → 落点 Abenteurergilde → `lies liste` / `rieche` / `unt drachenkopf` → Kreuzung → `lies wegweiser` → Lehrlingsbude → MKZ → `druecke 1` → `gott` workroom → Kittchen → `sag hallo` → Debugraum → `umlegen` → Anderswelt → `welt` 回公会 → `score` / `quit` 持久化 → 冷重连密码验证通过；`log/debug.log`、`catch`、`runtime`、`compile` 均为空。
+- **WASM 实测**：`node scripts/wasm_client.js <fluffos>/build-wasm/src libs/tamedhon` 注册 `testerw` → 浏览 `WELCOME.localhost` 横幅与 `mudlibs.fluffos.info` 戳记 → `lies liste` → Kreuzung → Lehrlingsbude → Kreuzung → `score` → `quit` 全流程通过。
 
 ## 单行 `#define` 字符串未闭合修复（2026-11-20，KB 04 §6.33）
 
