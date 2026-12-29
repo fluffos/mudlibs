@@ -131,9 +131,9 @@ parse_song(string type, string which, string *m_arr, string *b_arr, string *p_ar
             if (strlen(read_file(the_dir+the_arr[i],1,1)))
             {
                 if (the_arr == p_arr)
-                    title = explode(read_file(the_dir+the_arr[i],1,1),"**")[1];
+                    title = explode((read_file(the_dir+the_arr[i],1,1) || ""),"**")[1];
                 else
-                    title = explode(read_file(the_dir+the_arr[i],1,1),"**")[0];
+                    title = explode((read_file(the_dir+the_arr[i],1,1) || ""),"**")[0];
 
                 words = explode(title+" ", " ");
                 first_word = explode(title+" ", " ")[0];
@@ -167,9 +167,9 @@ cap_title(string song_file)
     int size,j;
     
     if (sscanf(song_file, POWERDIR+"%s", trash))
-        title = explode(read_file(song_file,1,1),"**")[1];
+        title = explode((read_file(song_file,1,1) || ""),"**")[1];
     else
-        title = explode(read_file(song_file,1,1),"**")[0];
+        title = explode((read_file(song_file,1,1) || ""),"**")[0];
     newtitle = "";
     size = sizeof(title_words = explode(title+" "," "));
     for (j=0;j<size;j++)
