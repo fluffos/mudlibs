@@ -65,7 +65,7 @@ protected void create(){
     this_object()->build_ok_ips();
     set_heart_beat(10);
     if(file_exists(ROUTER_BLACKLIST)){
-        blacklisted_muds += explode(read_file(ROUTER_BLACKLIST),"\n");
+        blacklisted_muds += explode((read_file(ROUTER_BLACKLIST) || ""),"\n");
         blacklisted_muds = singular_array(blacklisted_muds);
     }
     this_object()->check_blacklist();

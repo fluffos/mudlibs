@@ -43,7 +43,7 @@ string get_status(mixed ob)
         string euid, *namelist, member_name, member_level;
    int i;
 
-        namelist = explode(read_file(NL), "\n");
+        namelist = explode((read_file(NL) || ""), "\n");
         member_status = allocate_mapping(sizeof(namelist));
         for(i=0; i<sizeof(namelist); i++) {
                 if( namelist[i][0]=='#' 
