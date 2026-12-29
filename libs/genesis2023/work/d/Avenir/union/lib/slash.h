@@ -253,7 +253,7 @@ do_slash(object me, object enemy)
      * and be concentrating his attack on this player. The better his health,
      * calculated with php() = %hp, the better he will succeed.
      */
-    tmp = min((enemy->query_hp() * 100) / enemy->query_max_hp(), 100);
+    tmp = min((enemy->query_hp() * 100) / (enemy->query_max_hp() > 0 ? enemy->query_max_hp() : 1), 100);
     tmp = enemy->query_skill(SS_PARRY) * php(enemy) / 100;
     wep = one_of_list(enemy->query_weapon(-1));
 

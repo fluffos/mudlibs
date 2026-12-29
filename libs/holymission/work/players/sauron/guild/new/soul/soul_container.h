@@ -59,7 +59,7 @@ int add_weight(int i) {
   if(weight_held+i>query_max_weight())
     return 0;
   weight_held+=i;
-  soul_weight=1+(2*weight_held/query_max_weight());
+  soul_weight=1+(2*weight_held/(query_max_weight() > 0 ? query_max_weight() : 1));
   return 1;
 }
 

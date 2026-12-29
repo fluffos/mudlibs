@@ -20,7 +20,7 @@ varargs int query_ac( string type, int amount, string zone ) {
     if( a_class > AC_LIMIT )
         a_class = AC_LIMIT;
 
-    a_class += ( a_class * query_enchant() ) / query_max_enchant();
+    a_class += ( a_class * query_enchant() ) / (query_max_enchant() > 0 ? query_max_enchant() : 1);
     a_class += query_enchant();
 
 #ifdef INFORM

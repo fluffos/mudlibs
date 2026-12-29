@@ -243,7 +243,7 @@ query_attack_mod()
 	* Adjust the effectiveness based on how tired the attack is.
 	* Total fatigue will make the attack completely ineffective.
 	*/
-	pfatigue = (shadow_who->query_fatigue() * 100) / shadow_who->query_max_fatigue();
+	pfatigue = (shadow_who->query_fatigue() * 100) / (shadow_who->query_max_fatigue() > 0 ? shadow_who->query_max_fatigue() : 1);
 	mod *= pfatigue;
 	mod /= 100;
 
