@@ -24,6 +24,9 @@ RULES = [
     (r"(?i)(请用|请使用|使用|用)\s*[`'\"“]?new[`'\"”]?\s*(来|注册|起用|创建)", "{newword}"),                           # xo, xajh2, wllz3: "这个id还没有登录过，请用new来起用这个id", "[新玩家请使用 new 注册]"                # pd: 'Enter one of these names, or "new" to create a character'
     (r"(?i)(入|type|enter)\s*[：:]?\s*(?:register|reg)\s*(?:\S+@\S+|您的?\s*e-?mail)", "register {email}"),                      # nte, the nitan family: "输入： register player@me.com 即可正确注册" / "请输入 reg 您的email地址"
     (r"(?i)login as\s*[`'\"“]new[`'\"”]", "{newword}"),                                                    # majik3/4: "To create a new character: please login as 'new'."
+    (r"(?i)(podaj|wpisz)\s*[`'\"“]nowa[`'\"”]", "nowa"),                                                   # arkadia: "Aby stworzyc nowa postac, podaj 'nowa' jako imie."
+    (r"(?i)wymysl\s+(?:inne\s+)?imie", "{name}"),                                                         # arkadia: "Wymysl imie dla swej postaci:" / "Wymysl inne imie:"
+    (r"(?i)(dopelniacz|celownik|biernik|narzednik|miejscownik)\s*\[", "{name}"),                          # arkadia: Polish noun case declension prompts
     (r"(?i)\[c\]\s*create new character[\s\S]*(command or name|\[c\])[^\n]*:\s*$", "c"),                        # questmud: "[c] Create new character  [g] Enter as a guest ... Command or Name:"
     (r"(?is)\bpick TOWN\b.*Town:\s*$", "pick haven"),                                                         # havenmud: "pick TOWN - pick a particular town for yourself ... Town:"
     (r"(?is)(?:choose a race[^\n]*:|what race do you wish to be\?)[^\n]*\n[^\n]*\bhuman\b", "human"),         # nirvlp312 / heaven7: race list with human
@@ -35,7 +38,7 @@ RULES = [
     (r"选择\s*[\[\(（]?\d+[\]\)）]?\s*则(?:接受|完成|确认|结束)", "{accept_num}"),       # sjsh family: "请选择你想重新设置哪一项天赋的取值[0-3]，选择[9]则接受当前的设置："
     (r"(?:身份标识|身份识别码|身份识别)[^\n]{0,30}[:：]\s*$", "{pw}"),                                    # wuhanzhan, longyunmeng, ylfyxa3 ...: "请重设您的身份标识："
     (r"(?im)^[^\n]*(电子邮件|電子郵件|邮箱|信箱|邮件地址|郵件地址|邮件位址|郵件位址|e-?mail)[^\n]*[:：]\s*$", "{email}"),                                   # pkuxkx: "您的电子邮件地址（……以便在密码丢失或忘记时确认你的身份）："
-    (r"(?i)password|passwd|passkey|passwort|密码|口令", "{pw}"),
+    (r"(?i)password|passwd|passkey|passwort|haslo|密码|口令", "{pw}"),
     (r"(?i)(QQ号|QQ number|qq号码)", "12345678"),                                   # aoxiangtianji: "您的QQ号码："
     (r"(?i)(e-?mail|email|电子邮件|電子郵件|邮箱|信箱|邮件地址|郵件地址)", "{email}"),
     (r"(?im)^[^\n]*(gbk|big5)[^\n]*utf-?8[^\n]*[:：]\s*$|^[^\n]*utf-?8[^\n]*(gbk|big5)[^\n]*[:：]\s*$", "utf-8"),            # the xkx family's encoding menu: "Select 国标码 GBK or 国际码 utf-8 (GBK/utf-8):"
@@ -51,6 +54,7 @@ RULES = [
     (r"(?i)(?:login as which account\?|you must select an account\s*:)\s*$", "{name}"),                                         # oxidus: account prompt (before banner "create" matches yes/no)
     (r"(?i)(do you want|would you like|are you sure|create (a )?(new )?(character|player)|new (character|player)\?|确定吗|\(y/n\)|\[y/n\]|\(yes/no\)|yes or no|'yes' or 'no'|y\(es\) or n\(o\)|y or n|y/n)", "y"),
     (r"(?i)\(s/n\)|\[s/n\]", "s"),                                    # Spanish: "No entiendo... (s/n)"
+    (r"(?i)\(t/n\)|\[t/n\]|\[t\]ak,\s*lub\s*\[n\]ie", "t"),           # Polish (arkadia): "Czy odmiana jest prawidlowa[t/n]:"
     (r"(?i)\(default:\s*[^)\n]*\)\s*[:：]?\s*$", ""),                                                  # foundation1/2: "Please choose a display name (default: sweepzq):"
     (r"(?i)(press|hit)\s+(\[?enter\]?|\[?return\]?|any key)|\[more\]|--more--|continue\s*[:\.]?\s*$|按.{0,6}(回车|键)|任意键|<return>|\(return\)", ""),
     (r"(?i)(terminal|term type|screen|colou?r|ansi|vt100|client)\b.{0,50}[:?]\s*$", "{term}"),
@@ -377,7 +381,7 @@ def run(args):
                 mr = re.search(r"[\(\[](\d+)\s*(?:到|to|-|~|至)\s*(\d+)[\)\]]", low) or re.search(r"(?:数字|數字)\s*(\d+)\s*[~～-]\s*(\d+)", low) or re.search(r"(?i)\b(\d+)\s+to\s+(\d+)\s*(?:ft|feet|cm|kg|years)", low) or re.search(r"(?i)(?:合法的?值是?|valid(?: values?)?(?: is| are)?|between|range)\s*(\d+)\s*(?:到|to|-|~|至|and)\s*(\d+)", low)
                 reply = str((int(mr.group(1)) + int(mr.group(2))) // 2) if mr else "20"
             used[rule_id] = used.get(rule_id, 0) + 1
-            if used[rule_id] > (2 * PRIO_LIMIT[rule_id] if rule_id in PRIO_LIMIT else 6 if rule_id in PW_RULES else 12 if reply.isdigit() else 4) or (rule_id == 0 and used[rule_id] > 1):       # a priority rule is counted twice (here and where it is picked)     # a loop means a wrong guess (a series of attribute prompts is not one)
+            if used[rule_id] > (2 * PRIO_LIMIT[rule_id] if rule_id in PRIO_LIMIT else 6 if rule_id in PW_RULES else 20 if reply == "" else 12 if reply.isdigit() else 6 if reply == args.name else 4) or (rule_id == 0 and used[rule_id] > 1):       # a priority rule is counted twice (here and where it is picked)     # a loop means a wrong guess (a series of attribute prompts or a multi-page --More-- pager or Polish noun declension is not one)
                 reply = None
         relaxed = False
         if reply is None and question and not relaxed_done.get(last) and not LOADING.search(last):
