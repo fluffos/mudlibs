@@ -16,7 +16,7 @@
  
 //  Standard mud-style login prompt
  
-#define LOGIN_MSG read_file("/adm/news/welcome") + "\n" + \
+#define LOGIN_MSG (read_file("/adm/news/welcome") || "") + "\n" + \
 	capitalize(mud_name()) + " is running the " + MUDLIB_VERSION + \
 	" mudlib on " + version() + "\n\n"
 #define LOGIN_PROMPT "By what name do you wish to be known? "

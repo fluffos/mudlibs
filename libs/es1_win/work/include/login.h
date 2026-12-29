@@ -31,7 +31,7 @@
  
 //  Standard mud-style login prompt
 #define OPEN_CHAT_ROOM 
-#define LOGIN_MSG read_file("/adm/news/welcome") + "\n" + \
+#define LOGIN_MSG (read_file("/adm/news/welcome") || "") + "\n" + \
 	capitalize(mud_name()) + "目前使用: " + \
 	"Mudlib: " + MUDLIB_VERSION + "\n" + \
 	"Driver: " + version() + "\n"
