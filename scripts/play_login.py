@@ -149,7 +149,7 @@ RACE_PICK = re.compile(r"(?is)valid races?:\s*([A-Za-z][\w-]*)")
 NEW_CHAR = re.compile(r"(?im)^\s*N\s*-\s*New character")
 MENU_DONE = re.compile(r"(?i)(?:^|\s)\[?(\d+)\]?\s*[-.):]\s*(?:done|finish|finished|accept|continue|save|完成|结束|确定)\b")
 LOADING = re.compile(r"\d{3} - (?:载入|載入) |(?:载入|載入)中")
-PATIENCE = re.compile(r"(?i)(may|will) pause|please wait|wait \d+ seconds|请稍候|请等待|一会儿|terms and conditions CAREFULLY|载入中|載入中|\d{3} - (?:载入|載入) ")      # Discworld: the licence screen is a timed pause before its y/n
+PATIENCE = re.compile(r"(?i)(may|will) pause|please wait|wait \d+ seconds|determining terminal type|请稍候|请等待|一会儿|terms and conditions CAREFULLY|载入中|載入中|\d{3} - (?:载入|載入) ")      # Discworld: the licence screen is a timed pause before its y/n
 GAME = re.compile(r"(?i)(exit|obvious|you are|you see|north|south|east|west|here|room|出口|这里|你|inventory|hp|health)")
 NOT_GAME = re.compile(r"(?i)(password|passwd|passkey|passwort|name\s*:|login|密码|\(y/n\)|e-?mail|gender|press (?:enter|return|any)|\[return\]|\(return\)|return (?:to|key)|英文名字|名字\s*[:：]|代号|道号|帐号|账号|用户名|nombre|\(s/n\)|\(h/m\))")
 

@@ -25,7 +25,7 @@ from playsweep import DRIVER_BAD, Sweep  # noqa: E402
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCR = os.environ.get("LPC_SCRATCH") or os.path.expanduser("~/.cache/lpc-scratch")
 SKIP = re.compile(r"/(u|w|wiz|wizard|wizards|open|players|backup|backups|bak|old|test|tests|tmp|data|log|include|adm|secure|cmds|doc|docs|std|lib|inherit|feature|daemon|realms|www|kungfu|skills)/|[-_.](bak|old)")
-NOTITEM = re.compile(rb"(?m)^[ \t]*inherit[ \t]+[^;\n]*(ROOM|room|NPC|npc|MONSTER|monster|LIVING|living|DAEMON|daemon|CHAR|char|VENDOR|vendor)")
+NOTITEM = re.compile(rb"(?m)^[ \t]*inherit[ \t]+[^;\n]*(ROOM|room|VAULT|vault|SHOP|shop|NPC|npc|MONSTER|monster|LIVING|living|DAEMON|daemon|CHAR|char|VENDOR|vendor|SENTIENT|sentient|CREATURE|creature|LIB_BANK|LIB_STORAGE)")
 ADD = re.compile(rb'(?<![A-Za-z_])add_action\(\s*"(\w+)"\s*,\s*"([^"\n$%]{1,20})"')
 IDS = re.compile(rb'set_name\([^;]*?\(\{\s*"([^"\n]+)"|\bset\(\s*"id"\s*,\s*\(\{\s*"([^"\n]+)"|\bset_id\(\s*\(\{\s*"([^"\n]+)"|\bset_name\(\s*"[^"\n]*"\s*,\s*"([^"\n]+)"')
 DANGER = {"quit", "shutdown", "suicide", "die", "dest", "destruct", "exec", "update", "reboot", "halt", "passwd", "save"}
