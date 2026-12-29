@@ -212,7 +212,7 @@ _check( arg )
       return( 1 );
    }
 
-   levelCmp = ((ob->query_level()-TP->query_level()) * 100) / TP->query_level();
+   levelCmp = ((ob->query_level()-TP->query_level()) * 100) / (TP->query_level() > 0 ? TP->query_level() : 1);
    hpCmp = ob->query_hp() - TP->query_hp();
    
    write( "You close your eyes and concentrate on Ameratsu.\n" + 
