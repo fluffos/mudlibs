@@ -59,7 +59,7 @@ int do_gi()
 其中有 %d 件其他物品，%d 件幻境内物品：
 =======================================================================\n"NOR,
         sizeof(inv),
-        me->query_encumbrance() * 100 / me->query_max_encumbrance(), 
+        me->query_encumbrance() * 100 / (me->query_max_encumbrance() > 0 ? me->query_max_encumbrance() : 1), 
         sizeof(inv)-sizeof(hjinv), sizeof(hjinv) );
 
     cl = HIY;
