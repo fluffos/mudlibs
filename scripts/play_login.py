@@ -39,7 +39,7 @@ RULES = [
     (r"选择\s*[\[\(（]?\d+[\]\)）]?\s*则(?:接受|完成|确认|结束)", "{accept_num}"),       # sjsh family: "请选择你想重新设置哪一项天赋的取值[0-3]，选择[9]则接受当前的设置："
     (r"(?:身份标识|身份识别码|身份识别)[^\n]{0,30}[:：]\s*$", "{pw}"),                                    # wuhanzhan, longyunmeng, ylfyxa3 ...: "请重设您的身份标识："
     (r"(?im)^[^\n]*(电子邮件|電子郵件|邮箱|信箱|邮件地址|郵件地址|邮件位址|郵件位址|e-?mail)[^\n]*[:：]\s*$", "{email}"),                                   # pkuxkx: "您的电子邮件地址（……以便在密码丢失或忘记时确认你的身份）："
-    (r"(?i)password|passwd|passkey|passwort|haslo|密码|口令", "{pw}"),
+    (r"(?i)password|passwd|passkey|passwort|word of passage|haslo|密码|口令", "{pw}"),
     (r"(?i)(QQ号|QQ number|qq号码)", "12345678"),                                   # aoxiangtianji: "您的QQ号码："
     (r"(?i)(e-?mail|email|电子邮件|電子郵件|邮箱|信箱|邮件地址|郵件地址)", "{email}"),
     (r"(?im)^[^\n]*(gbk|big5)[^\n]*utf-?8[^\n]*[:：]\s*$|^[^\n]*utf-?8[^\n]*(gbk|big5)[^\n]*[:：]\s*$", "utf-8"),            # the xkx family's encoding menu: "Select 国标码 GBK or 国际码 utf-8 (GBK/utf-8):"
@@ -113,7 +113,7 @@ PRIORITY = [
     (r"版本验证成功\s*$", "{name},{pw},x,{email}", "prio_hhsj_handshake"),                                                     # hhsj family (nitan170911, xfbhh): the server writes `ver1.0,KEY` / 版本验证成功 and waits for one line `id,password,x,email`
     (r"0008\s*$", "男性║1║路客", "prio_hhsj_char"),                                                                          # hhsj family: `0008` = a new account, the next line is `gender║img║Chinese name`
     (r"(?is)palabra resuena en tu conciencia: ['\"“]nacer['\"”]", "nacer", "prio_nacer"),                              # ninetears: the first word of the Spanish birth
-    (r"(?is)enter your current character's name.*your choice:\s*$", "{name}", "prio_dwname"),                              # Discworld: the menu after N (new) was used up, or --existing
+    (r"(?is)enter your current character's name.*your choice(?:\s*\[[^\]]*\])?:\s*$", "{name}", "prio_dwname"),                              # Discworld / skylib: the menu after N (new) was used up, or --existing
     (r"(?s)(还没有登录过|没有这个玩家|不存在|没有注册)[^\n]*(?:请(?:用|使用)|通过输入)\s*[`'\"“]?new.*[:：；;]\s*$", "{newword}", "prio_new_cn"),                  # xo, xajh2, xajhzcjh: "这个id还没有登录过，请用new来起用这个id" / "没有注册！你可以通过输入 new 来注册"
     (r"(?is)(?:新玩家|new players?)[^\n]{0,12}(?:键入|输入|请键|type|enter)\s*[`'\"“]?new(?![a-z])[^\n]*$", "new", "prio_new_kb"),                 # xixingzhanji: "您的英文名字：（新玩家请键入New注册）"
     (r"(?is)1[.)、]\s*(?:登录|登入|login).*2[.)、]\s*(?:注册|註冊|register|new).*[:：]\s*$", "{reg_or_login}", "prio_reg_menu"),     # xxsj: "1. 登录  2. 注册  请输入选项 (1/2):"
