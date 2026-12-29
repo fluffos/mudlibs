@@ -417,7 +417,8 @@ def run(args):
                 nonsense = m.cmd("zzqxk", idle=0.8, maxwait=5)              # a game answers an unknown verb in a line; a menu or a dialogue shows itself again
                 out(">>> zzqxk\n<<< " + nonsense.strip().replace("\n", "\n<<< ")[-200:])
                 same_tail = text_tail(nonsense) == text_tail(probe)       # a dialogue redisplays its prompt for any input; a game answers `look` and `zzqxk` differently
-                if len(nonsense.strip()) < 200 and not same_tail and not re.search(r"\d\s*[\.\)〗]|选择|choose|select|请输入(?!\s*help)|please", nonsense, re.I) and not (same and re.search(r"(?i)invalid|incorrect|illegal|choose again|重新|无效|错误", nonsense)):
+                nonsense_body = "\n".join(ln for ln in nonsense.splitlines() if not re.search(r"#BB[0-9A-F]{6}", ln))
+                if len(nonsense_body.strip()) < 200 and not same_tail and not re.search(r"\d\s*[\.\)〗]|选择|choose|select|请输入(?!\s*help)|please", nonsense_body, re.I) and not (same and re.search(r"(?i)invalid|incorrect|illegal|choose again|重新|无效|错误", nonsense_body)):
                     buf = probe
                     break
             empties += 1
