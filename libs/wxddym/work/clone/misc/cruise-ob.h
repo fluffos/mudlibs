@@ -19,6 +19,8 @@ int do_store(string arg);
 int do_take(string arg);
 int store_item(object me, object obj, int amount);
 int store_data(object me, object ob, int sn);
+int compare_mapping(mapping m1, mapping m2);
+int compare_array(mixed *a1, mixed *a2);
 int delete_data_dbase() { data_dbase = ({}); }
 int delete_temp_dbase() { temp_dbase = ({}); }
 
@@ -547,4 +549,56 @@ mixed save_dbase_data()
                 data += ([ "temp_dbase" : temp_dbase ]);
 
         return data;
+}
+
+int compare_mapping(mapping m1, mapping m2)
+{
+        string index, m_type;
+
+        if (! m1 && ! m2)
+                return 1;
+
+        if (sizeof(m1) != sizeof(m2))
+                return 0;
+
+        foreach (index in keys(m1))
+        {
+                m_type = typeof(m1[index]);
+                if (m_type != typeof(m2[index]))
+                        return 0;
+                if (m_type == "mapping" && ! compare_mapping(m1[index], m2[index]))
+                        return 0;
+                if (m_type == "array" && ! compare_array(m1[index], m2[index]))
+                        return 0;
+                if (m1[index] != m2[index])
+                        return 0;
+        }
+        return 1;
+}
+
+int compare_array(mixed *a1, mixed *a2)
+{
+        int a_size;
+        string a_type;
+
+        if (! a1 && ! a2)
+                return 1;
+
+        a_size = sizeof(a1);
+        if (a_size != sizeof(a2))
+                return 0;
+
+        for (int i = 0; i < a_size; i++)
+        {
+                a_type = typeof(a1[i]);
+                if (a_type != typeof(a2[i]))
+                        return 0;
+                if (a_type == "mapping" && ! compare_mapping(a1[i], a2[i]))
+                        return 0;
+                if (a_type == "array" && ! compare_array(a1[i], a2[i]))
+                        return 0;
+                if (a1[i] != a2[i])
+                        return 0;
+        }
+        return 1;
 }
