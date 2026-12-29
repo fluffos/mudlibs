@@ -9,10 +9,10 @@ void init()
 	int i, max = 0, max1;
 	if ( !living(me)) return;
 
-	if ( living(me) &&( (me->query("eff_qi") * 100 / me->query("max_qi")) < 20
-		|| (me->query("qi") * 100 / me->query("max_qi")) < 20
-		|| (me->query("eff_jing") * 100 / me->query("max_jing")) < 20
-		|| (me->query("jing") * 100 / me->query("max_jing")) < 20 )) {
+	if ( living(me) &&( (me->query("eff_qi") * 100 / (me->query("max_qi") > 0 ? me->query("max_qi") : 1)) < 20
+		|| (me->query("qi") * 100 / (me->query("max_qi") > 0 ? me->query("max_qi") : 1)) < 20
+		|| (me->query("eff_jing") * 100 / (me->query("max_jing") > 0 ? me->query("max_jing") : 1)) < 20
+		|| (me->query("jing") * 100 / (me->query("max_jing") > 0 ? me->query("max_jing") : 1)) < 20 )) {
 		message_vision("$N悻然说道：算你够狠！老子不奉陪了！\n", me);
 		message_vision("接着$N纵身几个起落，一下子便不见了踪影。\n\n", me);
 		destruct(me);
@@ -244,10 +244,10 @@ void destruct_me(object me, object victim)
 	if ( me->query("kill_player") &&  !environment(me)->query("no_fight") )
 		return 0;
 	if(me) {
-		if ( (me->query("eff_qi") * 100 / me->query("max_qi")) < 20
-		|| (me->query("qi") * 100 / me->query("max_qi")) < 20
-		|| (me->query("eff_jing") * 100 / me->query("max_jing")) < 20
-		|| (me->query("jing") * 100 / me->query("max_jing")) < 20 ) {
+		if ( (me->query("eff_qi") * 100 / (me->query("max_qi") > 0 ? me->query("max_qi") : 1)) < 20
+		|| (me->query("qi") * 100 / (me->query("max_qi") > 0 ? me->query("max_qi") : 1)) < 20
+		|| (me->query("eff_jing") * 100 / (me->query("max_jing") > 0 ? me->query("max_jing") : 1)) < 20
+		|| (me->query("jing") * 100 / (me->query("max_jing") > 0 ? me->query("max_jing") : 1)) < 20 ) {
 			message_vision("$N悻然说道：算你够狠！老子不奉陪了！\n", me);
 		}
 		else {
@@ -305,8 +305,8 @@ int checking(object me, object victim)
 	}
 
 	if ( me->is_fighting() ) {
-           if ( (me->query("qi")*100 / me->query("max_qi")) <= 10 
-	   || (me->query("jing")*100 / me->query("max_jing")) <= 10 ) {
+           if ( (me->query("qi")*100 / (me->query("max_qi") > 0 ? me->query("max_qi") : 1)) <= 10 
+	   || (me->query("jing")*100 / (me->query("max_jing") > 0 ? me->query("max_jing") : 1)) <= 10 ) {
 		command("halt");
 		me->remove_all_enemy();
 		random_move();		

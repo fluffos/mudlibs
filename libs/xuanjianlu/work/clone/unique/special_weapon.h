@@ -32,14 +32,14 @@ mixed hit_ob(object me, object victim, int damage_bonus, int factor)
                 {
                         message_vision(HIR "\n$N未曾料到$n还有此招，一呆之下，反应不及，无数断刃透体而过。\n" NOR, me ,victim);
                         me->receive_damage("qi", me->query("max_qi")/8 + random(me->query("max_qi")/4), me);
-						str = COMBAT_D->status_msg((int)me->query("qi") * 100 /(int)me->query("max_qi"));
+						str = COMBAT_D->status_msg((int)me->query("qi") * 100 /((int)me->query("max_qi") > 0 ? (int)me->query("max_qi") : 1));
 						message_vision("($N"+str+")\n", me);
                 }
                 else // if ( random(victim->query_kar()) > (me->query_kar())*3/5 ) 
                 {
                 message_vision(HIR "\n$N大叫：“啊哟！”手足无措，慌作一团，急忙伏地。不料动作稍慢，背上被断刃划出几条血痕。\n" NOR, me);
                 me->receive_damage("qi", me->query("max_qi")/10 + random(me->query("max_qi")/8), me);
-				str = COMBAT_D->status_msg((int)me->query("qi") * 100 /(int)me->query("max_qi"));
+				str = COMBAT_D->status_msg((int)me->query("qi") * 100 /((int)me->query("max_qi") > 0 ? (int)me->query("max_qi") : 1));
 				message_vision("($N"+str+")\n", me);
                 }
         }

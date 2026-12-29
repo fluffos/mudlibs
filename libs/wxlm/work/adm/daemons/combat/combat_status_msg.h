@@ -274,8 +274,8 @@ varargs mixed report_status(object ob, int effective)
                 d_type = 3;
         }
 
-        k_stat = (int) ob->query("eff_qi") * 100 / (int)ob->query("max_qi");
-        g_stat = (int) ob->query("eff_jing") * 100 / (int)ob->query("max_jing");
+        k_stat = (int) ob->query("eff_qi") * 100 / ((int)ob->query("max_qi") > 0 ? (int)ob->query("max_qi") : 1);
+        g_stat = (int) ob->query("eff_jing") * 100 / ((int)ob->query("max_jing") > 0 ? (int)ob->query("max_jing") : 1);
 
         if (eff_ratio > k_stat ) {
                 eff_ratio =  k_stat;

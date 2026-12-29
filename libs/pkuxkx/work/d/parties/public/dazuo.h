@@ -48,7 +48,7 @@ int do_dazuo(string arg)
 	if( ( (int)me->query("qi") < exercise_cost+10 )  ||  ( (int)me->query("qi") < exercise_cost + (int)(exercise_cost/10) ) )
 		return notify_fail("你现在的气太少了，无法产生内息运行全身经脉。\n");
 
-	if( (int)me->query("jing") * 100 / (int)me->query("max_jing") < 70 )
+	if( (int)me->query("jing") * 100 / ((int)me->query("max_jing") > 0 ? (int)me->query("max_jing") : 1) < 70 )
 		return notify_fail("你现在精不够，无法控制内息的流动！\n");
 		
   if (me->query_temp("neili_speedup") )
@@ -218,7 +218,7 @@ int do_tuna(string arg)
 	if( ( (int)me->query("jing") < respirate_cost+10 )  ||  ( (int)me->query("jing") < respirate_cost + (int)(respirate_cost/10) ) )
 		return notify_fail("你现在精不足，无法修行精力！\n");
 
-	if( (int)me->query("qi") * 100 / (int)me->query("max_qi") < 70 )
+	if( (int)me->query("qi") * 100 / ((int)me->query("max_qi") > 0 ? (int)me->query("max_qi") : 1) < 70 )
 		return notify_fail("你现在身体状况太差了，无法集中精神！\n");
 
 	me->set_temp("pending/respirate", 1);

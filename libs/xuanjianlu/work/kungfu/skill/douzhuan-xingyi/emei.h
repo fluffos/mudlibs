@@ -45,7 +45,7 @@ int emei(object me,object target)
 			else {
 				message_vision(MAG "$n心知此招厉害，竭力向后闪躲。虽然避过了咽喉要害，胸前却已被重重地印上了一掌。\n\n" NOR, me,target);
 				target->receive_damage("qi",damage,me);
-				str = COMBAT_D->status_msg((int)target->query("qi") * 100 /(int)target->query("max_qi"));
+				str = COMBAT_D->status_msg((int)target->query("qi") * 100 /((int)target->query("max_qi") > 0 ? (int)target->query("max_qi") : 1));
 				message_vision("($N"+str+")\n", target);
 				me->apply_condition("tong",1);
 			}
@@ -61,20 +61,20 @@ int emei(object me,object target)
 			damage=(me->query_str()+me->query("jiali")/10)*lvl/100*(9+random(21));
 			me->add("neili", -lvl*3);
 			me->add("jingli", -lvl);
-			if ((int)damage/target->query("eff_qi")*100>=100) {
+			if ((int)damage/(target->query("eff_qi") > 0 ? target->query("eff_qi") : 1)*100>=100) {
 				message_vision(HIR "只听噗的一声响，$N的五根手指已抓断了$n的喉管。\n\n" NOR, me,target);
 				target->die();
 				me->delete_temp("tong");
 				return 1;
                 	}
 
-                	if ((int)damage/target->query("eff_qi")*100>=50&&(int)damage/target->query("eff_qi")*100<100)
+                	if ((int)damage/(target->query("eff_qi") > 0 ? target->query("eff_qi") : 1)*100>=50&&(int)damage/(target->query("eff_qi") > 0 ? target->query("eff_qi") : 1)*100<100)
 				message_vision(HIR "只听唰的一声，$n的喉头已被扯下一大块皮肉，顿时血流如注。\n\n" NOR, me,target);
-                	if ((int)damage/target->query("eff_qi")*100<50)
+                	if ((int)damage/(target->query("eff_qi") > 0 ? target->query("eff_qi") : 1)*100<50)
                         	message_vision(HIR "只听哧的一声，$n的喉部已被抓出了五条鲜血淋漓的爪痕。\n\n" NOR, me,target);
                 	target->receive_damage("qi",damage,me);
                 	target->receive_wound("qi", damage, me);
-                	str = COMBAT_D->status_msg((int)target->query("eff_qi") * 100 /(int)target->query("max_qi"));
+                	str = COMBAT_D->status_msg((int)target->query("eff_qi") * 100 /((int)target->query("max_qi") > 0 ? (int)target->query("max_qi") : 1));
                 	message_vision("($N"+str+")\n", target);
         	}
 	} else {

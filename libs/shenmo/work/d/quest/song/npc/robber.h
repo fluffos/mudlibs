@@ -9,7 +9,7 @@ return;
 }
 int checking(object me, object ob)
 {        
-if((int)me->query("kee")* 100 / (int)me->query("max_kee") <= 20)
+if((int)me->query("kee")* 100 / ((int)me->query("max_kee") > 0 ? (int)me->query("max_kee") : 1) <= 20)
 {                
 if (!living(me)) 
 return 1;                 

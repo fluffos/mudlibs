@@ -4,7 +4,7 @@ void destroying(object me) {
 }
 
 int checking(object me, object ob) {
-  if ((int)me->query("kee") * 100 / (int)me->query("max_kee") <= 10) {
+  if ((int)me->query("kee") * 100 / ((int)me->query("max_kee") > 0 ? (int)me->query("max_kee") : 1) <= 10) {
     if (!living(me)) return 1;
     else {
       message_vision(CYN "\n$N叫道：点子扎手，扯呼！\n\n$N个起纵遁入暗里不见了。\n\n" NOR, me);

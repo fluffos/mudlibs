@@ -53,11 +53,11 @@ int do_bihua(object obj)
         me->fight_ob(ob);
         ob->fight_ob(me);
         ob->add("times",-1);
-        if ((int)((int)ob->query("qi")*100/ob->query("max_qi"))<20)
+        if ((int)((int)ob->query("qi")*100/(ob->query("max_qi") > 0 ? ob->query("max_qi") : 1))<20)
         message_vision("$N对$n抱一抱拳，说道：“好，真不愧为我们武当门下的杰出弟
 子。”\n",
                         ob,me);
-        if ((int)((int)me->query("qi")*100/me->query("max_qi"))<20)
+        if ((int)((int)me->query("qi")*100/(me->query("max_qi") > 0 ? me->query("max_qi") : 1))<20)
         {
         message_vision("$N对$n微微一笑，说道：“你还需努力呀。”\n",
                         ob,me);

@@ -106,7 +106,7 @@ int wudang(object me,object target)
 
 			message_vision(result, me, target);
 
-			str = COMBAT_D->status_msg((int)target->query("qi") * 100 /(int)target->query("max_qi"));
+			str = COMBAT_D->status_msg((int)target->query("qi") * 100 /((int)target->query("max_qi") > 0 ? (int)target->query("max_qi") : 1));
 			message_vision("( $N"+str+" )\n", target);
 		}
 		if(me->query_temp("double_huakai")) me->delete_temp("double_huakai");
@@ -187,7 +187,7 @@ int zhen(object me, object target)
 		result = replace_string( result, "$p", target->name() );
 		msg += result;
 
-		str = COMBAT_D->status_msg((int)target->query("qi") * 100 /(int)target->query("max_qi"));
+		str = COMBAT_D->status_msg((int)target->query("qi") * 100 /((int)target->query("max_qi") > 0 ? (int)target->query("max_qi") : 1));
 		msg += "( $n"+str+" )\n";
 	}
 	else if( random(tjsg) > target->query_skill("force")/2 )

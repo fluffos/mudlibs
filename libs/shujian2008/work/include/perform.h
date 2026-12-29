@@ -169,8 +169,8 @@ varargs string status_msg(object ob, int effective)
 
 	if ( effective )
 	{
-		jing_ratio = ob->query("eff_jing") * 100 / ob->query("max_jing");
-		qi_ratio = ob->query("eff_qi") * 100 / ob->query("max_qi");
+		jing_ratio = ob->query("eff_jing") * 100 / (ob->query("max_jing") > 0 ? ob->query("max_jing") : 1);
+		qi_ratio = ob->query("eff_qi") * 100 / (ob->query("max_qi") > 0 ? ob->query("max_qi") : 1);
 
 		return jing_ratio > qi_ratio
 		? "( $n" + COMBAT_D->eff_status_msg(qi_ratio) + " )\n"
@@ -178,8 +178,8 @@ varargs string status_msg(object ob, int effective)
 	}
 	else
 	{
-		jing_ratio = ob->query("jing") * 100 / ob->query("max_jing");
-		qi_ratio = ob->query("qi") * 100 / ob->query("max_qi");
+		jing_ratio = ob->query("jing") * 100 / (ob->query("max_jing") > 0 ? ob->query("max_jing") : 1);
+		qi_ratio = ob->query("qi") * 100 / (ob->query("max_qi") > 0 ? ob->query("max_qi") : 1);
 
 		return jing_ratio > qi_ratio
 		? "( $n" + COMBAT_D->status_msg(qi_ratio) + " )\n"

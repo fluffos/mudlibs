@@ -55,7 +55,7 @@ void destroying(object me)
 }
 int checking(object me, object ob)
 {
-        if((int)me->query("qi")* 100 / (int)me->query("max_qi") <= 30){
+        if((int)me->query("qi")* 100 / ((int)me->query("max_qi") > 0 ? (int)me->query("max_qi") : 1) <= 30){
                 if (!living(me)) return 1;
                  else {
                  if (!me->query("rob_unique"))

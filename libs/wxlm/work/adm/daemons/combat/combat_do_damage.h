@@ -257,7 +257,7 @@ string finalize_damage(object me, object target, int damage, int percent, mixed 
         }
     }
 
-    msg += "( $n" + eff_status_msg(target->query("qi") * 100 / target->query("max_qi")) + ")\n";
+    msg += "( $n" + eff_status_msg(target->query("qi") * 100 / (target->query("max_qi") > 0 ? target->query("max_qi") : 1)) + ")\n";
 
     return msg;
 }

@@ -235,7 +235,7 @@ void heart_beat()
 
         // 气血小于保护限制则隐藏
         if( query("env/wimpy") > 0 && query("env/wimpy") < 100 ) {
-                if (query("qi") * 100 / query("max_qi") <= query("env/wimpy") ) {
+                if (query("qi") * 100 / (query("max_qi") > 0 ? query("max_qi") : 1) <= query("env/wimpy") ) {
                         if( env == owner ) {
                                 delete_temp("is_riding", owner);
                                 delete_temp("is_rided_by");

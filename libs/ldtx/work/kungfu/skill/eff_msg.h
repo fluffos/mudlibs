@@ -150,7 +150,7 @@ string *foot_shaoyang_name = ({ "窍阴穴","侠溪穴","临泣穴","丘墟穴",
 string *foot_queyin_name = ({ "大敦穴","行间穴","太冲穴","中封穴","曲泉穴",});
    #include "/kungfu/skill/eff_msg.h";
    int p;
-    p = (int)target->query("qi")*100/(int)target->query("max_qi");
+    p = (int)target->query("qi")*100/((int)target->query("max_qi") > 0 ? (int)target->query("max_qi") : 1);
     msg += damage_msg(damage, "瘀伤");
     msg += "( $n"+eff_status_msg(p)+" )\n";     
 */

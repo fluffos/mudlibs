@@ -259,7 +259,7 @@ int chk_feiyu(object ob,object me)
                 return 1;
          }
          if ( !present(me, environment()) ) return 1;
-         if ( ob->query("qi")*100/ob->query("max_qi") <50 && living(ob)) 
+         if ( ob->query("qi")*100/(ob->query("max_qi") > 0 ? ob->query("max_qi") : 1) <50 && living(ob)) 
          {
                  say("周芷若说:不错！然后附耳指点了你飞雨飘萍鞭的秘诀!\n");
                  me->set("feiyubian",1);

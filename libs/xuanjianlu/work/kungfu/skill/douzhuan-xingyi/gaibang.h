@@ -280,7 +280,7 @@ void remove_effect2(object me, object target, int lvl)
 			result = replace_string( result, "$p", target->name() );
 			message_vision(result, me, target);
 
-			str = COMBAT_D->status_msg((int)target->query("qi") * 100 /(int)target->query("max_qi"));
+			str = COMBAT_D->status_msg((int)target->query("qi") * 100 /((int)target->query("max_qi") > 0 ? (int)target->query("max_qi") : 1));
 			message_vision("($N"+str+")\n", target);
 		} else {
 			if ( objectp(weapon) )

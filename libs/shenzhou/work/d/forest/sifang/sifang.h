@@ -37,7 +37,7 @@ int do_dazuo(string arg)
 	if( (int)me->query("qi") < exercise_cost )
 		return notify_fail("你现在的气太少了，无法产生内息运行全身经脉。\n");
 
-	if( (int)me->query("jing") * 100 / (int)me->query("max_jing") < 70 )
+	if( (int)me->query("jing") * 100 / ((int)me->query("max_jing") > 0 ? (int)me->query("max_jing") : 1) < 70 )
 		return notify_fail("你现在精不够，无法控制内息的流动！\n");
 
 	write("你坐下来闭目行功，静寂的气氛下内息比往常更畅快的流动。\n");

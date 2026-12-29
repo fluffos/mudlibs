@@ -33,7 +33,7 @@ varargs string do_respond(object me, object target, int damage, int percent, mix
 		{
 			msg += final;
 			msg += HIG"$n对$N造成 "+damage+"/"+wound+" 点 "HIR+("反伤")+NOR"\n";
-			msg += "( $N" + eff_status_msg(target->query("qi") * 100 / target->query("max_qi")) + ")\n";
+			msg += "( $N" + eff_status_msg(target->query("qi") * 100 / (target->query("max_qi") > 0 ? target->query("max_qi") : 1)) + ")\n";
 		}
 
 		break;

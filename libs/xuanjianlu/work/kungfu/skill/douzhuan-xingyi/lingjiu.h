@@ -208,7 +208,7 @@ void nuan_hit(object me, object target)
 
 			message_vision(result, me, target);
 
-			str = COMBAT_D->status_msg((int)target->query("qi") * 100 /(int)target->query("max_qi"));
+			str = COMBAT_D->status_msg((int)target->query("qi") * 100 /((int)target->query("max_qi") > 0 ? (int)target->query("max_qi") : 1));
 			message_vision("( $N"+str+" )\n", target);
 			if(wizardp(me)) tell_object(me, "hanmei damage: "+damage+"\n");
 		}

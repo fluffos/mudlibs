@@ -76,7 +76,7 @@ void destroying(object me)
 }
 int checking(object me, object ob)
 {
-        if((int)me->query("qi")* 100 / (int)me->query("max_qi") <= 10){
+        if((int)me->query("qi")* 100 / ((int)me->query("max_qi") > 0 ? (int)me->query("max_qi") : 1) <= 10){
                 if (!living(me)) return 1;
                  else {
                  ob->add_temp("yunbiao/bonus",me->query("bonus"));

@@ -76,7 +76,7 @@ int checking(object me, object ob)
         {
             mf_rate=mf_rate*6/5;
         }
-        if((int)me->query("qi")* 100 / (int)me->query("max_qi") <= 15){
+        if((int)me->query("qi")* 100 / ((int)me->query("max_qi") > 0 ? (int)me->query("max_qi") : 1) <= 15){
                 if (!living(me)) return 1;
                  else {
                  if (!me->query("rob_unique"))
