@@ -76,7 +76,7 @@ int receive_whistle(object me)
                         if (interactive(env = environment()))
                         {
                                 env->delete_temp("is_riding"); 
-                                this_object()->delele_temp("is_rided_by");
+                                this_object()->delete_temp("is_rided_by");
                                 tell_object(env, HIM + name() +
                                                  HIM "忽然离你而去了！"NOR"\n");
                         }
