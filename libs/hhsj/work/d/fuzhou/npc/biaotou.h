@@ -7,7 +7,7 @@ int ask_jiaobiao() {
   object cart, biaotou, money, ob = this_object();
   int i, give_exp, give_pot, give_score;
 
-  if (query_temp("fuwei_destm", me) != query("id", ob)) {
+  if (query_temp("fuwei_dest", me) != query("id", ob)) {
     message_vision(
       HIR "$N问$n道：“搞错了！搞错了！你怎么把给" + query_temp("fuwei_dest", me) + "分局的镖车送到我这来呢？”\n" NOR,
       ob,
@@ -86,7 +86,7 @@ int ask_jiaobiao() {
   set_temp("can_give_prize", 1, ob);
   set_temp("prize_exp", give_exp, ob);
   set_temp("prize_pot", give_pot, ob);
-  delete_temp("fuwei_destm", me);
+  delete_temp("fuwei_dest", me);
   delete_temp("fuwei_dest", me);
 
   return 1;
