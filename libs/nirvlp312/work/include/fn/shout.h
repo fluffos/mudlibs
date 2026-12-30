@@ -1,5 +1,5 @@
 #ifndef SHOUT_H
-#define SHOUT_G
+#define SHOUT_H
 
 /****************************************************************************/
 /* check_shout() */
@@ -9,7 +9,7 @@ varargs void check_shout(string str, string lang) {
   object *user;
 
   user = users();
-  for (i = 0; i < sizeof(user); i--;) {
+  for (i = 0; i < sizeof(user); i++) {
     if (user[i] && this_player() != user[i]) user[i]->shout_tell(str, lang);
   }
 }
