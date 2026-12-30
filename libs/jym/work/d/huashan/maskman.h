@@ -51,7 +51,7 @@ void init()
 				me->set_skill("hand", max*3/4);
 				me->set_skill("dashou-yin", max*3/4);
 				me->map_skill("hand", "dashou-yin");
-				me->prepare_skill("hand", "dashouyin");
+				me->prepare_skill("hand", "dashou-yin");
 				me->set_skill("longxiang-banruo", max*3/4);
 				me->map_skill("force", "longxiang-banruo");
 				me->set_skill("shenkongxing", max*3/4);
