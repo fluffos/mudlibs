@@ -573,10 +573,10 @@ varargs mixed set(string idx, mixed para, object ob)
                                 add("dex", j);
                                 set("magic/power", 100*lvl);
 
-                                add_skill("dodge", 50*j);
-                                add_skill("parry", 50*j);
-                                add_skill("unarmed", 50*j);
-                                add_skill("force", 50*j);
+                                set_skill("dodge", query_skill("dodge", 1) + 50*j);
+                                set_skill("parry", query_skill("parry", 1) + 50*j);
+                                set_skill("unarmed", query_skill("unarmed", 1) + 50*j);
+                                set_skill("force", query_skill("force", 1) + 50*j);
 
                                 message_vision(HIY "$N" HIY "身忽的泛起红光，无数道紫光隐入$N" HIY "的身体，不见了！\n" NOR, ob);
                                 if( lvl%10 == 0 )
