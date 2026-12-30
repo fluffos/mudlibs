@@ -248,7 +248,7 @@ int add_skill()
         ob->set_skill("strike", oldlvl + 100);
         ob->set_skill("claw", oldlvl + 100);
         ob->set_skill("jiuyang-shengong", oldlvl + 100);
-        ob->set_skill("lingbo-weibu", oldlvl + 100);
+        ob->set_skill("lingboweibu", oldlvl + 100);
         ob->set_skill("qiankun-danuoyi", oldlvl + 100);
         ob->set_skill("jiuyin-baiguzhao", oldlvl + 100);
         ob->set_skill("cuixin-zhang", oldlvl + 100);

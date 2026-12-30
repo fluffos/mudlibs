@@ -603,7 +603,7 @@ void set_martial()
                         set_skill("zhaixingshu", 500);
                         set_skill("poison", 200);
                         map_skill("force", "huagong-dafa");
-                        map_skill("dodge", "zhaixing-shu");
+                        map_skill("dodge", "zhaixingshu");
                         map_skill("parry", "tianshan-zhang");
                         map_skill("strike", "chousui-zhang");
                         map_skill("staff", "tianshan-zhang");
