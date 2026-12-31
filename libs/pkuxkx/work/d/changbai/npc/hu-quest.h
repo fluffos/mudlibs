@@ -225,7 +225,7 @@ int ask_cancel()
   
   tell_object(me,ob->query("name")+quest_fail_msg[random(sizeof(quest_fail_msg))]);
   command("disapp1");
-  me->delete("yidao/ob_job");
+  me->delete("yidao/on_job");
   me->delete("yidao/done");
   if ( objectp(me->query_temp("yidao/target_ob") ) )
   	destruct(me->query_temp("yidao/target_ob"));
@@ -347,7 +347,7 @@ int ask_help()
     return 1;
   }
   
-  me->delete("yidao/ob_job");
+  me->delete("yidao/on_job");
   me->delete("yidao/done");
   me->delete("yidao/on_job");
 	
