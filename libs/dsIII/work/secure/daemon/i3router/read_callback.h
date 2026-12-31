@@ -180,6 +180,7 @@ void read_callback(mixed fd, mixed info){
         if(member_array(info[7][6],({ "channel-a", "channel-e", "channel-t"}))==-1){
             // Not a valid channel packet.
             send_error(info[2],info[3],"not-allowed","*giggles*",info);
+            return;
         }
         if(info[6]!=info[7][6]){
             // They're trying to trick me into broadcasting
