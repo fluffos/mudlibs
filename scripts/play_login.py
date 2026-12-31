@@ -204,8 +204,8 @@ def last_line(text):
 def text_tail(t):
     """the last line of an answer that is more than a bare prompt (`>`, `hp: 10/10 >`, `]`)"""
     for ln in reversed(t.replace("\x00", "").strip().split("\n")):
-        if re.search(r"#BB[0-9A-F]{6}", ln):
-            continue                                       # the ZJ protocol repeats its status line (气血.400:400/400:#BBFF0000║...) after every answer
+        if re.search(r"#[0-9A-F]{8}", ln) and "║" in ln:
+            continue                                       # the ZJ protocol repeats its status line (气血.400:400/400:#BBFF0000║... or #99FF0000║...) after every answer
         s = ln.strip().rstrip(">] ").strip().lstrip("[ ").strip()
         if s and (len(s) > 2 or s.isalnum()) and not re.fullmatch(r"(?:\w+\s*[:：]?\s*\d+(?:/\d+)?%?\s*)+", s):          # Dead Souls: `hp: 1020/1020  mp: 350/350  sp: 822/822 >` is the prompt; shzs: `[ 时间 10 精神 100% 移动 100% ]`
             return s
@@ -430,7 +430,7 @@ def run(args):
                 nonsense = m.cmd("zzqxk", idle=0.8, maxwait=5)              # a game answers an unknown verb in a line; a menu or a dialogue shows itself again
                 out(">>> zzqxk\n<<< " + nonsense.strip().replace("\n", "\n<<< ")[-200:])
                 same_tail = text_tail(nonsense) == text_tail(probe)       # a dialogue redisplays its prompt for any input; a game answers `look` and `zzqxk` differently
-                nonsense_body = "\n".join(ln for ln in nonsense.splitlines() if not re.search(r"#BB[0-9A-F]{6}", ln))
+                nonsense_body = "\n".join(ln for ln in nonsense.splitlines() if not (re.search(r"#[0-9A-F]{8}", ln) and "║" in ln))
                 if len(nonsense_body.strip()) < 200 and not same_tail and not re.search(r"\d\s*[\.\)〗]|选择|choose|select|请输入(?!\s*help)|please", nonsense_body, re.I) and not (same and re.search(r"(?i)invalid|incorrect|illegal|choose again|重新|无效|错误", nonsense_body)):
                     buf = probe
                     break
