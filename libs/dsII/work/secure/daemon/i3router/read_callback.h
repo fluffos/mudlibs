@@ -99,7 +99,7 @@ protected void read_callback(int fd, mixed info){
 	      "You are not the owner of "+info[6],info);
 	    return;
 	}
-	if(member_array(info[7][6],({ "channel-a", "channel-e", "channel-t"}))==-11){
+	if(member_array(info[7][6],({ "channel-a", "channel-e", "channel-t"}))==-1){
 	    // Not a valid channel packet.
 	    send_error(info[2],info[3],"not-allowed","*giggles*",info);
 	}
