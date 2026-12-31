@@ -79,7 +79,7 @@ RULES = [
     (r"选择一种人物类型[^\n]*\(\s*([A-Z])\s*[-－–]+\s*[A-Z]\s*\)|\(\s*([A-Z])\s*[-－–]+\s*[A-Z]\s*\)\s*中选择", "{first_letter}"),    # xbtxiii: "你只能在(A--L)中选择一种人物类型:"
     (r"(?is)(select|choose|enter)\s+a\s+(height|weight|age)[^\n]*:\s*\n.*\d+\s+to\s+\d+\s*(ft|feet|cm|kg|years)", "{range_mid}"),                          # nirvlp312: "please select a height within race limits: human & custom, 4 to 7 ft."
     (r"(?i)(请选择|请输入.{0,10}(数字|号码|编号)|choose|select|pick).{0,60}[:：﹕?？﹖\)]\s*$", "1"),
-    (r"(?i)(what is|enter|give|type|input|tell me).{0,40}(your )?(character )?(name|id|handle)|(by )?what (is your |do you wish )?name|name do you|known\s*\?|login\s*:|name\s*:|name\?|名字|使用者代号|用户名|道号|ID\s*[:：]|帐号|账号|new\)|名[稱称]\s*\(Name\)|cual sera tu nombre|tu nombre|escribelo otra vez|\bnombre\b", "{name}"),
+    (r"(?i)(what is|enter|give|type|input|tell me).{0,40}(your )?(character )?(name|id|handle)|(by )?what (is your |do you wish )?name|name do you|known\s*\?|login\s*:|name\s*:|name\?|名字|角色姓名|使用者代号|用户名|道号|ID\s*[:：]|帐号|账号|new\)|名[稱称]\s*\(Name\)|cual sera tu nombre|tu nombre|escribelo otra vez|\bnombre\b", "{name}"),
 ]
 
 # the BIG5 libs print the same prompts in traditional characters (`請設定您的密碼`, `您的使用者代號`): every simplified character below that a pattern uses also matches its traditional one
