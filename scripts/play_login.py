@@ -9,6 +9,7 @@ survey tool, not a test of the login: a lib with an unusual dialogue ends `STUCK
 Exit status 0 when a game prompt was reached, 1 when stuck, 2 when the server closed the connection or never answered.  The verdict line is
 `RESULT <in|stuck|closed> steps=N last=<last prompt>`.  `login_session(port, name, pw)` returns the logged-in Mud for a sweep script."""
 import argparse
+import crypt
 import os
 import re
 import sys
@@ -110,7 +111,8 @@ def trad_expand(pat):
 RULES = [(trad_expand(rx), rep) for rx, rep in RULES]
 # rules that read the whole screen before the prompt line is looked at: the line says only "What is your character's name?" and the instruction is above it
 PRIORITY = [
-    (r"版本验证成功\s*$", "{name}║{pw}║x║{email}", "prio_hhsj_handshake"),                                                     # hhsj family (hhsj, xfbhh, wxddym, shujian3, ...): the server writes `ver1.0,KEY` / 版本验证成功 and waits for one line `id║password║x║email`
+    (r"ver1\.0,([A-Za-z0-9./]{4,})\s*$", "{zj_ver}", "prio_zj_ver"),                                                         # wdxtym/zjdyzj/zjmudhell ZJ version handshake: server sends `ver1.0,<str>` and expects crypt(ZJKEY, str[2..3])
+    (r"版本验证成功\s*$", "{name}║{pw}║{zj_sig}║{email}", "prio_hhsj_handshake"),                                               # hhsj family (hhsj, xfbhh, wxddym, wdxtym, zjdyzj, zjmudhell, ...): the server writes `版本验证成功` and waits for one line `id║password║sig║email`
     (r"0008\s*$", "男性║1║路客", "prio_hhsj_char"),                                                                          # hhsj family: `0008` = a new account, the next line is `gender║img║Chinese name`
     (r"(?is)palabra resuena en tu conciencia: ['\"“]nacer['\"”]", "nacer", "prio_nacer"),                              # ninetears: the first word of the Spanish birth
     (r"(?is)enter your current character's name.*your choice(?:\s*\[[^\]]*\])?:\s*$", "{name}", "prio_dwname"),                              # Discworld / skylib: the menu after N (new) was used up, or --existing
@@ -336,7 +338,17 @@ def run(args):
             reply = reply.replace("{first_of_race}", first_option(low, "race|species")).replace("{first_of_class}", first_option(low, "class|profession|guild|vocation"))
             for k, v in mapping.items():
                 reply = reply.replace("{" + k + "}", v)
-            reply = reply.replace("{newword}", args.name if getattr(args, "existing", False) else "new")
+            if "{zj_ver}" in reply:
+                zj_key = os.environ.get("ZJKEY", "123456789abcd")
+                mv = re.search(r"ver1\.0,([A-Za-z0-9./]{4,})\s*$", low)
+                salt = mv.group(1)[2:4] if mv else "zj"
+                reply = crypt.crypt(zj_key, salt)
+            if "{zj_sig}" in reply:
+                zj_key = os.environ.get("ZJKEY", "123456789abcd")
+                zj_sig = crypt.crypt(zj_key, args.name) + crypt.crypt(zj_key, args.pw)
+                reply = reply.replace("{zj_sig}", zj_sig)
+            if "{newword}" in reply:
+                reply = reply.replace("{newword}", args.name if getattr(args, "existing", False) else "new")
             if "{reg_or_login}" in reply:
                 reply = "1" if getattr(args, "existing", False) else "2"
             if "{accept_key}" in reply:
