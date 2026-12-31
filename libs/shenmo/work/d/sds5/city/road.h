@@ -130,7 +130,7 @@ if ( dayphase<=5 )
 damage = me->query("kee")/20;
 damage = random(damage/2);
 
-switch (random(10))
+switch (random(11))
         {
         case 1   : msg+="$N朝周围看了看，有些疑神疑鬼....\n";damage*=3;break;
         case 2   : msg+="$N朝身后看了看，只觉背脊一阵发凉....\n";damage*=2;break;
