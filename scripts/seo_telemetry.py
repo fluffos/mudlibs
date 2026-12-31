@@ -260,7 +260,7 @@ def check_hard_paths() -> list[Check]:
                 # Extensionless /lima, alias /lima.html, and /lima/info.html
                 # must canonicalize to /lima/.
                 stripped = path.strip("/")
-                is_collection = path in ("/", "/zh/", "/english/", "/wuxia/")
+                is_collection = path in ("/", "/zh/", "/zh-Hant/", "/english/", "/wuxia/")
                 is_root_alias = (
                     not is_collection
                     and bool(stripped)
@@ -291,7 +291,7 @@ def check_hard_paths() -> list[Check]:
                         ok = False
                         detail += " renamed_missing_redirect_stub"
                 detail += f" canonical={canon}"
-                if path in ("/", "/zh/", "/english/", "/wuxia/", "/lima/", "/lima/play.html"):
+                if path in ("/", "/zh/", "/zh-Hant/", "/english/", "/wuxia/", "/lima/", "/lima/play.html"):
                     if "G-DZL36HE5PY" not in html:
                         ok = False
                         detail += " missing_gtag_G-DZL36HE5PY"
@@ -338,7 +338,7 @@ def check_hard_paths() -> list[Check]:
                             ok = False
                             detail += " broken_relative_links"
                             break
-            if path in ("/", "/zh/"):
+            if path in ("/", "/zh/", "/zh-Hant/"):
                 hl = extract_hreflang(html)
                 meta["hreflang"] = hl
                 for need in ("en", "zh-CN", "x-default"):
@@ -499,6 +499,7 @@ def gsc_section_stub() -> dict[str, Any]:
         "canary_urls": [
             f"{SITE}/",
             f"{SITE}/zh/",
+            f"{SITE}/zh-Hant/",
             f"{SITE}/lima/",
             f"{SITE}/tmi2/",
             f"{SITE}/sitemap.xml",
