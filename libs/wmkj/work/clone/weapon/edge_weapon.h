@@ -8,7 +8,7 @@ mixed hit_ob(object me, object victim, object weapon, int damage_bonus, int fact
         && random(this_player()->query_str()) > 20){
         ob = victim->query_temp("armor/cloth");
         if (!ob->query("wreckage"))
-        ob->set("origina_armor", ob->query("armor_prop/armor"));
+        ob->set("original_armor", ob->query("armor_prop/armor"));
         
         if (ob->query("armor_prop/armor") > 0 && ob->query("armor_prop/armor") < 150){
         ob->add("armor_prop/armor", -1);

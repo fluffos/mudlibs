@@ -42,7 +42,7 @@ void reset()
 if ( !query("last_update_time") 
 || time()>=query("last_update_time")+1800 )  
 {
-set("last_updata_time",time()); 
+set("last_update_time",time()); 
 ::reset(); 
 }
 return;  
