@@ -272,7 +272,7 @@ def main() -> int:
     # depth on GitHub Pages, so relative play.html / llms.txt / <slug>.zip 404).
     for index in sorted(staging.glob("*/index.html")):
         slug = index.parent.name
-        if slug in ("zh", "en", "cn", "assets", "english", "wuxia"):
+        if slug in ("zh", "zh-Hant", "en", "cn", "assets", "english", "wuxia"):
             continue
         if is_redirect_stub(index):
             continue
