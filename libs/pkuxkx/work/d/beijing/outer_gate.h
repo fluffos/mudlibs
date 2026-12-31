@@ -354,7 +354,7 @@ int valid_leave(object me, string dir)
             me->query("id") == "hao mao" ) //毫毛请进
 	    {
 		    me->delete_temp("outer_gate_allowed");
-		    me->delete_temp("attemp_outer_gate");
+		    me->delete_temp("attempt_outer_gate");
 		    return ::valid_leave(me, dir);
 	    }
 
@@ -397,7 +397,7 @@ int valid_leave(object me, string dir)
      	  return notify_fail("官兵拦住了你:“低等士兵不得上城楼。”\n");//没有巡城任务的低等士兵
     }
 
-    me->delete_temp("attemp_outer_gate");
+    me->delete_temp("attempt_outer_gate");
     me->delete_temp("outer_gate_allowed");
     return ::valid_leave(me, dir);
 }

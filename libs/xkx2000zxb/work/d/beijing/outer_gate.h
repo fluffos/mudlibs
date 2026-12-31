@@ -274,7 +274,7 @@ int valid_leave(object me, string dir)
 	if ((!bing_present && !shiwei_present) ||	// no guard
 	    me->query_temp("outer_gate_allowed")) {	// allowed
 		me->delete_temp("outer_gate_allowed");
-		me->delete_temp("attemp_outer_gate");
+		me->delete_temp("attempt_outer_gate");
 		return ::valid_leave(me, dir);
 	}
 
@@ -302,7 +302,7 @@ int valid_leave(object me, string dir)
             }
         }
     }
-    me->delete_temp("attemp_outer_gate");
+    me->delete_temp("attempt_outer_gate");
     me->delete_temp("outer_gate_allowed");
     return ::valid_leave(me, dir);
 }

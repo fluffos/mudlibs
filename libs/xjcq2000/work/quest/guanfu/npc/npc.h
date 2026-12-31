@@ -156,7 +156,7 @@ void init()
 		}
 	}
 	if (ob->query_temp("mark/gkill1")
-	&& (string)me->query("name") == ob->query_temp("guanfu_huida1")){
+	&& (string)me->query("name") == ob->query_temp("guanf_huida1")){
 		message_vision(
 			HIR"$n看到$N走到近前，狠狠的骂道，不识抬举的东西，我好言相劝没用，\n"
 			"今天就让你尝尝大爷的厉害。\n"NOR,ob,me);

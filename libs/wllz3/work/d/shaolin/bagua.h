@@ -20,7 +20,7 @@ int check_dirs(object me, string dir)
                                 me->set_temp("bagua/count",  bc + 1);
                                 me->receive_damage("jing",50); }                        
                         else
-                                  me->delete_temp("bagua/cunt");
+                                  me->delete_temp("bagua/count");
                         break;
                 case "坤":
                         me->delete_temp("bagua/count");
@@ -31,14 +31,14 @@ int check_dirs(object me, string dir)
                                 me->add("neili", -50); 
                                 }
                         else
-                                  me->delete_temp("bagua/cunt");
+                                  me->delete_temp("bagua/count");
                         break;
                 case "乾":
                         if (bc == 3 || bc == 7 || bc == 15) {
                                 me->set_temp("bagua/count",  bc + 1);
                                 me->receive_damage("qi", 50); }
                         else
-                                  me->delete_temp("bagua/cunt");
+                                  me->delete_temp("bagua/count");
                         break;
                 case "艮":
                         if (bc == 8 ) {
@@ -46,27 +46,27 @@ int check_dirs(object me, string dir)
                                 me->add("combat_exp", -50);
                                 me->unconcious(); }
                         else
-                                  me->delete_temp("bagua/cunt");
+                                  me->delete_temp("bagua/count");
                         break;
                 case "震":
                          if (bc == 2 || bc == 4 || bc == 9 ) {
                              me->set_temp("bagua/count",  bc + 1); }
                         else
-                             me->delete_temp("bagua/cunt");
+                             me->delete_temp("bagua/count");
                         break;
                 case "巽":
                         if (bc == 6 || bc == 11 ) {
                                 me->set_temp("bagua/count",  bc + 1);
                                 me->receive_damage("qi", 50); }
                         else
-                                  me->delete_temp("bagua/cunt");
+                                  me->delete_temp("bagua/count");
                         break;
                 case "兑":
                         if (bc == 5 || bc == 10 || bc == 14 || bc == 16) {
                                 me->set_temp("bagua/count",  bc + 1);
                                 me->receive_damage("jing", 50); }
                         else
-                                  me->delete_temp("bagua/cunt");
+                                  me->delete_temp("bagua/count");
                         break;
                 default:
                         me->delete_temp("bagua/count");
