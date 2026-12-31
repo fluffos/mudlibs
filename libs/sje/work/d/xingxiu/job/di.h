@@ -135,7 +135,7 @@ void done(object me) {
   me->add("potential", me->query_temp("xx_pot"));
   if (me->query("potential") > me->query("max_pot"))
     me->set("potential", me->query("max_pot"));
-  me->add("shen", -(me->query_temp("xx_bonud") * 10));
+  me->add("shen", -(me->query_temp("xx_bonus") * 10));
   me->delete_temp("xx_bonus");
   me->delete_temp("xx_time");
   me->delete_temp("xx_pot");
