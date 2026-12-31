@@ -224,7 +224,7 @@ public int call(string text)
     {
         case 0: {
             int asking_price=Auction_price+5;
-            string item_short=all_inventory(Fake_item)[0]->query_short();
+            string item_short=(Fake_item && sizeof(all_inventory(Fake_item))) ? all_inventory(Fake_item)[0]->query_short() : "";
             switch (random(4))
             {
                 case 0:
@@ -393,7 +393,7 @@ public int exchange(string text)
         return 0;
     }
 
-    string short=all_inventory(Fake_item)[0]->query_short();
+    string short=(Fake_item && sizeof(all_inventory(Fake_item))) ? all_inventory(Fake_item)[0]->query_short() : "";
     write("You exchange "+Auction_price+" platinum for the " + 
     short +" with the "+ Bidders[High_bidder]->query_short() +
     ", who takes their prize and leaves.\n");
