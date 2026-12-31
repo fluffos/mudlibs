@@ -76,7 +76,7 @@ this_object(), me );
         command( "say “嗯……好吧，我就再给你个将功补过的机会。”" );
         me->delete("marks/段/fail_gao_quest");
     }
-    switch ( random( 3 ) )
+    switch ( random( 4 ) )
     {
         case 0:
             remove_call_out( "give_quest_1" );
