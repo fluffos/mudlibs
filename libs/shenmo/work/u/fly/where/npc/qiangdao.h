@@ -29,7 +29,7 @@ void init()
                                 ob->set_temp("yidao/guanf_huida1", me->query("name"));
                         }
               if (ob->query_temp("yidao/gkill1")
-                 && (string)me->query("name") == ob->query_temp("yidao/guanfu_huida1")){
+                 && (string)me->query("name") == ob->query_temp("yidao/guanf_huida1")){
                 message_vision(HIR"$n看到$N走到近前，狠狠的骂道，不识抬举的东西，我好言相劝没用。\n"NOR,ob,me);
                 message_vision(HIR"$N,今天就让你尝尝大爷我$n的厉害。\n"NOR,ob,me);
                 me->set_leader(ob);

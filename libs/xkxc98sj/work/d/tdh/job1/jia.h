@@ -81,7 +81,7 @@ int accept_object(object who, object ob,object me)
         who->delete_temp("tdhbh_target"); // 江湖宵小
         who->delete_temp("tdhbh_paths"); // u/dubei/job/npc/xiaoxiao
         who->delete_temp("tdhbhs_rooms"); // d/city/bqp
-        who->delete_temp("tdhbhc_weishi"); // 扬州
+        who->delete_temp("tdhbhc_weizhi"); // 扬州
         who->delete_temp("tdhbhc_termini"); // 三清殿
         who->delete_temp("tdhbha_termini"); // 武当
         who->delete_temp("tdhbh_diming");
