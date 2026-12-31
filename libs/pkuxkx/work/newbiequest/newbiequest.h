@@ -173,7 +173,7 @@ string newbie_quest()
 		"与本派素无来往，不知此话从何谈起？";
 	else if(stringp(this_player()->query_temp("newbie_quest/name")))
 		return RANK_D->query_respect(this_player()) + "还有任务在身，请完成以后再领新任务。";
-	else if(time()-this_player()->query("newbie_quest/time")<160+(this_player()->query("jobs/complete/newbie")-400)/10)
+	else if(time()-this_player()->query("newbie_quest/time")<160+(this_player()->query("jobs/completed/newbie")-400)/10)
 		return "现在还没有新的工作可以分配给你，请稍等。";
 	else if(this_player()->is_busy())
 		return "你现在正忙着呢。\n";

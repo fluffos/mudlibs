@@ -103,7 +103,7 @@ void attempt_apprentice(object ob)
 						new_name = color+new_name+NOR;
                         ob->set("name", new_name+"大师");
                         ob->set_face( FACE_FACT, ob->query("name") );
-                        if (ob->query("have_appentice_du")!=1)
+                        if (ob->query("have_apprentice_du")!=1)
                         ob->set("combat_exp", ob->query("combat_exp") + 100000);
                         ob->set("have_apprentice_du",1);
 

@@ -97,7 +97,7 @@ void attempt_apprentice(object ob)
 
                         new_name = "玄" + name[1..1];
                         ob->set("name", new_name+"大师");
-                        if (ob->query("have_appentice_du")!=1)
+                        if (ob->query("have_apprentice_du")!=1)
                         ob->set("combat_exp", ob->query("combat_exp") + 100000);
                         ob->set("have_apprentice_du",1);
 
