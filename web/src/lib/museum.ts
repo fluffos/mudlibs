@@ -36,6 +36,7 @@ export type MuseumIndex = {
   footer_html: string;
   lang_switch_href: string;
   lang_switch_label: string;
+  lang_links?: { href: string; label: string }[];
   search_placeholder: string;
   filter_all: string;
   filter_playable: string;

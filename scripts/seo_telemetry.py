@@ -48,6 +48,7 @@ SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 HARD_PATHS = [
     "/",
     "/zh/",
+    "/zh-Hant/",
     "/english/",
     "/wuxia/",
     "/llms.txt",

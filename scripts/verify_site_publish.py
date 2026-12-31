@@ -113,7 +113,7 @@ def main() -> int:
     for index in staging.glob("*/index.html"):
         slug = index.parent.name
         # skip language alias and curated collection dirs
-        if slug in ("zh", "en", "cn", "assets", "english", "wuxia"):
+        if slug in ("zh", "zh-Hant", "en", "cn", "assets", "english", "wuxia"):
             continue
         if is_redirect_stub(index):
             check_redirect_stub(missing, f"{slug}/index.html", site / slug / "index.html", site)
@@ -172,6 +172,7 @@ def main() -> int:
     for required in (
         "index.html",
         "zh/index.html",
+        "zh-Hant/index.html",
         "en/index.html",
         "cn/index.html",
         "english/index.html",
@@ -227,6 +228,20 @@ def main() -> int:
             missing.append("zh/index.html missing Google Tag (gtag.js)")
         if "FAQPage" not in zh_text or 'class="faq"' not in zh_text:
             missing.append("zh/index.html missing FAQPage JSON-LD or visible FAQ section")
+        if 'hreflang="zh-Hant"' not in zh_text:
+            missing.append("zh/index.html missing hreflang=zh-Hant alternate link")
+
+    zhhant_html = site / "zh-Hant" / "index.html"
+    if zhhant_html.is_file():
+        zhhant_text = zhhant_html.read_text(encoding="utf-8", errors="replace")
+        if "googletagmanager.com/gtag/js?id=G-" not in zhhant_text:
+            missing.append("zh-Hant/index.html missing Google Tag (gtag.js)")
+        if "FAQPage" not in zhhant_text or 'class="faq"' not in zhhant_text:
+            missing.append("zh-Hant/index.html missing FAQPage JSON-LD or visible FAQ section")
+        if 'hreflang="zh-Hant"' not in zhhant_text:
+            missing.append("zh-Hant/index.html missing hreflang=zh-Hant alternate link")
+        if "博物館" not in zhhant_text:
+            missing.append("zh-Hant/index.html missing Traditional Chinese heading/title")
 
     for col_rel, must_href in (
         ("english/index.html", 'href="/discworld/play.html"'),

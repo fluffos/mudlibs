@@ -496,6 +496,10 @@ UI = {
         "footer_source": "源代码与修复记录", "footer_driver": "驱动",
         "footer_copyright": "游戏内容版权归原作者所有,仅作历史保存用途。",
         "lang_switch_label": "English", "lang_switch_href": f"{SITE_URL}/",
+        "lang_links": [
+            {"label": "English", "href": f"{SITE_URL}/"},
+            {"label": "繁體中文", "href": f"{SITE_URL}/zh-Hant/"},
+        ],
         "untranslated_suffix": "",
         "self_url": f"{SITE_URL}/zh/",
         "catalog_loading": "正在加载游戏目录…",
@@ -535,6 +539,10 @@ UI = {
         "footer_copyright": "Game content copyright belongs to the original "
                              "authors; preserved here for historical purposes only.",
         "lang_switch_label": "中文", "lang_switch_href": f"{SITE_URL}/zh/",
+        "lang_links": [
+            {"label": "简体中文", "href": f"{SITE_URL}/zh/"},
+            {"label": "繁體中文", "href": f"{SITE_URL}/zh-Hant/"},
+        ],
         "untranslated_suffix": " (untranslated — showing original Chinese)",
         "self_url": f"{SITE_URL}/",
         "catalog_loading": "Loading catalog…",
@@ -552,6 +560,45 @@ UI = {
         "upstream_note": "This catalog tracks that repo as a git submodule; local driver-compat lives in patches/. A behind count means review the new commits, refresh the pin, and re-apply patches — do not fast-forward blindly.",
         "upstream_title_fluffos": "FluffOS-hosted upstream (this catalog keeps notes and build scripts only)",
         "upstream_note_fluffos": "Hosted by the FluffOS org. This catalog keeps notes and build scripts only — land fixes on the upstream repo, not in a second copy here.",
+    },
+    "zh-hant": {
+        "html_lang": "zh-Hant", "og_locale": "zh_TW",
+        "page_title": "LPC MUD / LPMud 博物館 — 瀏覽器直接遊玩經典繁體與中文 MUD",
+        "site_name": "LPC MUD 博物館", "h1": "LPC MUD / LPMud 博物館",
+        "search_placeholder": "搜尋遊戲名 / 簡介 / slug / 原始檔名 ……",
+        "filter_all": "全部", "filter_playable": "✅ 可玩",
+        "filter_limited": "⚠️ 受限", "filter_noboot": "❌ 無法啟動",
+        "badge": {"playable": "可玩", "limited": "受限", "noboot": "無法啟動"},
+        "admin_title": "內建管理員帳號——使用它登入即擁有巫師權限",
+        "admin_nopw": "無密碼", "admin_pw_readme": "密碼見 README",
+        "updated_label": "更新", "commit_title": "該遊戲庫最近一次變更的提交",
+        "source_label": "原始碼", "source_title": "該遊戲庫的原始碼目錄",
+        "play_now_label": "▶ 遊玩", "play_now_title": "在瀏覽器中直接啟動試玩 (WebAssembly)",
+        "download_label": "下載 ZIP", "download_title": "下載這個遊戲庫的獨立原始碼壓縮檔（無須複製整個倉庫）",
+        "footer_source": "原始碼與修復記錄", "footer_driver": "驅動",
+        "footer_copyright": "遊戲內容版權歸原作者所有，僅作歷史保存用途。",
+        "lang_switch_label": "English", "lang_switch_href": f"{SITE_URL}/",
+        "lang_links": [
+            {"label": "English", "href": f"{SITE_URL}/"},
+            {"label": "简体中文", "href": f"{SITE_URL}/zh/"},
+        ],
+        "untranslated_suffix": "",
+        "self_url": f"{SITE_URL}/zh-Hant/",
+        "catalog_loading": "正在載入遊戲目錄…",
+        "catalog_error": "目錄載入失敗，請重新整理頁面再試。",
+        "lineage_label": "同源 · {n} 個快照",
+        "upstream_label": "上游",
+        "upstream_title": "本館快照所複製的上游倉庫（非即時鏡像）",
+        "upstream_behind": "落後 {n} 提交",
+        "upstream_current": "已同步",
+        "upstream_unknown": "未釘選提交",
+        "upstream_box_title": "上游倉庫",
+        "upstream_pin": "本館快照",
+        "upstream_head": "上游 HEAD",
+        "upstream_compare": "檢視差異",
+        "upstream_note": "本館以 git submodule 追蹤該上游，本地驅動相容修補位於 patches/。落後時需評估是否更新子模組並重套修補，請勿直接快轉。",
+        "upstream_title_fluffos": "FluffOS 官方託管的上游倉庫（本館僅保留說明與建置腳本）",
+        "upstream_note_fluffos": "FluffOS 官方託管。本館僅保留說明與建置腳本；修正請提交至上游倉庫，勿於兩處重複維護。",
     },
 }
 
@@ -638,6 +685,20 @@ INTRO = {
         '<a href="/wuxia/" style="color:var(--pico-primary)">Chinese Wuxia Classics</a> · '
         '<a href="/zh/" style="color:var(--pico-primary)">中文版</a>.'
     ),
+    "zh-hant": (
+        "    這裡收藏了 {n_total} 個上世紀九十年代至今的 LPC MUD（泥潭）遊戲庫，\n"
+        "    本頁<strong>優先排列繁體中文與支援 BIG5 編碼的經典遊戲庫</strong>，並涵蓋中文武俠／仙俠\n"
+        '    以及 Dead Souls、Discworld 等經典英文 mudlib。均已修復並執行於 <a href="https://github.com/fluffos/fluffos"\n'
+        '    style="color:var(--pico-primary)">FluffOS</a> 驅動上，透過 WebAssembly\n'
+        "    直接在瀏覽器內執行——點擊任意一款遊戲即可像當年 telnet 泥潭一樣註冊、登入、行走江湖，無須安裝、無須伺服器。\n"
+        "    每張卡片均標註預置的管理員帳號 (🔑)——登入即擁有巫師權限，自由探索遊戲世界與程式碼。<br>\n"
+        '    精選專題：<a href="/wuxia/" style="color:var(--pico-primary)">中文武俠 / 仙俠經典合集</a>'
+        '（俠客行、風雲、泥潭、東方故事、書劍）· '
+        '<a href="/english/" style="color:var(--pico-primary)">經典英文 Mudlib 合集</a>'
+        '（Dead Souls、Discworld、Lima、LPmud 2.4.5）· '
+        '<a href="/zh/" style="color:var(--pico-primary)">简体中文</a> · '
+        '<a href="/" style="color:var(--pico-primary)">English</a>。'
+    ),
 }
 STATS = {
     "zh": (
@@ -650,6 +711,11 @@ STATS = {
         "    <b>{n_lim}</b> boot but have a login/feature limitation (⚠️, usually a\n"
         "    missing browser-environment capability like query_ip_number()) ·\n"
         "    <b>{n_no}</b> not yet bootable in-browser (❌)"
+    ),
+    "zh-hant": (
+        "    <b>{n_play}</b> 款可完整遊玩 (✅) ·\n"
+        "    <b>{n_lim}</b> 款可啟動但登入受限 (⚠️，多為依賴 query_ip_number()\n"
+        "    等瀏覽器環境缺失能力) · <b>{n_no}</b> 款暫無法啟動 (❌)"
     ),
 }
 FOOTER = {
@@ -666,6 +732,13 @@ FOOTER = {
         "    · Game content copyright belongs to the original authors; preserved here for historical purposes only.<br>\n"
         '    Have an old mudlib archive? <a href="https://github.com/fluffos/mudlibs/issues/new">Donate it</a> and we will preserve it and make it playable'
         '    · <a href="https://opencollective.com/fluffos-579">Support the project</a>'
+    ),
+    "zh-hant": (
+        '    原始碼與修復記錄：<a href="https://github.com/fluffos/mudlibs">fluffos/mudlibs</a>\n'
+        '    · 驅動：<a href="https://github.com/fluffos/fluffos">FluffOS</a> (WebAssembly)\n'
+        "    · 遊戲內容版權歸原作者所有，僅作歷史保存用途。<br>\n"
+        '    手邊有舊的 mudlib 存檔？<a href="https://github.com/fluffos/mudlibs/issues/new">歡迎捐贈</a>，我們會保存並讓它重新可玩'
+        '    · <a href="https://opencollective.com/fluffos-579">贊助本專案</a>'
     ),
 }
 
@@ -998,6 +1071,7 @@ def build_jsonld(status, lang, ui, numbers, canonical_url=None):
 FAQ_HEADINGS = {
     "index_en": "Frequently Asked Questions",
     "index_zh": "常见问题 (FAQ)",
+    "index_zh-hant": "常見問題 (FAQ)",
     "english": "English LPMud & MUD Museum FAQ",
     "wuxia": "中文武侠 / 仙侠 MUD 常见问题",
 }
@@ -1045,6 +1119,28 @@ FAQ_ITEMS = {
             "可以下载独立源码 ZIP 或用 FluffOS 本地架站与二次开发吗？",
             "每个可玩游戏详情页都提供裁剪打包好的同源源码 ZIP 和 llms.txt 启动说明。如果你想学习 LPC 语法、efun 函数或将旧 MudOS 代码升级到最新驱动，可查阅 FluffOS 游戏开发文档。",
             '每个可玩游戏详情页都提供裁剪打包好的同源源码 ZIP 和 <code>llms.txt</code> 启动说明。如果你想学习 LPC 语法、efun 函数或将旧 MudOS 代码升级到最新驱动，可查阅 <a href="https://www.fluffos.info/zh-CN/">www.fluffos.info 中文开发文档</a>。',
+        ),
+    ],
+    "index_zh-hant": [
+        (
+            "不需要安裝 Telnet 或 MUSHclient，可以直接在瀏覽器遊玩嗎？",
+            "可以。本站將 FluffOS LPMud 驅動編譯為 WebAssembly，直接在瀏覽器內解壓並啟動完整遊戲引擎，搭配網頁終端機即可註冊、登入、練功、探索，支援鍵盤與手機觸控輸入。",
+            '可以。本站將 <a href="https://github.com/fluffos/fluffos">FluffOS</a> LPMud 驅動編譯為 WebAssembly，直接在瀏覽器內解壓並啟動完整遊戲引擎，搭配網頁終端機即可註冊、登入、練功、探索，支援鍵盤與手機觸控輸入。',
+        ),
+        (
+            "為什麼本頁會優先列出部分繁體中文與 BIG5 遊戲庫？",
+            "本站收藏了近 300 款歷史 mudlib，其中包含台灣原創繁體遊戲（如重生的世界 RevivalWorld）、說明與內容含大量繁體字的經典版本，以及支援 GB/BIG5 雙編碼切換的早期跨海峽遊戲庫。繁體頁面會將這些作品排在最前面。",
+            '本站收藏了近 300 款歷史 mudlib，其中包含台灣原創繁體遊戲（如 <a href="/revivalworld/">重生的世界 RevivalWorld</a>）、說明與內容含大量繁體字的經典版本，以及支援 GB/BIG5 雙編碼切換的早期遊戲庫。繁體頁面會將這些作品排在最前面。',
+        ),
+        (
+            "預置巫師（管理員）帳號怎麼使用？遊戲存檔儲存在哪裡？",
+            "大多數遊戲卡片與詳情頁都標註了預置管理員帳號（常見為 fluffos / Mud@2026，部分版本依原流程註冊或自動授予巫師權限），方便直接體驗全部地圖與管理指令。存檔會保存在瀏覽器的 IndexedDB 中，也可隨時匯出備份。",
+            "大多數遊戲卡片與詳情頁都標註了 🔑 預置管理員帳號（常見為 <code>fluffos</code> / <code>Mud@2026</code>，部分版本依原流程註冊或自動授予巫師權限），方便直接體驗全部地圖與管理指令。存檔會保存在瀏覽器的 IndexedDB 中，也可隨時匯出備份。",
+        ),
+        (
+            "可以下載獨立原始碼 ZIP 或用 FluffOS 本地架站與開發嗎？",
+            "每個可玩遊戲詳情頁都提供裁剪打包好的同源原始碼 ZIP 與 llms.txt 啟動說明。若你想學習 LPC 語法、efun 函式或將舊 MudOS 程式碼升級至最新驅動，可參閱 FluffOS 開發文件。",
+            '每個可玩遊戲詳情頁都提供裁剪打包好的同源原始碼 ZIP 與 <code>llms.txt</code> 啟動說明。若你想學習 LPC 語法、efun 函式或將舊 MudOS 程式碼升級至最新驅動，可參閱 <a href="https://www.fluffos.info/">www.fluffos.info 開發文件</a>。',
         ),
     ],
     "english": [
@@ -1138,6 +1234,89 @@ def append_jsonld_nodes(jsonld_str, extra_nodes):
 
 
 
+_OPENCC_S2TWP = None
+_OPENCC_T2S = None
+_TRAD_TIER_CACHE: dict[str, int] = {}
+
+# Confirmed Traditional-Chinese-native / Taiwan-origin mudlibs.
+_TRAD_NATIVE_SLUGS = frozenset({
+    "revivalworld",
+    "dfgsiiv13b",
+    "naruto",
+    "yxsj",
+    "zsdsj",
+    "formosasaga",
+    "zzhj",
+})
+# Confirmed GB/BIG5 dual-encoding mudlibs (support Traditional clients).
+_BIG5_DUAL_SLUGS = frozenset({
+    "dtxywzxzb",
+    "fysjmb",
+    "hxxtjqb",
+    "hy5",
+    "xkx2000zxb",
+    "yxxcii",
+})
+
+
+def _get_opencc(profile: str):
+    """Lazily initialize OpenCC converter; fail loudly if missing."""
+    global _OPENCC_S2TWP, _OPENCC_T2S
+    try:
+        import opencc
+    except ImportError as exc:
+        raise SystemExit(
+            "opencc-python-reimplemented is required to build /zh-Hant/. "
+            "Install with: pip install opencc-python-reimplemented"
+        ) from exc
+    if profile == "s2twp":
+        if _OPENCC_S2TWP is None:
+            _OPENCC_S2TWP = opencc.OpenCC("s2twp")
+        return _OPENCC_S2TWP
+    if profile == "t2s":
+        if _OPENCC_T2S is None:
+            _OPENCC_T2S = opencc.OpenCC("t2s")
+        return _OPENCC_T2S
+    return opencc.OpenCC(profile)
+
+
+def _to_hant(text: str) -> str:
+    if not text:
+        return text
+    return _get_opencc("s2twp").convert(text)
+
+
+def _trad_tier(slug: str, info: dict) -> int:
+    """Sort tier for /zh-Hant/ so Traditional Chinese mudlibs lead:
+    0 = Traditional-native, 1 = GB/BIG5 dual-encoding,
+    2 = other Chinese mudlibs, 3 = English-only mudlibs."""
+    cached = _TRAD_TIER_CACHE.get(slug)
+    if cached is not None:
+        return cached
+    if slug in _TRAD_NATIVE_SLUGS:
+        tier = 0
+    else:
+        t2s = _get_opencc("t2s")
+        readme_path = REPO / "libs" / slug / "README.md"
+        sample = info.get("name", "") + " " + info.get("description", "")
+        if readme_path.is_file():
+            sample = readme_path.read_text(encoding="utf-8", errors="ignore")
+        trad_chars = {
+            ch for ch in sample
+            if "\u4e00" <= ch <= "\u9fff" and t2s.convert(ch) != ch
+        }
+        if len(trad_chars) >= 5:
+            tier = 0
+        elif slug in _BIG5_DUAL_SLUGS:
+            tier = 1
+        elif _is_cjk_name(info.get("name", "")):
+            tier = 2
+        else:
+            tier = 3
+    _TRAD_TIER_CACHE[slug] = tier
+    return tier
+
+
 def _is_cjk_name(name):
     """True if a lib's native `name` contains CJK script -- used to boost
     English-original libs to the top of the /en/ page (an English visitor
@@ -1172,6 +1351,11 @@ def _lineage_clusters(entries, numbers, lang):
     if lang == "en":
         clusters.sort(key=lambda c: (
             all(_is_cjk_name(info["name"]) for _, info in c[1]),
+            c[0],
+        ))
+    elif lang == "zh-hant":
+        clusters.sort(key=lambda c: (
+            min(_trad_tier(slug, info) for slug, info in c[1]),
             c[0],
         ))
     return clusters
@@ -1808,6 +1992,10 @@ def build_catalog(status, commits, lang, ui, numbers):
                 desc_suffix = (
                     "" if info.get("english_description")
                     else ui["untranslated_suffix"])
+            elif lang == "zh-hant":
+                name_src = _to_hant(display_name(slug, info["name"]))
+                desc_src = _to_hant(info["description"])
+                desc_suffix = ""
             else:
                 name_src = display_name(slug, info["name"])
                 desc_src = info["description"]
@@ -1820,6 +2008,8 @@ def build_catalog(status, commits, lang, ui, numbers):
                 alt_desc = info["description"][:120]
             elif lang == "zh" and info.get("english_description", "") != desc_src:
                 alt_desc = info.get("english_description", "")[:120]
+            elif lang == "zh-hant":
+                alt_desc = (info["description"][:120] + " " + info.get("english_description", "")[:120]).strip()
             search_bits = [
                 slug, info["name"],
                 info.get("english_name", ""),
@@ -1828,6 +2018,8 @@ def build_catalog(status, commits, lang, ui, numbers):
                 (load_upstreams().get(slug) or {}).get("repo") or "",
                 alt_desc,
             ]
+            if lang == "zh-hant":
+                search_bits.append(name_src)
             search_str = " ".join(
                 dict.fromkeys(" ".join(b for b in search_bits if b).lower().split())
             )
@@ -1846,6 +2038,8 @@ def build_catalog(status, commits, lang, ui, numbers):
                 noscript_links.append((slug, name_src))
         if lang == "en":
             canon_name = members[0][1].get("english_name") or members[0][1]["name"]
+        elif lang == "zh-hant":
+            canon_name = _to_hant(members[0][1]["name"])
         else:
             canon_name = members[0][1]["name"]
         num_label = f"{base:03d}" if base < 9999 else "?"
@@ -1892,6 +2086,12 @@ def render_index(status, commits, lang="zh", canonical_url=None, stars=None):
             f"from the 1990s onward (Chinese wuxia/xianxia plus English "
             f"mudlibs like Dead Souls and Discworld). No install, no server. "
             "Pre-seeded admin/wizard accounts on every card.")
+    elif lang == "zh-hant":
+        meta_desc = (
+            f"收藏了 {n_total} 個上世紀九十年代至今的 LPC MUD（泥潭）遊戲庫，"
+            f"優先收錄繁體中文與 BIG5 雙編碼經典遊戲，其中 {n_play} 款可在瀏覽器內透過 "
+            f"WebAssembly 完整遊玩，無須安裝、無須伺服器。每款遊戲均標註預置管理員帳號，"
+            f"登入即擁有巫師權限。")
     else:
         meta_desc = (
             f"收藏了 {n_total} 个上世纪九十年代至今的 LPC MUD(泥潭)游戏库,"
@@ -1904,7 +2104,7 @@ def render_index(status, commits, lang="zh", canonical_url=None, stars=None):
 
     jsonld = build_jsonld(status, lang, ui, numbers, canonical_url=canonical_url)
 
-    faq_key = "index_zh" if lang == "zh" else "index_en"
+    faq_key = "index_zh-hant" if lang == "zh-hant" else ("index_zh" if lang == "zh" else "index_en")
     index_faq_html, index_faq_ld = render_faq_section(faq_key)
     extra_nodes = [index_faq_ld]
 
@@ -1912,6 +2112,13 @@ def render_index(status, commits, lang="zh", canonical_url=None, stars=None):
         index_crumb_html, index_crumb_ld = render_breadcrumbs([
             ("Home", f"{SITE_URL}/"),
             ("中文", None),
+        ])
+        if index_crumb_ld:
+            extra_nodes.append(index_crumb_ld)
+    elif lang == "zh-hant":
+        index_crumb_html, index_crumb_ld = render_breadcrumbs([
+            ("Home", f"{SITE_URL}/"),
+            ("繁體中文", None),
         ])
         if index_crumb_ld:
             extra_nodes.append(index_crumb_ld)
@@ -2073,6 +2280,7 @@ def render_index(status, commits, lang="zh", canonical_url=None, stars=None):
 <link rel="canonical" href="{canonical_url}">
 <link rel="alternate" hreflang="en" href="{UI['en']['self_url']}">
 <link rel="alternate" hreflang="zh-CN" href="{UI['zh']['self_url']}">
+<link rel="alternate" hreflang="zh-Hant" href="{UI['zh-hant']['self_url']}">
 <link rel="alternate" hreflang="x-default" href="{UI['en']['self_url']}">
 <link rel="alternate" type="text/plain" title="llms.txt" href="{SITE_URL}/llms.txt">
 <link rel="alternate" type="application/json" title="games.json" href="{SITE_URL}/games.json">
@@ -2099,7 +2307,7 @@ def render_index(status, commits, lang="zh", canonical_url=None, stars=None):
   <div class="topbar">
     <div>
       {index_crumb_html}
-      <p class="lang-switch"><a href="{ui['lang_switch_href']}">{html.escape(ui['lang_switch_label'])}</a></p>
+      <p class="lang-switch">{" · ".join(f'<a href="{lk["href"]}">{html.escape(lk["label"])}</a>' for lk in ui.get("lang_links", [{"href": ui["lang_switch_href"], "label": ui["lang_switch_label"]}]))}</p>
     </div>
     {render_engage_badges(lang, stars)}
   </div>
@@ -2651,6 +2859,7 @@ def render_sitemap_xml(status, commits=None):
     urls = [
         url_el(f"{SITE_URL}/", "weekly", site_lastmod),
         url_el(f"{SITE_URL}/zh/", "weekly", site_lastmod),
+        url_el(f"{SITE_URL}/zh-Hant/", "weekly", site_lastmod),
         url_el(f"{SITE_URL}/english/", "weekly", site_lastmod),
         url_el(f"{SITE_URL}/wuxia/", "weekly", site_lastmod),
     ]
@@ -2761,7 +2970,7 @@ This project (fluffos/mudlibs) extracts, restores, and documents LPC mudlib arch
 
 - {n_total} total libraries: {n_play} fully playable in-browser, {n_lim} boot{'s' if n_lim == 1 else ''} but {'has' if n_lim == 1 else 'have'} a login/feature limitation (usually a missing browser-environment capability like `query_ip_number()`), {n_no} not yet bootable under WebAssembly (most still run natively).
 - Driver: [FluffOS](https://github.com/fluffos/fluffos), an actively-maintained LPMud/LPC driver, compiled to WebAssembly for in-browser play.
-- Language/setting: mostly Chinese-language LPC MUDs (泥潭), primarily wuxia (武侠) and xianxia (仙侠) themed, plus several classic English-language mudlib codebases (Dead Souls, Discworld, Nightmare, Lima). English is the site default at {SITE_URL}/; Chinese UI is at {SITE_URL}/zh/ -- fully bilingual.
+- Language/setting: mostly Chinese-language LPC MUDs (泥潭), primarily wuxia (武侠) and xianxia (仙侠) themed, plus several classic English-language mudlib codebases (Dead Souls, Discworld, Nightmare, Lima). English is the site default at {SITE_URL}/; Simplified Chinese UI is at {SITE_URL}/zh/; Traditional Chinese UI (prioritizing Traditional-native and BIG5 dual-encoding mudlibs) is at {SITE_URL}/zh-Hant/.
 - Curated landing pages: [Classic English Mudlibs]({SITE_URL}/english/) (LPmud 2.4.5, Dead Souls, Discworld, Lima, TMI-2, Nightmare, Skylib) · [Chinese Wuxia / Xianxia Classics]({SITE_URL}/wuxia/) (东方故事, 侠客行, 泥潭, 风云, 书剑, 笑傲江湖).
 - Source code, restoration notes (AGENTS.md), and native-driver play instructions: [github.com/fluffos/mudlibs]({REPO_URL})
 - Each game also has a standalone downloadable source ZIP (trimmed source tree, no need to clone the whole repo) linked from its card and from games.json's `source_zip_url` field, hosted same-origin at {SITE_URL}/<slug>/<slug>.zip
@@ -2837,7 +3046,7 @@ def export_astro_museum_data(status, commits, stars, dest: Path):
 
     numbers = load_numbers()
     indexes = {}
-    for lang in ("en", "zh"):
+    for lang in ("en", "zh", "zh-hant"):
         ui = UI[lang]
         catalog = build_catalog(status, commits, lang, ui, numbers)
         counts = status["counts"]
@@ -2851,12 +3060,16 @@ def export_astro_museum_data(status, commits, stars, dest: Path):
                 f"Play {n_play}+ classic LPMud / LPC mudlibs in your browser — "
                 f"a free FluffOS WebAssembly museum of {n_total} restored games "
                 f"from the 1990s onward. No install, no server.")
+        elif lang == "zh-hant":
+            meta_desc = (
+                f"收藏了 {n_total} 個 LPC MUD（泥潭）遊戲庫，優先排列繁體中文與 BIG5 經典遊戲，"
+                f"其中 {n_play} 款可在瀏覽器內透過 WebAssembly 完整遊玩，無須安裝、無須伺服器。")
         else:
             meta_desc = (
                 f"收藏了 {n_total} 个 LPC MUD(泥潭)游戏库,其中 {n_play} 款可在"
                 f"浏览器内通过 WebAssembly 完整游玩,无需安装、无需服务器。")
         jsonld = build_jsonld(status, lang, ui, numbers, canonical_url=canonical)
-        faq_key = "index_zh" if lang == "zh" else "index_en"
+        faq_key = "index_zh-hant" if lang == "zh-hant" else ("index_zh" if lang == "zh" else "index_en")
         faq_html, faq_ld = render_faq_section(faq_key)
         extra_nodes = [faq_ld]
         crumb_html = ""
@@ -2864,6 +3077,13 @@ def export_astro_museum_data(status, commits, stars, dest: Path):
             crumb_html, crumb_ld = render_breadcrumbs([
                 ("Home", f"{SITE_URL}/"),
                 ("中文", None),
+            ])
+            if crumb_ld:
+                extra_nodes.append(crumb_ld)
+        elif lang == "zh-hant":
+            crumb_html, crumb_ld = render_breadcrumbs([
+                ("Home", f"{SITE_URL}/"),
+                ("繁體中文", None),
             ])
             if crumb_ld:
                 extra_nodes.append(crumb_ld)
@@ -2902,6 +3122,7 @@ def export_astro_museum_data(status, commits, stars, dest: Path):
             "footer_html": FOOTER[lang],
             "lang_switch_href": ui["lang_switch_href"],
             "lang_switch_label": ui["lang_switch_label"],
+            "lang_links": ui.get("lang_links", []),
             "search_placeholder": ui["search_placeholder"],
             "filter_all": ui["filter_all"],
             "filter_playable": ui["filter_playable"],
@@ -3064,6 +3285,10 @@ def main():
         zh_dir.mkdir(parents=True, exist_ok=True)
         (zh_dir / "index.html").write_text(
             render_index(status, commits, lang="zh", stars=stars), encoding="utf-8")
+        zhhant_dir = out_dir / "zh-Hant"
+        zhhant_dir.mkdir(parents=True, exist_ok=True)
+        (zhhant_dir / "index.html").write_text(
+            render_index(status, commits, lang="zh-hant", stars=stars), encoding="utf-8")
         en_dir = out_dir / "en"
         en_dir.mkdir(parents=True, exist_ok=True)
         (en_dir / "index.html").write_text(
@@ -3080,7 +3305,9 @@ def main():
         render_catalog_json(status, commits, "en"), encoding="utf-8")
     (assets_dir / "catalog-zh.json").write_text(
         render_catalog_json(status, commits, "zh"), encoding="utf-8")
-    print(f"catalog JSON written under {assets_dir}/catalog-{{en,zh}}.json")
+    (assets_dir / "catalog-zh-hant.json").write_text(
+        render_catalog_json(status, commits, "zh-hant"), encoding="utf-8")
+    print(f"catalog JSON written under {assets_dir}/catalog-{{en,zh,zh-hant}}.json")
 
     for kind in ("english", "wuxia"):
         col_dir = out_dir / kind
