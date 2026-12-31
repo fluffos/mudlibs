@@ -100,7 +100,7 @@ void get_player()
                         strJobMsg = strJobMsg + "布满了乌云";
                         break;
                 }
-        case 4:
+        case 3:
                 {
                         strJobMsg = strJobMsg + "出现了一颗流星";
                         break;
@@ -132,7 +132,7 @@ void get_player()
                         strJobMsg = HIG + strJobMsg;
                         break;
                 }
-        case 5:
+        case 4:
                 {
                         strJobMsg = HIW + strJobMsg;
                         break;

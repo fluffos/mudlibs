@@ -138,7 +138,7 @@ string ask_biao()
                 case 2:
 			return "最近世道混乱，盗匪四起，你千万不能砸了咱们镖局的老字号！";
 			break;
-                case 4:
+                case 3:
 			return "你必须尽快将镖货送到雇主手里，迟了镖局可赔不起！\n";
 			break;
 	}

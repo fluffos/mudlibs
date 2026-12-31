@@ -108,7 +108,7 @@ void die()
             }
         }
         if( random(100) < 1 ) {
-            switch( random(4) ) {
+            switch( random(6) ) {
                 case 0:
                     new_name += HIC "火神";
                     apply["intimidate"] += 5*corr;
