@@ -9,6 +9,9 @@
 #ifndef RHOVANION_COMMON_DEFINITIONS
 #define RHOVANION_COMMON_DEFINITIONS
 
+#include <stdproperties.h>
+#include <macros.h>
+
 #define BS(x)        (x)
 #define NF(x)        notify_fail(x)
 #define TP           this_player()
