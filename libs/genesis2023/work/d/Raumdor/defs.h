@@ -155,7 +155,7 @@
     if (victim->query_hp() <= 0) \
         victim->do_die(killer)
 
-#define DEFAULT_NOTIFY notify_fail(CAP(query_verb()) + " what?\n", 0)
+#define DEFAULT_NOTIFY notify_fail(CAP(query_verb()) + " what?\n")
 
 
 #define FILTER_NOT_UNDEAD(o)    filter(FILTER_LIVE(o), \
