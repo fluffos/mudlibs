@@ -165,7 +165,7 @@ public int stand(string text)
         if (objectp(Auctioneer) &&
             !TP->query_prop(AUCTIONEER_NO_GREET))
         {
-            set_alarm(2.0,0.0,&Auctioneer->react_stand(TP));
+            set_alarm(2.0,0.0, (: call_other, Auctioneer, "react_stand", TP :));
         }
         return 1;
     }
