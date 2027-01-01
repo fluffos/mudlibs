@@ -9,7 +9,7 @@ bring_room_team (string lpath, int larm, int fnum, string fpath, int farm)
         leader = clone_object(lpath);
         if(larm)
             leader->arm_me();
-        leader->move_living("into the room", TO);
+        leader->move_living("into the room", this_object());
         if(!(fpath))
             {
                 fpath = lpath;
@@ -21,7 +21,7 @@ bring_room_team (string lpath, int larm, int fnum, string fpath, int farm)
             object follower=clone_object(fpath);
             if(farm)
                 follower->arm_me();
-            follower->move_living("into the room", TO);
+            follower->move_living("into the room", this_object());
             leader->team_join(follower);
         }
 

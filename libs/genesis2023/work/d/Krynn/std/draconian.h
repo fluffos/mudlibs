@@ -25,7 +25,7 @@
 #ifndef UNIQUE
 #define UNIQUE(filen,num,alternatefile) ((!((filen)->load_file()) && \
       sizeof(filter(object_clones(find_object(filen)), \
-      (&operator(==)(0) @ &->query_prop("_obj_i_broken")))) \
+      (: $1->query_prop("_obj_i_broken") == 0 :))) \
       < num) ? filen : alternatefile)
 #endif                        
 

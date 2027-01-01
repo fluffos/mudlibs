@@ -3,7 +3,10 @@
  *   Created by Conan Aug 29, 1995
  */
 
-#include "/d/Immortal/std/domain.h"
+#include <macros.h>
+#define TO this_object()
+#define TP this_player()
+#define NF notify_fail
 
 /* Rooms and Object paths */
 #define RICHCLUB  "/d/Immortal/rclub/"
