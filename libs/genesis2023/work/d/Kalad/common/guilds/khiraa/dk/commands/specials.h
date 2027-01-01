@@ -304,7 +304,7 @@ do_stunbash(string target)
         return 0;
     TP->catch_msg("You start to look for a weakness in "+QTNAME(enemy)+
     "'s defense to exploit with a stun bash.\n");
-set_alarm(compute_speed_to_round(TP,BASH_WAIT_TIME),0.0,&bash_enemy(TP,enemy));
+set_alarm(compute_speed_to_round(TP,BASH_WAIT_TIME),0.0,(: bash_enemy, TP,enemy :));
     bashers += ({TP});
     return 1;
 }

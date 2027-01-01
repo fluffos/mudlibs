@@ -53,7 +53,7 @@ do_direct(string str)
     HIS(TP)+" enemies.\n");
     emys->catch_msg("You now face "+QTNAME(knight)+".\n");
     emys->attack_object(knight);
-set_alarm(compute_speed_to_round(TP,DIRECT_RESET_TIME),0.0,&direct_reset(TP));
+set_alarm(compute_speed_to_round(TP,DIRECT_RESET_TIME),0.0,(: direct_reset, TP :));
     TP->add_prop(DIRECT_WAIT,1);
     return 1;
 }

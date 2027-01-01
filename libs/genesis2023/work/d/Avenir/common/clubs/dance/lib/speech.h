@@ -100,7 +100,7 @@ dspeak(string str)
 
     if (wildmatch("to *", str))
     {
-        if (say_to(extract(str, 3), &print_dspeak()))
+        if (say_to(extract(str, 3), (: print_dspeak :)))
         {
             return 1;
         }
@@ -233,7 +233,7 @@ say_text(string str, string sayadv : (: "" :))
 
     if (wildmatch("to *", str))
     {
-        if (say_to(extract(str, 3), &print_say(sayadv)))
+        if (say_to(extract(str, 3), (: print_say, sayadv :)))
         {
             return 1;
         }
