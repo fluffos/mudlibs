@@ -8,6 +8,7 @@
 #define KHAZAD_DIR          "/d/Shire/khazad/"
 #define ROOM_DIR            (KHAZAD_DIR + "rooms/")
 #define DEEP1_DIR           (ROOM_DIR + "deep1/")
+#define DEEPS_DIR           (KHAZAD_DIR + "deeps/")
 
 #define NORTH(where)        add_exit(where,"north",0)
 #define EAST(where)         add_exit(where,"east",0)
