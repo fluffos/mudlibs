@@ -42,7 +42,7 @@ caster_default_rules(string * duration_spells, string * instant_spells, function
     object * maintained_effects = "/d/Genesis/specials/guilds/souls/spell_manager_soul"->query_magic_effects(this_object());
     foreach (string spell_name in duration_spell_names)
     {
-        object * matching_effects = filter(maintained_effects, &operator(==)(spell_name) @ &->query_spell_effect_name());
+        object * matching_effects = filter(maintained_effects, (: $1->query_spell_effect_name() == $(spell_name) :));
         if (!sizeof(matching_effects))
         {
             // Maintained effect is no longer valid.

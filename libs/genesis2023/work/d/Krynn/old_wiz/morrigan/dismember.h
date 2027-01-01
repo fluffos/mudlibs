@@ -56,13 +56,11 @@ object findcorpse(string killed, string killer)
 
     set_this_player(this_interactive());
     /* get all corpses */
-    stuff = filter(stuff, &operator(==)(CORPSE_OBJECT) @
-      &function_exists("create_container"));
+    stuff = filter(stuff, (: function_exists("create_container", $1) == $(CORPSE_OBJECT) :));
     /* get all corpses with the right name */
     stuff = filter(stuff, (: $1->id($("corpse of " + killed)) :));
     /* get all corpses killed by the right person */
-    stuff = filter(stuff, &operator(==)(killer) @ &operator([])(,0) @
-      (: $1->query_prop($(CORPSE_AS_KILLER)) :));
+    stuff = filter(stuff, (: $1->query_prop($(CORPSE_AS_KILLER))[0] == $(killer) :));
 
 
     most_recent = 0;
