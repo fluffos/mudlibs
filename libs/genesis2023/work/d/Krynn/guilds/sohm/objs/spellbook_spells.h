@@ -4,8 +4,10 @@
 
 #pragma strict_types
 
+/* Inherited by including spellbook.lpc (sohm/wohs)
 inherit "/std/object";
 inherit "/lib/keep";
+*/
 
 #include <stdproperties.h>
 #include <macros.h>
