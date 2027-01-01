@@ -90,7 +90,7 @@ string ask_for_job()
         
 
         for(j = 0; j<=random(i-1);j++ ) {
-                if(file[j][0][strlen(file[j][0])-2..strlen(file[j][0])] != ".lpc") continue; 
+                if(file[j][0][strlen(file[j][0])-4..strlen(file[j][0])] != ".lpc") continue; 
                         file[j][0]= replace_string(file[j][0],".lpc","");
                 
         }
