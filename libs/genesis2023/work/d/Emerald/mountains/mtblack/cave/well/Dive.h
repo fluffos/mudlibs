@@ -8,6 +8,10 @@ inherit "/std/room";
 #include <language.h>
 #include "default.h"
 
+#ifndef CAP
+#define CAP capitalize
+#endif
+
 #pragma strict_types
 
 /* Global variable */

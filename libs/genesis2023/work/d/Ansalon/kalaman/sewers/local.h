@@ -9,6 +9,7 @@
 #define DWARF_VILLAGE SPATH + "std/dwarf_village"
 #define DWARF_COTTAGE SPATH + "std/dwarf_cottage"
 #define MONSTERS SPATH + "living/"
+#define SNPC MONSTERS
 #define OBJECTS SPATH + "obj/"
 
 #define I_KILLED_GULLY_DWARF "_i_killed_gully_dwarf"
