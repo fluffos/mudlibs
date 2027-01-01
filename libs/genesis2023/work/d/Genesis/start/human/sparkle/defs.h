@@ -25,6 +25,7 @@
 #define ISLAND      SPARKLE + "island/"
 #define TRAIN       SPARKLE + "train/"
 #define TOWN        SPARKLE + "town/"
+#define TOWN_DIR    (HUMAN + "town/")
 #define FOUNTAIN    SPARKLE + "fountain/"
 #define GOLD        SPARKLE + "tower_gold/"
 #define SILVER      SPARKLE + "tower_silver/"
