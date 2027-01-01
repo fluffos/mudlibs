@@ -40,7 +40,7 @@ do_direct(string str)
     NF("That is not a death knight.\n");
     if(!IS_DK(knight))
         return 0;
-    emys = filter(TP->query_enemy(-1),&valid(,TP));    
+    emys = filter(TP->query_enemy(-1),(: valid($1, $(TP)) :));    
     NF("You are not being attacked by anyone.\n");
     if(!sizeof(emys))
         return 0;
