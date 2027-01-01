@@ -16,6 +16,8 @@
 #define DESERT       (DOMAIN + "desert/")
 #define SOUTH        (DESERT + "tyrsouth/")
 #define TZ_MINTHOR   (DOMAIN + "tyr/minthor/")
+#define TYR_NPC      (DOMAIN + "tyr/npc/")
+#define TYR_JAIL     (DOMAIN + "tyr/jail/")
 #define WWORK        (DOMAIN + "tyr/school/")
 #define MILITIA_ROOM (DOMAIN + "guilds/militia/room/")
 
@@ -33,6 +35,9 @@
 #endif
 #ifndef HIS_HER
 #define HIS_HER(x)   ((x)->query_possessive())
+#endif
+#ifndef ENV
+#define ENV(x)       environment(x)
 #endif
 
 #define INSIDE       add_prop(ROOM_I_INSIDE, 1);
