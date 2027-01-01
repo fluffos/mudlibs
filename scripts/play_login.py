@@ -144,6 +144,7 @@ PRIORITY = [
     (r"(?i)Type 'imperial', 'rebel' or 'neutral' to continue", "neutral", "prio_lima_team"),                           # swmud: team
     (r"(?is)Pick a skill or type the word help for help on skills\s*$", "{brass_skill}", "prio_brass_skill"),             # brassring: 6 primary, 4 secondary and 4 minor skill slots, one skill name per line, a picked one leaves the list
     (r"(?is)Character select:(?!.*\n\s*1\.)[\s\S]*\bn\.\s*Create a new character[\s\S]*Selection:\s*$", "n", "prio_oxidus_char"),  # oxidus: empty account character menu (relogin with "1. Name" falls through to "1")
+    (r"(?is)musi zaczynac sie i konczyc litera.*haslo\s*:\s*$", "Test123a", "prio_arkadia_pw"),  # arkadia: password must start and end with a letter, >=6 chars, >=1 non-letter
 ]
 BRASS_SKILLS = ["bargaining", "blade attack", "fishing", "concealment", "conjuring", "detection", "faith", "healing", "knife attack", "knife defense", "magic attack", "magic defense", "melee attack", "melee defense"]
 PRIO_LIMIT = {"prio_lima_attr": 16, "prio_lima_menu": 6, "prio_lima_play": 6, "prio_merentha_answer": 12, "prio_brass_skill": 30}        # a priority rule answers at most this often (3 by default; a use is counted twice, so the number is twice the answers): swmud's point-buy takes one line per attribute, brassring's skill picker 14
@@ -298,6 +299,9 @@ def run(args):
             mapping["pw"] = password_of_length(*need)
             mapping["pw2"] = "O" + mapping["pw"][1:][::-1]
             mapping["lastpw"] = mapping["pw"]
+        if re.search(r"(?i)musi zaczynac sie i konczyc litera", low):      # arkadia: password must start and end with a letter
+            mapping["pw"] = "Test123a"
+            mapping["lastpw"] = "Test123a"
         last = low.rstrip().split("\n")[-1] if low.strip() else ""
         question = bool(re.search(r"([:：﹕?？﹖\)\]）】』」；;﹔])\s*$", last)) or relaxed       # a prompt ends in a colon, a question mark, `(again)`, `[y/n]`, `『密码』`
         rule_id, reply = None, None
@@ -426,6 +430,13 @@ def run(args):
             if re.search(r"(?i)there (is|are) \w+ obvious exits?|^obvious exits:|there are paths leading in the following directions:", probe, re.M) and not same:        # an LPC room description: the character is in the world (Discworld queues the next commands behind its intro)
                 buf = probe
                 break
+            if re.search(r"(?is)the void\b.*there is no game world", probe) and re.search(r">\s*$", probe):        # sagenwelt skeleton room (says "login/player" in description)
+                buf = probe
+                break
+            if re.search(r"(?:^|\n)[^\n]{0,40}>\s*$", probe) and not NOT_GAME.search(tail(probe, 200)) and not re.search(r"(?i)(type 'help'|choose|select|please enter|pick\b)", tail(probe, 200)):
+                if re.search(r"(?i)^(what\?|beg your pardon\?|什么？|什麼？|huh\?|eh\?)", probe.strip()) or re.search(r"(?i)(the void\b|the echo chamber\b)", probe) or (GAME.search(probe) and not same):        # minimal/skeleton libs (lil, sluggymud, formosasaga, revivalworld, scratch)
+                    buf = probe
+                    break
             if len(probe.strip()) > 20 and (GAME.search(probe) or probe.count("\n") >= 3) and not NOT_GAME.search(tail(probe, 200)):
                 nonsense = m.cmd("zzqxk", idle=0.8, maxwait=5)              # a game answers an unknown verb in a line; a menu or a dialogue shows itself again
                 out(">>> zzqxk\n<<< " + nonsense.strip().replace("\n", "\n<<< ")[-200:])
@@ -449,7 +460,7 @@ def run(args):
         if not buf.strip() and not m.closed and slow_waits < 20:                # a slow answer (Dead Souls compiles its player files on the first login; nt1 answers every line 5-15 s late while its first heart beat restores 139 users): wait for it before probing
             slow_waits += 1
             buf = slow_read(m)
-        if rule_id in PW_RULES and reply:
+        if (rule_id in PW_RULES or rule_id == "prio_arkadia_pw") and reply:
             mapping["lastpw"] = reply                       # the "once more" prompt that follows repeats it
         out("<<< " + buf.strip().replace("\n", "\n<<< ")[-400:])
         if buf.strip():
