@@ -72,6 +72,14 @@
 #define VAMP_DIR        GUILD_DIR + "vamp/"
 #endif
 
+#ifndef MBLACK_DIR
+#define MBLACK_DIR      HOME_DIR + "mountains/mtblack/"
+#endif
+
+#ifndef CAVE_DIR
+#define CAVE_DIR        MBLACK_DIR + "cave/"
+#endif
+
 #define HERB_DIR        HOME_DIR + "herbs/"
 
 #define BOARD_DIR       HOME_DIR + "boards/"
