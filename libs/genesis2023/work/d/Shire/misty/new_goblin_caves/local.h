@@ -15,6 +15,7 @@
 #define ARM_DIR            (CAVES_DIR + "armours/")
 #define WEP_DIR            (CAVES_DIR + "weapons/")
 #define OBJ_DIR            (CAVES_DIR + "objects/")
+#define MISTY_OBJ_DIR      OBJ_DIR
 #define NPC_DIR            (CAVES_DIR + "npcs/")
   
 // Room directories
