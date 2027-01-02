@@ -51,7 +51,7 @@ setup_newmerc_effects()
 public void
 setup_ogre_effects()
 {
-    set_alarm(1.0, 0.0, this_object()->refresh_living);
+    set_alarm(1.0, 0.0, (: refresh_living :));
 }
 
 public void
