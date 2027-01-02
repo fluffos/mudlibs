@@ -26,7 +26,7 @@
 #define SOLACE_ROOM_BASE "/d/Krynn/solace/std/outside_base"
 #define FOROUTROOM       "/d/Krynn/solace/std/forest_outbase"
 #define FORINROOM        "/d/Krynn/solace/std/solace_inbase"
-#define SWIM_ROOM       "/d/Krynn/solace/lake/room/swim_room"
+#define SWIM_ROOM       "/d/Krynn/solace/lake/old_files/room/swim_room"
 
 /*connections to the world: */
 #define NEWSEA     "/d/Krynn/newsea/newsea1"
