@@ -336,7 +336,7 @@ e_accept(string str)
 
         if (yn_ob = clone_object(TEREL_DIR + "std/yes_no"))
         {
-            if (yn_ob->get_answer(arg[0], &response(this_player()->query_real_name(),), 20.0))
+            if (yn_ob->get_answer(arg[0], (: response($(this_player()->query_real_name()), $1) :), 20.0))
             {
                 return 1;
             }
