@@ -2,7 +2,7 @@
 
 #define HERE            "/d/Avenir/common/clubs/dance/"
 #define DOC_DIR         HERE +"doc/"
-#define RACE            this_player()->query_race_name()
+#define RACE            (this_player() ? this_player()->query_race_name() : "")
 #define DANCE_LOG       "/d/Avenir/log/dancers_log"
 #define DANCE_SOUL      HERE + "dancer_soul"
 #define DANCE_EMOTES    HERE + "dancer_emotes.h"

@@ -1,7 +1,7 @@
 #ifdef FPATH
 #undef FPATH
 #endif
-#define FPATH "/d/Calia/amelia/forests/light/"
+#define FPATH "/d/Calia/old/wizards/amelia/forests/light/"
 /* ~malcontent/shale/defs.h */
 
 #include "/d/Calia/domain.h"
