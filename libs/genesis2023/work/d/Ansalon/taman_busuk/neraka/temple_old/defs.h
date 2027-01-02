@@ -4,7 +4,7 @@
 #include "../local.h"
 
 //#define TEMPLE      (NERAKA + "temple/")
-#define TEMPLE      (NERAKA + "temple_v2/")
+#define TEMPLE      (NERAKA + "temple_old/")
 
 #ifdef WHITE
 #undef WHITE
