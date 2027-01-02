@@ -26,4 +26,11 @@
 #define WEP LYDEN_WEP
 #endif
 
+#ifndef C_I_AM_DEFILER
+#define C_I_AM_DEFILER "_i_am_defiler"
+#endif
+#ifndef C_I_AM_PRESERVER
+#define C_I_AM_PRESERVER "_i_am_preserver"
+#endif
+
 #endif
