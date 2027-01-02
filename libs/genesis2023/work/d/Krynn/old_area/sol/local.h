@@ -16,6 +16,7 @@
 #define LOG     TDIR + "log/"
 #define STD     TDIR + "std/"
 #define ROOMS   TDIR + "rooms/"
+#define ROOM    ROOMS
 #define STDDOOR "/d/Krynn/std/door"
 
 
