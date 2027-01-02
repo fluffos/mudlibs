@@ -27,7 +27,7 @@
 #define STAND_OBJ           ("/d/Shire/common/obj/")
 #define STAND_WEAPON        ("/d/Shire/common/weapon/")
 #define ARNOR_DIR           ("/d/Gondor/arnor/greenway/")
-#define CALATHIN_DIR        ("/d/Terel/calathin/");
+#define CALATHIN_DIR        ("/d/Terel/calathin/")
 
 // Base files
 #define ROAD_BASE           (NEW_BREE_DIR + "base_road.c")
