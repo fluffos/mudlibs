@@ -273,7 +273,7 @@ do_special(object ob, object liv)
 		liv->query_stat(SS_DIS))/8);
     if (statmod >= 100)
       statmod = 100;
-     switch(liv->query_knight_level)
+     switch(liv->query_knight_level())
    {
    case 5:
    if (liv->query_knight_sublevel() == 11)
