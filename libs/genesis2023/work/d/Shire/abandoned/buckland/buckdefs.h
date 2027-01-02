@@ -1,5 +1,9 @@
 
 #include "/d/Shire/common/defs.h"
+#ifdef BUCK_DIR
+#undef BUCK_DIR
+#endif
+#define BUCK_DIR "/d/Shire/abandoned/buckland/"
 #define B_NPC   BUCK_DIR + "npc/"
 #define B_ARM   BUCK_DIR + "armour/"
 #define B_WEP   BUCK_DIR + "wep/"
