@@ -1,3 +1,4 @@
+#include "/d/Earthsea/gont/tenalders/sys/defs.h"
 #define WORM_GIVEN "_worm_given_"
 #define GOT_KITTY_QUEST "_player_i_got_kitty_quest_"
 #define PLAYER_I_ATTACKED_GOAT "_player_i_attacked_goat"

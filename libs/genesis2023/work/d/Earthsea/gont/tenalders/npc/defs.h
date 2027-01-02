@@ -1,3 +1,4 @@
+#include "/d/Earthsea/gont/tenalders/sys/defs.h"
 #define ASHEL_KNIFE_PROP "_ashel_gave_carve_knife_"
 #define BEE_POISON "/d/Gondor/common/poison/weak_bee_sting"
 #define WORM_GIVEN "_worm_given_"

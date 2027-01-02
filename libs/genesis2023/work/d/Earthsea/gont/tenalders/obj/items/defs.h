@@ -1,3 +1,4 @@
+#include "/d/Earthsea/gont/tenalders/sys/defs.h"
 #define BRASS_KEY 123654
 #define CRYSTAL_KEY 1000004
 #define DIAMOND_KEY 2000004
