@@ -2,6 +2,8 @@
 #define KHALAKHOR_SAMORGAN_DEFS
 
 #include "/d/Khalakhor/sw_speir/defs.h"
+#undef SAMORGAN
+#define SAMORGAN (S_WEST + "samorgan.old/")
 
 /* Global coords for SaMorgan. */
 #define SAMORGAN_COORDS ({0, 0});

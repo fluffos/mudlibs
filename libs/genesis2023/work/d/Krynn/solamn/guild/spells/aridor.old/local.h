@@ -5,7 +5,7 @@
  */
 
 #define GUILD_DIR            "/d/Krynn/solamn/guild/"
-#define SPELL_DIR            GUILD_DIR + "spells/aridor/"
+#define SPELL_DIR            GUILD_DIR + "spells/aridor.old/"
 #define KNIGHT_SPELLS_BASE   SPELL_DIR + "knight_spells_base";
 
 #define MAGIC_SYSTEM         "/d/Krynn/rastlin/open/spells/"
