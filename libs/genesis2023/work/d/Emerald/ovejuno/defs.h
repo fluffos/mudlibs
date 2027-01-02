@@ -5,6 +5,7 @@ Defs for the village of Ovejuno
 
 
 #define OV_VILLAGE (OVEJUNO_DIR + "b_village_ov")
+#define OV_PASTURES (OVEJUNO_DIR + "pastures_base")
 #define HERB_GARDEN OV_DIR + "/base_rooms/herb_base.c"
 
 #define OVEJUNO_NPC_DIR (OVEJUNO_DIR + "npc/")
