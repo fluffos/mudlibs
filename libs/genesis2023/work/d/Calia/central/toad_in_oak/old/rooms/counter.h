@@ -91,7 +91,7 @@ count(string *rooms, string find)
         {
             /*  Here we pack a lot into two lines to do the actual counting. */             
             count += sizeof(filter(deep_inventory(current_room),  
-                &wildmatch(find + "*") @ file_name)); 
+                (: wildmatch($(find) + "*", file_name($1)) :))); 
         }
     }
 
