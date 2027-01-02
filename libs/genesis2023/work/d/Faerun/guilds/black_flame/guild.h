@@ -53,7 +53,7 @@
 #define SW                   shadow_who
 #define POSS(obj)            obj->query_possessive()
 #define WATCHERS(obj)        (filter(filter(all_inventory(environment((obj))), \
-                             (: $1->can_see_in_room() :)), &(obj)->check_seen()) \
+                             (: $1->can_see_in_room() :)), (: call_other, (obj), "check_seen" :)) \
                              - ({ (obj) }))
 
 #define IS_WIZ(x) (interactive(x) && \
