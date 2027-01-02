@@ -10,6 +10,7 @@
 
 // Change this directory if you move the dungeon to somewhere else.
 #define    DUNGEON_DIR      ("/d/Sparkle/area/spiderlair/")
+#define    SPIDER_DIR       DUNGEON_DIR
 
 // Misc definitions
 #define    TO this_object()

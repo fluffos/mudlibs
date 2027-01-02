@@ -32,7 +32,7 @@
 
 #define TELBERIN_RESTAURANT_DIR (TELBERIN_DIR + "restaurant/")
 
-#define BRIDGE_ROOM             (TELBERIN_WILD_DIR + "bridge_room")
+#define BRIDGE_ROOM             (TELBERIN_WILD_GARDEN_DIR + "bridge_room")
 
 #define TELBERIN_OBJ_DIR (TELBERIN_DIR + "obj/")
 #define ROYAL_GATE       (TELBERIN_OBJ_DIR + "royal_gate")
