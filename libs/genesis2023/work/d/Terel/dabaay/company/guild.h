@@ -1,4 +1,5 @@
 /* Useful stuffies */
+#define COMPANY             "/d/Terel/dabaay/company/"
 #define GUILD_NAME          "Company of the Silver Dragon"
 #define GUILD_TAX_M      30
 #define GUILD_TAX_F      20

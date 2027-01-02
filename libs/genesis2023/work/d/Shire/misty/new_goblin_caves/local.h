@@ -9,6 +9,7 @@
  
 // Root directory
 #define CAVES_DIR      "/d/Shire/misty/new_goblin_caves/"
+#define CAVE_DIR       "/d/Shire/misty/goblin_caves/"
  
 // Object directories
 #define ARM_DIR            (CAVES_DIR + "armours/")
