@@ -114,7 +114,7 @@ string get_skill_desc(int i)
 public int
 mappraise(string str)
 {
-    object *oblist, ob, wep, weps, merc = this_player();
+    object *oblist, *weps, ob, wep, merc = this_player();
     int skill, check_skill = 100, check_skill2 = 100, check_parry = 0, 
 	two_handed = 0, wep_skill, wep_skill2, parry_skill, defence_skill,
 	two_handed_skill, dev, same_weapon = 0;
