@@ -2,6 +2,12 @@
 #define __DARK_DOM__
 
 #include "../defs.h"
+#ifndef DARK_DOM
+#define DARK_DOM (P_UPPERDARK + "dark_dom/")
+#endif
+#ifndef TP
+#define TP this_player()
+#endif
 
 #define ARM(X)  (DARK_DOM + "arm/"  + X)
 #define NPC(X)  (DARK_DOM + "npc/"  + X)

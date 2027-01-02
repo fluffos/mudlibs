@@ -7,7 +7,7 @@
 
 #include "/d/Faerun/sys/paths.h"
 
-#define UNDER_STD_DIR      (P_UPPERDARK + "std/")
+#define UNDER_STD_DIR      (P_UNDERDARK + "std/")
 #define P_MENZO            (P_UPPERDARK + "menzo/")
 #define P_MENZO_STD        (P_MENZO + "std/")
 #define P_MENZO_ARACH      (P_MENZO + "arach/")
