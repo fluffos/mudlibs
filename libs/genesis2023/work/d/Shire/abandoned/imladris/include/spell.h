@@ -1,6 +1,6 @@
 #include "files.h"
-#include "/d/Immortal/rogon/open/spell/spell.h"
-#include "/d/Immortal/rogon/open/spell/effect.h"
+#include "/d/Shire/abandoned/imladris/lib/spell/spell.h"
+#include "/d/Shire/abandoned/imladris/lib/spell/effect.h"
 #include "damtypes.h"
 
 #define FORM_ABJURATION     SS_FORM_ABJURATION

@@ -49,13 +49,13 @@
 #define LIST_MASTER        H_GUILD_DIR + "listmast"
 
 // Where are the mudlib spell files? Currently in Rogon's open dir.
-#define STD_SPELL_FILE	   "/d/Immortal/rogon/open/spell/spell"
-#define EFFECT_SHADOW_FILE "/d/Immortal/rogon/open/spell/effect"
-#define EFFECT_OBJECT_FILE "/d/Immortal/rogon/open/spell/effobj"
+#define STD_SPELL_FILE	   "/d/Shire/abandoned/imladris/lib/spell/spell"
+#define EFFECT_SHADOW_FILE "/d/Shire/abandoned/imladris/lib/spell/effect"
+#define EFFECT_OBJECT_FILE "/d/Shire/abandoned/imladris/lib/spell/effobj"
 
 // Where are standard spell headers?
-#define STD_SPELL_H        "/d/Immortal/rogon/open/spell/spell.h"
-#define STD_EFFECT_H       "/d/Immortal/rogon/open/spell/effect.h"
+#define STD_SPELL_H        "/d/Shire/abandoned/imladris/lib/spell/spell.h"
+#define STD_EFFECT_H       "/d/Shire/abandoned/imladris/lib/spell/effect.h"
 
 // Nice to know where to find the action() and tellem() routines.
 #define TELLEM_FILE	   "/d/Immortal/rogon/open/tell"
