@@ -19,8 +19,10 @@
 #define V_OBJ		(VILL + "obj/")
 #define V_NPC		(VILL + "npc/")
 #define MERC		(VILL + "merc/")
+#define PALE		(VILL + "pale/")
 
 #define MERC_BASE	(MERC + "base")
+#define PALE_BASE	(PALE + "base")
 #define BASE_MERCHANT	(V_NPC + "base_merch")
 
 
