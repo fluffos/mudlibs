@@ -18,11 +18,11 @@
 #define GUILD_STYLE "fighter"
 #define GUILD_NAME "Black Claw Clan"
 #define GUILD_TAX 20
-#define SHADOW "/d/Shire/claws/claws_shadow"
-#define SOUL   "/d/Shire/claws/claws_soul"
-#define THRONE "/d/Shire/claws/obj/throne"
-#define RANDOM_ROOMS ({"/d/Shire/claws/rooms/join", "/d/Shire/claws/rooms/meeting",\
-    "/d/Shire/claws/rooms/training", "/d/Shire/claws/rooms/throne" })
+#define SHADOW "/d/Shire/abandoned/claws/claws_shadow"
+#define SOUL   "/d/Shire/abandoned/claws/claws_soul"
+#define THRONE "/d/Shire/abandoned/claws/obj/throne"
+#define RANDOM_ROOMS ({"/d/Shire/abandoned/claws/rooms/join", "/d/Shire/abandoned/claws/rooms/meeting",\
+    "/d/Shire/abandoned/claws/rooms/training", "/d/Shire/abandoned/claws/rooms/throne" })
 #define SKILLS ({SS_WEP_CLUB, \
            SS_DEFENSE, SS_PARRY, SS_SNEAK, \
 		SS_HIDE, SS_AWARENESS, SS_UNARM_COMBAT,\

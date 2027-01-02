@@ -30,7 +30,7 @@
 #define GUILD_OBJ_ID   "_sindar_race_guild_obj_"
 #define START          (SINDAR_RACE_DIR + "start_rm")
 #define EMOTE_DIR      (SINDAR_RACE_DIR + "emotes/")
-#define ATTACKS_ELFS   "/d/Shire/greyhavens/save_info.o"
+#define ATTACKS_ELFS   "/d/Shire/abandoned/greyhavens/save_info.o"
 
 /* No definitions below this line */
 #endif SINDAR_DEFINITIONS

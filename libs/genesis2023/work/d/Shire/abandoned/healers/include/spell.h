@@ -1,6 +1,6 @@
 #include "files.h"
-#include "/d/Shire/healers/lib/spell/spell.h"
-#include "/d/Shire/healers/lib/spell/effect.h"
+#include "/d/Shire/abandoned/healers/lib/spell/spell.h"
+#include "/d/Shire/abandoned/healers/lib/spell/effect.h"
 #include "damtypes.h"
 
 #define FORM_ABJURATION     SS_FORM_ABJURATION

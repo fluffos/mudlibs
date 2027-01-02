@@ -7,10 +7,10 @@
 #define EAST_SHORE BUCK_DIR +"ferry_e"
 #define WEST_SHORE BUCK_DIR +"ferry_w"
 #define FERRY      BUCK_DIR +"on_ferry"
-#define BB_DIR "/d/Shire/buckland/bucklebury/"
-#define NB_DIR "/d/Shire/buckland/newbury/"
-#define CB_DIR "/d/Shire/buckland/crickhollow/"
-#define SB_DIR "/d/Shire/buckland/standelf/"
+#define BB_DIR "/d/Shire/abandoned/buckland/bucklebury/"
+#define NB_DIR "/d/Shire/abandoned/buckland/newbury/"
+#define CB_DIR "/d/Shire/abandoned/buckland/crickhollow/"
+#define SB_DIR "/d/Shire/abandoned/buckland/standelf/"
 #define ROAD    add_item(({"road"}), "A road is a road is a road is a road.\n")
 
 

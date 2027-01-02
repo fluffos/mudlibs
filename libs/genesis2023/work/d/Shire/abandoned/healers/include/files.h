@@ -9,7 +9,7 @@
 #endif
 
 // Root directories.
-#define HEALER_DIR              "/d/Shire/healers/"
+#define HEALER_DIR              "/d/Shire/abandoned/healers/"
 #define H_DIR                   HEALER_DIR
 #define STD_SPELL_DIR           H_DIR + "lib/spell/"
 
@@ -66,11 +66,11 @@
 #define TELLEM_FILE             H_LIB_DIR +"tell"
 
 // Ok, now follows the spell lists, which are souls.
-#define BARRIER_LAW             "/d/Shire/healers/spells/bl/bl"
-#define DETECTION_MASTERY       "/d/Shire/healers/spells/dm/dm"
-#define SPELL_DEFENCE           "/d/Shire/healers/spells/sd/sd"
-#define CONCUSSIONS_WAY         "/d/Shire/healers/spells/cw/cw"
-#define LIGHTS_WAY              "/d/Shire/healers/spells/lw/lw"
+#define BARRIER_LAW             "/d/Shire/abandoned/healers/spells/bl/bl"
+#define DETECTION_MASTERY       "/d/Shire/abandoned/healers/spells/dm/dm"
+#define SPELL_DEFENCE           "/d/Shire/abandoned/healers/spells/sd/sd"
+#define CONCUSSIONS_WAY         "/d/Shire/abandoned/healers/spells/cw/cw"
+#define LIGHTS_WAY              "/d/Shire/abandoned/healers/spells/lw/lw"
 
 #define SPELL_ERROR(x)          notify_fail(x+query_syntax())
 #ifndef FIXEUID

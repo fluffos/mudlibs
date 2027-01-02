@@ -15,7 +15,7 @@
 
 
 #define B_DOWNS_DIR "/d/Shire/common/downs/"
-#define BUCK_L_DIR "/d/Shire/buckland/"
+#define BUCK_L_DIR "/d/Shire/abandoned/buckland/"
 #define ER_NPC "/d/Shire/eastroad/npc/"
 #define ER_OBJ "/d/Shire/eastroad/obj/"
 #define EVEN_DIM_DIR "/d/Shire/evendim/"

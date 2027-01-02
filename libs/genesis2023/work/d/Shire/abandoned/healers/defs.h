@@ -3,7 +3,7 @@
  * is used by the different files in this dir.
  */
 
-#define BASE_DIR        "/d/Shire/healers/"
+#define BASE_DIR        "/d/Shire/abandoned/healers/"
 #define COUNCIL_DIR		BASE_DIR + "council/"
 #define DOC_DIR         BASE_DIR + "doc/"
 #define LIB_DIR         BASE_DIR + "lib/"

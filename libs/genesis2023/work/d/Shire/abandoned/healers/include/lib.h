@@ -24,7 +24,7 @@
  */
 
 #ifndef LIB_FILE
-#define LIB_FILE "/d/Shire/healers/lib/lib"
+#define LIB_FILE "/d/Shire/abandoned/healers/lib/lib"
 #endif
 
 #define REPLACE_STRINGS(what, from, to) \
