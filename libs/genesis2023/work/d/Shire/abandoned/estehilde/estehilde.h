@@ -1,5 +1,5 @@
 /*
- *  /d/Shire/guild/estehilde/estehilde.h
+ *  /d/Shire/abandoned/estehilde/estehilde.h
  *  Definitions for the Estehilde guild
  *  from the Shire Domain of Genesis
  *  Jaypeg, June 1999

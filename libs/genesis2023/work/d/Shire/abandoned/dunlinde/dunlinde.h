@@ -1,5 +1,5 @@
 /*
- *  /d/Shire/guild/dunlinde/dunlinde.h
+ *  /d/Shire/abandoned/dunlinde/dunlinde.h
  *  Definitions for the Dunlinde guild
  *  from the Shire Domain of Genesis
  *  Jaypeg, June 1999
