@@ -70,7 +70,7 @@ do_whirlwind(string target)
             single_sword = first_sword;
         pen_value = (single_sword->query_pen());
         skill_value = TP->query_skill(SS_WHIRLWIND);
-        hit_value = TP->query_sword->query_hit();
+        hit_value = TP->query_sword()->query_hit();
         hit_value = ftoi(itof(hit_value) * 1.5);
     }
     else
