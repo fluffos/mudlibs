@@ -4,7 +4,7 @@
  * All code in this and the tributary directories by and copyright Mucalytic. *
  *-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=*/
 
-#include "../../mucalytic/master_defs.h"
+#include "/d/Krynn/old_wiz/mucalytic/master_defs.h"
 
 /* Area directory paths. */
 
