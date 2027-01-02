@@ -6,7 +6,7 @@
 #ifndef _N_SPEIR_INCLUDE
 #define _N_SPEIR_INCLUDE
 
-#define NSPEIRPATH "/w/tapakah/goblinvillage/src/"
+#define NSPEIRPATH "/d/Khalakhor/n_speir/daenbraigh/old/bksrc2/"
 
 #define INSIDE_VILLAGE "_inside_goblin_village"
 #define INSIDE_CAMP    "_inside_goblin_camp"

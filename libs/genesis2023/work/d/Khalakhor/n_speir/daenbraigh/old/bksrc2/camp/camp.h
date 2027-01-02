@@ -6,7 +6,7 @@
 #ifndef _N_SPEIR_CAMP
 #define _N_SPEIR_CAMP 1
 
-#include "/w/tapakah/goblinvillage/src/nspeir.h"
+#include "/d/Khalakhor/n_speir/daenbraigh/old/bksrc2/nspeir.h"
 #define COBJS CAMPPATH + "objs/"
 #define CWEPS CAMPPATH + "weps/"
 #define CARMS CAMPPATH + "arms/"
