@@ -22,7 +22,6 @@
 /* Defines for some stat/skill limits for the river exit */
 #define MIN_SWIM      50  
 #define MIN_WIS       80  
-#ifdef MIN_INT
-#undef MIN_INT
-#endif
+#ifndef MIN_INT
 #define MIN_INT       70  
+#endif
