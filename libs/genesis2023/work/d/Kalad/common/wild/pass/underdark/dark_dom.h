@@ -7,15 +7,15 @@
  */
 
 /* Directory reference DARK  */
-# define DARK(x) "/d/Kalad/common/wild/pass/underdark/x"
+# define DARK(x) "/d/Kalad/common/wild/pass/underdark/" #x
 /* Reference DARK_DOM to local directory inherit file dark_dom.c  */
 # define DARK_DOM DARK(dark_dom)
 
 /* Proposed site of New Mindflayerville */
-# define MIND(x) "/d/Kalad/common/wild/pass/mind/x"
+# define MIND(x) "/d/Kalad/common/wild/pass/mind/" #x
 
 /* Possible dir for deep gnomes */
-# define DGNOME(x) "/d/Kalad/common/wild/pass/dgnome/x"
+# define DGNOME(x) "/d/Kalad/common/wild/pass/dgnome/" #x
 
 /* A few indigenous critters  */
 # define DEEP_BAT "/d/Kalad/common/wild/pass/npc/deep_bat"

@@ -1,7 +1,8 @@
 #ifndef _SPELL_DEFS_H
 #define _SPELL_DEFS_H
 
-#include "../local.h"
+#include "../../../lib/mages.h"
+#define SPELL_DIR       MAGES_SPELLS
 #include <tasks.h>
 #include <ss_types.h>
 
