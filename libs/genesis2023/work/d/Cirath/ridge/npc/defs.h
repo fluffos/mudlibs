@@ -9,5 +9,8 @@
 #ifndef RIDGE_ARM
 #define RIDGE_ARM "/d/Cirath/ridge/arm/"
 #endif
+#ifndef RIDGE_WEP
+#define RIDGE_WEP "/d/Cirath/ridge/wep/"
+#endif
 
 #endif
