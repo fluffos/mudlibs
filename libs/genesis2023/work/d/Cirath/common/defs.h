@@ -16,8 +16,13 @@
 #define DESERT       (DOMAIN + "desert/")
 #define SOUTH        (DESERT + "tyrsouth/")
 #define TZ_MINTHOR   (DOMAIN + "tyr/minthor/")
-#define TYR_NPC      (DOMAIN + "tyr/npc/")
-#define TYR_JAIL     (DOMAIN + "tyr/jail/")
+#define TYR          (DOMAIN + "tyr/")
+#define TYR_ARM      (TYR + "arm/")
+#define TYR_WEP      (TYR + "wep/")
+#define TYR_OBJ      (TYR + "obj/")
+#define TYR_NPC      (TYR + "npc/")
+#define TYR_JAIL     (TYR + "jail/")
+#define WILD_PASS    (DOMAIN + "wild/pass/")
 #define WWORK        (DOMAIN + "tyr/school/")
 #define MILITIA_ROOM (DOMAIN + "guilds/militia/room/")
 
@@ -42,5 +47,6 @@
 
 #define INSIDE       add_prop(ROOM_I_INSIDE, 1);
 #define OUTSIDE      add_prop(ROOM_I_INSIDE, 0);
+#define ADD_SUN_ITEM add_item("sun", "The blazing sun hangs high overhead.\n");
 
 #endif
