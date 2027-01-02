@@ -4,6 +4,7 @@
 */
 #define GUILD_NAME  "Angmar Army"
 #define SS_SMASH    138000
+#define SS_SHIELD   138001
 #define SMASH_NAME  "smash"
 #define SHIELD_NAME "shield"
 #define THIS_DIR    "/d/Rhovanion/common/shield_guild/"

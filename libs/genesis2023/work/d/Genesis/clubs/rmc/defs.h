@@ -60,6 +60,8 @@
 #define HE_SHE(xxx)      xxx->query_pronoun()
 #define CAP              capitalize
 #define ENV              environment
+#define FIXEUID          { setuid(); seteuid(getuid()); }
+#define INSIDE           add_prop(ROOM_I_INSIDE, 1)
 #define CQRLNAME(xxx)    capitalize(xxx->query_real_name())
 #define SET_EMOTE        "_live_s_soulextra"
 #define RICH_ACCESS(xxx) int level = (RICHROOM)->query_level(TP);\
