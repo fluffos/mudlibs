@@ -12,8 +12,8 @@
 // O T H E R   D E F I N I T I O N S
 
 // ROCKY SHORE
-#define MOUNT_FATIGUE   (10 - (TP->resolve_task(TASK_ROUTINE, \
-                            ({ TS_CON, SS_CLIMB })) ? 7 : 2))
+#define MOUNT_FATIGUE   (10 - ((TP && TP->resolve_task(TASK_ROUTINE, \
+                            ({ TS_CON, SS_CLIMB }))) ? 7 : 2))
 #define SETCAPERAVAIL   random(11) + 5
 #define SETCAPERRESET   random(6) + 5
 #define SETPEARAVAIL    random(5) + 4
