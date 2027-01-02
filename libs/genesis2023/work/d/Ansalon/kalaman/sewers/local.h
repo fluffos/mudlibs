@@ -11,5 +11,6 @@
 #define MONSTERS SPATH + "living/"
 #define SNPC MONSTERS
 #define OBJECTS SPATH + "obj/"
+#define DWARF_OBJECTS OBJECTS
 
 #define I_KILLED_GULLY_DWARF "_i_killed_gully_dwarf"

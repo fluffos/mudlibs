@@ -276,5 +276,7 @@
 #define ELDRITCH_SIGHT_ON       "_eldritch_sight_on"
 #define SPELL_O_FAMILIAR        "_spell_o_familiar"
 
+#define STAT_WEIGHTING   ({ SKILL_WEIGHT, 60, TS_INT, SKILL_WEIGHT, 20, TS_WIS, SKILL_WEIGHT, 20, TS_DIS })
+
 //#endif
 
