@@ -1,3 +1,6 @@
+#ifndef CHAPEL_DIR
+#define CHAPEL_DIR     "/d/Emerald/chapel/"
+#endif
 #define THROWN_OUT     "_chapel_thrown_out"
 #define M_MANAGER      "/d/Emerald/common/marriage/marriage_manager"
 #define IS_GROOM       "_is_groom"
