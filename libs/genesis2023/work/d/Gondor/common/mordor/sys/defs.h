@@ -17,7 +17,7 @@
 // redefined DIR
 #define  MORDOR_SYS                  (__DIR + "sys/")
 #define  MORDOR_STD                  (__DIR + "std/")
-#define  MORDOR_LIB                  (__DIR + "lib/")
+#define  MORDOR_LIB                  (__DIR + "std/")
 #define  MORDOR_OBJ                  (__DIR + "obj/")
 #define  MORDOR_WEAP                 (__DIR + "weapon/")
 #define  MORDOR_ARM                  (__DIR + "armour/")

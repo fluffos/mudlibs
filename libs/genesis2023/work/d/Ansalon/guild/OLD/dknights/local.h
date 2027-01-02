@@ -29,7 +29,7 @@
 #define I_SOLVED_STEP_4           "_i_have_solved_dknights_step_4"
 #define I_SOLVED_STEP_5           "_i_have_solved_dknights_step_5"
 
-#define GUILD_DIR                 "/d/Ansalon/guild/dknights/"
+#define GUILD_DIR                 "/d/Ansalon/guild/OLD/dknights/"
 #define GUILD_SHADOW              GUILD_DIR + "shadow/occ_shadow"
 #define GUILD_SHADOW2             GUILD_DIR + "shadow/lay_shadow"
 #define GUILD_CMDSOUL             GUILD_DIR + "soul/dknight_soul"
