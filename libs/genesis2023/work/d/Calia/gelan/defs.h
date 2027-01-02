@@ -1,3 +1,3 @@
-#define TOWN "/d/Calia/deinonychus/gelan/rooms/"
+#define TOWN "/d/Calia/gelan/rooms/"
 #define GELAN "/d/Calia/gelan/"
 #include "gelan.h"

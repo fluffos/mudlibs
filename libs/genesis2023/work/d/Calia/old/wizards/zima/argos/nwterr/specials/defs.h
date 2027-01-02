@@ -1,4 +1,4 @@
-#include "/d/Calia/zima/argos/argos.h"
+#include "/d/Calia/argos/argos.h"
 #define OBJ_DIR    ARGOS_DIR+"nwterr/objects/" 
 #define NPC_DIR    ARGOS_DIR+"nwterr/monsters/"
 #define WEAPON_DIR    ARGOS_DIR+"nwterr/weapons/"

@@ -4,7 +4,7 @@
 #define ARGOS_CONNECT_TO_POND         "/d/Calia/pond/"
  
 /* Argos Area Dirs */
-#define ARGOS_DIR         "/d/Calia/zima/argos/"
+#define ARGOS_DIR         "/d/Calia/argos/"
 #define NWTERR_DIR        ARGOS_DIR+"nwterr/"
 #define SWTERR_DIR        ARGOS_DIR+"swterr/"
 #define DEPHTEMP_DIR      ARGOS_DIR+"dephtemp/"
