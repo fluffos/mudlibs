@@ -144,5 +144,12 @@
 
 #define FIX_EUID         { setuid(); seteuid(getuid()); }
 
+/* Lake current/depth defaults (missing from original emyn_muil header) */
+#define SIDE_CURRENT        1
+#define NEAR_MID_CURRENT    2
+#define MIDDLE_CURRENT      3
+#define SIDE_DEPTH          152
+#define NEAR_MID_DEPTH      304
+#define MIDDLE_DEPTH        610
 
 #endif /* DEL_RIMMON_DEFS */
