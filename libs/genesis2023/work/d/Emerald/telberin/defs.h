@@ -7,6 +7,8 @@
 #define TELBERIN_BUILDING       (TELBERIN_DIR + "telberin_building")
 #define TELBERIN_STREET         (TELBERIN_DIR + "telberin_street")
 #define TELBERIN_ROYAL_CIRCLE   (TELBERIN_DIR + "royal_circle")
+#define TELBERIN_ROYAL_MERC     (TELBERIN_DIR + "telberin_royal_merc")
+#define TELBERIN_ROYAL_MAG      (TELBERIN_DIR + "telberin_royal_mag")
 #define TELBERIN_RI             (TELBERIN_DIR + "telberin_ri")
 #define TELBERIN_WAVENUE        (TELBERIN_DIR + "telberin_wavenue")
 #define TELBERIN_SAVENUE        (TELBERIN_DIR + "telberin_savenue")
