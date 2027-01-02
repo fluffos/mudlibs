@@ -5,6 +5,11 @@
  *-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=*/
 
 #include "../../old_wiz/mucalytic/master_defs.h"
+#include "/sys/language.h"
+
+#ifndef LANG_TVERB
+#define LANG_TVERB(x) LANG_PWORD(x)
+#endif
 
 /* Area directory paths. */
 
