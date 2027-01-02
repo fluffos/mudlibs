@@ -26,6 +26,10 @@
 #define TYR_NPC      (TYR + "npc/")
 #define TYR_JAIL     (TYR + "jail/")
 #define TYR_STADIUM  (TYR + "stadium/")
+#define TYR_PITS     (TYR + "slavpits/")
+#define TYR_MARKET   (TYR + "market/")
+#define TYR_SLAVE    (TYR + "slave/")
+#define TZ_CARAVAN   (TYR + "caravan/")
 #define RIDGE_VALLEY (DOMAIN + "ridge/valley/")
 #define PSION_ROOM   (DOMAIN + "ridge/psionicts/room/")
 #define WILD_PASS    (DOMAIN + "wild/pass/")
@@ -57,5 +61,6 @@
 #define INSIDE       add_prop(ROOM_I_INSIDE, 1);
 #define OUTSIDE      add_prop(ROOM_I_INSIDE, 0);
 #define ADD_SUN_ITEM add_item("sun", "The blazing sun hangs high overhead.\n");
+#define ADD_ZIG_ITEM add_item(({"ziggurat", "zig"}), "The towering ziggurat looms in the distance.\n");
 
 #endif
