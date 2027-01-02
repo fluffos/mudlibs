@@ -5,7 +5,7 @@
 #include "/d/Krynn/common/defs.h"
 
 /* Defined paths */
-#define DARGAARD       "/d/Krynn/dargaard/"
+#define DARGAARD       "/d/Krynn/old_area/dargaard/"
 #define NPC            DARGAARD + "npc/"
 #define ARMOUR         DARGAARD + "armour/"
 #define OBJ            DARGAARD + "obj/"

@@ -2,11 +2,11 @@
 #define _TARSIS_LOCAL_H
 
 /* Defines for the std-files */
-#define OUTROOM   "/d/Krynn/tarsis/std/outside_base";
-#define INROOM    "/d/Krynn/tarsis/std/inside_base";
+#define OUTROOM   "/d/Krynn/old_area/tarsis/std/outside_base";
+#define INROOM    "/d/Krynn/old_area/tarsis/std/inside_base";
 
 /* Paths */
-#define TARSIS    "/d/Krynn/tarsis/"
+#define TARSIS    "/d/Krynn/old_area/tarsis/"
 #define TOWN      TARSIS + "town/"
 
 /* Places */
@@ -14,6 +14,6 @@
 #define INN        2
 
 /* Attackmaster */
-#define ATTACK    ("/d/Krynn/tarsis/std/master")->query_attack()
+#define ATTACK    ("/d/Krynn/old_area/tarsis/std/master")->query_attack()
 
 #endif _TARSIS_LOCAL_H
