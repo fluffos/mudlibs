@@ -10,6 +10,7 @@
 #define LAIR_DIR (SEWER_DIR + "lair/")
 
 #define SEWER_ROOM         (SEWER_DIR + "sewer_room")
+#define SEWER_PASSAGE_ROOM (SEWER_DIR + "sewer_passage_room")
 #define LEVEL_1_SEWER_CORRIDOR (SEWER_DIR + "sewer_passage_room")
 #define LEVEL_2_SEWER_CORRIDOR (SEWER_DIR + "sewer_passage_room")
 #define LEVEL_3_SEWER_CORRIDOR (SEWER_DIR + "sewer_passage_room")
