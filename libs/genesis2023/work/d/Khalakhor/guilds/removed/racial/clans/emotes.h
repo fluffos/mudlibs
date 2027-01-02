@@ -15,7 +15,7 @@
 #include <ss_types.h>
 #include <stdproperties.h>
 #include <tasks.h>
-#include <guild.h>
+#include "guild.h"
 #include <macros.h>
 #include <state_desc.h>
 #include <options.h>
