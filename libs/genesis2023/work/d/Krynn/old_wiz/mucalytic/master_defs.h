@@ -5,7 +5,7 @@
 /* Directory definitions. */
 
 #define DOMAIN		"/d/Krynn/"
-#define ROOT		DOMAIN + "mucalytic/"
+#define ROOT		DOMAIN + "old_wiz/mucalytic/"
 
 /* Area directories. */
 

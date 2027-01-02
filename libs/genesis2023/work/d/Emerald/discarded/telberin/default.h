@@ -1,4 +1,4 @@
-#define THIS_DIR        "/d/Emerald/telberin/" 
+#define THIS_DIR        "/d/Emerald/discarded/telberin/" 
 #define CASTLE_DIR      THIS_DIR + "castle/"
 #define HOUSE_DIR       THIS_DIR + "house/"
 #define OUT_DIR         THIS_DIR + "outskirts/"

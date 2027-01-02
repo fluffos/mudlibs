@@ -6,7 +6,7 @@
 #ifndef _DAENBRAIGH_INCLUDE
 #define _DAENBRAIGH_INCLUDE
 
-#define DAENBRAIGHPATH ("/d/Khalakhor/n_speir/daenbraigh/src/")
+#define DAENBRAIGHPATH ("/d/Khalakhor/n_speir/daenbraigh/old/src/")
 
 #define INSIDE_VILLAGE ("_inside_goblin_village")
 #define INSIDE_CAMP    ("_inside_goblin_camp")

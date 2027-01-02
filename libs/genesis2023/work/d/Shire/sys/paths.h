@@ -29,7 +29,7 @@
 #define ER_BASE_DIR     SHIRE_DIR + "eastroad/"
 #define ERE_DIR         ER_BASE_DIR + "eastern/"
 #define EVENDIM_DIR     SHIRE_DIR + "evendim/"
-#define GH_DIR          SHIRE_DIR + "greyhavens/"
+#define GH_DIR          SHIRE_DIR + "abandoned/greyhavens/"
 #define GREEN_DIR       SHIRE_DIR + "greenfields/"
 #define HOBBITON_DIR    SHIRE_DIR + "hobbiton/"
 #define LB_DIR          SHIRE_DIR + "longbottom/"

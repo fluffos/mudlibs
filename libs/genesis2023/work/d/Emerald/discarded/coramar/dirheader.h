@@ -8,14 +8,14 @@
  * - Asmodean Nov 26, 1997
  */
 
-#define CORAMAR "/d/Emerald/coramar/"
+#define CORAMAR "/d/Emerald/discarded/coramar/"
 #define CORAMAR_OBJ CORAMAR + "obj/"
 #define CORAMAR_WEP CORAMAR + "wep/"
 #define CORAMAR_ARM CORAMAR + "arm/"
 #define CORAMAR_NPC CORAMAR + "npc/"
 #define CORAMAR_DOC CORAMAR + "doc/"
 
-#define CIRDAAN "/d/Emerald/coramar/cirdaan/"
+#define CIRDAAN CORAMAR + "cirdaan/"
 #define CIRDAAN_KEEP CIRDAAN
 #define KEEP CIRDAAN
 
@@ -24,7 +24,7 @@
 #define KEEP_NPC KEEP + "npc/"
 #define KEEP_ARM KEEP + "arm/"
 
-#define MAL_ASKOR "/d/Emerald/coramar/mal_askor/"
+#define MAL_ASKOR CORAMAR + "mal_askor/"
 #define MOUNTAIN MAL_ASKOR
 
 #define MOUNTAIN_OBJ MAL_ASKOR + "obj/"

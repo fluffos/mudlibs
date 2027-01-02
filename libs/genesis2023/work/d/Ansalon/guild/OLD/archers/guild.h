@@ -5,7 +5,7 @@
 #define GUILD_TAX       10
 
 
-#define GUILD_DIR        "/d/Ansalon/guild/archers/"
+#define GUILD_DIR        "/d/Ansalon/guild/OLD/archers/"
 
 #define LAY_SHADOW        GUILD_DIR + "lay_shadow"
 #define OCC_SHADOW        GUILD_DIR + "occ_shadow"

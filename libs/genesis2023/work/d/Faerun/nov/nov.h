@@ -8,10 +8,10 @@
  */
 
 #define   GUILDNAME               "Necromancers Of Vile Darkness"
-#define   NOV_DIR                 "/d/Faerun/guilds/nov/"
+#define   NOV_DIR                 "/d/Faerun/nov/"
 
 #define   NOV_H                   NOV_DIR + "nov.h"
-#define   NOV_MANAGER             "/d/Faerun/guilds/nov/obj/nmanager"
+#define   NOV_MANAGER             "/d/Faerun/nov/obj/nmanager"
 #define   TAX                     16
 
 #define   IAMINWRAITHFORM         "_i_am_inwraithform"
