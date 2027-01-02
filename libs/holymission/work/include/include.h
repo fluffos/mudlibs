@@ -14,6 +14,9 @@
 // ("Holy Mission"), the driver's version takes over transparently.
 #define MAX_NAME_LENGTH		13
 #define UDP_WARNING "warning"
+#ifndef CSI
+#define CSI "\x1b["
+#endif
 #define VT_TA_B CSI+"1m" /* text-attr bold */
 #define VT_TA_AO CSI+"0m" /* text-attr all out */
 #define UDP_GTELL "gtell"
