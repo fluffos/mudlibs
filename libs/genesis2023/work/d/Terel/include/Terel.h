@@ -213,4 +213,7 @@
 #define LEGION		(MANSION + "leg/")
 #define BASE		BASEMENT
 
+#ifndef COMPANY
+#define COMPANY "/d/Terel/dabaay/company/"
+#endif
 #endif

@@ -48,6 +48,12 @@
 #ifndef NF
 #define NF           notify_fail
 #endif
+#ifndef HE_SHE
+#define HE_SHE(x)    ((x)->query_pronoun())
+#endif
+#ifndef PO
+#define PO           previous_object()
+#endif
 #ifndef HIS_HER
 #define HIS_HER(x)   ((x)->query_possessive())
 #endif
