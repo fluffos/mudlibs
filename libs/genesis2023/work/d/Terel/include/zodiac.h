@@ -100,7 +100,7 @@ name_to_sign(string name, int index)
 int
 calc_hint(int index)
 {
-    return name_to_sign(TP->query_real_name(), index);
+    return TP ? name_to_sign(TP->query_real_name(), index) : 0;
 }
 
 /*
