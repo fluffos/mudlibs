@@ -8,7 +8,7 @@
 #define ADD_ZERO(x) (x<10 ? 0+ITOA(x) : ITOA(x))
 #define DAYS_OF_WEEK ({"Sun","Mon","Tue","Wed","Thu","Fri","Sat"})
 
-#define DEBUG(x) find_player("ged")->catch_msg(x+"\n")
+#define DEBUG(x) (find_player("ged") ? find_player("ged")->catch_msg(x+"\n") : 0)
 #define MAIL(subject,sender,recipient,text) "/secure/mail_reader"->\
 create_mail(subject,sender,LC(recipient),LC(recipient),text+"\n")
 
