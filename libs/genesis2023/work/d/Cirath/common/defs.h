@@ -13,7 +13,10 @@
 #define DOMAIN       "/d/Cirath/"
 #define CAMP         (DOMAIN + "gcamp/")
 #define GITH_NPC     (CAMP + "npc/")
+#define GITH_ARM     (CAMP + "arm/")
+#define GITH_WEP     (CAMP + "wep/")
 #define DESERT       (DOMAIN + "desert/")
+#define DES_NPC      (DESERT + "npc/")
 #define SOUTH        (DESERT + "tyrsouth/")
 #define TZ_MINTHOR   (DOMAIN + "tyr/minthor/")
 #define TYR          (DOMAIN + "tyr/")
@@ -22,6 +25,9 @@
 #define TYR_OBJ      (TYR + "obj/")
 #define TYR_NPC      (TYR + "npc/")
 #define TYR_JAIL     (TYR + "jail/")
+#define TYR_STADIUM  (TYR + "stadium/")
+#define RIDGE_VALLEY (DOMAIN + "ridge/valley/")
+#define PSION_ROOM   (DOMAIN + "ridge/psionicts/room/")
 #define WILD_PASS    (DOMAIN + "wild/pass/")
 #define WWORK        (DOMAIN + "tyr/school/")
 #define MILITIA_ROOM (DOMAIN + "guilds/militia/room/")
@@ -40,6 +46,9 @@
 #endif
 #ifndef HIS_HER
 #define HIS_HER(x)   ((x)->query_possessive())
+#endif
+#ifndef HIM_HER
+#define HIM_HER(x)   ((x)->query_objective())
 #endif
 #ifndef ENV
 #define ENV(x)       environment(x)

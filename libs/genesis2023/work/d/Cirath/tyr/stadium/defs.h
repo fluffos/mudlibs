@@ -1,1 +1,1 @@
-#include "/d/Cirath/common/defs.h"
+#include "/d/Cirath/athas/gladiator/defs.h"
