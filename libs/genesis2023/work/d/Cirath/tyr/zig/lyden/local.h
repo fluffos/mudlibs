@@ -13,4 +13,17 @@
 #define LYDEN_OBJ  (LYDEN + "obj/")
 #define LYDEN_WEP  (LYDEN + "wep/")
 
+#ifndef ARM
+#define ARM LYDEN_ARM
+#endif
+#ifndef NPC
+#define NPC LYDEN_NPC
+#endif
+#ifndef OBJ
+#define OBJ LYDEN_OBJ
+#endif
+#ifndef WEP
+#define WEP LYDEN_WEP
+#endif
+
 #endif
