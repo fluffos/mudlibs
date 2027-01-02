@@ -7,6 +7,8 @@
 #ifndef TAMAN_BUSUK_DEF
 #define TAMAN_BUSUK_DEF
 
+#include "/d/Khalakhor/sys/terrains.h"
+
 #define TAMAN_BUSUK	"/d/Ansalon/taman_busuk/"
 #define TBSTD		TAMAN_BUSUK + "std/"
 #define TBNPC		TAMAN_BUSUK + "living/"

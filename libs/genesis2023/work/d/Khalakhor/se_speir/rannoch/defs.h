@@ -14,4 +14,7 @@
 #define ARM      (RANNOCH + "arm/")
 #define MON      (RANNOCH + "mon/")
 
+#define TERRAIN_RROAD  TERRAIN_ROAD
+#define TERRAIN_RSHORE TERRAIN_LAKESHORE
+
 #endif
