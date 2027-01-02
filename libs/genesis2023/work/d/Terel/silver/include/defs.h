@@ -45,7 +45,7 @@
 
 #define E(x) environment(x)
 #define QVB query_verb()
-#define SEND(x)    find_player("udana")->catch_msg( x + "\n" )
+#define SEND(x)    (find_player("udana") ? find_player("udana")->catch_msg( x + "\n" ) : 0)
 
 #define IS_CARAVAN_COACHMAN "_is_caravan_coachman"
 #define ROUTE ({ROAD + "road02.c", ROAD + "road03.c", ROAD + "road04.c", \
