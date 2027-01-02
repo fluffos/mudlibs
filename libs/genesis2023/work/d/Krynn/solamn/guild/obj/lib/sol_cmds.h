@@ -59,7 +59,7 @@ contact(string str)
 {
     object ob;
     string *name, name2, name3;
-    int in, squires, i;
+    int squires, i;
     
     squires = 0;
     if (!str)
