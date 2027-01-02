@@ -4,7 +4,7 @@
  * Add Link dir to Southern High Road, Brine Jan 2021
  */
 
-#define BANDIT_DIR          (HIGH_RD_DIR + "bandits/rooms/"
+#define BANDIT_DIR          (HIGH_RD_DIR + "bandits/rooms/")
 
 // Directories
 #define ARM_DIR             (HIGH_RD_DIR + "arm/")

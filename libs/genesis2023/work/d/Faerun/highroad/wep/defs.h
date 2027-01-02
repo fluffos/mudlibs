@@ -3,7 +3,7 @@
  * Created by Finwe, July 2006
  */
  
-#define BANDIT_DIR          (HIGH_RD_DIR + "bandits/rooms/"
+#define BANDIT_DIR          (HIGH_RD_DIR + "bandits/rooms/")
  
 // Directories
 #define ARM_DIR             (HIGH_RD_DIR + "arm/")
