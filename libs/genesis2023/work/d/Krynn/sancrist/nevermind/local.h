@@ -3,7 +3,7 @@
 #define SDIR    PARENT + "sancrist/"
 #define NDIR    SDIR + "nevermind/"
 #define ADIR    NDIR + "alcoves/"
-#define GGUILD  NDIR + "09_guild"
+#define GGUILD  NDIR + "09_guild/"
 
 #define N_00    NDIR + "00_caves/"
 #define N_01    NDIR + "01_main/"
