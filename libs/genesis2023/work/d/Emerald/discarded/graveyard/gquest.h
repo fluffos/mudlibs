@@ -4,4 +4,4 @@
 
 #define SPHERE_UNIQUE_NAME "emerald_graveyard_quest_sphere_"
 
-#define BASE_SPHERE "/d/Emerald/kroad/graveyard/obj/base_sphere"
+#define BASE_SPHERE "/d/Emerald/discarded/graveyard/obj/base_sphere"

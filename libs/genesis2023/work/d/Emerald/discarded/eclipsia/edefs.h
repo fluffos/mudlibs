@@ -7,4 +7,4 @@
 #define ECLIPSIA_NPC  ECLIPSIA_DIR + "npc/"
 #define ECLIPSIA_OBJ ECLIPSIA_DIR + "obj/"
 
-#define WATER_ROOM      "/d/Emerald/eclipsia/water_room"
+#define WATER_ROOM      "/d/Emerald/discarded/eclipsia/water_room"

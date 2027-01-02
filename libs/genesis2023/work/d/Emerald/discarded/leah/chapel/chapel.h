@@ -21,8 +21,8 @@
 #define RING_SUBLOC     "_ring_desc"
 #define RING_PATH       "/d/Emerald/common/marriage/ring"
 #define RING_ID         "_emerald_marriage_ring_"
-#define CHAPEL_DIR      "/d/Emerald/leah/chapel/"
-#define VILLAGE_DIR     "/d/Emerald/leah/"
+#define CHAPEL_DIR      "/d/Emerald/discarded/leah/chapel/"
+#define VILLAGE_DIR     "/d/Emerald/discarded/leah/"
 
 #define MATERIALS    ({ "gold", "white gold", "platinum", "mithril", "adamant", "onyx" })
 #define CARRIAGECOST 10
