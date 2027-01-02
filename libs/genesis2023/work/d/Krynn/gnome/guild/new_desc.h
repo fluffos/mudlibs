@@ -7,6 +7,6 @@
  "It is driven by excess heat of a running Steamengine thus using " \
  "valuable energy which would otherwise be wasted.\nA tiny label reads:\n" \
  "This product of Gnomish Industries runs automatically. " \
- "'Open funnel' to fill it with liquids. Do not forget to 'close funnel' again. " \ 
+ "'Open funnel' to fill it with liquids. Do not forget to 'close funnel' again. " \
 "To have a look at the contents, 'check distillationapparatus'.\nRefer to " \
 "the help for more information on its usage.\nInvented by Dante.\n"

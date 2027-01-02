@@ -46,11 +46,11 @@
 #define HHANDS_MAXLEVEL 16
 #define HHANDS_SUBLOC   HHANDS_NAME + "__subloc"
 
-#define HH_WP_SKILL_TO_TYPE ([
-             W_SWORD: SS_WEP_CLUB,
-	     W_POLEARM: SS_WEP_POLEARM,
-	     W_AXE: SS_WEP_AXE,
-	     W_SWORD: SS_WEP_SWORD
+#define HH_WP_SKILL_TO_TYPE ([ \
+             W_CLUB: SS_WEP_CLUB, \
+	     W_POLEARM: SS_WEP_POLEARM, \
+	     W_AXE: SS_WEP_AXE, \
+	     W_SWORD: SS_WEP_SWORD \
 	])
 #define HH_SKILL 75
 
@@ -58,7 +58,7 @@
 #define HH_ATTACK_HOOK 2
 #define HH_ATTACK_JOINT 3
 #define HH_ATTACK_WHIRLWIND 4
-#define HH_ATTACK_NAME ("jab","hook","joint","whirlwind"})
+#define HH_ATTACK_NAME ({"jab","hook","joint","whirlwind"})
 #define HH_ATTACK "_hh_attack"
 #define HH_ATTACK_STATE "_hh_attack_state"
 #define HH_ATTACK_PREPARE 1

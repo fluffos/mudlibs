@@ -17,10 +17,10 @@
 #define OBJ_DIR          THIS_DIR + "obj/"
 
 // General definitions
-#define DIRT    add_item(({"filth", "dirt"}), "A characteristical " +
+#define DIRT    add_item(({"filth", "dirt"}), "A characteristical " + \
 						  "scrouge in Westport.\n")
 #define WAVES   add_item(({"waves" }),"The waves are wild and rough.\n")
-#define ROCKS   add_item(({"stones", "rocks" }),"The waves have polished " +
+#define ROCKS   add_item(({"stones", "rocks" }),"The waves have polished " + \
 						 "the rock to a smooth and even surface.\n")
 
 
