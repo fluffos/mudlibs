@@ -1,7 +1,7 @@
 /* Guild.h */
 
 #include <formulas.h>
-#include <local.h>
+#include "local.h"
 
 #define GUILD_NAME   	"Solamnian Knights"
 #define BOOKPATH     	TDIR + "book/"
