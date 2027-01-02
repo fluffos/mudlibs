@@ -1,1 +1,1 @@
-#include "../areadefs.h"
+#include "/d/Calia/argos/academie/areadefs.h"
