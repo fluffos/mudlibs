@@ -11,7 +11,7 @@
 #define	TOWER_LOG	    "/d/Emerald/log/tower"
 #define CTOWER_LOG          CTOWER_DIR + "log/"
 #define CTOWER_NPC          CTOWER_DIR + "npc/"
-#define CTOWER_OBJ          CTOWER_DIR + "obj/"
+#define CTOWER_OBJ          "/d/Emerald/discarded/ctower/obj/"
 #define CTOWER_WEP          CTOWER_DIR + "wep/"
 #define CTOWER_ARM          CTOWER_DIR + "arm/"
 #define CTOWER_ROOM         CTOWER_DIR + "room/"
