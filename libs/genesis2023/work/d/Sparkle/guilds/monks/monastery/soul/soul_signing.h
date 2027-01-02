@@ -304,7 +304,7 @@ int m_action_signal (string sArgs)
 
   if (strlen (sTextActor))
   {
-    int iBlind = !CAN_SEE_IN_ROOM (oListener);
+    iBlind = !CAN_SEE_IN_ROOM (oListener);
 
     if (iBlind)
     {
