@@ -223,6 +223,7 @@ public int call(string text)
     switch (Number_of_calls)
     {
         case 0:
+        {
         int asking_price=Auction_price+5;
         string short=(Fake_item && sizeof(all_inventory(Fake_item))) ? all_inventory(Fake_item)[0]->query_short() : "";
         switch (random(4))
@@ -246,6 +247,7 @@ public int call(string text)
             break;
         }    
         break;
+        }
         case 1:
         TP->command("$say Going once!");
         break;
