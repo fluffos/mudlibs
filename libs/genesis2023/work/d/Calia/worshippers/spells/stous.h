@@ -23,7 +23,7 @@ create_spell_stous()
 {
     set_spell_element(SS_ELEMENT_AIR,20);
     set_spell_form(SS_FORM_DIVINATION,30);
-    set_spell_ingredients(FEATHER);
+    set_spell_ingredients(({ FEATHER }));
 
     set_spell_duration(360); // 6 minutes
     set_spell_time(5);
