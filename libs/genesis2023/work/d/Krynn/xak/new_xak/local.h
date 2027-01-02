@@ -26,7 +26,7 @@
 
 #define DOOR(x)             (x->query_open() ? "open" : "closed")
 #define ADOOR(x)            (x->query_open() ? "an open" : "a closed")
-#define MOVE(x,y)           if (!x) { x = clone_object(y); x->move(TO); }
+#define MOVE(x,y)           if (!x) { string _mv_f; if (stringp(_mv_f = (y)) && (x = clone_object(_mv_f))) x->move(TO); }
 #define GET_NPC_HA          (XAK_MASTER->query_npc_file(TABLE_HA))
 #define GET_NPC_MIDDLE      (XAK_MASTER->query_npc_file(TABLE_MIDDLE))
 #define GET_NPC_LOWER       (XAK_MASTER->query_npc_file(TABLE_LOWER))
