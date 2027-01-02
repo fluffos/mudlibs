@@ -16,7 +16,7 @@ void equip_me() {
     else {
        pouch=clone_object(OBJ_DIR+"pouch");
        pouch->move(this);
-       MONEY_MAKE_GC(random(4))->move(pouch);
+       MONEY_MAKE_TO(random(4), "gold", pouch, 0);
        for (i=0; i<random(4); i++) (clone_object(OBJ_DIR+"jerky"))->move(pouch);
        pouch->add_prop(CONT_I_CLOSED,1);
     }

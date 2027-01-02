@@ -12,8 +12,8 @@ void equip_me() {
     if ((random(3))==0) { /* 33% chance ensign will have a pouch */
        pouch=clone_object(OBJ_DIR+"pouch");
        pouch->move(this);
-       MONEY_MAKE_CC(random(12))->move(pouch);
-       MONEY_MAKE_SC(random(1))->move(pouch);
+       MONEY_MAKE_TO(random(12), "copper", pouch, 0);
+       MONEY_MAKE_TO(random(1), "silver", pouch, 0);
        for (i=0; i<random(3); i++) (clone_object(OBJ_DIR+"jerky"))->move(pouch);
        pouch->add_prop(CONT_I_CLOSED,1);
     }

@@ -13,7 +13,7 @@ void equip_me() {
     command("wear all");
     clone_object(WEAPON_DIR+"stilleto")->move(this);
     pouch->move(this);
-    MONEY_MAKE_GC(random(10))->move(pouch);
+    MONEY_MAKE_TO(random(10), "gold", pouch, 0);
     for (i=0; i<random(4); i++) (clone_object(OBJ_DIR+"jerky"))->move(pouch);
     pouch->add_prop(CONT_I_CLOSED,1);
 }

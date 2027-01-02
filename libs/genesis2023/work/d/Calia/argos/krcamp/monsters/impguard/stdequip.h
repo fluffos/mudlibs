@@ -15,8 +15,8 @@ void equip_me() {
     command("wear all");
     clone_object(WEAPON_DIR+"gauche")->move(this);
     pouch->move(this);
-    MONEY_MAKE_CC(random(30))->move(pouch);
-    MONEY_MAKE_SC(random(10))->move(pouch);
+    MONEY_MAKE_TO(random(30), "copper", pouch, 0);
+    MONEY_MAKE_TO(random(10), "silver", pouch, 0);
     for (i=0; i<random(4); i++) (clone_object(OBJ_DIR+"jerky"))->move(pouch);
     pouch->add_prop(CONT_I_CLOSED,1);
 }
