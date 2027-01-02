@@ -10,7 +10,7 @@
      "Hermes","Iconium","Jarius","Kalodimos","Linus","Matteo",\
      "Neapolese","Orenes","Perecles","Quethelen","Romulus","Satiranus",\
      "Telecles","Upemeno","Vulcanus","Xerxes","Zaosteles"})
-#define ChildAdj\
+#define ChildAdj \
    ({"skinny","round-faced","mischevious","fat","quiet","smiling",\
      "pug-nosed","annoying"})
 #define NeuterAdj \
