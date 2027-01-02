@@ -3,7 +3,7 @@
  * Date         : September 2000         
  * Purpose      : Emotes for the Clans of Khalakhor Racial Guild
  * Related Files: /d/Khalakhor/sys/defs.h
- *                /d/Khalakhor/guilds/racial/clans/guild.h
+ *                /d/Khalakhor/guilds/removed/racial/clans/guild.h
  * Comments     :
  * Modifications: 
  */

@@ -78,7 +78,7 @@
 
 #include <tasks.h>
 #include "/d/Shire/bits.h"
-#include "herald.h"
+#include "../herald.h"
 varargs mixed check_player(object who, mixed ingr, int mana, int wis);
 object * find_ingr(mixed ingr, object who);
 void lose_random_ingr(object *ingr);

@@ -1,7 +1,7 @@
 /*
  */
 
-#include "../guild.h"
+#include "../../guild.h"
 
 #ifndef ALTER_DEFS
 #define ALTER_DEFS

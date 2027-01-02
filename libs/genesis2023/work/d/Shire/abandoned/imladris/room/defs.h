@@ -1,5 +1,5 @@
 #include <stdproperties.h>
-#include "/d/Shire/imladris/defs.h"
+#include "/d/Shire/abandoned/imladris/defs.h"
 
 // #include "/d/Shire/rogon/sdir/guild/guild.h"
 

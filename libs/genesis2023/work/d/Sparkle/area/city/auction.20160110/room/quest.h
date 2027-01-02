@@ -14,7 +14,7 @@
 
 #include <composite.h>;
 #include "/d/Sparkle/sys/quests.h";
-#include "../defs.h";
+#include "../../defs.h";
 
 //Auction related variables
 object Auctioneer;

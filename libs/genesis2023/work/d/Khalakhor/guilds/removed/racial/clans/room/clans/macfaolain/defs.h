@@ -1,7 +1,7 @@
 #ifndef __CLAN_ROOM_DEFS__
 #define __CLAN_ROOM_DEFS__
 
-#include "/d/Khalakhor/guilds/racial/clans/guild.h"
+#include "/d/Khalakhor/guilds/removed/racial/clans/guild.h"
 
 #define CLANHOME  "MacFaolain"
 #define ACCEPT_LOG    (GLOG_macfaolain + "accept")
