@@ -20,7 +20,7 @@ create_troll()
 
     if (!find_object("/d/Shire/common/monster/troll"))
     {
-        troll = clone_object(STAND_MONSTER + "troll");
+        troll = clone_object("/d/Shire/common/monster/troll");
         troll->move(this_object());
     }
 }
