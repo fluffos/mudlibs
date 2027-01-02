@@ -10,6 +10,7 @@
 
 /* Definitions for the Palanthas - Sancrist shipline */
 #define SHIP_S            TDIR + "ship5/"
+#define SHIP_D            SHIP_S
 #define NPC               SHIP_S + "npc/"
 #define SEA               SHIP_S + "sea/"
 
