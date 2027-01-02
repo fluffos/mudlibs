@@ -15,7 +15,7 @@
 #endif
 
 #ifndef TELBERIN_DIR
-#define TELBERIN_DIR "/d/Emerald/telberin/"
+#define TELBERIN_DIR "/d/Emerald/discarded/telberin/"
 #endif
 
 #ifndef NF
