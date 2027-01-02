@@ -15,6 +15,7 @@ object *kretan=allocate((sizeof(KRETAN_LIST)));
 void make_kretan(int i) {
     if (kretan[i]) return;
     kretan[i]=clone_object(KRCAMP_DIR+"monsters/"+KRETAN_LIST[i]);
+    if (!kretan[i]) return;
     kretan[i]->equip_me();
     kretan[i]->move(THIS);
     tell_room(THIS, QCNAME(kretan[i])+ORIGIN_MSG+".\n");
