@@ -18,8 +18,8 @@
 #define DEBUG_MSG(x)   find_player(DEBUG_WIZ)->catch_msg("Debug msg: " + x + ".\n");
 
 /* Pathnames used: */
-#define VBASE      "/w/vencar/"
-#define PARENT    "/w/vencar/"
+#define VBASE      "/d/Krynn/common/"
+#define PARENT    "/d/Krynn/common/"
 #define TDIR      VBASE + "caravan/"
 #define LIB       TDIR + "lib/"
 #define NPC       TDIR + "npc/"

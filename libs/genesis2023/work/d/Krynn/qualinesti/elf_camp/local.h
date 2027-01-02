@@ -1,6 +1,6 @@
 #include "/d/Krynn/common/defs.h"
 
-#define PARENT  "/w/blizzard/qualinesti/"
+#define PARENT  "/d/Krynn/qualinesti/"
 #define STD     PARENT + "std/"
 #define NPC     PARENT + "npc/"
 #define OBJ     PARENT + "obj/"

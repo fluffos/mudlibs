@@ -21,7 +21,7 @@
 #include "/d/Gondor/defs.h"
 #ifndef HOUSE_DEFS
 #define HOUSE_DEFS
-#define HOUSE 						"/w/varian/house/"
+#define HOUSE 						"/d/Genesis/houses/"
 #define LOC							HOUSE + "locations/"
 #define BREE 						LOC + "bree/"
 #define PEL 						LOC + "pelargir/"

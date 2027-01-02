@@ -18,7 +18,7 @@
 #define DEBUG_MSG(x)   find_player(DEBUG_WIZ)->catch_msg("Debug msg: " + x + ".\n");
 
 /* Pathnames used: */
-#define PARENT      "/w/vencar/"
+#define PARENT      "/d/Krynn/common/"
 #define TDIR        PARENT + "caravan/"
 #define LIV         TDIR + "living/"
 #define OBJ         TDIR + "obj/"
