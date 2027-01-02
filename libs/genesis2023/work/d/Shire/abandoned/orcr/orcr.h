@@ -3,7 +3,7 @@
 #define ORCR_DEFINITIONS
 
 #ifndef ORCRGLD_DIR
-#define ORCRGLD_DIR "/d/Shire/guild/orcr/"
+#define ORCRGLD_DIR "/d/Shire/abandoned/orcr/"
 #endif
 
 #define ORCR_ROOM               (ORCRGLD_DIR + "rooms/")

@@ -5,8 +5,8 @@
 
 #include "/d/Emerald/defs.h"
 
-#define PATH "/d/Emerald/kroad/"
-#define KPATH "/d/Emerald/kroad/path/"
+#define PATH "/d/Emerald/discarded/kroad/"
+#define KPATH PATH + "path/"
 #define NFOREST "/d/Emerald/forest/north/"
 #define TNPC PATH + "npc/"
 #define TOBJ PATH + "obj/"

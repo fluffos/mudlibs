@@ -5,7 +5,7 @@
 #define GUILD_TAX     2
 
 
-#define GUILD_DIR    "/d/Shire/guild/orcr/"
+#define GUILD_DIR    "/d/Shire/abandoned/orcr/"
 
 #define GUILD_SHADOW  GUILD_DIR + "orcr_shadow"
 #define GUILD_CMDSOUL GUILD_DIR + "orcr_soul"

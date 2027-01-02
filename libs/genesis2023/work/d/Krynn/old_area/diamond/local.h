@@ -1,6 +1,6 @@
 /* Definitions */
 #define PARENT       "/d/Krynn/"
-#define DIDIR         PARENT + "diamond/"
+#define DIDIR         PARENT + "old_area/diamond/"
 #define DIARM         DIDIR + "armour/"
 #define DILOG         DIDIR + "log/"
 #define DINPC         DIDIR + "npc/"

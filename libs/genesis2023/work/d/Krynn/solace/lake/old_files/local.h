@@ -3,7 +3,7 @@
 
 /*pathnames used*/
 #define PARENT  "/d/Krynn/solace/"
-#define TDIR    PARENT + "lake/"
+#define TDIR    PARENT + "lake/old_files/"
 #define ROOM    TDIR + "room/"
 #define OBJ     TDIR + "obj/"
 #define LIV	TDIR + "living/"
@@ -12,7 +12,7 @@
 
 
 /*room bases*/
-#define SWIM_ROOM "/d/Krynn/solace/lake/room/swim_room"
+#define SWIM_ROOM "/d/Krynn/solace/lake/old_files/room/swim_room"
 #define SOLACE_ROOM_BASE "/d/Krynn/solace/std/outside_base"
 #define SOLACE_INSIDE_BASE "/d/Krynn/solace/std/inside_base"
 
