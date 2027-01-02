@@ -145,7 +145,7 @@ do_gouge(string target)
 
 
 set_alarm(compute_speed_to_round(TP,GOUGE_WAIT_TIME),0.0,
-     &gouge_enemy(TP,enemy,pen_value,weapon,hit_value));
+     (: gouge_enemy($(TP), $(enemy), $(pen_value), $(weapon), $(hit_value)) :));
 
     gougers += ({TP});
     return 1;

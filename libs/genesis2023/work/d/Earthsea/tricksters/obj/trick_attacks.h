@@ -42,7 +42,7 @@ int stranglable(object ob)
  int i,body=0,head=0,neck=0;
 
  locs=map(ob->query_combat_object()->query_hitloc_id(),
-   &(ob->query_combat_object())->cb_hitloc_desc());
+   (: $(ob->query_combat_object())->cb_hitloc_desc() :));
  for(i=0;i<sizeof(locs);i++)
   {
    if(!locs[i]) continue;

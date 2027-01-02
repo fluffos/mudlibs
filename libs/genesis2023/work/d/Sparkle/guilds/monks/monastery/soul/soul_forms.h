@@ -1351,7 +1351,7 @@ void m_form_step (object oWho)
 
   if (!iFailure && (sizeof (axForm)))
   {
-    iAlarm = set_alarm (M_STEP_DELAY, 0.0, &m_form_step (oWho));
+    iAlarm = set_alarm (M_STEP_DELAY, 0.0, (: m_form_step($(oWho)) :));
 
     oWho->add_prop (M_PROP_TMP_I_FORM_ALARM, iAlarm);
     oWho->add_prop (M_PROP_TMP_I_FORM_STEPS, axForm);
@@ -1389,7 +1389,7 @@ int m_action_form (string sArgs)
   }
   else
   {
-    iAlarm = set_alarm (M_STEP_DELAY, 0.0, &m_form_step (oWho));
+    iAlarm = set_alarm (M_STEP_DELAY, 0.0, (: m_form_step($(oWho)) :));
 
     // We are in the soul, hence no global variables,
     // state must be passed in alarms or properties.
