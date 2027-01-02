@@ -208,7 +208,7 @@ def text_tail(t):
         if re.search(r"#[0-9A-F]{8}", ln) and "║" in ln:
             continue                                       # the ZJ protocol repeats its status line (气血.400:400/400:#BBFF0000║... or #99FF0000║...) after every answer
         s = ln.strip().rstrip(">] ").strip().lstrip("[ ").strip()
-        if s and (len(s) > 2 or s.isalnum()) and not re.fullmatch(r"(?:\w+\s*[:：]?\s*\d+(?:/\d+)?%?\s*)+", s):          # Dead Souls: `hp: 1020/1020  mp: 350/350  sp: 822/822 >` is the prompt; shzs: `[ 时间 10 精神 100% 移动 100% ]`
+        if s and (len(s) > 2 or s.isalnum()) and not re.fullmatch(r"\d{2}:\d{2}:\d{2}", s) and not re.fullmatch(r"(?:\w+\s*[:：]?\s*\d+(?:/\d+)?%?\s*)+", s):          # Dead Souls: `hp: 1020/1020  mp: 350/350  sp: 822/822 >` is the prompt; nt1: `06:09:12>`; shzs: `[ 时间 10 精神 100% 移动 100% ]`
             return s
     return ""
 
