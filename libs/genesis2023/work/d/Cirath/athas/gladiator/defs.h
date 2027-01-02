@@ -11,6 +11,9 @@
 #define GLAD_ROOM   (GLAD + "room/")
 #define GLAD_OBJ    (GLAD + "obj/")
 #define GLAD_NPC    (GLAD + "npc/")
+#define GLAD_LOG    (GLAD + "log/")
+#define GLAD_HELP   (GLAD + "help/")
+#define RACK_BASE   (GLAD_OBJ + "racks/rack_base")
 #define STADIUM_DIR (GLAD + "stadium/")
 
 #endif

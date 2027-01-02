@@ -77,6 +77,9 @@ variable2string(mixed var)
  *                text - the actual error text
  *                file - the optional log file (full path)
  */
+#ifdef send_debug_message
+#undef send_debug_message
+#endif
 public varargs void
 send_debug_message(string tag, mixed input, string file)
 {

@@ -15,6 +15,9 @@
 #define GUILD_STYLE "magic"
 #define GUILD_NAME "Spellweavers"
 #define GMFILE "/d/Rhovanion/common/rhun/sw/s_s/guildmasters.sav"
+#ifndef TPOS
+#define TPOS (this_player()->query_possessive())
+#endif
 
 #endif
 
