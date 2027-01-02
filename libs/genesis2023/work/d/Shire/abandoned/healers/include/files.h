@@ -11,7 +11,7 @@
 // Root directories.
 #define HEALER_DIR              "/d/Shire/abandoned/healers/"
 #define H_DIR                   HEALER_DIR
-#define STD_SPELL_DIR           H_DIR + "lib/spell/"
+#define STD_SPELL_DIR           "/d/Shire/abandoned/imladris/lib/spell/"
 
 // Sub directories
 #define H_GUILD_DIR    	        H_DIR + "guild/"
@@ -44,7 +44,7 @@
 
 // Spell list base file, and spell object base file.
 #define SPELL_LIST_FILE         H_LIB_DIR + "spell_list"
-#define SPELL_FILE              H_LIB_DIR + "spellobj"
+#define SPELL_FILE              "/d/Shire/abandoned/imladris/lib/spellobj"
 #define LIST_MASTER             H_GUILD_DIR + "listmast"
 
 // Where are the mudlib spell files? Currently in Rogon's open dir.

@@ -40,8 +40,8 @@
 #define ELEMENTAL_BOLT	   H_LIB_DIR + "elembolt"
 
 // Nice to have functions.
-#define PARSE_FILE	   "/d/Immortal/rogon/lib/parse"
-#define MESSAGE_FILE	   "/d/Immortal/rogon/open/message"
+#define PARSE_FILE	   "/d/Shire/abandoned/healers/lib/parse"
+#define MESSAGE_FILE	   "/d/Shire/abandoned/healers/lib/message"
 
 // Spell list base file, and spell object base file.
 #define SPELL_LIST_FILE    H_LIB_DIR + "splist"
@@ -58,7 +58,7 @@
 #define STD_EFFECT_H       "/d/Shire/abandoned/imladris/lib/spell/effect.h"
 
 // Nice to know where to find the action() and tellem() routines.
-#define TELLEM_FILE	   "/d/Immortal/rogon/open/tell"
+#define TELLEM_FILE	   "/d/Shire/abandoned/healers/lib/tell"
 
 // Ok, now follows the spell lists, which are shadows.
 #define BARRIER_LAW	  "/d/Shire/abandoned/imladris/spell/bl/bl"

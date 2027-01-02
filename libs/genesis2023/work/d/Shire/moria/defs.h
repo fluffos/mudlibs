@@ -43,7 +43,7 @@
  * These references are used for library files for convenience.
  */
 /* Changed by Odin
-#define IM_TELL_FILE	 "/d/Immortal/rogon/open/tell"
+#define IM_TELL_FILE	 "/d/Shire/common/lib/tell"
 #define IM_MESSAGE_FILE	 "/d/Immortal/rogon/open/message"
 #define IM_PARSE_FILE    "/d/Immortal/rogon/open/parse_lib"
 */
