@@ -20,5 +20,3 @@
 #define BASE_WEAPON       "/d/Immortal/rogon/lib/weapon"
 #define CONSTRUCT_WEAPON  create_weapon()
 #define RESET_WEAPON      reset_weapon()
-
-#define 

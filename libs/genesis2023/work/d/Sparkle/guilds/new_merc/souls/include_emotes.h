@@ -510,6 +510,7 @@ int filter_wep_arm(object ob)
 }
 
 
+int
 mglance(string str)
 {
     object         *ob, *damaged = ({ });
