@@ -12,3 +12,14 @@
 #define OCHETOS_OBJ "_ochetos_arm_"
 #define NUCHTA_OB "/d/Calia/walkers/wind/spells/nuchta_obj"
 #define DIARROAE_OB "/d/Calia/walkers/wind/spells/diarroae_obj"
+
+#ifndef C_HE
+#define C_HE   caster->query_pronoun()
+#define C_HIS  caster->query_possessive()
+#define C_HIM  caster->query_objective()
+#endif
+#ifndef TS_HE
+#define TS_HE  targets[0]->query_pronoun()
+#define TS_HIS targets[0]->query_possessive()
+#define TS_HIM targets[0]->query_objective()
+#endif
