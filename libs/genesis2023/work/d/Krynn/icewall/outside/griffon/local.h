@@ -29,6 +29,14 @@ Vingaard Mountains */
 #define HCTOWER   PARENT + "hctower/room/backex"
 /* Icewall */
 #define GRIFFON_LANDING "/d/Krynn/icewall/outside/griffon/landing1"
+#define GRIFFON_LOG     "/d/Krynn/common/log/quests/griffon"
+#define VM_ROOMS        "/d/Krynn/solamn/vin_mount/room/"
+#define DRAGON_DIR      "/d/Krynn/icewall/outside/griffon/"
+#define LANDING1        DRAGON_DIR + "landing1"
+#define LANDING2        DRAGON_DIR + "landing2"
+#define DRAGON_ROOM     DRAGON_DIR + "dragon_room"
+#define ON_DRAGON       DRAGON_DIR + "on_dragon"
+#define THE_DRAGON      DRAGON_DIR + "griffon"
 /* Knight's Spur */
 #define KSPUR    PARENT + "hctower/spur/room/backex"
 /* Dragon quest */

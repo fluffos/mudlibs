@@ -27,6 +27,7 @@
 #define SS_CHOSEN_ELEMENT      114054   
 #define SS_WALKER_SPELL_STATUS 114055  
 #define SS_WALKER_PUNISHMENT   114056  
+#define SS_WALKER_CHOSEN       114058
 #define SS_RITUAL_MAGIC        114057 
 
 #define WORSTART "/d/Calia/worshippers/temple/startroom"
