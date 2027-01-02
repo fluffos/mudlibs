@@ -1,4 +1,4 @@
-#include "../defs.h"
+#include "../../drakmere/defs.h"
 #define DRAKMERE_GATE           DRAKMERE_OBJ_DIR + "gate_base.c"
 #define DRAKMERE_GATE_INNER     DRAKMERE_OBJ_DIR + "gate_inner.c"
 #define DRAKMERE_GATE_OUTER     DRAKMERE_OBJ_DIR + "gate_outer.c"
