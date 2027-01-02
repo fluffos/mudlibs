@@ -331,5 +331,3 @@
  * or simply #undef'd.
  */
 #define NEW_NAME_IMPLEMENTING
-
-#define 
