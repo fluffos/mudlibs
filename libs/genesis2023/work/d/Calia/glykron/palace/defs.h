@@ -8,7 +8,7 @@
 
 #define RANDOM_HEADER         "/d/Calia/sys/random.h"
 #define MAP_HEADER            "/d/Calia/sys/map.h"
-#define CALIAN_HEADER         "/d/Calia/palace/specials/calian.h"
+#define CALIAN_HEADER         "/d/Calia/glykron/palace/specials/calian.h"
 #define COUNCIL_HEADER        "/d/Calia/palace/specials/council.h"
 #define RECRUITER_HEADER      "/d/Calia/palace/specials/recruiter.h"
 
@@ -24,7 +24,7 @@
 #define CRPALACE_LIGHT_ROOMS  CRPALACE_ROOMS + "light/"
 #define CRPALACE_DARK_ROOMS   CRPALACE_ROOMS + "dark/"
 #define CRPALACE_LIGHT_DOORS  CRPALACE_LIGHT_ROOMS + "doors/"
-#define CRPALACE_DARK_DOORS   CRPALACE_DARK_DOORS + "doors/"
+#define CRPALACE_DARK_DOORS   CRPALACE_DARK_ROOMS + "doors/"
 #define CRPALACE_OBJECTS      CRPALACE_PATH + "objects/"
 #define CRPALACE_WEAPONS      CRPALACE_PATH + "weapons/"
 #define CRPALACE_ARMOURS      CRPALACE_PATH + "armours/"
