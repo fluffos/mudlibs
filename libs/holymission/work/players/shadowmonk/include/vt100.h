@@ -1,5 +1,7 @@
 #define ESC	""			/* Escape (^[ )                      */
+#ifndef CSI
 #define CSI     ESC+"["
+#endif
 
 #define	 VT_CLS		CSI+"2J"+CSI+"H"           /* clear screen + 0/0*/
 #define  VT_CLEAR       CSI+"2J"                   /* clear screen      */

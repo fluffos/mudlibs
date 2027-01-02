@@ -7,7 +7,9 @@
 */
 
 #define ESC	""			/* Escape (^[ )                      */
+#ifndef CSI
 #define CSI	ESC + "["		/* Command Sequence Introducer (^[[ )*/
+#endif
 
 /* Clear codes */
 
