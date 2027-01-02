@@ -29,7 +29,7 @@
 #define LIBSTD   CTOWER_ROOM_LIBRARY + "libstd.c"
 #define WATERSTD CTOWER_ROOM_ELEM    + "waterstd.c"
 #define FIRESTD  CTOWER_ROOM_ELEM    + "firestd.c"
-#define AIRSTD   CTOWER_ROOM_ELEM    + "airstd.c"
+#define AIRSTD   CTOWER_ROOM_RINGS   + "airstd.c"
 #define EARTHSTD CTOWER_ROOM_ELEM    + "earthstd.c"
 #define ELEMSTD  CTOWER_ROOM_ELEM    + "elemstd.c"
 

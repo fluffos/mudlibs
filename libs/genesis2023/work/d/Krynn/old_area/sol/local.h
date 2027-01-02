@@ -6,7 +6,7 @@
 
 #ifdef SOLACE_DIR
 #undef SOLACE_DIR
-#define SOLACE_DIR "/d/Krynn/sol/"
+#define SOLACE_DIR "/d/Krynn/old_area/sol/"
 #endif
 
 #define TDIR    SOLACE_DIR

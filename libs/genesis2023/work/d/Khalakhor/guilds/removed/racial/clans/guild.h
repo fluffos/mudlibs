@@ -5,11 +5,11 @@
 
 #define GUILD_NAME      "Clans of Khalakhor"
 #define GUILD_STYLE     "race"
-#define GUILD_TAX       1 or 3 depending on if they choose a clan or not.
+#define GUILD_TAX       1 /* or 3 depending on if they choose a clan or not. */
 #define GUILD_MIN_ALIGN -1200
 
 
-#define GUILD_DIR       "/d/Khalakhor/guilds/racial/clans/"
+#define GUILD_DIR       "/d/Khalakhor/guilds/removed/racial/clans/"
 #define ARM             (GUILD_DIR + "arm/")
 #define ROOM            (GUILD_DIR + "room/")
 #define OBJ             (GUILD_DIR + "obj/")

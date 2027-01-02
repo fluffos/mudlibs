@@ -1,48 +1,48 @@
 #include "/d/Calia/domain.h"
 
-#define COLLEGE_DIR "/d/Calia/guilds/colleges/"
-#define COLLEGE_LOGS "/d/Calia/guilds/colleges/logs/"
-#define COLLEGE_SPECIALS "/d/Calia/guilds/colleges/specials/"
+#define COLLEGE_DIR "/d/Calia/old/guilds/colleges/"
+#define COLLEGE_LOGS "/d/Calia/old/guilds/colleges/logs/"
+#define COLLEGE_SPECIALS "/d/Calia/old/guilds/colleges/specials/"
 
-#define TOWER "/d/Calia/guilds/colleges/tower/"
-#define TOWER_NPCS "/d/Calia/guilds/colleges/tower/npcs/"
-#define TOWER_OBJECTS "/d/Calia/guilds/colleges/tower/objects/"
+#define TOWER "/d/Calia/old/guilds/colleges/tower/"
+#define TOWER_NPCS "/d/Calia/old/guilds/colleges/tower/npcs/"
+#define TOWER_OBJECTS "/d/Calia/old/guilds/colleges/tower/objects/"
 
-#define TEMP_ROOM "/d/Calia/guilds/colleges/specials/temp_spell_room"
+#define TEMP_ROOM "/d/Calia/old/guilds/colleges/specials/temp_spell_room"
 
-#define COUNCIL_OB "/d/Calia/guilds/colleges/specials/council_control"
+#define COUNCIL_OB "/d/Calia/old/guilds/colleges/specials/council_control"
 
-#define FIRE_DIR "/d/Calia/guilds/colleges/fire/"
-#define WATER_DIR "/d/Calia/guilds/colleges/water/"
-#define AIR_DIR "/d/Calia/guilds/colleges/air/"
-#define EARTH_DIR "/d/Calia/guilds/colleges/earth/"
+#define FIRE_DIR "/d/Calia/old/guilds/colleges/fire/"
+#define WATER_DIR "/d/Calia/old/guilds/colleges/water/"
+#define AIR_DIR "/d/Calia/old/guilds/colleges/air/"
+#define EARTH_DIR "/d/Calia/old/guilds/colleges/earth/"
 
  /* Fire College */
 
-#define FIRE_OBJECTS "/d/Calia/guilds/colleges/fire/objects/"
-#define FIRE_SPELLS "/d/Calia/guilds/colleges/fire/spells/"
-#define FIRE_SPECIALS "/d/Calia/guilds/colleges/fire/specials/"
+#define FIRE_OBJECTS "/d/Calia/old/guilds/colleges/fire/objects/"
+#define FIRE_SPELLS "/d/Calia/old/guilds/colleges/fire/spells/"
+#define FIRE_SPECIALS "/d/Calia/old/guilds/colleges/fire/specials/"
 #define FIRE_TAX 0
 
  /* Air College */
 
-#define AIR_OBJECTS "/d/Calia/guilds/colleges/air/objects/"
-#define AIR_SPELLS "/d/Calia/guilds/colleges/air/spells/"
-#define AIR_SPECIALS "/d/Calia/guilds/colleges/air/specials/"
+#define AIR_OBJECTS "/d/Calia/old/guilds/colleges/air/objects/"
+#define AIR_SPELLS "/d/Calia/old/guilds/colleges/air/spells/"
+#define AIR_SPECIALS "/d/Calia/old/guilds/colleges/air/specials/"
 #define AIR_TAX 0
 
  /* Water College */
 
-#define WATER_OBJECTS "/d/Calia/guilds/colleges/water/objects/"
-#define WATER_SPELLS "/d/Calia/guilds/colleges/water/spells/"
-#define WATER_SPECIALS "/d/Calia/guilds/colleges/water/specials/"
+#define WATER_OBJECTS "/d/Calia/old/guilds/colleges/water/objects/"
+#define WATER_SPELLS "/d/Calia/old/guilds/colleges/water/spells/"
+#define WATER_SPECIALS "/d/Calia/old/guilds/colleges/water/specials/"
 #define WATER_TAX 0
 
  /* Earth College */
 
-#define EARTH_OBJECTS "/d/Calia/guilds/colleges/earth/objects/"
-#define EARTH_SPELLS "/d/Calia/guilds/colleges/earth/spells/"
-#define EARTH_SPECIALS "/d/Calia/guilds/colleges/earth/specials/"
+#define EARTH_OBJECTS "/d/Calia/old/guilds/colleges/earth/objects/"
+#define EARTH_SPELLS "/d/Calia/old/guilds/colleges/earth/spells/"
+#define EARTH_SPECIALS "/d/Calia/old/guilds/colleges/earth/specials/"
 #define EARTH_TAX 0
 
 /* Guild skills */

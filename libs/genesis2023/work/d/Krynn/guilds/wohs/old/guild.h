@@ -14,7 +14,7 @@
 /*
  * Paths
  */ 
-#define PATH                    ("/d/Krynn/guilds/wohs/")
+#define PATH                    ("/d/Krynn/guilds/wohs/old/")
 #define LOG                     (PATH + "log/")
 #define ROOMS                   (PATH + "rooms/")
 #define NPC                     (PATH + "npc/")

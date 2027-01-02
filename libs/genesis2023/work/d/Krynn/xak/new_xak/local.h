@@ -3,7 +3,7 @@
 
 #include "/d/Krynn/common/defs.h"
 
-#define TDIR                "/d/Krynn/new_xak/"     /* XAK_DIR */
+#define TDIR                "/d/Krynn/xak/new_xak/"     /* XAK_DIR */
 #define STD                 TDIR + "std/"
 #define NPC                 TDIR + "npc/"
 #define ROOM                TDIR + "room/"
