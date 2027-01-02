@@ -15,6 +15,7 @@
 
 #define GENESIS_DIR "/d/Genesis/"
 #define HUMAN       GENESIS_DIR + "start/human/"
+#define HUMAN_DIR   HUMAN
 #define SPARKLE     HUMAN + "sparkle/"
 #define ARMOUR      SPARKLE + "armour/"
 #define WEAPON      SPARKLE + "weapon/"
