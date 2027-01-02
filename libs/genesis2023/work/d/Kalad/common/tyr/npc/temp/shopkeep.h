@@ -1,5 +1,5 @@
 /* shopkeep.h: Generic shop keeper */
-#include "defs.h"
+#include "/d/Cirath/tyr/npc/defs.h"
 
 void create_monster()
 {

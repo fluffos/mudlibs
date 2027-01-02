@@ -3,7 +3,7 @@
  * Path: /d/Sparkle/area/city/auction/defs.h
  */
 #ifndef _AUCTION_HOUSE_
-#define _AUCTION_HOUSE
+#define _AUCTION_HOUSE_
 
 #include "/d/Sparkle/sys/defs.h"
 
