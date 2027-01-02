@@ -1,4 +1,4 @@
-#include "/d/Emerald/room/default.h"
+#include "/d/Emerald/common/default.h"
 
 #define THIS_DIR        VAMP_DIR
 
