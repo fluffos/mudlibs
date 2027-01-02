@@ -15,7 +15,7 @@
 #include "/d/Krynn/common/defs.h"
 
 #define DEBUG_WIZ       "vencar"
-#define DEBUG_MSG(x)   find_player(DEBUG_WIZ)->catch_msg("Debug msg: " + x + ".\n");
+#define DEBUG_MSG(x)   (find_player(DEBUG_WIZ) ? find_player(DEBUG_WIZ)->catch_msg("Debug msg: " + x + ".\n") : 0)
 
 /* Pathnames used: */
 #define PARENT      "/d/Krynn/common/"
