@@ -11,7 +11,7 @@
 #endif
 
 // Root directories.
-#define IMLADRIS_DIR   "/d/Shire/imladris/"
+#define IMLADRIS_DIR   "/d/Shire/abandoned/imladris/"
 #define H_DIR          IMLADRIS_DIR
 #define ROGON_DIR      "/d/Immortal/rogon/open/"
 #define STD_SPELL_DIR  ROGON_DIR + "spell/"
@@ -61,11 +61,11 @@
 #define TELLEM_FILE	   "/d/Immortal/rogon/open/tell"
 
 // Ok, now follows the spell lists, which are shadows.
-#define BARRIER_LAW	  "/d/Shire/imladris/spell/bl/bl"
-#define DETECTION_MASTERY "/d/Shire/imladris/spell/dm/dm"
-#define SPELL_DEFENCE	  "/d/Shire/imladris/spell/sd/sd"
-#define CONCUSSIONS_WAY   "/d/Shire/imladris/spell/cw/cw"
-#define LIGHTS_WAY	  "/d/Shire/imladris/spell/lw/lw"
+#define BARRIER_LAW	  "/d/Shire/abandoned/imladris/spell/bl/bl"
+#define DETECTION_MASTERY "/d/Shire/abandoned/imladris/spell/dm/dm"
+#define SPELL_DEFENCE	  "/d/Shire/abandoned/imladris/spell/sd/sd"
+#define CONCUSSIONS_WAY   "/d/Shire/abandoned/imladris/spell/cw/cw"
+#define LIGHTS_WAY	  "/d/Shire/abandoned/imladris/spell/lw/lw"
 
 #define SPELL_ERROR(x) notify_fail(x+query_syntax())
 

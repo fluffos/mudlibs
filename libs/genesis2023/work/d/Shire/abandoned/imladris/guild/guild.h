@@ -9,10 +9,10 @@
 #define GUILD_TYPE	"occupational"
 #define GUILD_STYLE	"cleric"
 #define GUILD_SHADOW	STD_DIR+"shadow"
-#define GUILD_SOUL	"/d/Shire/imladris/guild/soul"
+#define GUILD_SOUL	"/d/Shire/abandoned/imladris/guild/soul"
 
-#define PL_BAN		"/d/Shire/imladris/log/ban/"
-#define PL_SAVE 	"/d/Shire/imladris/log/save/"
+#define PL_BAN		"/d/Shire/abandoned/imladris/log/ban/"
+#define PL_SAVE 	"/d/Shire/abandoned/imladris/log/save/"
 
 #define INTRO_FILE	STD_DIR + "intro.txt"
 

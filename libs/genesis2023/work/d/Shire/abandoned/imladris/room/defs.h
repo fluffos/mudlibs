@@ -3,8 +3,8 @@
 
 // #include "/d/Shire/rogon/sdir/guild/guild.h"
 
-#define IML_DIR     "/d/Shire/imladris/room/"
+#define IML_DIR     "/d/Shire/abandoned/imladris/room/"
 #define STAND_DIR   IML_DIR
-#define STAND_SPELLS  "/d/Shire/imladris/spell/"
+#define STAND_SPELLS  "/d/Shire/abandoned/imladris/spell/"
 
 inherit "/d/Shire/common/lib/rivendell";

@@ -6,7 +6,7 @@
 #define GUILD_STYLE         "fighter"
 #define GUILD_TAX           10
 
-#define BOUND_DIR        "/d/Shire/bounders/"
+#define BOUND_DIR        "/d/Shire/abandoned/bounder/"
 
 #define BOUND_ROOM_DIR   BOUND_DIR + "room/"
 #define BOUND_NPC_DIR    BOUND_DIR + "npc/"
