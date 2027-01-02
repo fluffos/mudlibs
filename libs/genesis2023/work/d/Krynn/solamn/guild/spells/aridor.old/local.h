@@ -8,7 +8,7 @@
 #define SPELL_DIR            GUILD_DIR + "spells/aridor.old/"
 #define KNIGHT_SPELLS_BASE   SPELL_DIR + "knight_spells_base";
 
-#define MAGIC_SYSTEM         "/d/Krynn/rastlin/open/spells/"
+#define MAGIC_SYSTEM         "/d/Krynn/rastlin/old_open/spells/"
 #define SPELLCAST_BASE       MAGIC_SYSTEM + "spellcasting"
 #define MAGIC_OBJ            MAGIC_SYSTEM + "std.magic.object"
 #define MAGIC_SHADOW         MAGIC_SYSTEM + "std.magic.shadow"
