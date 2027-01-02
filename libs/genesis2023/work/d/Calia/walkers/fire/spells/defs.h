@@ -13,3 +13,9 @@
 #define LAMPAS_OBJ "/d/Calia/walkers/fire/spells/lampas_obj"
 #define EKTOMON_OBJ "/d/Calia/walkers/fire/spells/ektomon_obj"
 #define AITHOS_OBJ "/d/Calia/walkers/fire/spells/aithos_obj"
+
+#ifndef C_HE
+#define C_HE   caster->query_pronoun()
+#define C_HIS  caster->query_possessive()
+#define C_HIM  caster->query_objective()
+#endif

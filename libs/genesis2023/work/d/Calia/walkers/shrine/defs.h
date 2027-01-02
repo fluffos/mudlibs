@@ -17,3 +17,10 @@
 #define AERIA_ROOM WALKER_SHRINE+"aeria"
 #define PSUCHAE_ROOM WALKER_SHRINE+"psuchae"
 
+#ifndef SPIRIT_HEADER
+#define SPIRIT_HEADER "/d/Calia/walkers/spirit/specials/spiritwalker.h"
+#endif
+#ifndef SS_PRAYER
+#define SS_PRAYER 114055
+#endif
+
