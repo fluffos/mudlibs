@@ -18,6 +18,8 @@
 #define SHUTABLESHAMAN    "tblqueshushaman"
 
 
+#define ATTACKROOM   (SHU + "oldroom/attackroom")
+#define ATTACKMASTER (SHU + "oldroom/attackmaster")
 #if 0
 /*the base for the changing room*
 #define ATTACKROOM   ROOM + "attackroom"
