@@ -1,2 +1,1 @@
-#include "../defs.h"
-#define OBJ (HOUSE_PATH + "obj/")
+#include "/d/Gondor/houses/defs.h"
